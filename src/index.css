@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 3px;
+      opacity: 0;
+      transition:
+        block-size 260ms cubic-bezier(.25, .75, .25, 1),
+        opacity 180ms ease-out,
+        content-visibility 260ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
 @layer base {
   html,
   body,
