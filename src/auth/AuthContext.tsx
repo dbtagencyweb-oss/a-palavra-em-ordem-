@@ -55,6 +55,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!sb) return
     let unsubscribe = () => {}
     let cancelled = false
+    // A slow network or a stuck token refresh must not hold the app on the opening screen:
+    // after a few seconds it opens with local progress, and the account joins when it answers.
+    const giveUp = window.setTimeout(() => { if (!cancelled) setReady(true) }, 4000)
     void sb.then((client) => {
       if (cancelled) return
       const { data } = client.auth.onAuthStateChange((event, nextSession) => {
@@ -70,6 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     return () => {
       cancelled = true
+      window.clearTimeout(giveUp)
       unsubscribe()
     }
   }, [])

@@ -69,7 +69,8 @@ const printRoute = window.location.pathname.match(/^\/print\/([\w-]+)/)?.[1]
 
 function AccountProgress() {
   const { ready, session } = useAuth()
-  if (!ready) return null
+  // Same opening screen as index.html, so nothing flashes while the account loads.
+  if (!ready) return <div className="app-splash" role="status" aria-label="Carregando"><img src="/icons/brand-icon.svg" alt="" /></div>
 
   const userId = session?.user.id
   const storageKey = userId ? `${PROGRESS_KEY}:account:${userId}` : PROGRESS_KEY

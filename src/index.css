@@ -41,7 +41,7 @@
     height: 100%;
   }
   body {
-    @apply bg-[#2A2620] font-sans text-ink antialiased;
+    @apply bg-[#222231] font-sans text-ink antialiased;
   }
   h1,
   h2,
