@@ -1,0 +1,79 @@
+{
+  "status": "rascunho",
+  "titulo": "Museu Bíblico",
+  "subtitulo": "Construções, objetos e cenários das Escrituras para explorar em 3D.",
+  "colecoes": [
+    { "id": "construcoes", "nome": "Construções", "descricao": "Templos, muralhas e lugares de encontro." },
+    { "id": "objetos", "nome": "Objetos sagrados", "descricao": "Peças do culto e da história de Israel." },
+    { "id": "cenarios", "nome": "Cidades e cenários", "descricao": "Os lugares onde a história aconteceu." }
+  ],
+  "pecas": [
+    {
+      "id": "templo-de-salomao",
+      "colecao": "construcoes",
+      "nome": "Templo de Salomão",
+      "referencia": "1 Reis 6–8 · 2 Crônicas 3–7",
+      "resumo": "A casa que Salomão construiu em Jerusalém para o nome do Senhor, em sete anos de obra.",
+      "imagem": "/media/atlas/buildings/templo-de-salomao-thumb.webp",
+      "poster": "/media/video/d5-templo.poster.webp",
+      "modelo": "templo-de-salomao",
+      "status": "disponivel",
+      "nota": "Reconstrução artística: as proporções e os detalhes variam entre os estudiosos.",
+      "pontos": [
+        {
+          "id": "santo-dos-santos",
+          "titulo": "Santo dos Santos",
+          "texto": "A sala mais interna, em forma de cubo e revestida de ouro. Ali ficava a Arca da Aliança, sob as asas de dois querubins.",
+          "referencia": "1 Reis 6:19-28",
+          "posicao": [0.48, 0.97, 0.18],
+          "distancia": 1,
+          "vista": [1, 0.95, -0.35]
+        },
+        {
+          "id": "lugar-santo",
+          "titulo": "Lugar Santo",
+          "texto": "A sala principal, com paredes de cedro cobertas de ouro. Nela ficavam o altar do incenso, as mesas e os candelabros.",
+          "referencia": "1 Reis 6:15-18; 7:48-50",
+          "posicao": [0.48, 0.97, 0.29],
+          "distancia": 1,
+          "vista": [1, 1, 0.5]
+        },
+        {
+          "id": "portico",
+          "titulo": "Pórtico e colunas",
+          "texto": "Na entrada da casa ficavam duas grandes colunas de bronze, chamadas Jaquim e Boaz.",
+          "referencia": "1 Reis 7:15-22",
+          "posicao": [0.48, 0.45, 0.355],
+          "distancia": 0.85,
+          "vista": [0.2, 0.5, 1]
+        },
+        {
+          "id": "altar",
+          "titulo": "Altar de bronze",
+          "texto": "No pátio, diante da casa, ficava o altar onde eram oferecidos os sacrifícios.",
+          "referencia": "2 Crônicas 4:1; 1 Reis 8:64",
+          "posicao": [0.33, 0.15, 0.48],
+          "distancia": 0.9,
+          "vista": [0.15, 2.2, 1]
+        }
+      ]
+    },
+    { "id": "tabernaculo", "colecao": "construcoes", "nome": "Tabernáculo", "referencia": "Êxodo 25–40", "imagem": "/media/atlas/places/sinai-thumb.webp", "status": "em-breve" },
+    { "id": "arca-de-noe", "colecao": "construcoes", "nome": "Arca de Noé", "referencia": "Gênesis 6–9", "imagem": "/media/atlas/events/diluvio-thumb.webp", "status": "em-breve" },
+    { "id": "torre-de-babel", "colecao": "construcoes", "nome": "Torre de Babel", "referencia": "Gênesis 11:1-9", "imagem": "/media/atlas/events/torre-de-babel-thumb.webp", "status": "em-breve" },
+    { "id": "muralhas-de-jerico", "colecao": "construcoes", "nome": "Muralhas de Jericó", "referencia": "Josué 6", "imagem": "/media/atlas/events/queda-de-jerico-thumb.webp", "status": "em-breve" },
+    { "id": "templo-de-herodes", "colecao": "construcoes", "nome": "Templo de Herodes", "referencia": "João 2:20", "imagem": "/media/atlas/places/jerusalem-thumb.webp", "status": "em-breve" },
+    { "id": "sinagoga-de-cafarnaum", "colecao": "construcoes", "nome": "Sinagoga de Cafarnaum", "referencia": "Marcos 1:21", "imagem": "/media/atlas/places/cafarnaum-thumb.webp", "status": "em-breve" },
+    { "id": "sepulcro-vazio", "colecao": "construcoes", "nome": "Sepulcro vazio", "referencia": "João 20:1-10", "imagem": "/media/video/d6-tumulo.poster.webp", "status": "em-breve" },
+    { "id": "arca-da-alianca", "colecao": "objetos", "nome": "Arca da Aliança", "referencia": "Êxodo 25:10-22", "imagem": "/media/atlas/artifacts/arca-da-alianca-thumb.webp", "status": "em-breve" },
+    { "id": "tabuas-da-lei", "colecao": "objetos", "nome": "Tábuas da Lei", "referencia": "Êxodo 31:18", "imagem": "/media/img/d4-sinai-540.webp", "status": "em-breve" },
+    { "id": "serpente-de-bronze", "colecao": "objetos", "nome": "Serpente de bronze", "referencia": "Números 21:4-9", "imagem": "/media/img/d4-serpente-bronze-540.webp", "status": "em-breve" },
+    { "id": "rolo-das-escrituras", "colecao": "objetos", "nome": "Rolo das Escrituras", "referencia": "Lucas 4:16-21", "imagem": "/media/video/d6-sinagoga.poster.webp", "status": "em-breve" },
+    { "id": "manuscritos-do-mar-morto", "colecao": "objetos", "nome": "Manuscritos do Mar Morto", "referencia": "Achado arqueológico", "imagem": "/media/atlas/archaeology/manuscritos-do-mar-morto-thumb.webp", "status": "em-breve" },
+    { "id": "jerusalem", "colecao": "cenarios", "nome": "Jerusalém", "referencia": "2 Samuel 5:6-10", "imagem": "/media/atlas/maps/jerusalem-360.webp", "status": "em-breve" },
+    { "id": "ur-dos-caldeus", "colecao": "cenarios", "nome": "Ur dos caldeus", "referencia": "Gênesis 11:31", "imagem": "/media/atlas/places/ur-thumb.webp", "status": "em-breve" },
+    { "id": "babilonia", "colecao": "cenarios", "nome": "Babilônia", "referencia": "Daniel 1–6", "imagem": "/media/atlas/places/babilonia-thumb.webp", "status": "em-breve" },
+    { "id": "ninive", "colecao": "cenarios", "nome": "Nínive", "referencia": "Jonas 3", "imagem": "/media/atlas/places/ninive-thumb.webp", "status": "em-breve" },
+    { "id": "mar-da-galileia", "colecao": "cenarios", "nome": "Mar da Galileia", "referencia": "Mateus 4:18-22", "imagem": "/media/peregrinacao/lago-da-galileia-480.webp", "status": "em-breve" }
+  ]
+}

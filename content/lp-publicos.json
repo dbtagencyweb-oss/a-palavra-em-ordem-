@@ -1,5 +1,5 @@
 {
-  "_sobre": "Textos da landing page por público. 'padrao' = sem parâmetro na URL. ?p=inicio ou ?p=crente abre a versão correspondente e esconde o seletor. Trechos entre *asteriscos* recebem o destaque dourado (Fraunces itálico, degradê #F1E3C4→#B8893A, traço desenhado e brilho único). Só 'Bíblia' leva destaque, uma vez por título.",
+  "_sobre": "Textos da landing page por público. 'padrao' = sem parâmetro na URL. ?p=inicio ou ?p=crente abre a versão correspondente e esconde o seletor. Trechos entre *asteriscos* recebem o destaque dourado (Fraunces itálico, degradê #f1dace→#a96845, traço desenhado e brilho único). Só 'Bíblia' leva destaque, uma vez por título.",
   "versao": 1,
 
   "seletor": {
@@ -7,19 +7,20 @@
     "subtitulo": "O caminho se ajusta a você.",
     "promessaGeral": "Em 7 dias, você vê a Bíblia inteira em ordem.",
     "opcoes": [
-      { "id": "inicio", "rotulo": "Estou conhecendo a Bíblia", "apoio": "Quero entender do começo, sem complicação." },
-      { "id": "crente", "rotulo": "Já leio, mas me perco", "apoio": "Quero constância e entender a ordem das coisas." }
+      { "id": "inicio", "rotulo": "Estou conhecendo a Bíblia", "apoio": "Quero entender desde o começo, sem complicação." },
+      { "id": "crente", "rotulo": "Já leio, mas me perco na história", "apoio": "Quero conectar os livros e entender a ordem dos acontecimentos." },
+      { "id": "aprofundar", "rotulo": "Quero aprofundar meus estudos", "apoio": "Quero explorar o contexto, os personagens e o mundo das Escrituras." }
     ],
     "storageKey": "lp_publico"
   },
 
   "publicos": {
     "padrao": {
-      "eyebrow": "5 MINUTOS POR DIA · EM ORDEM",
-      "titulo": "Nunca leu a *Bíblia*, ou já tentou e parou no meio?",
-      "subtitulo": "A Bíblia não é um labirinto. Você só nunca recebeu o mapa.",
-      "cta": "Começar os 7 dias grátis",
-      "microcopy": "Grátis, sem cartão. Leva 5 minutos por dia.",
+      "eyebrow": "UMA BÍBLIA. UMA GRANDE HISTÓRIA.",
+      "titulo": "Descubra como toda a *Bíblia* se conecta.",
+      "subtitulo": "Da criação à Nova Jerusalém, compreenda a história das Escrituras e explore seus personagens, lugares e acontecimentos em uma experiência como você nunca viu.",
+      "cta": "Começar minha jornada grátis",
+      "microcopy": "Sem cartão. Cerca de 5 minutos por dia na jornada inicial.",
       "dores": {
         "titulo": "Talvez você se reconheça aqui",
         "itens": [
@@ -79,6 +80,23 @@
       },
       "glossarioLeve": false,
       "pixelPublico": "crente"
+    },
+    "aprofundar": {
+      "eyebrow": "UMA BÍBLIA. UMA GRANDE HISTÓRIA.",
+      "titulo": "Descubra como toda a *Bíblia* se conecta.",
+      "subtitulo": "Explore personagens, lugares, acontecimentos e o contexto de cada época.",
+      "cta": "Começar minha jornada grátis",
+      "microcopy": "Sem cartão. Cerca de 5 minutos por dia na jornada inicial.",
+      "dores": {
+        "titulo": "Veja como tudo se conecta",
+        "itens": ["Você conhece as passagens e quer entender o contexto.", "Quer acompanhar as relações entre pessoas, lugares e acontecimentos.", "Busca ferramentas para organizar suas descobertas."]
+      },
+      "promessa": "Comece pela visão geral e depois explore o Atlas, o leitor e as ferramentas de estudo.",
+      "objecao": {
+        "pergunta": "Preciso saber hebraico para começar?",
+        "resposta": "A consulta ao original mostra palavras e referências onde há cobertura. O leitor pode ser usado em português."
+      },
+      "pixelPublico": "aprofundar"
     }
   },
 
@@ -92,7 +110,7 @@
         "texto": "Não precisa saber nada antes. Em 7 dias, você vai ver a história inteira da Bíblia, do começo ao fim, de um jeito simples."
       }
     },
-    "mapaUtm": { "inicio": "comecando", "crente": null, "padrao": null }
+    "mapaUtm": { "inicio": "comecando", "crente": null, "aprofundar": null, "padrao": null }
   },
 
   "regras": [

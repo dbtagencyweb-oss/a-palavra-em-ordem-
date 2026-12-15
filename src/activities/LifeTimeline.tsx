@@ -26,7 +26,7 @@ export function LifeTimeline({ milestones, lit, current, fresh = null, tone = 'd
         <span aria-hidden="true" className={`absolute top-[40px] h-[2px] -translate-y-1/2 rounded ${dark ? 'bg-white/15' : 'bg-line'}`}
           style={{ left: `${50 / milestones.length}%`, right: `${50 / milestones.length}%` }}>
           <motion.span
-            className="block h-full rounded bg-[linear-gradient(90deg,#B8893A,#E2C580)]"
+            className="block h-full rounded bg-[linear-gradient(90deg,#a96845,#e5b497)]"
             initial={false}
             animate={{ width: lastLit < 0 ? '0%' : `${pct}%` }}
             transition={{ duration: reduced ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -39,14 +39,14 @@ export function LifeTimeline({ milestones, lit, current, fresh = null, tone = 'd
           const active = label === current
           const above = i % 2 === 1
           const labelColor = on || active ? (dark ? 'text-gold-soft' : 'text-gold-ink') : dark ? 'text-paper/45' : 'text-ink-3'
-          const dotColor = active ? 'border-gold bg-gold-soft shadow-[0_0_0_3px_rgba(184,137,58,0.20),0_0_12px_rgba(226,197,128,0.8)]'
-            : on ? 'border-gold bg-gold shadow-[0_0_12px_rgba(226,197,128,0.75)]'
+          const dotColor = active ? 'border-gold bg-gold-soft shadow-[0_0_0_3px_rgba(169,104,69,0.20),0_0_12px_rgba(229,180,151,0.8)]'
+            : on ? 'border-gold bg-gold shadow-[0_0_12px_rgba(229,180,151,0.75)]'
             : dark ? 'border-white/30 bg-ink' : 'border-line bg-card'
           // The first and last labels open toward the inside, so they never touch the card's edge.
           const edge = i === 0 ? 'self-start justify-start text-left' : i === milestones.length - 1 ? 'self-end justify-end text-right' : 'justify-center'
           const text = (
             <span
-              className={`flex h-[26px] w-[200%] px-0.5 text-[9.5px] font-semibold leading-tight ${edge} ${above ? 'items-end' : 'items-start'} ${labelColor}`}
+              className={`flex h-[26px] w-[200%] px-0.5 text-[10px] font-semibold leading-tight ${edge} ${above ? 'items-end' : 'items-start'} ${labelColor}`}
             >
               {label}
             </span>

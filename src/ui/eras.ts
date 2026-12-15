@@ -11,7 +11,7 @@ export interface Era {
 }
 
 const ERAS: Record<number, Era> = {
-  1: { deep: '#2A2620', light: '#F1E3C4', mid: '#B8893A' }, // Visão do todo: lamp light
+  1: { deep: '#2A2620', light: '#f1dace', mid: '#a96845' }, // Visão do todo: lamp light
   2: { deep: '#253222', light: '#E1E6D2', mid: '#6F8A4A' }, // Éden: garden green
   3: { deep: '#352A1F', light: '#F0DDBE', mid: '#B48A4E' }, // Canaã: sand and tents
   4: { deep: '#3A2418', light: '#F3D6C2', mid: '#B5663A' }, // Sinai: ochre rock

@@ -14,7 +14,7 @@ export function LeituraCard({ card, api }: CardProps<CardOf<'leitura'>>) {
       {card.texto && <p className="mb-4 font-serif text-[17px] leading-normal text-ink-2">{card.texto}</p>}
       <p className="mb-5 text-[14.5px] text-ink-2">Leia os capítulos no seu ritmo. Ao terminar, marque a leitura como lida.</p>
       <div className="grid gap-2.5">
-        <PassageLink reference={card.referencia} className="btn btn-ghost !bg-card !text-ink ring-1 ring-line">
+        <PassageLink reference={card.referencia} className="btn btn-soft">
           Abrir o texto
         </PassageLink>
         <button

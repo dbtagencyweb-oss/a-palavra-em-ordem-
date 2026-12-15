@@ -197,7 +197,7 @@ export function JourneyMap({ doneCount, nextAvailable, onTapDay, autoScroll = tr
 
   const walkMs = (i: number) => (prints[i]?.length ?? 0) * STEP_MS
   const lampAt = points[reached]
-  const lampSide = NODES[reached].rotulo === 'esquerda' ? 1 : -1 // opposite side of the label
+  const lampAboveLabel = NODES[reached].rotulo === 'direita'
 
   return (
     <div ref={boxRef} className="relative isolate w-full flex-none overflow-clip" style={{ height: visibleHeight }} data-testid="journey-map">
@@ -215,7 +215,7 @@ export function JourneyMap({ doneCount, nextAvailable, onTapDay, autoScroll = tr
         aria-hidden="true"
       >
         {/* The road ahead: soft dots. */}
-        <path d={windingFullPath(points, bounds)} fill="none" stroke="#F5EFE3" strokeOpacity="0.9" strokeWidth="3.5" strokeDasharray="0.1 10" strokeLinecap="round" />
+        <path d={windingFullPath(points, bounds)} fill="none" stroke="#f6eee6" strokeOpacity="0.9" strokeWidth="3.5" strokeDasharray="0.1 10" strokeLinecap="round" />
 
         {points.slice(1).map((p, i) => {
           const d = windingPath(points[i], p, i, bounds)
@@ -320,12 +320,12 @@ export function JourneyMap({ doneCount, nextAvailable, onTapDay, autoScroll = tr
               }`}
               style={{ width: NODE, height: NODE }}
             >
-              <JourneyMedal id={d.simbolo.midia} n={d.n} />
+              <JourneyMedal id={d.simbolo.midia} n={d.n} era={eraOf(d.n)} />
               {done && <span className="map-node-shine" style={{ animationDelay: `${(i * 1.7) % 6}s` }} />}
             </button>
             <div
               style={{ maxWidth: labelMax, [labelLeft ? 'right' : 'left']: LABEL_GAP }}
-              className={`absolute top-0 w-max -translate-y-1/2 rounded-xl bg-paper/85 px-3 py-2 shadow-[0_4px_14px_rgba(30,34,48,0.18)] backdrop-blur-[3px] ${
+              className={`absolute top-0 w-max -translate-y-1/2 rounded-xl bg-paper/85 px-3 py-2 shadow-[0_4px_14px_rgba(34,34,49,0.18)] backdrop-blur-[3px] ${
                 labelLeft ? 'text-right' : ''
               }`}
             >
@@ -345,12 +345,12 @@ export function JourneyMap({ doneCount, nextAvailable, onTapDay, autoScroll = tr
       <motion.div
         className="pointer-events-none absolute left-0 top-0 z-[25]"
         initial={false}
-        animate={{ x: lampAt.x + lampSide * (NODE / 2 + 10) - 26, y: lampAt.y - NODE / 2 - 14 }}
+        animate={{ x: lampAt.x + NODE / 2 - 9, y: lampAt.y - NODE / 2 - (lampAboveLabel ? 34 : 0) }}
         transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 60, damping: 16 }}
         aria-hidden="true"
         data-testid="map-lamp"
       >
-        <OilLamp3D className="w-[52px] drop-shadow-[0_4px_5px_rgba(30,20,12,0.42)]" />
+        <OilLamp3D key={reached} className="oil-lamp-map w-[52px]" />
       </motion.div>
       <span className="sr-only" aria-live="polite">
         {`Você está no Dia ${reached + 1}`}
@@ -408,7 +408,7 @@ function MapSegment({ day, count, top, height, blendFromTrail, bottomCrop }: {
       {isBottom && (
         <div
           className="pointer-events-none absolute inset-x-0 h-24"
-          style={{ bottom: bottomCrop, background: 'linear-gradient(to top, #F5EFE3, rgba(245,239,227,.85) 20%, rgba(245,239,227,.35) 54%, rgba(245,239,227,.1) 80%, transparent)' }}
+          style={{ bottom: bottomCrop, background: 'linear-gradient(to top, #f6eee6, rgba(245,239,227,.85) 20%, rgba(245,239,227,.35) 54%, rgba(245,239,227,.1) 80%, transparent)' }}
         />
       )}
     </div>
@@ -420,7 +420,7 @@ function MapSegment({ day, count, top, height, blendFromTrail, bottomCrop }: {
 function Print({ f }: { f: Footprint }) {
   return (
     <g transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${f.angle.toFixed(1)}) scale(${f.left ? 1.35 : -1.35} 1.35)`}>
-      <g fill={SAND} fillOpacity="0.92" stroke="#F5EFE3" strokeOpacity="0.28" strokeWidth="0.5">
+      <g fill={SAND} fillOpacity="0.92" stroke="#f6eee6" strokeOpacity="0.28" strokeWidth="0.5">
         <path d="M-1.9 4.6c-.9-1.4-1-3.4-.5-5.2.4-1.5 1.3-2.4 2.3-2.3 1.1.1 1.6 1.2 1.6 2.7 0 1.4-.4 2.4-.4 3.6 0 1.3-.6 2-1.5 2-.7 0-1.1-.3-1.5-.8z" />
         <circle cx="-1.4" cy="-4.3" r="0.65" />
         <circle cx="-0.1" cy="-4.8" r="0.7" />

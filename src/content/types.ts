@@ -238,7 +238,7 @@ export interface InterfaceText {
     entrarTitulo: string
     entrarTexto: string
     verificar: string
-    passos: Record<'principal' | 'mapa-impresso' | 'familia' | 'audio', NextStep>
+    passos: Record<'principal' | 'mapa-impresso' | 'familia' | 'audio' | 'guia-atlas' | 'estudo-romanos' | 'estudo-salmos' | 'estudo-apocalipse', NextStep>
   }
   abertura: {
     frase: string
@@ -277,9 +277,8 @@ export interface InterfaceText {
   guiaVerbo: {
     titulo: string
     texto: string
-    aviso: string
-    comandos: string[]
-    emBreve: string
-    fase: { rotulo: string; texto: string }
+    topicos: Record<'jornada' | 'passagem' | 'ordem' | 'jesus', { pergunta: string; resposta: string; acao: string }> & {
+      passagem: { referencia: string }
+    }
   }
 }

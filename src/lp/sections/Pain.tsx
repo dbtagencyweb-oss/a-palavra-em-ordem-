@@ -50,7 +50,7 @@ export function Pain() {
         scrollTrigger: {
           trigger: el,
           start: 'top top',
-          end: () => `+=${window.innerHeight * (plain.length + 2) * 0.75}`,
+          end: () => `+=${window.innerHeight * (plain.length + 2) * 0.5}`,
           pin: q('.pain-stage')[0],
           scrub: 0.5,
           anticipatePin: 1,
@@ -59,13 +59,15 @@ export function Pain() {
         },
       })
       gsap.set(lines, { opacity: 0, y: 40, filter: 'blur(8px)' })
+      gsap.set(lines[0], { opacity: 1, y: 0, filter: 'none' })
       gsap.set(q('.pain-finale > *'), { opacity: 0, y: 30, filter: 'blur(8px)' })
       gsap.set(q('.pain-flame'), { opacity: 0, scale: 0.4 })
 
       lines.forEach((line, i) => {
         const at = i * 1.2
-        tl.to(line, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 }, at)
-          .to(q('.pain-dot')[i], { backgroundColor: '#E2C580', scale: 1.4, duration: 0.2 }, at)
+        const enter = i === 0 ? 0 : at - 0.35
+        if (i > 0) tl.to(line, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.45 }, enter)
+        tl.to(q('.pain-dot')[i], { backgroundColor: '#e5b497', scale: 1.4, duration: 0.2 }, enter)
           .to(line, { opacity: 0, y: -40, filter: 'blur(6px)', duration: 0.45 }, at + 0.85)
           .to(q('.pain-dot')[i], { backgroundColor: 'rgba(245,239,227,0.25)', scale: 1, duration: 0.2 }, at + 0.85)
       })
@@ -74,7 +76,7 @@ export function Pain() {
       tl.to(q('.pain-dim'), { opacity: 1, duration: 0.6 }, end - 1.2)
         .to(q('.pain-label'), { opacity: 0, duration: 0.4 }, end - 0.4)
         .to(q('.pain-dim'), { opacity: 0, duration: 0.5 }, end + 0.1)
-        .to(q('.pain-finale > *')[0], { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 }, end + 0.1)
+        .to(q('.pain-finale > *')[0], { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 }, end - 0.35)
         .to(q('.pain-finale > *')[1], { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 }, end + 0.7)
         .to(q('.pain-flame'), { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, end + 0.9)
         .to(q('.pain-glow'), { opacity: 1, scale: 1, duration: 0.6 }, end + 0.9)
@@ -95,7 +97,7 @@ export function Pain() {
           </p>
         )}
         {/* The phrases. Animated: stacked in the same spot. Static: one after the other. */}
-        <ol className="pain-lines relative w-full max-w-[15em] text-center">
+        <ol className="pain-lines relative w-full max-w-[15em] text-center md:max-w-[46rem]">
           {plain.map((f, i) => (
             <li
               key={i}
@@ -109,7 +111,7 @@ export function Pain() {
         <div className="pain-finale-wrap relative text-center">
           <div
             aria-hidden="true"
-            className="pain-glow pointer-events-none absolute left-1/2 top-[-30%] h-72 w-72 -translate-x-1/2 scale-50 rounded-full bg-[radial-gradient(circle,rgba(226,197,128,0.28),rgba(226,197,128,0)_65%)] opacity-0"
+            className="pain-glow pointer-events-none absolute left-1/2 top-[-30%] h-72 w-72 -translate-x-1/2 scale-50 rounded-full bg-[radial-gradient(circle,rgba(229,180,151,0.28),rgba(229,180,151,0)_65%)] opacity-0"
           />
           <Logo variant="mark" title={null} className="pain-flame relative mx-auto mb-5 h-14 w-auto" />
           <p className="pain-finale relative font-display text-[34px] font-semibold leading-[1.15] md:text-[56px]">

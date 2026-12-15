@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/lp", "/lp/*", "/entrar", "/entrar/", "/ativar-conta", "/ativar-conta/", "/recuperar-senha", "/recuperar-senha/", "/obrigado", "/obrigado/", "/downloads", "/downloads/", "/estudos", "/estudos/*", "/grupo", "/grupo/", "/admin", "/admin/", "/igreja/*", "/convite/*"],
+  "exclude": []
+}

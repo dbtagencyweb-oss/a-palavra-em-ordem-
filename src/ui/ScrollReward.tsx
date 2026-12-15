@@ -55,7 +55,7 @@ export function ScrollReward({ open, heading, message, onClose }: Props) {
           data-aberto={unrolled}
         >
           {/* Soft glow behind the scroll. */}
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,197,128,0.3),transparent_65%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,180,151,0.3),transparent_65%)]" />
 
           <motion.p
             className="relative mb-4 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-gold-soft"
@@ -79,7 +79,7 @@ export function ScrollReward({ open, heading, message, onClose }: Props) {
               aria-label={unrolled ? undefined : 'Abrir o pergaminho'}
               className="block w-full text-left disabled:cursor-default"
             >
-              <Roll />
+              <ParchmentRoll />
               <motion.div
                 className="relative z-0 mx-[14px] -my-[6px] overflow-hidden"
                 initial={false}
@@ -115,7 +115,7 @@ export function ScrollReward({ open, heading, message, onClose }: Props) {
                   </AnimatePresence>
                 </div>
               </motion.div>
-              <Roll />
+              <ParchmentRoll />
             </button>
 
             {!unrolled && (
@@ -151,7 +151,7 @@ export function ScrollReward({ open, heading, message, onClose }: Props) {
 }
 
 /** One rolled end: a paper cylinder with a turned wooden handle on each side. */
-function Roll() {
+export function ParchmentRoll() {
   return (
     <div aria-hidden="true" className="relative z-[1] flex items-center">
       <Knob />

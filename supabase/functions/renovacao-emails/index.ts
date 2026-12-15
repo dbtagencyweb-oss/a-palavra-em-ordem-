@@ -60,7 +60,7 @@ Deno.serve(async (req) => {
       falhas.push(`${d.entitlementId}: sem link de renovação`)
       continue
     }
-    const err = await send(d.email, renewalEmail(d, link, d.founderSeat ? oferta.fundadorPreco : oferta.precoApos))
+    const err = await send(d.email, renewalEmail(d, link, d.founderSeat ? oferta.legado.fundadorPreco : oferta.legado.anualPreco))
     if (err) {
       falhas.push(`${d.entitlementId}: ${err}`)
       continue

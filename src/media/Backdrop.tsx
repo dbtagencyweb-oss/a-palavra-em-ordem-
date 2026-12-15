@@ -32,7 +32,7 @@ function overlay(variant: Variant, tint: string): string {
 }
 
 /** Study covers on a full screen: the tall version, ink rising from the bottom to ~55%. */
-const STUDY_OPENER = 'linear-gradient(to top, #1E2230 0%, rgba(30,34,48,0) 55%)'
+const STUDY_OPENER = 'linear-gradient(to top, #222231 0%, rgba(34,34,49,0) 55%)'
 
 /**
  * Full-bleed background picture behind a screen or card.
@@ -77,7 +77,7 @@ export function Backdrop({ id, tint, variant, responsive = true, onLoad }: Props
           study ? 'object-[45%_15%]' : variant === 'card' ? 'object-[center_35%]' : 'object-top'
         }`}
       />
-      <div className="absolute inset-0" style={{ background: study && variant === 'opener' ? STUDY_OPENER : overlay(variant, tint) }} />
+      <div className="backdrop-shade absolute inset-0" style={{ background: study && variant === 'opener' ? STUDY_OPENER : overlay(variant, tint) }} />
     </div>
   )
 }

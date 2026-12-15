@@ -44,9 +44,9 @@ export function planNotices(entitlements: Entitlement[], now = new Date()): Plan
 const MAIN = (import.meta.env.VITE_HOTMART_CHECKOUT_URL as string | undefined) || ''
 const ANUAL = (import.meta.env.VITE_HOTMART_CHECKOUT_ANUAL_URL as string | undefined) || ''
 /** Renewal: a Founder seat renews at the Founder price (R$ 47); anyone else, at the annual offer. */
-export const renewalLink = (founderSeat: boolean) => (founderSeat ? checkout.renovacaoFundador || MAIN : checkout.renovacaoAnual || ANUAL || MAIN)
+export const renewalLink = (founderSeat: boolean) => (founderSeat ? checkout.renovacaoFundador || MAIN : checkout.renovacaoAnual || ANUAL)
 export const links = {
   renovacao: checkout.renovacaoFundador || MAIN,
-  trocaAnual: checkout.trocaParaAnual || MAIN,
+  trocaAnual: checkout.trocaParaAnual || ANUAL,
   pagamento: checkout.atualizarPagamento,
 }

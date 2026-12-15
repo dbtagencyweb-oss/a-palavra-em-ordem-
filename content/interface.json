@@ -118,20 +118,29 @@
   },
   "guiaVerbo": {
     "titulo": "GuiaVerbo",
-    "texto": "Apoio para estudar a Bíblia com mais clareza, a partir do conteúdo da sua jornada.",
-    "aviso": "Use o GuiaVerbo como apoio de estudo. Ele não substitui a leitura da Bíblia, a oração, a comunidade cristã ou a orientação pastoral.",
-    "comandos": [
-      "Quero entender uma passagem",
-      "Onde isso se encaixa na história?",
-      "Resuma este livro",
-      "Monte um plano de leitura",
-      "Transforme minha dúvida em estudo",
-      "Me dê uma reflexão guiada"
-    ],
-    "emBreve": "em breve",
-    "fase": {
-      "rotulo": "Fase 2.",
-      "texto": "O GuiaVerbo entra depois que a base de conteúdo estiver pronta: ele responde a partir das fichas dos livros e das lições do app, com um limite diário de perguntas."
+    "texto": "Escolha a dúvida que você trouxe hoje.",
+    "topicos": {
+      "jornada": {
+        "pergunta": "Por onde começo?",
+        "resposta": "Comece pelo Mapa da Bíblia em 7 dias. A primeira lição mostra como as partes da Bíblia se ligam. Depois, o mapa aponta o próximo dia.",
+        "acao": "Abrir minha Jornada"
+      },
+      "passagem": {
+        "pergunta": "Como leio uma passagem no contexto?",
+        "resposta": "Pergunte quem está falando, a quem e o que aconteceu antes. Em Lucas 24, dois discípulos saem de Jerusalém depois da morte de Jesus. Leia o que mudou na conversa quando ele se juntou a eles.",
+        "acao": "Ler Lucas 24:13–27",
+        "referencia": "Lucas 24:13–27"
+      },
+      "ordem": {
+        "pergunta": "Como acompanho a história em ordem?",
+        "resposta": "A ordem de leitura acompanha a sequência dos acontecimentos. Você lê um capítulo por vez e marca o que já leu. O app guarda seu lugar para a próxima vez.",
+        "acao": "Ver a ordem de leitura"
+      },
+      "jesus": {
+        "pergunta": "Por que há quatro Evangelhos?",
+        "resposta": "Mateus, Marcos, Lucas e João apresentam a vida de Jesus com enfoques diferentes. Em Jesus em Ordem, você acompanha os relatos lado a lado na sequência dos acontecimentos.",
+        "acao": "Abrir Jesus em Ordem"
+      }
     }
   },
   "plano": {
@@ -159,16 +168,17 @@
       "audio": "Modo Áudio",
       "estudo-romanos": "Estudo: Romanos",
       "estudo-salmos": "Estudo: Salmos",
-      "estudo-apocalipse": "Estudo: Apocalipse"
+      "estudo-apocalipse": "Estudo: Apocalipse",
+      "guia-atlas": "Atlas de Personagens da Bíblia"
     },
     "verOferta": "Conhecer o Acesso Fundador"
   },
   "obrigado": {
     "titulo": "Obrigado. Sua jornada continua.",
-    "texto": "Sua compra foi aprovada. Veja o próximo passo de cada item.",
-    "aguardando": "Ainda não encontramos sua compra. Ela costuma aparecer em alguns segundos.",
-    "entrarTitulo": "Entre com o e-mail da compra",
-    "entrarTexto": "Use o mesmo e-mail que você usou no pagamento. Seu acesso aparece assim que você entrar.",
+    "texto": "Estes são os acessos disponíveis na sua conta.",
+    "aguardando": "Ainda não encontramos um acesso ativo. O pagamento pode estar em processamento. Confira se você entrou com o e-mail usado no checkout.",
+    "entrarTitulo": "Confira seu e-mail para entrar",
+    "entrarTexto": "Abra o link de acesso no e-mail da compra. Se ainda não recebeu, peça um link abaixo com o mesmo e-mail usado no checkout.",
     "verificar": "Verificar de novo",
     "passos": {
       "principal": {
@@ -191,6 +201,26 @@
         "titulo": "Modo Áudio",
         "texto": "A narração completa das lições.",
         "botao": "Entrar no app"
+      },
+      "guia-atlas": {
+        "titulo": "Atlas de Personagens da Bíblia",
+        "texto": "Seus perfis, passagens e conexões bíblicas já estão disponíveis em Estudos.",
+        "botao": "Abrir Atlas"
+      },
+      "estudo-romanos": {
+        "titulo": "Romanos: o evangelho explicado",
+        "texto": "Encontre o estudo na sua biblioteca.",
+        "botao": "Abrir estudo"
+      },
+      "estudo-salmos": {
+        "titulo": "Salmos para os dias difíceis",
+        "texto": "Encontre o estudo na sua biblioteca.",
+        "botao": "Abrir estudo"
+      },
+      "estudo-apocalipse": {
+        "titulo": "Apocalipse sem medo",
+        "texto": "Encontre o estudo na sua biblioteca.",
+        "botao": "Abrir estudo"
       }
     }
   },

@@ -5,11 +5,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import landing from '../../../content/landing.json'
+import { imagePath, imageSmallPath } from '../../media/paths'
 import { Logo } from '../../ui/Logo'
-import { FadeBg } from '../FadeBg'
-import { pixelCustom } from '../pixel'
-import { publicoTag } from '../publico'
-import { addSteps, lpSound } from '../state'
+import { lpEvent } from '../track'
+import { lpSound } from '../state'
 import { useReveal } from '../useReveal'
 import { ScrollCue } from '../ScrollCue'
 
@@ -25,22 +24,29 @@ export function Game() {
   const reduced = useReducedMotion()
   const [picked, setPicked] = useState<string[]>([])
   const [status, setStatus] = useState<Status>('playing')
-  const [tries, setTries] = useState(0)
   const rewarded = useRef(false)
   const [modal, setModal] = useState(false)
+  // The step icons draw themselves once the list is on screen.
+  const stepsRef = useRef<HTMLOListElement>(null)
+  const [drawn, setDrawn] = useState(false)
+  useEffect(() => {
+    const node = stepsRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setDrawn(true); observer.disconnect() } }, { threshold: 0.5 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (picked.length < g.ordem.length) return
     const ok = picked.every((p, i) => p === g.ordem[i])
-    setTries((n) => n + 1)
     if (ok) {
       setStatus('right')
       lpSound.play('correct')
       lpSound.vibrate('correct')
       if (!rewarded.current) {
         rewarded.current = true
-        addSteps(g.passos)
-        pixelCustom('DemoComplete', { publico: publicoTag(), tentativas: tries + 1 })
+        lpEvent('lp_demo_complete', { origem: 'atividade' })
       }
       // The lamp lights first, then the modal.
       const id = window.setTimeout(() => setModal(true), reduced ? 300 : 1100)
@@ -65,109 +71,179 @@ export function Game() {
   }
 
   return (
-    <section id="jogo" ref={root} className="relative overflow-hidden bg-ink px-5 py-20 text-paper md:py-28">
-      <FadeBg id="era-d6" position="50% 60%" opacity={0.7} veil="radial-gradient(ellipse at 50% 40%, rgba(30,34,48,0.62), rgba(30,34,48,0.12) 75%)" />
-      <div className="relative mx-auto max-w-2xl text-center">
-        <h2 data-reveal className="font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
-          {g.titulo}
-        </h2>
-        <p data-reveal className="mt-3 text-[16px] text-paper/75 md:text-lg">
-          {g.instrucao}
-        </p>
+    <section id="jogo" ref={root} className="relative overflow-hidden bg-[#f3e9de] px-5 py-20 text-ink md:py-28">
+      <GameBackdrop />
+      <div className="relative mx-auto max-w-6xl">
+        <header className="game-demo-intro grid items-end gap-9 lg:grid-cols-[minmax(0,1.3fr)_minmax(350px,.7fr)] lg:gap-16">
+          <div data-reveal>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A6755E]">{g.eyebrow}</p>
+            <h2 className="mt-4 max-w-3xl font-display text-[38px] font-semibold leading-[1.02] tracking-[-0.025em] md:text-[58px]">
+              {g.titulo}<br />
+              <em className="font-normal text-[#A6755E]">{g.tituloDestaque}</em>
+            </h2>
+            <p className="mt-6 max-w-2xl text-[16px] leading-7 text-ink/68 md:text-[17px]">{g.descricao}</p>
+          </div>
 
-        {/* The lamp: dark until the order is right. */}
-        <div data-reveal className="relative mx-auto mt-9 h-16 w-10">
-          <motion.div
-            aria-hidden="true"
-            className="absolute -inset-14 rounded-full bg-[radial-gradient(circle,rgba(241,217,160,0.5),rgba(226,168,96,0.12)_45%,rgba(226,168,96,0)_70%)]"
-            initial={false}
-            animate={{ opacity: status === 'right' ? 1 : 0, scale: status === 'right' ? 1 : 0.4 }}
-            transition={{ duration: 0.8 }}
-          />
-          <Logo
-            variant="mark"
-            title={null}
-            className={`relative h-full w-full transition-[filter,opacity] duration-700 ${status === 'right' ? 'opacity-100' : 'opacity-30 grayscale'}`}
-          />
-          {status === 'right' && !reduced && <Particles />}
-        </div>
-
-        <motion.ol
-          data-reveal
-          className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-2.5 md:max-w-2xl md:grid-cols-4"
-          animate={status === 'wrong' && !reduced ? { x: [0, -10, 9, -6, 4, 0] } : { x: 0 }}
-          transition={{ duration: 0.45 }}
-          aria-label={g.instrucao}
-        >
-          {g.ordem.map((_, i) => {
-            const word = picked[i]
-            const tone =
-              status === 'right' ? 'border-gold bg-gold/20 text-gold-soft'
-              : status === 'wrong' && word ? 'border-ember/70 bg-ember/15 text-paper'
-              : word ? 'border-paper/40 bg-paper/10 text-paper'
-              : 'border-dashed border-paper/25 text-paper/35'
-            return (
-              <li key={i} className={`flex min-h-[54px] items-center gap-2 rounded-btn border px-3 text-left transition-colors duration-300 ${tone}`}>
-                <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-paper/10 text-xs font-bold">{i + 1}</span>
-                <AnimatePresence mode="wait">
-                  {word ? (
-                    <motion.span key={word} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex min-w-0 items-center gap-1.5 font-semibold">
-                      <StoryIcon word={word} className="h-4 w-4 flex-none opacity-80" />
-                      <span className="truncate">{word}</span>
-                    </motion.span>
-                  ) : (
-                    <span className="text-xs">{g.vaga}</span>
-                  )}
-                </AnimatePresence>
+          <ol ref={stepsRef} data-reveal data-drawn={drawn} className="game-demo-steps grid gap-2.5" aria-label="Como funciona a demonstração">
+            {g.passos.map((passo, index) => (
+              <li key={passo} style={{ '--step': index } as React.CSSProperties} className="game-demo-step group flex min-h-[76px] items-center gap-4 rounded-[18px] border border-[#A6755E]/20 bg-[#fffaf4]/80 px-3.5 shadow-[0_12px_30px_-24px_rgba(28,34,53,.55)] backdrop-blur-sm">
+                <span className="game-demo-step-icon grid h-[54px] w-[54px] flex-none place-items-center text-[#fff6ee]">
+                  <StoryIcon word={['Criação', 'Redenção', 'Restauração'][index]} className="h-7 w-7" />
+                </span>
+                <span className="min-w-0 flex-1 text-[14px] font-semibold text-ink/85 md:text-[15px]">{passo}</span>
+                <span className="font-display text-[20px] text-[#A6755E]/65">0{index + 1}</span>
               </li>
-            )
-          })}
-        </motion.ol>
+            ))}
+          </ol>
+        </header>
 
-        <div data-reveal className="mx-auto mt-5 grid max-w-xl grid-cols-4 gap-1.5 sm:gap-2.5 md:max-w-2xl">
-          {g.embaralhado.map((w) => {
-            const used = picked.includes(w)
-            return (
-              <button
-                key={w}
-                type="button"
-                data-sound
-                onClick={() => tap(w)}
-                disabled={used || status !== 'playing'}
-                className="flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-paper px-1 py-2 text-[12.5px] font-semibold text-ink shadow-[0_4px_0_#B79E78] transition-[opacity,transform] active:translate-y-[2px] active:shadow-[0_2px_0_#B79E78] disabled:opacity-25 sm:min-h-12 sm:flex-row sm:gap-2 sm:rounded-full sm:px-3 sm:py-0 sm:text-[15px]"
-              >
-                <StoryIcon word={w} className="h-5 w-5 flex-none text-gold-ink" />
-                <span className="truncate sm:overflow-visible">{w}</span>
-              </button>
-            )
-          })}
-        </div>
+        <div data-reveal className="game-demo-panel relative isolate mt-12 overflow-hidden rounded-[28px] border border-white/20 bg-[rgba(28,34,53,.58)] px-4 py-12 text-paper shadow-[0_34px_80px_-38px_rgba(13,16,29,.88),inset_0_1px_0_rgba(255,255,255,.18)] backdrop-blur-[18px] backdrop-saturate-125 md:mt-14 md:px-10 md:py-16">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,.10),transparent_34%,rgba(214,165,143,.07)_76%,rgba(13,16,29,.10))]" />
+          <div className="relative mx-auto max-w-3xl text-center">
+            <span aria-hidden="true" className="mx-auto mb-4 block h-px w-24 bg-gradient-to-r from-transparent via-[#D6A58F] to-transparent" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6A58F]">Exercício demonstrativo</p>
+            <h3 className="mt-3 font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.015em] md:text-[40px]">{g.instrucao}</h3>
+            <p className="mt-3 text-[14px] text-paper/65 md:text-[15px]">Toque nas etapas e descubra como uma atividade simples revela a narrativa inteira.</p>
 
-        <div aria-live="polite" className="mx-auto mt-6 min-h-[4.5em] max-w-md">
-          {status === 'wrong' && (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[15px] text-paper/85">
-              {g.erro}
-            </motion.p>
-          )}
-          {status === 'right' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-              <p className="font-display text-[22px] font-semibold leading-snug text-gold-soft md:text-[26px]">{g.acerto}</p>
-              <p className="mt-1 text-sm font-semibold text-gold">+{g.passos} passos</p>
-              <a
-                href="#oferta"
-                className="lp-shine mt-5 inline-grid min-h-[52px] place-items-center rounded-btn bg-ember-button px-7 text-[15px] font-bold text-white shadow-[0_10px_30px_-8px_rgba(196,87,46,0.7)]"
-              >
-                {g.botaoAcerto}
-              </a>
-            </motion.div>
-          )}
+            {/* The lamp: dark until the order is right. */}
+            <div className="relative mx-auto mt-8 h-20 w-[52px]">
+              <motion.div
+                aria-hidden="true"
+                className="absolute -inset-14 rounded-full bg-[radial-gradient(circle,rgba(241,201,179,0.5),rgba(211,143,111,0.12)_45%,rgba(211,143,111,0)_70%)]"
+                initial={false}
+                animate={{ opacity: status === 'right' ? 1 : 0, scale: status === 'right' ? 1 : 0.4 }}
+                transition={{ duration: 0.8 }}
+              />
+              <Logo
+                variant="mark"
+                title={null}
+                className={`relative h-full w-full transition-[filter,opacity] duration-700 ${status === 'right' ? 'opacity-100' : 'opacity-50 grayscale'}`}
+              />
+              {status === 'right' && !reduced && <Particles />}
+            </div>
+
+            <motion.ol
+              className="mx-auto mt-7 grid max-w-md grid-cols-2 gap-2.5 md:max-w-2xl md:grid-cols-4"
+              animate={status === 'wrong' && !reduced ? { x: [0, -10, 9, -6, 4, 0] } : { x: 0 }}
+              transition={{ duration: 0.45 }}
+              aria-label={g.instrucao}
+            >
+              {g.ordem.map((_, i) => {
+                const word = picked[i]
+                const tone =
+                  status === 'right' ? 'border-gold bg-gold/20 text-gold-soft'
+                  : status === 'wrong' && word ? 'border-ember/70 bg-ember/15 text-paper'
+                  : word ? 'border-paper/40 bg-paper/10 text-paper'
+                  : 'border-dashed border-paper/25 text-paper/35'
+                return (
+                  <li key={i} className={`flex min-h-[54px] items-center gap-2 rounded-[16px] border px-3 text-left backdrop-blur-sm transition-colors duration-300 ${tone}`}>
+                    <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-paper/10 text-xs font-bold">{i + 1}</span>
+                    <AnimatePresence mode="wait">
+                      {word ? (
+                        <motion.span key={word} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex min-w-0 items-center gap-1.5 font-semibold">
+                          <StoryIcon word={word} className="h-4 w-4 flex-none opacity-80" />
+                          <span className="truncate">{word}</span>
+                        </motion.span>
+                      ) : (
+                        <span className="text-xs">{g.vaga}</span>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                )
+              })}
+            </motion.ol>
+
+            <div className="mx-auto mt-5 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4 md:max-w-2xl">
+              {g.embaralhado.map((w) => {
+                const used = picked.includes(w)
+                return (
+                  <button
+                    key={w}
+                    type="button"
+                    data-sound
+                    onClick={() => tap(w)}
+                    disabled={used || status !== 'playing'}
+                    className="game-option-button group relative flex min-h-[58px] min-w-0 items-center justify-center overflow-hidden rounded-[17px] border border-[#d6a58f]/45 bg-[#fff8f0] px-3 text-[14px] font-bold text-ink shadow-[0_4px_0_#9b735e,0_14px_28px_-22px_#0d101d] transition-[opacity,transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_7px_0_#9b735e,0_18px_34px_-20px_#0d101d] active:translate-y-[2px] active:shadow-[0_2px_0_#9b735e] disabled:pointer-events-none disabled:opacity-25"
+                  >
+                    <StoryIcon word={w} className="game-option-icon pointer-events-none absolute -left-2 top-1/2 h-[68px] w-[68px] -translate-y-1/2 text-[#A6755E] opacity-[0.14] transition-[transform,opacity] duration-500 group-hover:scale-125 group-hover:rotate-[-8deg] group-hover:opacity-25" />
+                    <span className="relative z-[1] truncate sm:overflow-visible">{w}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div aria-live="polite" className="mx-auto mt-6 min-h-[4.5em] max-w-md">
+              {status === 'wrong' && (
+                <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[15px] text-paper/85">
+                  {g.erro}
+                </motion.p>
+              )}
+              {status === 'right' && (
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                  <p className="font-display text-[22px] font-semibold leading-snug text-gold-soft md:text-[26px]">{g.acerto}</p>
+                  <a
+                    href="#oferta"
+                    className="lp-shine mt-5 inline-grid min-h-[52px] place-items-center rounded-btn bg-ember-button px-7 text-[15px] font-bold text-white shadow-[0_10px_30px_-8px_rgba(196,87,46,0.7)]"
+                  >
+                    {g.botaoAcerto}
+                  </a>
+                </motion.div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
       <Suspense fallback={null}>
         <AnimatePresence>{modal && <GameModal key="modal" onClose={() => setModal(false)} />}</AnimatePresence>
       </Suspense>
-      <ScrollCue className="absolute bottom-3 left-1/2 z-[2] -translate-x-1/2 md:bottom-5" />
+      <ScrollCue tone="light" className="absolute bottom-3 left-1/2 z-[2] -translate-x-1/2 md:bottom-5" />
     </section>
+  )
+}
+
+const GAME_BACKGROUNDS = [
+  { id: 'era-d1', position: '50% 62%' },
+  { id: 'era-d6', position: '50% 48%' },
+  { id: 'era-d7', position: '50% 42%' },
+]
+
+/** Three narrative scenes crossfade behind the exercise; reduced motion keeps one still scene. */
+function GameBackdrop() {
+  const reduced = useReducedMotion()
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    if (reduced) return
+    const id = window.setInterval(() => setActive((current) => (current + 1) % GAME_BACKGROUNDS.length), 5200)
+    return () => window.clearInterval(id)
+  }, [reduced])
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {GAME_BACKGROUNDS.map((scene, index) => (
+        <motion.img
+          key={scene.id}
+          data-scene={scene.id}
+          src={imagePath(scene.id)}
+          srcSet={`${imageSmallPath(scene.id)} 540w, ${imagePath(scene.id)} 1080w`}
+          sizes="(min-width: 1024px) 1152px, 100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{
+            objectPosition: scene.position,
+            WebkitMaskImage: 'linear-gradient(to top, #000 0%, rgba(0,0,0,.92) 42%, rgba(0,0,0,.28) 78%, transparent 100%)',
+            maskImage: 'linear-gradient(to top, #000 0%, rgba(0,0,0,.92) 42%, rgba(0,0,0,.28) 78%, transparent 100%)',
+          }}
+          initial={false}
+          animate={{ opacity: index === active ? 0.96 : 0, scale: index === active && !reduced ? 1.035 : 1 }}
+          transition={{ opacity: { duration: reduced ? 0 : 1.4 }, scale: { duration: 6.5, ease: 'linear' } }}
+        />
+      ))}
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(243,233,222,.48),rgba(243,233,222,.18)_50%,rgba(243,233,222,.46)),linear-gradient(180deg,rgba(243,233,222,.30),rgba(243,233,222,.08))]" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#A6755E]/55 to-transparent" />
+    </div>
   )
 }
 
@@ -196,7 +272,8 @@ function Particles() {
 
 /** A small line icon for each beat of the story. */
 function StoryIcon({ word, className }: { word: string; className?: string }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  // pathLength 1 lets the step list draw each stroke with a CSS dash (lp-v3.css).
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, pathLength: 1 }
   const paths: Record<string, React.ReactNode> = {
     // A sprout: life beginning.
     Criação: (

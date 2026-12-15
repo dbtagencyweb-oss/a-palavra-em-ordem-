@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { track } from '../analytics/track'
 import { getDay } from '../content'
 import { MAPA, type Trail } from '../content/trails'
+import { useAccess } from '../access/AccessContext'
 import {
   completeDay as completeDayRule,
   createProgress,
@@ -11,7 +12,7 @@ import {
   type DiaryEntry,
   type Progress,
 } from '../game/progress'
-import type { DateKey } from '../game/dates'
+import { localMidnight, type DateKey } from '../game/dates'
 import { getDevDayOffset, setDevDayOffset, today as clockToday } from './clock'
 import { LocalProgressStore } from './LocalProgressStore'
 import type { ProgressStore } from './ProgressStore'
@@ -42,6 +43,7 @@ export function ProgressProvider({
   store?: ProgressStore
 }) {
   const storeRef = useRef(store)
+  const { canAdvanceMapToday } = useAccess()
   const [progress, setProgress] = useState<Progress | null>(null)
   const [today, setToday] = useState(clockToday)
   const [pendingGrace, setPendingGrace] = useState(0)
@@ -54,6 +56,12 @@ export function ProgressProvider({
     setProgress(p)
     void storeRef.current.save(p)
   }, [])
+
+  const update = useCallback<ProgressApi['update']>((change) => {
+    const current = progressRef.current!
+    const next = change(current)
+    if (next !== current) commit(next)
+  }, [commit])
 
   const refresh = useCallback(
     (p: Progress, day: DateKey) => {
@@ -74,11 +82,19 @@ export function ProgressProvider({
 
   // Catch midnight while the app stays open.
   useEffect(() => {
-    const id = window.setInterval(() => {
+    const sync = () => {
       const t = clockToday()
       if (t !== today) setToday(t)
-    }, 60_000)
-    return () => window.clearInterval(id)
+    }
+    const now = new Date()
+    const midnight = window.setTimeout(sync, localMidnight(now) - now.getTime())
+    const interval = window.setInterval(sync, 60_000)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      window.clearTimeout(midnight)
+      window.clearInterval(interval)
+      document.removeEventListener('visibilitychange', sync)
+    }
   }, [today])
 
   // A new calendar day (midnight or the dev button): walk the lamp forward.
@@ -94,13 +110,13 @@ export function ProgressProvider({
       pendingGrace,
       devDayOffset,
       clearPendingGrace: () => setPendingGrace(0),
-      update: (change) => commit(change(progressRef.current!)),
+      update,
       completeDay: (n, firstTry, trail = MAPA) => {
         const rewards =
           trail.id === MAPA.id
             ? { n, symbolId: getDay(n).simbolo.id, milestoneId: getDay(n).marco?.id }
             : { n, symbolId: trail.outline.find((d) => d.n === n)?.simbolo?.id }
-        const result = completeDayRule(progressRef.current!, rewards, firstTry, today, trail.id)
+        const result = completeDayRule(progressRef.current!, rewards, firstTry, today, trail.id, canAdvanceMapToday)
         commit(result.progress)
         if (result.graceUsed) track('streak_saved_by_grace', { dias: result.graceUsed })
         return result
@@ -136,7 +152,7 @@ export function ProgressProvider({
         refresh(createProgress(), t)
       },
     }
-  }, [progress, today, pendingGrace, devDayOffset, commit, refresh])
+  }, [progress, today, pendingGrace, devDayOffset, commit, update, refresh, canAdvanceMapToday])
 
   if (!api) return null
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>

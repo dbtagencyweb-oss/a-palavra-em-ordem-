@@ -215,6 +215,7 @@ export interface StudyMeta {
   totalDias: number
   /** Book id in livros.json (era and colors). */
   livro?: string
+  mapa?: { dia: number; lugar: string }
   revisao_pastoral?: boolean
   /** The reward when every lesson is done: a message on a scroll, and a seal. */
   conclusao?: { selo: string; titulo: string; mensagem: string; referencia: string }
@@ -263,7 +264,7 @@ export const STUDIES: { meta: StudyMeta; trail: Trail }[] = (Object.values(study
   .sort((a, b) => (STUDY_ORDER.indexOf(a.id) + 1 || 99) - (STUDY_ORDER.indexOf(b.id) + 1 || 99))
   .map((meta) => ({ meta, trail: studyTrail(meta) }))
 for (const s of STUDIES) TRAILS[s.trail.id] = s.trail
-export const isStudy = (id: string | undefined) => Boolean(id?.startsWith('estudo-'))
+export const isStudy = (id: string | undefined): id is `estudo-${string}` => Boolean(id?.startsWith('estudo-'))
 
 /** A picture as its full file and a small version. */
 export interface Picture {

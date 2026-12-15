@@ -6,15 +6,24 @@ import { useAccess } from '../access/AccessContext'
 import { joinChurchGroup } from '../access/group'
 import { useAuth } from '../auth/AuthContext'
 import { SignInForm } from '../auth/SignInForm'
-import { CheckIcon } from '../ui/icons'
+import { BackIcon, CheckIcon } from '../ui/icons'
 
 export const PENDING_GROUP = 'pao:grupo-pendente'
 
-export function GroupJoinScreen({ codigo, onStart }: { codigo: string; onStart(): void }) {
+export function GroupJoinScreen({ codigo, onStart, onBack }: { codigo: string; onStart(): void; onBack(): void }) {
   const auth = useAuth()
   const { refresh } = useAccess()
   const [state, setState] = useState<{ ok: true; grupo: string } | { ok: false; motivo: string } | null>(null)
   const signedIn = Boolean(auth.session)
+
+  function back() {
+    try {
+      if (localStorage.getItem(PENDING_GROUP) === codigo) localStorage.removeItem(PENDING_GROUP)
+    } catch {
+      /* The invite is only saved when local storage is available. */
+    }
+    onBack()
+  }
 
   useEffect(() => {
     try {
@@ -62,6 +71,11 @@ export function GroupJoinScreen({ codigo, onStart }: { codigo: string; onStart()
           </>
         ) : (
           <>
+            {((auth.enabled && !signedIn) || (state && !state.ok)) && (
+              <button type="button" onClick={back} className="-ml-2 mb-3 flex min-h-11 items-center gap-1 px-2 text-sm text-gold-soft">
+                <BackIcon size={16} /> Voltar à jornada
+              </button>
+            )}
             <h1 className="text-[28px] leading-tight">Seu grupo está lendo a Bíblia em ordem</h1>
             <p className="mt-2 text-[15px] leading-relaxed text-paper/75">
               Entre com seu e-mail ou Google para ler junto. Cinco minutos por dia, cada um no seu app.

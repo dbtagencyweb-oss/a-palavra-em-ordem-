@@ -7,9 +7,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import landing from '../../../content/landing.json'
 import { imagePath, posterPath, videoSources } from '../../media/paths'
+import { MountainIcon, NavDiary, NavStudies } from '../../ui/icons'
 import { useReveal } from '../useReveal'
 
 const a = landing.app
+const pillarIcons = [NavStudies, MountainIcon, NavDiary]
 type Step = (typeof a.passos)[number]
 const screenSrc = (id: string) => `/media/lp/${id}.webp`
 
@@ -34,7 +36,7 @@ function PhoneScreen({ step, active }: { step: Step; active: boolean }) {
         muted
         playsInline
         loop
-        preload="metadata"
+        preload="none"
         poster={posterPath(step.tour)}
         aria-hidden="true"
       >
@@ -80,7 +82,7 @@ function Phone({ index }: { index: number }) {
     return () => io.disconnect()
   }, [])
   return (
-    <div ref={ref} className="relative mx-auto aspect-[390/844] h-full max-h-[640px] rounded-[38px] bg-[#14161F] p-[9px] shadow-[0_30px_70px_-20px_rgba(30,34,48,0.55),inset_0_0_0_1.5px_rgba(255,255,255,0.08)]">
+    <div ref={ref} className="relative mx-auto aspect-[390/844] h-full max-h-[640px] rounded-[38px] bg-[#14161F] p-[9px] shadow-[0_30px_70px_-20px_rgba(34,34,49,0.55),inset_0_0_0_1.5px_rgba(255,255,255,0.08)]">
       <div className="relative h-full w-full overflow-hidden rounded-[30px] bg-paper">
         <AnimatePresence initial={false}>
           <motion.div
@@ -128,7 +130,7 @@ function Medals({ on }: { on: boolean }) {
             loading="lazy"
             decoding="async"
             onError={(e) => (e.currentTarget.parentElement!.style.display = 'none')}
-            className="h-full w-full drop-shadow-[0_4px_8px_rgba(30,34,48,0.3)] transition-[filter] duration-700"
+            className="h-full w-full drop-shadow-[0_4px_8px_rgba(34,34,49,0.3)] transition-[filter] duration-700"
             style={{ filter: on ? 'none' : 'grayscale(1) brightness(1.1) opacity(0.55)', transitionDelay: on ? `${i * 160}ms` : '0ms' }}
           />
         </div>
@@ -175,11 +177,24 @@ export function AppInside() {
         <h2 data-reveal className="text-center font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
           {a.titulo}
         </h2>
+        <p className="mt-3 text-center text-lg text-ink-2">{a.subtitulo}</p>
+        <ul className="mt-7 grid gap-4 md:grid-cols-3">
+          {a.pilares.map(({ titulo, texto }, index) => {
+            const Icon = pillarIcons[index]
+            return <li key={titulo} data-reveal className="lp-pillar rounded-card p-5 md:p-6">
+              <div className="flex items-center gap-3">
+                <span className="lp-pillar-icon" aria-hidden="true"><Icon className="text-current" /></span>
+                <h3 className="font-display text-2xl">{titulo}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink-2">{texto}</p>
+            </li>
+          })}
+        </ul>
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 md:grid md:grid-cols-[1fr_minmax(300px,360px)_1fr] md:gap-10 md:px-10">
         {/* Phone: sticky. Mobile: at the top of the screen; desktop: in the middle column. */}
-        <div className="sticky top-[64px] z-10 h-[52svh] bg-paper pt-4 shadow-[0_18px_18px_-6px_#F5EFE3] md:top-0 md:bg-transparent md:shadow-none md:col-start-2 md:row-start-1 md:flex md:h-[100svh] md:items-center md:pt-0">
+        <div className="sticky top-[64px] z-10 h-[52svh] bg-paper pt-4 shadow-[0_18px_18px_-6px_#f6eee6] md:top-0 md:bg-transparent md:shadow-none md:col-start-2 md:row-start-1 md:flex md:h-[100svh] md:items-center md:pt-0">
           <div className="h-full w-full md:h-[78svh]">
             <Phone index={active} />
           </div>
@@ -195,7 +210,7 @@ export function AppInside() {
                 data-step={i}
                 // Desktop: one row per step, so the left and right ones never cross the line together.
                 style={{ gridRow: i + 1 }}
-                className={`flex min-h-[62svh] items-end pb-16 md:min-h-[80svh] md:items-center md:pb-0 ${left ? 'md:col-start-1 md:text-right' : 'md:col-start-3'}`}
+                className={`flex min-h-[52svh] items-end pb-12 md:min-h-[65svh] md:items-center md:pb-0 ${left ? 'md:col-start-1 md:text-right' : 'md:col-start-3'}`}
               >
                 <div
                   className={`w-full rounded-card bg-card/90 p-5 shadow-card backdrop-blur transition-[opacity,transform] duration-500 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none ${active === i ? 'opacity-100' : 'opacity-40 md:translate-y-3'}`}

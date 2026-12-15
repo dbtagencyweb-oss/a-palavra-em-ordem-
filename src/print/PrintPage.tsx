@@ -27,7 +27,7 @@ export function PrintPage({ route }: { route: string }) {
   if (route === 'wallpaper-1') return <WallpaperMap />
   if (route === 'wallpaper-2') return <WallpaperQuote image="era-d1" position="50% 62%" {...t.wallpapers.lampada} />
   if (route === 'wallpaper-3') return <WallpaperQuote image="era-d7" position="50% 40%" {...t.wallpapers.cidade} />
-  return <p style={{ padding: 40, fontFamily: 'Manrope, sans-serif' }}>Página de impressão desconhecida: {route}</p>
+  return <p style={{ padding: 40, fontFamily: 'var(--font-interface)' }}>Página de impressão desconhecida: {route}</p>
 }
 
 // ---------- Poster ----------
@@ -39,7 +39,7 @@ function Poster({ page }: { page: 'A3' | 'A4' }) {
     <>
       <style>{`
         @page { size: ${page} portrait; margin: 10mm; }
-        html, body, #root { background: #F5EFE3; margin: 0; height: auto; }
+        html, body, #root { background: #f6eee6; margin: 0; height: auto; }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       `}</style>
       <div style={{ width: `${277 * scale}mm`, height: `${400 * scale}mm`, overflow: 'hidden', margin: '0 auto' }}>
@@ -57,7 +57,7 @@ function Poster({ page }: { page: 'A3' | 'A4' }) {
                 {t.poster.subtitulo}
               </p>
             </div>
-            <Logo variant="full" title={null} className="text-ink" style={{ width: '52mm' }} />
+            <Logo background="light" title={null} style={{ width: '52mm' }} />
           </header>
 
           {/* The seven medals. */}
@@ -84,7 +84,7 @@ function Poster({ page }: { page: 'A3' | 'A4' }) {
                 <section key={d.n} className="relative flex overflow-hidden rounded-[3mm]" style={{ flexGrow: weight, flexBasis: 0, background: `${era.mid}14` }}>
                   <img src={imagePath(`era-d${d.n}`)} alt="" className="absolute inset-y-0 right-0 h-full w-[55%] object-cover" style={{ opacity: 0.22, maskImage: 'linear-gradient(to right, transparent, #000 45%)', WebkitMaskImage: 'linear-gradient(to right, transparent, #000 45%)' }} />
                   <div className="relative flex w-[62mm] flex-none items-start gap-[3mm] p-[3mm]">
-                    <span className="grid flex-none place-items-center rounded-full font-display font-semibold text-white" style={{ width: '8.5mm', height: '8.5mm', background: era.mid, fontSize: '4.2mm', boxShadow: '0 0 0 1mm #F5EFE3' }}>
+                    <span className="grid flex-none place-items-center rounded-full font-display font-semibold text-white" style={{ width: '8.5mm', height: '8.5mm', background: era.mid, fontSize: '4.2mm', boxShadow: '0 0 0 1mm #f6eee6' }}>
                       {d.n}
                     </span>
                     <div>
@@ -120,10 +120,10 @@ function Poster({ page }: { page: 'A3' | 'A4' }) {
           <footer className="mt-[4mm] flex items-center justify-between text-ink-3" style={{ fontSize: '3mm' }}>
             <span className="flex items-center gap-[4mm]">
               <span className="inline-flex items-center gap-[1.5mm]">
-                <span className="inline-block rounded-full bg-card" style={{ width: '7mm', height: '3.5mm', border: '0.35mm solid #B8893A' }} /> {t.poster.legendaPrincipal}
+                <span className="inline-block rounded-full bg-card" style={{ width: '7mm', height: '3.5mm', border: '0.35mm solid #a96845' }} /> {t.poster.legendaPrincipal}
               </span>
               <span className="inline-flex items-center gap-[1.5mm]">
-                <span className="inline-block rounded-full" style={{ width: '7mm', height: '3.5mm', border: '0.35mm dashed #B8893A' }} /> {t.poster.legendaContinua}
+                <span className="inline-block rounded-full" style={{ width: '7mm', height: '3.5mm', border: '0.35mm dashed #a96845' }} /> {t.poster.legendaContinua}
               </span>
             </span>
             <span>{t.poster.rodape}</span>
@@ -137,7 +137,7 @@ function Poster({ page }: { page: 'A3' | 'A4' }) {
 // ---------- Wallpapers (1080 × 1920) ----------
 
 const WALL = { width: 1080, height: 1920 }
-const wallCss = `html, body, #root { margin: 0; background: #1E2230; } * { -webkit-print-color-adjust: exact; }`
+const wallCss = `html, body, #root { margin: 0; background: #222231; } * { -webkit-print-color-adjust: exact; }`
 
 function WallpaperMap() {
   return (
@@ -173,7 +173,7 @@ function WallpaperQuote({ image, position, citacao, referencia }: { image: strin
     <div data-testid="wallpaper" className="relative overflow-hidden bg-ink text-paper" style={WALL}>
       <style>{wallCss}</style>
       <img src={imagePath(image)} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(30,34,48,0.88)_0%,rgba(30,34,48,0.55)_30%,rgba(30,34,48,0)_55%,rgba(30,34,48,0)_80%,rgba(30,34,48,0.6)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(34,34,49,0.88)_0%,rgba(34,34,49,0.55)_30%,rgba(34,34,49,0)_55%,rgba(34,34,49,0)_80%,rgba(34,34,49,0.6)_100%)]" />
       {/* The top is left calm on purpose: phones put the clock there; the quote sits below it. */}
       <div className="absolute inset-x-0 top-[430px] px-[110px] text-center">
         <p className="font-serif text-[72px] italic leading-[1.2]">“{citacao}”</p>

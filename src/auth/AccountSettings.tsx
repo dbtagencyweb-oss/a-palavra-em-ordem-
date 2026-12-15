@@ -5,7 +5,7 @@ import { accountInput } from './PremiumAccountForm'
 
 export function AccountSettings() {
   const auth = useAuth()
-  const [mode, setMode] = useState<'view' | 'name' | 'password'>('view')
+  const [mode, setMode] = useState<'view' | 'name' | 'password' | 'password-link'>('view')
   const [name, setName] = useState(auth.name)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
@@ -24,11 +24,12 @@ export function AccountSettings() {
     setConfirmation('')
     setMessage('')
     setError('')
+    setRecoverySent(false)
   }
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy || mode === 'view') return
+    if (busy || mode === 'view' || mode === 'password-link') return
     if (mode === 'name' && !name.trim()) return setError('Digite seu nome.')
     if (mode === 'password') {
       if (!currentPassword) return setError('Digite sua senha atual.')
@@ -66,7 +67,7 @@ export function AccountSettings() {
       const result = await auth.requestPasswordLink(auth.email, 'recovery')
       if (result.error) return setError('Não foi possível enviar o link. Tente novamente em instantes.')
       setRecoverySent(true)
-      setMessage('Enviamos um link de recuperação para o e-mail da sua conta.')
+      setMessage('Enviamos um link para definir uma senha no e-mail da sua conta.')
     } catch {
       setError('Não foi possível enviar o link. Tente novamente em instantes.')
     } finally {
@@ -110,8 +111,19 @@ export function AccountSettings() {
       {mode === 'view' ? (
         <div className="mt-3 flex flex-wrap gap-x-4 border-t border-line pt-1 text-sm font-semibold">
           <button className="min-h-11 underline underline-offset-2" type="button" disabled={busy} onClick={() => changeMode('name')}>Editar nome</button>
-          <button className="min-h-11 underline underline-offset-2" type="button" disabled={busy} onClick={() => changeMode('password')}>Alterar senha</button>
+          <button className="min-h-11 underline underline-offset-2" type="button" disabled={busy} onClick={() => changeMode('password-link')}>Criar ou alterar senha</button>
           <button className="ml-auto min-h-11 text-ember-ink underline underline-offset-2" type="button" disabled={busy} onClick={() => void leave()}>Sair</button>
+        </div>
+      ) : mode === 'password-link' ? (
+        <div className="mt-4 space-y-3 border-t border-line pt-4">
+          <p className="text-sm text-ink-2">Se você entrou por link e ainda não tem senha, confirme seu e-mail para criar uma. Você pode continuar entrando por link se preferir.</p>
+          <button className="btn" type="button" disabled={busy || recoverySent} onClick={() => void sendRecovery()}>
+            {busy ? 'Enviando…' : recoverySent ? 'Link enviado' : 'Enviar link para criar senha'}
+          </button>
+          <div className="flex flex-wrap gap-x-4 text-sm font-semibold">
+            <button className="min-h-11 underline underline-offset-2" type="button" disabled={busy} onClick={() => changeMode('password')}>Já tenho senha e quero alterar</button>
+            <button className="min-h-11 underline underline-offset-2" type="button" disabled={busy} onClick={() => changeMode('view')}>Cancelar</button>
+          </div>
         </div>
       ) : (
         <form className="mt-4 space-y-3 border-t border-line pt-4" onSubmit={(event) => void save(event)} noValidate>

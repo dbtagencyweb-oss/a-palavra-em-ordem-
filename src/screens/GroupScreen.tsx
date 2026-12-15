@@ -4,8 +4,9 @@
 // Privacy: the panel only has first names and progress (see logic-group.ts). The screen says so.
 import { useEffect, useMemo, useState } from 'react'
 import { groupInviteMessage, panelSummary, weekLesson } from '../../supabase/functions/_shared/logic-group'
-import { groupLink, useChurchGroup } from '../access/group'
-import { trailById } from '../content/trails'
+import { groupLink, useChurchGroup, type ChurchWeeklyPost } from '../access/group'
+import { ChurchWeeklyPostCard } from '../access/ChurchWeeklyPostCard'
+import { MAPA, trailById } from '../content/trails'
 import { BackIcon, CheckIcon, LampIcon } from '../ui/icons'
 import { useToast } from '../ui/Toast'
 
@@ -18,10 +19,10 @@ const where = (trilha: string | null, dia: number) => (trilha ? `${TRAIL_NAMES[t
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
 
 export function GroupScreen({ onBack }: { onBack(): void }) {
-  const { group, panel, rename, newLink, remove } = useChurchGroup()
+  const { group, panel, weeklyPost, publishWeeklyPost, rename, newLink, remove } = useChurchGroup()
   const toast = useToast()
   const summary = useMemo(() => panelSummary(panel), [panel])
-  const lesson = weekLesson(summary)
+  const { trilha, dia } = weekLesson(summary) ?? { trilha: MAPA.id, dia: 1 }
   const [question, setQuestion] = useState<{ titulo: string; pergunta: string } | null>(null)
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState('')
@@ -29,17 +30,16 @@ export function GroupScreen({ onBack }: { onBack(): void }) {
   // This week's question: the reflection of the lesson most of the group is on.
   useEffect(() => {
     setQuestion(null)
-    if (!lesson) return
     let alive = true
-    const trail = trailById(lesson.trilha)
-    void trail.loadDay(lesson.dia).then((d) => {
+    const trail = trailById(trilha)
+    void trail.loadDay(dia).then((d) => {
       const card = d?.cards.find((c) => c.tipo === 'reflexao') as { pergunta?: string } | undefined
-      if (alive && d && card?.pergunta) setQuestion({ titulo: `${where(lesson.trilha, lesson.dia)}: ${d.titulo}`, pergunta: card.pergunta })
-    })
+      if (alive && d && card?.pergunta) setQuestion({ titulo: `${where(trilha, dia)}: ${d.titulo}`, pergunta: card.pergunta })
+    }).catch(() => {})
     return () => {
       alive = false
     }
-  }, [lesson?.trilha, lesson?.dia]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [trilha, dia])
 
   if (group.papel !== 'lider') {
     return (
@@ -121,21 +121,17 @@ export function GroupScreen({ onBack }: { onBack(): void }) {
           </div>
         </div>
 
-        {/* Question for the meeting. */}
-        <div className="mx-5 mt-3 rounded-card border border-gold/40 bg-[#FBF4E2] p-4" data-testid="pergunta-semana">
-          <small className="eyebrow block">Pergunta da semana</small>
-          {question ? (
-            <>
-              <p className="mt-2 font-display text-[19px] leading-snug text-ink">{question.pergunta}</p>
-              <p className="mt-2 text-[12px] text-ink-3">Da lição em que a maior parte do grupo está: {question.titulo}</p>
-              <button type="button" onClick={() => void copy(question.pergunta, 'Pergunta copiada')} className="mt-3 min-h-11 text-[13px] font-bold text-ember-ink underline">
-                Copiar a pergunta
-              </button>
-            </>
-          ) : (
-            <p className="mt-2 text-[14px] text-ink-2">Assim que o grupo começar as lições, a pergunta para a reunião aparece aqui.</p>
-          )}
-        </div>
+        <h3 className="px-5 pb-2 pt-6 text-lg">Publicação da semana</h3>
+        {weeklyPost && <ChurchWeeklyPostCard post={weeklyPost} />}
+        {group.ativo && (
+          <WeeklyPostEditor
+            key={group.id}
+            published={weeklyPost}
+            suggestion={question}
+            onCopyQuestion={(text) => void copy(text, 'Pergunta copiada')}
+            onPublish={publishWeeklyPost}
+          />
+        )}
 
         {/* Where the group is. */}
         <h3 className="px-5 pb-2 pt-6 text-lg">Onde o grupo está</h3>
@@ -221,6 +217,82 @@ export function GroupScreen({ onBack }: { onBack(): void }) {
   )
 }
 
+function WeeklyPostEditor({ published, suggestion, onCopyQuestion, onPublish }: {
+  published: ChurchWeeklyPost | null
+  suggestion: { titulo: string; pergunta: string } | null
+  onCopyQuestion(text: string): void
+  onPublish(post: ChurchWeeklyPost): Promise<void>
+}) {
+  const [draft, setDraft] = useState<ChurchWeeklyPost | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const toast = useToast()
+  const field = 'mt-1 block w-full resize-y rounded-btn border border-line bg-paper px-3 py-2 text-[16px] font-normal'
+
+  if (!draft) return (
+    <div className="mx-5 rounded-card bg-card p-4 shadow-card">
+      <p className="text-[13px] text-ink-2">
+        {published ? 'Visível na Jornada do grupo até domingo.' : 'Publique uma mensagem ou pergunta na Jornada do grupo. Ela fica visível até domingo.'}
+      </p>
+      <button type="button" className="mt-2 min-h-11 font-bold text-ember-ink underline" onClick={() => setDraft(published ?? { mensagem: '', pergunta: '' })}>
+        {published ? 'Editar publicação' : 'Criar publicação'}
+      </button>
+    </div>
+  )
+
+  const post = { mensagem: draft.mensagem.trim(), pergunta: draft.pergunta.trim() }
+  return (
+    <form className="mx-5 space-y-3 rounded-card bg-card p-4 shadow-card" onSubmit={async (event) => {
+      event.preventDefault()
+      if (saving || (!post.mensagem && !post.pergunta)) return
+      setSaving(true)
+      setError('')
+      try {
+        await onPublish(post)
+        setDraft(null)
+        toast('Publicação disponível na Jornada do grupo')
+      } catch {
+        setError('Não foi possível publicar. Tente novamente.')
+      } finally {
+        setSaving(false)
+      }
+    }}>
+      <label className="block text-sm font-bold">
+        Mensagem da semana
+        <textarea className={field} rows={3} maxLength={600} value={draft.mensagem} disabled={saving} onChange={(event) => setDraft({ ...draft, mensagem: event.target.value })} />
+      </label>
+      <label className="block text-sm font-bold">
+        Pergunta da semana
+        <textarea className={field} rows={2} maxLength={280} value={draft.pergunta} disabled={saving} onChange={(event) => setDraft({ ...draft, pergunta: event.target.value })} />
+      </label>
+      {suggestion && (
+        <details className="rounded-btn bg-paper-2 px-3 py-2 text-[13px]" data-testid="pergunta-semana">
+          <summary className="cursor-pointer font-bold">Ver sugestão da lição</summary>
+          <p className="mt-2">{suggestion.pergunta}</p>
+          <p className="mt-1 text-xs text-ink-3">{suggestion.titulo}</p>
+          <div className="flex flex-wrap gap-x-4">
+            <button type="button" className="min-h-11 font-bold text-ember-ink underline" disabled={saving} onClick={() => setDraft({ ...draft, pergunta: suggestion.pergunta.slice(0, 280) })}>
+              Usar esta pergunta
+            </button>
+            <button type="button" className="min-h-11 font-semibold text-ink-2 underline" onClick={() => onCopyQuestion(suggestion.pergunta)}>
+              Copiar a pergunta
+            </button>
+          </div>
+        </details>
+      )}
+      {error && <p role="alert" className="text-[13px] text-ember-ink">{error}</p>}
+      <div className="flex flex-wrap gap-3">
+        <button type="submit" className="btn-shine min-h-11 rounded-btn px-4 text-sm font-bold disabled:opacity-50" disabled={saving || (!post.mensagem && !post.pergunta)}>
+          {saving ? 'Publicando…' : 'Publicar para o grupo'}
+        </button>
+        <button type="button" className="min-h-11 text-sm font-semibold text-ink-3" disabled={saving} onClick={() => { setError(''); setDraft(null) }}>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  )
+}
+
 function Header({ onBack }: { onBack(): void }) {
   return (
     <header className="flex items-center gap-2 px-3 pt-3">
@@ -241,7 +313,7 @@ function Bar({ label, n, total, muted = false }: { label: string; n: number; tot
         </span>
       </div>
       <div className="mt-1 h-2 overflow-hidden rounded-full bg-line">
-        <div className={`h-full rounded-full ${muted ? 'bg-ink-3/40' : 'bg-[linear-gradient(90deg,#B8893A,#E2C580)]'}`} style={{ width: `${total ? Math.max(6, (n / total) * 100) : 0}%` }} />
+        <div className={`h-full rounded-full ${muted ? 'bg-ink-3/40' : 'bg-[linear-gradient(90deg,#a96845,#e5b497)]'}`} style={{ width: `${total ? Math.max(6, (n / total) * 100) : 0}%` }} />
       </div>
     </li>
   )

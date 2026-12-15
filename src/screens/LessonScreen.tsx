@@ -1,6 +1,7 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MAPA, type Trail } from '../content/trails'
+import { charactersForDay } from '../content/characters'
 import type { Card, Dia } from '../content/types'
 import { cardRegistry } from '../cards/registry'
 import { DEFAULT_LABEL, INTERACTIVE_TYPES, isCinema, type CardProps, type LessonApi } from '../cards/types'
@@ -12,7 +13,7 @@ import { useProgress } from '../store/ProgressContext'
 import { isDayCompleted, type CompletionResult } from '../game/progress'
 import { ChapterOpener } from './ChapterOpener'
 import { BackIcon, CloseIcon } from '../ui/icons'
-import { EASE_OUT, useCardMotion, useSceneMotion } from '../ui/motion'
+import { useCardMotion, useSceneMotion } from '../ui/motion'
 import { Leaving } from '../ui/Leaving'
 import { preloadPrayerHands3D } from '../cards/OracaoCard'
 
@@ -25,6 +26,8 @@ interface Props {
   onFinish(firstTryActivities: number, early?: CompletionResult): void
   /** Opens another day of the same trail (the opener's "rever o dia anterior"). */
   onOpenDay?(n: number): void
+  onAtlas?(day: number): void
+  onAtlasWorld?(day: number): void
   onOffer(origem: string): void
 }
 
@@ -54,7 +57,7 @@ export function LessonScreen(props: Props) {
       <section className="screen flex flex-col items-center justify-center gap-4 bg-paper px-8 text-center">
         <h1 className="text-2xl">Esta lição ainda não está disponível.</h1>
         <p className="text-sm text-ink-2">Ela está sendo preparada. Volte em breve.</p>
-        <button type="button" className="btn" onClick={props.onExit}>
+        <button type="button" className="btn md:max-w-[290px]" onClick={props.onExit}>
           Voltar à jornada
         </button>
       </section>
@@ -62,7 +65,7 @@ export function LessonScreen(props: Props) {
   return <Lesson {...props} trail={trail} day={day} />
 }
 
-function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Props & { trail: Trail; day: Dia }) {
+function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay, onAtlas, onAtlasWorld }: Props & { trail: Trail; day: Dia }) {
   const { progress, addDiaryEntry, updateDiaryEntry, completeDay } = useProgress()
   const era = trail.era(dayN)
   // "Marcar como lido" completes the day right away (it counts for the lamp like a finished lesson).
@@ -102,6 +105,7 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
     }
   }, [index, intro])
 
+  const reducedMotion = useReducedMotion()
   const cardMotion = useCardMotion()
   const sceneMotion = useSceneMotion()
   const m = card.tipo === 'cena' ? sceneMotion : cardMotion
@@ -209,11 +213,11 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
       <div
         className={`${fullBleedMedia ? 'absolute inset-x-0 top-0 bg-gradient-to-b from-black/35 via-black/10 to-transparent' : 'relative'} z-10 flex items-center gap-2 px-6 pb-2 pt-4`}
       >
-        <button type="button" onClick={onExit} aria-label="Fechar a lição" className={`-ml-3 grid h-11 w-11 place-items-center rounded-full ${iconTone}`}>
+        <button type="button" onClick={onExit} aria-label="Fechar a lição" className={`kit-icon-btn -ml-2 ${iconTone}`} data-tone={cinema ? 'dark' : undefined}>
           <CloseIcon />
         </button>
         <div
-          className={`h-2 flex-1 overflow-hidden rounded-lg ${cinema ? 'bg-white/15' : 'bg-line'}`}
+          className={`h-1.5 flex-1 overflow-hidden rounded-full ${cinema ? 'bg-white/15' : 'bg-[rgba(120,90,60,.12)]'}`}
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={day.cards.length}
@@ -221,12 +225,17 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
           aria-label={`Card ${index + 1} de ${day.cards.length}`}
         >
           <motion.i
-            className="block h-full rounded-lg"
-            style={{ backgroundColor: cinema ? era.light : era.mid }}
+            className="block h-full rounded-full"
+            style={{ backgroundColor: cinema ? era.light : era.mid, boxShadow: `0 0 10px ${cinema ? era.light : era.mid}99` }}
             animate={{ width: `${(index / day.cards.length) * 100 + 4}%` }}
-            transition={{ duration: 0.4, ease: EASE_OUT }}
+            transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 24 }}
           />
         </div>
+        {!cinema && onAtlas && trail.id === MAPA.id && charactersForDay(dayN).length > 0 && (
+          <button type="button" className="min-h-11 shrink-0 rounded-btn px-2 text-xs font-bold text-ember-ink" onClick={() => onAtlas(dayN)}>
+            Personagens
+          </button>
+        )}
       </div>
 
       <AnimatePresence mode="popLayout" initial={false} custom={direction}>
@@ -241,9 +250,13 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
           className={cinema ? 'flex flex-1 flex-col' : 'flex flex-1 flex-col px-6 pb-2.5 pt-3.5'}
         >
           <Leaving attrs={{ 'data-card-type': card.tipo }}>
-          {!cinema && label && (
-            <div className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-ink">
-              Dia {dayN} · {label}
+          {!cinema && (label || (onAtlasWorld && trail.id === MAPA.id)) && (
+            <div className="mb-4 flex flex-col items-center gap-2 text-center">
+              {onAtlasWorld && trail.id === MAPA.id && (
+                <button type="button" className="min-h-11 rounded-full border border-ember/60 px-4 text-xs font-bold text-ember-ink hover:bg-ember-soft/40"
+                  onClick={() => onAtlasWorld(dayN)}>O mundo nesta época</button>
+              )}
+              {label && <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-ink">Dia {dayN} · {label}</div>}
             </div>
           )}
           <CardView card={card} api={api} />
@@ -252,7 +265,7 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
       </AnimatePresence>
 
       {card.tipo !== 'cena' && (
-        <div className={`sticky bottom-0 z-10 flex gap-2 px-6 pb-6 pt-3 ${cinema ? '' : 'footer-fade'}`}>
+        <div className={`lesson-actions sticky bottom-0 z-10 flex gap-2 px-6 pb-6 pt-3 ${cinema ? '' : 'footer-fade'}`}>
           {moreBelow && (
             <button
               type="button"
@@ -272,9 +285,8 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
               data-sound="card_next"
               onClick={back}
               aria-label="Card anterior"
-              className={`grid min-h-[52px] w-[52px] flex-none place-items-center rounded-btn border-[1.5px] ${
-                cinema ? 'border-white/20 text-paper/80' : 'border-line text-ink-2'
-              }`}
+              data-tone={cinema ? 'dark' : undefined}
+              className={`kit-icon-btn !h-[52px] !w-[52px] !rounded-[18px] ${cinema ? 'text-paper/85' : 'text-ink-2'}`}
             >
               <BackIcon />
             </button>
@@ -282,7 +294,7 @@ function Lesson({ dayN, trail, day, onExit, onFinish, onOffer, onOpenDay }: Prop
           <button
             type="button"
             data-sound="card_next"
-            className="btn"
+            className="btn desktop-action"
             disabled={!canContinue}
             onClick={next}
           >

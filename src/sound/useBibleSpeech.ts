@@ -5,7 +5,7 @@ import { bibleWords, estimatedWordStarts, wordAtTime } from './bibleWords'
 type Verse = readonly [number, string]
 type Status = 'idle' | 'playing' | 'paused'
 
-export function useBibleSpeech(open: boolean, scope: string, verses: readonly Verse[] | undefined) {
+export function useBibleSpeech(open: boolean, scope: string, verses: readonly Verse[] | undefined, onComplete?: () => void) {
   const synth = typeof window !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function'
     ? window.speechSynthesis
     : undefined
@@ -18,6 +18,8 @@ export function useBibleSpeech(open: boolean, scope: string, verses: readonly Ve
   const position = useRef(0)
   const startTimer = useRef<number | undefined>(undefined)
   const wordFrame = useRef(0)
+  const completed = useRef(onComplete)
+  useEffect(() => { completed.current = onComplete }, [onComplete])
 
   const cancel = useCallback(() => {
     window.clearTimeout(startTimer.current)
@@ -95,6 +97,7 @@ export function useBibleSpeech(open: boolean, scope: string, verses: readonly Ve
       window.cancelAnimationFrame(wordFrame.current)
       current.current = null
       speak(index + 1, rate, voice)
+      if (index + 1 === verses?.length) completed.current?.()
     }
     utterance.onerror = ({ error: reason }) => fail(
       reason === 'language-unavailable' || reason === 'voice-unavailable'

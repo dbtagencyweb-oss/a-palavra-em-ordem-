@@ -1,10 +1,11 @@
 import { eraOf } from '../ui/eras'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { trilha } from '../content'
 import { buildReadingLink, parsePassage } from '../content/readingLink'
 import { cardRegistry } from './registry'
 import type { CardProps, LessonApi } from './types'
+import { ProgressProvider } from '../store/ProgressContext'
 
 const api: LessonApi = {
   dayN: 1,
@@ -36,10 +37,10 @@ describe('lesson content', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it.each(allCards.map((c) => [c.card.id, c.card] as const))('renders %s', (_id, card) => {
+  it.each(allCards.map((c) => [c.card.id, c.card] as const))('renders %s', async (_id, card) => {
     const Component = cardRegistry[card.tipo] as React.ComponentType<CardProps>
-    const { container } = render(<Component card={card} api={api} />)
-    expect(container.textContent?.length).toBeGreaterThan(0)
+    const { container } = render(<Component card={card} api={api} />, { wrapper: ProgressProvider })
+    await waitFor(() => expect(container.textContent?.length).toBeGreaterThan(0))
     if (card.midia) expect(container.querySelector(`[data-media-id="${card.midia}"]`)).not.toBeNull()
   })
 

@@ -3,26 +3,20 @@ import { describe, expect, it } from 'vitest'
 import { Logo } from './Logo'
 
 describe('Logo', () => {
-  it('draws the full logo with letters, rules and flame', () => {
-    const { container, getByRole } = render(<Logo />)
-    expect(getByRole('img', { name: 'A Palavra em Ordem' })).toBeTruthy()
-    expect(container.querySelectorAll('path').length).toBe(10)
+  it('uses the official vertical artwork on dark backgrounds', () => {
+    const { getByRole } = render(<Logo />)
+    expect(getByRole('img', { name: 'A Palavra em Ordem' }).getAttribute('src')).toBe('/icons/brand-vertical-dark.svg')
   })
 
-  it('draws only the flame for the mark', () => {
+  it('uses the brand symbol without an accessible name when decorative', () => {
     const { container } = render(<Logo variant="mark" title={null} />)
-    expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
-    expect(container.querySelectorAll('path').length).toBe(1)
+    const image = container.querySelector('img')
+    expect(image?.getAttribute('aria-hidden')).toBe('true')
+    expect(image?.getAttribute('src')).toBe('/icons/brand-mark.svg')
   })
 
-  it('keeps gradient ids unique between instances', () => {
-    const { container } = render(
-      <>
-        <Logo variant="icon" />
-        <Logo variant="icon" />
-      </>,
-    )
-    const ids = [...container.querySelectorAll('linearGradient')].map((g) => g.id)
-    expect(new Set(ids).size).toBe(ids.length)
+  it('chooses the dark lettering for the horizontal logo on a light background', () => {
+    const { getByRole } = render(<Logo layout="horizontal" background="light" />)
+    expect(getByRole('img').getAttribute('src')).toBe('/icons/brand-horizontal.svg')
   })
 })

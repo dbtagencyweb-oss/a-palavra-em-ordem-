@@ -1,15 +1,16 @@
 // 1 · Hero. The era-d1 picture split into three depths (sky, land with the road, the lamp's hill in
 // front) that move at different speeds as you scroll. While scrolling, a light runs along the road
 // from the lamp to the city on the horizon. The title reveals word by word once the preloader opens.
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import landing from '../../../content/landing.json'
 import { imagePath, imageSmallPath } from '../../media/paths'
 import { Logo } from '../../ui/Logo'
-import { checkoutHref, freeHref } from '../links'
-import { gsap, markTitleDone, onReady, reducedMotion } from '../motion'
+import { freeHref } from '../links'
+import { gsap, markReady, markTitleDone, onReady, reducedMotion } from '../motion'
+import { HeroScene } from '../hero/HeroScene'
 import { offerText } from '../oferta'
 import { copyFor, publicoFromUrl } from '../publico'
-import { onBuyClick, onFreeClick } from '../track'
+import { lpEvent, onFreeClick } from '../track'
 import { ScrollCue } from '../ScrollCue'
 import { HeroBook } from '../HeroBook'
 import { useWide } from '../useWide'
@@ -17,11 +18,15 @@ import { useWide } from '../useWide'
 const h = landing.hero
 // The hero's message is fixed: the 'padrao' version, or the one in the address (?p=). The chooser
 // below it changes only what comes after it.
-const fixed = copyFor(publicoFromUrl)
-/** Retargeting traffic (?origem=rt): the purchase leads the hero. */
-const retargeting = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('origem') === 'rt'
+const selectedPublic = publicoFromUrl
+const fixed = selectedPublic ? copyFor(selectedPublic) : {
+  ...copyFor(null),
+  eyebrow: 'UMA BÍBLIA. UMA HISTÓRIA. UM UNIVERSO DE DESCOBERTAS.',
+  titulo: 'A *Bíblia* não é um labirinto.',
+  subtitulo: 'É uma grande história esperando para ser compreendida. Leia, explore e conecte personagens, lugares e acontecimentos em uma experiência bíblica imersiva.',
+}
 
-/** A title word: *Bíblia* gets the gold gradient (Fraunces italic), a hand-drawn stroke and one shine. */
+/** A title word: *Bíblia* gets the gold gradient (Playfair Display italic), a hand-drawn stroke and one shine. */
 function Word({ w }: { w: string }) {
   const m = w.match(/^\*(.+)\*(.*)$/)
   if (!m)
@@ -79,7 +84,37 @@ function Layer({ depth, children, priority }: { depth: keyof typeof MASKS; child
   )
 }
 
+export const usesLegacyHero = new URLSearchParams(window.location.search).get('hero') === 'legacy'
+
 export function Hero() {
+  const [backgroundFailed, setBackgroundFailed] = useState(false)
+  const legacy = usesLegacyHero || backgroundFailed
+  useLayoutEffect(() => {
+    if (usesLegacyHero) return
+    markReady()
+    if (!legacy) markTitleDone()
+  }, [legacy])
+
+  if (legacy) return <LegacyHero />
+  return <section id="hero" className="live-hero">
+    <HeroScene onBackgroundError={() => setBackgroundFailed(true)} />
+    <div className="live-hero-content">
+      <Logo variant="full" className="mb-4 block w-24 text-paper md:mb-7 md:w-36" />
+      <p className="mb-3 text-[11px] font-bold tracking-[0.16em] text-gold-soft md:text-xs">{fixed.eyebrow}</p>
+      <h1 className="is-drawn font-display font-semibold leading-[1.08] tracking-[-0.015em]">
+        {fixed.titulo.split(' ').map((word, index) => <Word key={index} w={word} />)}
+      </h1>
+      <p className="mt-4 max-w-[35rem] text-base font-medium leading-relaxed text-paper/90 md:text-xl">{fixed.subtitulo}</p>
+      <p className="mt-2 text-sm font-semibold text-gold-soft">Comece pelo Mapa da Bíblia em 7 dias.</p>
+      <HeroCtas />
+      <ul className="mt-1.5 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[11.5px] text-paper/70">
+        {h.confianca.map((text) => <li key={text}>{text}</li>)}
+      </ul>
+    </div>
+  </section>
+}
+
+function LegacyHero() {
   const root = useRef<HTMLElement>(null)
   const wide = useWide()
   const cell = useRef<HTMLDivElement>(null)
@@ -205,7 +240,7 @@ export function Hero() {
         {/* The picture always melts into the ink of the next section. */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink md:h-24" />
         {/* Readability: darker sky behind the title, dark ground behind the buttons. */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(30,34,48,0.82)_0%,rgba(30,34,48,0.45)_22%,rgba(30,34,48,0)_40%,rgba(30,34,48,0)_58%,rgba(30,34,48,0.7)_74%,#1E2230_92%)] md:bg-[linear-gradient(to_right,rgba(30,34,48,0.92)_0%,rgba(30,34,48,0.7)_32%,rgba(30,34,48,0)_58%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(34,34,49,0.82)_0%,rgba(34,34,49,0.45)_22%,rgba(34,34,49,0)_40%,rgba(34,34,49,0)_58%,rgba(34,34,49,0.7)_74%,#222231_92%)] md:bg-[linear-gradient(to_right,rgba(34,34,49,0.92)_0%,rgba(34,34,49,0.7)_32%,rgba(34,34,49,0)_58%)]" />
       </div>
 
       {/* Scroll cue: bottom-right on mobile (the buttons fill the bottom), centred on desktop. */}
@@ -236,6 +271,7 @@ export function Hero() {
         <div className="lp-hero-bottom pointer-events-auto md:mt-7 md:max-w-[520px] lg:col-start-1 lg:row-start-2">
           {/* No "Ouvir" here for now: the recorded narr-lp-hero speaks the old title. */}
           <p className="lp-hero-sub lp-reveal text-[17px] font-medium leading-[1.45] text-paper/90 md:text-[22px]">{fixed.subtitulo}</p>
+          <p className="lp-reveal mt-2 text-sm font-semibold text-gold-soft">Comece pelo Mapa da Bíblia em 7 dias.</p>
           <HeroCtas />
           <ul className="lp-reveal mt-1.5 flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-[11.5px] text-paper/65 md:mt-2 md:justify-start md:gap-y-1">
             {h.confianca.map((c, i) => (
@@ -245,7 +281,6 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <p className="lp-reveal mt-1 pr-11 text-left text-[11px] leading-snug text-paper/55 md:mt-1.5 md:pr-0">{h.renovacao}</p>
         </div>
       </div>
     </section>
@@ -264,28 +299,13 @@ function HeroCtas() {
     'grid min-h-11 place-items-center text-center text-sm font-semibold text-paper/85 underline decoration-gold/70 underline-offset-4 hover:text-paper'
   return (
     <div className="lp-hero-ctas lp-reveal mt-4 flex flex-col gap-1.5 md:mt-6 md:flex-row md:flex-wrap md:items-start md:gap-x-6 md:gap-y-1">
-      {retargeting ? (
-        <>
-          <a href={checkoutHref()} onClick={() => onBuyClick('hero')} className={`lp-buy ${big}`}>
-            {offerText(h.botaoPrincipal)}
-          </a>
-          <a href={freeHref()} onClick={() => onFreeClick('hero')} className={`whitespace-nowrap ${link}`}>
-            {fixed.cta}
-          </a>
-        </>
-      ) : (
-        <>
-          <div className="flex flex-col items-stretch gap-1 md:items-start">
-            <a href={freeHref()} onClick={() => onFreeClick('hero')} className={big}>
-              {fixed.cta}
-            </a>
-            <span className="text-center text-[11.5px] text-paper/60 md:text-left">{fixed.microcopy}</span>
-          </div>
-          <a href={checkoutHref()} onClick={() => onBuyClick('hero')} className={`lp-buy whitespace-nowrap ${link} md:min-h-[52px]`}>
-            {offerText(h.botaoCompraSecundario)}
-          </a>
-        </>
-      )}
+      <div className="flex flex-col items-stretch gap-1 md:items-start">
+        <a href="#oferta" onClick={() => lpEvent('lp_click', { tipo: 'ver_oferta', origem: 'hero' })} className={big}>{offerText('Quero ser um dos 500 Fundadores')}</a>
+        <span className="text-center text-[11.5px] text-paper/60 md:text-left">12 meses de acesso. Sem renovação automática.</span>
+      </div>
+      <a href={freeHref()} onClick={() => onFreeClick('hero')} className={`${link} md:min-h-[52px]`}>
+        Experimentar a jornada inicial
+      </a>
     </div>
   )
 }

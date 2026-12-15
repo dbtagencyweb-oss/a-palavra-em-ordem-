@@ -152,6 +152,14 @@ Leia o CLAUDE.md e o docs/05-narracoes.md. Vamos integrar narração em voz no a
 
 ## 5 · Narração da Bíblia Livre no VoiceStudio
 
+Consulte o andamento sem abrir o VoiceStudio. O status lê os arquivos locais e imprime o próximo comando para cada livro.
+
+```powershell
+npm.cmd run audio:bible:status
+npm.cmd run audio:bible:status -- jo
+npm.cmd run audio:bible:status -- --todos
+```
+
 Com o VoiceStudio aberto e o motor pronto em `127.0.0.1:3900`, rode na pasta do projeto:
 
 ```powershell
@@ -165,5 +173,7 @@ Use a sigla dos arquivos de `public/biblia-livre/2018` e um capítulo, um interv
 O script lê a edição de 2018 da Bíblia Livre exibida no leitor. Ele gera um MP3 por capítulo em `public/audio/bible/2018/<livro>/` e salva os tempos de início dos versículos em `content/bible-audio/<livro>.json`. Rode um lote por vez. Se a geração parar, repita o comando para continuar após os capítulos e versículos já gerados com a mesma voz, modelo e texto. O argumento `--replace-verse` refaz só o versículo indicado em um capítulo já gravado.
 
 O script usa a transcrição do VoiceStudio para sincronizar o destaque palavra por palavra. Para acrescentar os tempos a uma gravação existente, rode `npm.cmd run audio:bible -- jo 1 --align-only`. O leitor aproxima os tempos quando a gravação ainda tem apenas as marcações por versículo.
+
+Para gravar manualmente no VoiceStudio, exporte o texto com `npm.cmd run audio:bible -- jo 4-5 --export-text`. Os arquivos em `private/audio/bible-text/` têm um versículo por linha, sem numeração e com o mesmo texto usado pela automação. Use o perfil **SENHOR**, o modelo **OmniVoice** e português. Exporte um WAV por capítulo com o mesmo nome do roteiro, por exemplo `jo-004.wav`. A gravação manual ainda precisa ser cadastrada no catálogo e receber as marcações de tempo para tocar no leitor.
 
 No app, busque **Salmos 117** ou **Salmos 117:2** e toque no play para testar. O leitor usa os MP3 no endereço do app. Se os arquivos forem hospedados separadamente, defina `VITE_BIBLE_AUDIO_BASE` no build com a URL base do áudio, mantendo as pastas por livro e os nomes do catálogo. A API do VoiceStudio é usada apenas na geração local.

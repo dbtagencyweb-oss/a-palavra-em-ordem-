@@ -16,8 +16,8 @@ interface Props {
 }
 
 const SHADE = {
-  left: 'linear-gradient(to right, rgba(30,34,48,0.9) 0%, rgba(30,34,48,0.55) 28%, rgba(30,34,48,0) 50%)',
-  bottom: 'linear-gradient(to top, rgba(30,34,48,0.85) 0%, rgba(30,34,48,0) 50%)',
+  left: 'linear-gradient(to right, rgba(34,34,49,0.9) 0%, rgba(34,34,49,0.55) 28%, rgba(34,34,49,0) 50%)',
+  bottom: 'linear-gradient(to top, rgba(34,34,49,0.85) 0%, rgba(34,34,49,0) 50%)',
 }
 
 /**

@@ -104,13 +104,13 @@ function Tile({ day, index, unlocked, onOpen, onLocked }: { day: Dia; index: num
 function FounderMedal() {
   return (
     <div className="mx-5 mt-4 flex items-center gap-4 rounded-card bg-[linear-gradient(160deg,#5E6B38,#3F4A24)] p-4 text-paper shadow-card" data-testid="medalha-fundador">
-      <span className="seal-shine relative grid h-16 w-16 flex-none place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FBE7A6,#E2C580_45%,#B8893A_80%)] shadow-[0_6px_16px_-6px_rgba(20,24,10,0.7),inset_0_2px_0_rgba(255,255,255,0.45),inset_0_-3px_0_rgba(120,80,20,0.35)]">
+      <span className="seal-shine relative grid h-16 w-16 flex-none place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#f5d3bf,#e5b497_45%,#a96845_80%)] shadow-[0_6px_16px_-6px_rgba(20,24,10,0.7),inset_0_2px_0_rgba(255,255,255,0.45),inset_0_-3px_0_rgba(120,80,20,0.35)]">
         <span className="scale-[2.1]">
           <CrownIcon />
         </span>
       </span>
       <span>
-        <small className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#F1D58F]">Medalha exclusiva</small>
+        <small className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#f2c6ab]">Medalha exclusiva</small>
         <strong className="block font-display text-lg font-semibold">Fundador</strong>
         <span className="block text-[13px] leading-snug text-paper/80">Uma das vagas de Fundador é sua.</span>
       </span>

@@ -1,0 +1,116 @@
+/* Saved readings and highlights (Diário → Destaques, Perfil → Salvos, Biblioteca). */
+
+/* Where the reader stopped: a midnight card with the brand tile, and bookmark chips below. */
+.reading-resume { margin: 12px 0; }
+.reading-resume-last {
+  display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 20px; color: #f3e3d9;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(214 165 143 / .18), transparent 60%),
+    linear-gradient(180deg, #262c42 0%, #1c2235 100%);
+  border: 1px solid rgb(214 165 143 / .22);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 10px 22px -16px rgb(20 22 32 / .7);
+}
+.reading-resume-tile {
+  display: grid; flex: none; width: 46px; height: 46px; place-items: center; color: #fff6f0;
+  background: linear-gradient(160deg, #b47f66, #a06b55);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+}
+.reading-resume-last h3 {
+  font-family: var(--font-interface); font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #d6a58f;
+}
+.reading-resume-book {
+  display: block; min-height: 30px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;
+  font-family: var(--font-literary); font-size: 21px; font-weight: 600; line-height: 1.25; color: #fff3ea;
+}
+.reading-resume-go {
+  display: grid; flex: none; width: 44px; height: 44px; place-items: center; border-radius: 999px;
+  color: #1c2235; background: #f3e3d9; box-shadow: 0 2px 6px -2px rgb(0 0 0 / .4);
+}
+.reading-resume-marks { margin-top: 8px; }
+.reading-resume-marks summary {
+  display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 4px; cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 700; color: #4a4f5e;
+}
+.reading-resume-marks summary::-webkit-details-marker { display: none; }
+.reading-resume-marks summary svg:first-child { color: #a96845; }
+.reading-resume-caret { margin-left: auto; transform: rotate(90deg); transition: transform .2s ease; opacity: .6; }
+.reading-resume-marks[open] .reading-resume-caret { transform: rotate(-90deg); }
+.reading-resume-marks ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
+.reading-resume-marks li button {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #854a31;
+  background: #fffaf6; border: 1px solid #e4d4c8;
+}
+
+.saved-summary { margin: 4px 4px 10px; font-size: 12.5px; color: #6a6d75; }
+.saved-summary strong { color: #222231; }
+
+/* Filter: "all" and the four purposes, each in the brand's tile shape with its count. */
+.saved-filter {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin-bottom: 14px; padding: 6px 4px;
+  border-radius: 20px; background: #fffaf6; border: 1px solid #e4d4c8;
+}
+.saved-filter-item {
+  display: flex; min-height: 62px; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border-radius: 14px; font-size: 10.5px; font-weight: 700; color: #6a6d75; -webkit-tap-highlight-color: transparent;
+}
+.saved-filter-item[aria-pressed='true'] { color: #222231; background: #f1e6dc; }
+.saved-filter-swatch {
+  display: grid; width: 30px; height: 30px; place-items: center; font-size: 12px; font-weight: 800; color: #2d2a36;
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  position: relative;
+}
+/* The outline is a masked ring of the same tile shape, so it follows the rounded corners. */
+.saved-filter-swatch::after {
+  content: ''; position: absolute; inset: 0; background: var(--ring, transparent);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat, url('/media/ui/mascara-icone.svg') center / calc(100% - 3px) calc(100% - 3px) no-repeat;
+  -webkit-mask-composite: xor;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat exclude, url('/media/ui/mascara-icone.svg') center / calc(100% - 3px) calc(100% - 3px) no-repeat;
+}
+.saved-filter-all { color: #fff3ea; background: linear-gradient(160deg, #3a3f55, #262c42); }
+
+.saved-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 18px; text-align: center;
+  border-radius: 20px; border: 1.5px dashed #e4d4c8;
+}
+.saved-empty img { opacity: .9; }
+.saved-empty strong { font-family: var(--font-literary); font-size: 19px; color: #222231; }
+.saved-empty p { max-width: 30ch; font-size: 13.5px; line-height: 1.5; color: #6a6d75; }
+
+/* A saved verse: its purpose color runs down the left edge, the verse reads in serif, the note sits below. */
+.saved-list { display: grid; gap: 12px; }
+.saved-card {
+  position: relative; overflow: hidden; padding: 14px 14px 6px 18px; border-radius: 20px; background: #fffaf6;
+  border: 1px solid #e4d4c8; box-shadow: 0 10px 24px -18px rgb(60 40 25 / .45);
+}
+.saved-card::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--paint-ring, #d6a58f);
+}
+.saved-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.saved-card h3 { font-size: 18px; line-height: 1.2; }
+.saved-card-purpose {
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #222231;
+  background: var(--paint); box-shadow: inset 0 0 0 1px var(--paint-ring);
+}
+.saved-card-verse {
+  display: -webkit-box; margin-top: 8px; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+  font-family: var(--font-reading); font-size: 15.5px; line-height: 1.55; color: #4a4f5e;
+}
+.saved-card[data-painted] .saved-card-verse > span {
+  background: linear-gradient(transparent 28%, var(--paint) 28%, var(--paint) 96%, transparent 96%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.saved-card-note {
+  margin-top: 10px; padding: 9px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-reading); font-size: 15px; line-height: 1.5; color: #222231; background: #f6eee6;
+}
+.saved-card-date { margin-top: 8px; font-size: 11px; color: #6a6d75; }
+.saved-card footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.saved-card-read, .saved-card-link { min-height: 44px; font-size: 13.5px; font-weight: 700; }
+.saved-card-read { color: #a34826; }
+.saved-card-link { color: #4a4f5e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-resume-caret { transition: none; }
+}

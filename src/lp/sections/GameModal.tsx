@@ -1,8 +1,5 @@
 // The demo's reward and second challenge (loaded on demand by Game.tsx, after the first win).
-// Step 1: "Você acendeu a primeira lâmpada." with +10 passos, "Próximo desafio" and the free start.
-// Step 2: the app's own "ligar" activity (MatchActivity): four characters to their eras, colored
-// like the map. Step 3: two lamps lit, +20 passos, the free start and a link to the offer. There
-// is no third challenge. Nothing is saved; sounds follow the landing page's switch (off by default).
+// Celebrate the first discovery, offer the matching activity, then show the final discovery.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import eraData from '../../../content/lp-eras.json'
@@ -15,10 +12,8 @@ import { ERAS, desaturate } from '../HeroBook'
 import { freeHref } from '../links'
 import { scrollToEl } from '../motion'
 import { getOffer } from '../oferta'
-import { pixelCustom } from '../pixel'
-import { publicoTag } from '../publico'
-import { addSteps, lpSound } from '../state'
-import { onFreeClick } from '../track'
+import { lpSound } from '../state'
+import { lpEvent, onFreeClick } from '../track'
 import '../demo.css'
 
 const m = landing.jogo.modal
@@ -28,7 +23,7 @@ const PARES = d.pares.map((p) => ({ a: p.nome, b: eraName(p.era) }))
 const COLORS = Object.fromEntries(
   d.pares.map((p) => {
     const era = ERAS.find((e) => e.id === p.era)
-    return [eraName(p.era), era ? desaturate(era.color, 0.15) : '#B8893A']
+    return [eraName(p.era), era ? desaturate(era.color, 0.15) : '#a96845']
   }),
 )
 const GOLD = '#C9A24A'
@@ -78,8 +73,7 @@ export default function GameModal({ onClose }: { onClose(): void }) {
     window.setTimeout(() => {
       setStep('done')
       lpSound.play('lamp_ignite')
-      addSteps(d.passos)
-      pixelCustom('DemoComplete2', { publico: publicoTag() })
+      lpEvent('lp_demo_complete', { origem: 'atividade_extra' })
     }, 900)
   }
 
@@ -139,7 +133,7 @@ export default function GameModal({ onClose }: { onClose(): void }) {
               <h2 id="demo-modal-title" className="mt-4 font-display text-[26px] font-semibold leading-tight">
                 {m.titulo}
               </h2>
-              <p className="mt-1 text-sm font-bold text-gold-ink">{m.passos}</p>
+              <p className="mt-1 text-sm font-bold text-gold-ink">{m.conquista}</p>
               <p className="mt-3 text-[16px] text-ink-2">{m.texto}</p>
               <button
                 type="button"
@@ -178,7 +172,7 @@ export default function GameModal({ onClose }: { onClose(): void }) {
               <h2 id="demo-modal-title" className="mt-4 font-display text-[24px] font-semibold leading-tight">
                 {d.fimTitulo}
               </h2>
-              <p className="mt-1 text-sm font-bold text-gold-ink">{d.fimPassos}</p>
+              <p className="mt-3 text-[16px] text-ink-2">{d.fimTexto}</p>
               <div className="mt-6">{freeBtn(d.botaoGratis)}</div>
               <a href="#oferta" onClick={goOffer} className="mt-3 inline-grid min-h-11 place-items-center text-[14px] font-semibold text-ink-2 underline underline-offset-4 hover:text-ink">
                 {getOffer().fechada ? d.linkOfertaAnual : d.linkOferta}
@@ -197,8 +191,8 @@ function Lamps({ lit }: { lit: 1 | 2 }) {
     <div className="flex items-end justify-center gap-5" aria-hidden="true">
       {Array.from({ length: lit }, (_, i) => (
         <span key={i} className="relative">
-          <span className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(242,190,110,0.5),rgba(242,190,110,0)_65%)]" />
-          <Logo variant="mark" title={null} className="relative h-14 w-auto drop-shadow-[0_0_12px_rgba(242,190,110,0.85)]" />
+          <span className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,170,137,0.5),rgba(232,170,137,0)_65%)]" />
+          <Logo variant="mark" title={null} className="relative h-14 w-auto drop-shadow-[0_0_12px_rgba(232,170,137,0.85)]" />
         </span>
       ))}
     </div>

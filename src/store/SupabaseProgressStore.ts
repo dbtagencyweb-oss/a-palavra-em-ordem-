@@ -11,7 +11,7 @@ interface DiaryRow {
 
 /** Progress in the user's Supabase account (tables `progress` and `diary_entries`, protected by RLS). */
 export class SupabaseProgressStore implements ProgressStore {
-  private syncedDiary = new Set<string>()
+  private syncedDiary = new Map<string, string>()
 
   constructor(
     private readonly client: SupabaseClient,
@@ -32,7 +32,7 @@ export class SupabaseProgressStore implements ProgressStore {
       fields: r.fields,
       createdAt: r.created_at,
     }))
-    diary.forEach((e) => this.syncedDiary.add(e.id))
+    diary.forEach((e) => this.syncedDiary.set(e.id, JSON.stringify(e.fields)))
     const data = (progressRes.data?.data ?? {}) as Partial<Progress>
     return { ...createProgress(), ...data, version: 1, diary }
   }
@@ -44,12 +44,12 @@ export class SupabaseProgressStore implements ProgressStore {
       .upsert({ user_id: this.userId, data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
     if (error) throw error
 
-    const fresh = diary.filter((e) => !this.syncedDiary.has(e.id))
-    if (fresh.length) {
-      const rows = fresh.map((e) => ({ id: e.id, user_id: this.userId, tag: e.tag, fields: e.fields, created_at: e.createdAt }))
-      const res = await this.client.from('diary_entries').upsert(rows, { onConflict: 'id', ignoreDuplicates: true })
+    const changed = diary.filter((e) => this.syncedDiary.get(e.id) !== JSON.stringify(e.fields))
+    if (changed.length) {
+      const rows = changed.map((e) => ({ id: e.id, user_id: this.userId, tag: e.tag, fields: e.fields, created_at: e.createdAt }))
+      const res = await this.client.from('diary_entries').upsert(rows, { onConflict: 'id' })
       if (res.error) throw res.error
-      fresh.forEach((e) => this.syncedDiary.add(e.id))
+      changed.forEach((e) => this.syncedDiary.set(e.id, JSON.stringify(e.fields)))
     }
   }
 

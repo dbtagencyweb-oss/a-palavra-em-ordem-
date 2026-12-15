@@ -1,0 +1,267 @@
+{
+  "visao-do-todo": {
+    "acontecimentos": [
+      {
+        "id": "caminho-de-emaus",
+        "title": "No caminho de Emaús",
+        "reference": "Lucas 24:13–27",
+        "description": "Dois discípulos conversam sobre o que aconteceu em Jerusalém. Jesus se aproxima e percorre com eles as Escrituras para explicar os acontecimentos.",
+        "point": [
+          0.51,
+          0.57
+        ],
+        "characters": [
+          "jesus"
+        ]
+      }
+    ],
+    "personagens": [
+      {
+        "id": "emaus-jesus",
+        "title": "Jesus e as Escrituras",
+        "reference": "Lucas 24:25–27",
+        "description": "Jesus começa por Moisés e pelos Profetas para explicar aos discípulos o que as Escrituras dizem a respeito dele.",
+        "point": [
+          0.51,
+          0.57
+        ],
+        "characters": [
+          "jesus"
+        ]
+      }
+    ],
+    "povos": [
+      {
+        "id": "emaus-nacoes",
+        "title": "A mensagem para as nações",
+        "reference": "Lucas 24:44–49",
+        "description": "Ao explicar sua missão aos discípulos, Jesus fala de uma mensagem que começa em Jerusalém e se estende a todas as nações.",
+        "point": [
+          0.51,
+          0.57
+        ]
+      }
+    ]
+  },
+  "eden": {
+    "personagens": [
+      {
+        "id": "eden-adao-e-eva",
+        "title": "Adão e Eva",
+        "reference": "Gênesis 3:1–13",
+        "description": "O relato apresenta Adão e Eva no jardim. Depois de desobedecerem a Deus, eles se escondem e são chamados a responder pelo que fizeram.",
+        "point": [
+          0.64,
+          0.55
+        ],
+        "scene": "arvore-da-vida",
+        "characters": [
+          "adao",
+          "eva"
+        ]
+      }
+    ],
+    "povos": [
+      {
+        "id": "babel-linguas",
+        "title": "Povos e línguas",
+        "reference": "Gênesis 10:31–32; 11:1–9",
+        "description": "Gênesis passa das famílias de Noé à dispersão dos povos. Babel aparece aqui como ligação temática com os primeiros capítulos da Bíblia.",
+        "point": [
+          0.59,
+          0.5
+        ]
+      }
+    ]
+  },
+  "canaa": {
+    "personagens": [
+      {
+        "id": "canaa-abraao-e-sara",
+        "title": "Abraão e Sara",
+        "reference": "Gênesis 12:1–9; 18:9–15",
+        "description": "A família de Abraão segue para Canaã. Em outro encontro, Sara ouve a promessa de que teria um filho.",
+        "point": [
+          0.29,
+          0.52
+        ],
+        "scene": "acampamento-de-abraao",
+        "characters": [
+          "abraao",
+          "sara"
+        ]
+      }
+    ],
+    "povos": [
+      {
+        "id": "cananeus",
+        "title": "Cananeus",
+        "reference": "Gênesis 12:5–7; 15:18–21",
+        "description": "Gênesis registra que os cananeus já habitavam a terra quando Abraão chegou. O texto também cita outros povos ao descrever a terra prometida à sua descendência.",
+        "point": [
+          0.29,
+          0.52
+        ],
+        "scene": "acampamento-de-abraao"
+      }
+    ]
+  },
+  "sinai": {
+    "personagens": [
+      {
+        "id": "sinai-moises-e-miria",
+        "title": "Moisés e Miriã",
+        "reference": "Êxodo 14:21–31; 15:19–21",
+        "description": "Moisés estende a mão sobre o mar na travessia. Depois, Miriã conduz as mulheres na celebração da passagem.",
+        "point": [
+          0.32,
+          0.62
+        ],
+        "scene": "mar-vermelho",
+        "characters": [
+          "moises",
+          "miria"
+        ]
+      }
+    ],
+    "povos": [
+      {
+        "id": "israelitas-e-egipcios",
+        "title": "Israelitas e egípcios",
+        "reference": "Êxodo 14:5–14",
+        "description": "O faraó envia o exército atrás dos israelitas. A cena mostra o povo diante do mar, entre o medo de voltar à escravidão e a expectativa da libertação.",
+        "point": [
+          0.32,
+          0.62
+        ],
+        "scene": "mar-vermelho"
+      }
+    ]
+  },
+  "jerusalem-babilonia": {
+    "personagens": [
+      {
+        "id": "jerusalem-davi",
+        "title": "Davi em Jerusalém",
+        "reference": "2 Samuel 5:6–10",
+        "description": "Davi toma a fortaleza de Sião e passa a viver ali. O texto chama o lugar de Cidade de Davi.",
+        "point": [
+          0.46,
+          0.37
+        ],
+        "scene": "jerusalem",
+        "characters": [
+          "davi"
+        ]
+      },
+      {
+        "id": "babilonia-daniel",
+        "title": "Daniel na Babilônia",
+        "reference": "Daniel 1:1–8",
+        "description": "Levado à Babilônia, Daniel é escolhido para aprender a língua e a literatura do reino e servir na corte.",
+        "point": [
+          0.69,
+          0.64
+        ],
+        "scene": "babilonia",
+        "characters": [
+          "daniel"
+        ]
+      }
+    ],
+    "povos": [
+      {
+        "id": "juda-e-babilonia",
+        "title": "Judá e Babilônia",
+        "reference": "2 Reis 25:8–21",
+        "description": "O exército babilônico destrói o templo e leva parte do povo de Judá para o exílio. A passagem diferencia quem foi levado de quem permaneceu na terra.",
+        "point": [
+          0.69,
+          0.64
+        ],
+        "scene": "babilonia"
+      }
+    ]
+  },
+  "galileia": {
+    "personagens": [
+      {
+        "id": "galileia-pedro",
+        "title": "Pedro à beira do lago",
+        "reference": "Marcos 1:16–20",
+        "description": "Simão, também chamado Pedro, está pescando com André quando Jesus os chama para segui-lo.",
+        "point": [
+          0.56,
+          0.56
+        ],
+        "scene": "lago-da-galileia",
+        "characters": [
+          "pedro",
+          "jesus"
+        ],
+        "study": "trilha-jesus-em-ordem"
+      }
+    ],
+    "povos": [
+      {
+        "id": "galileia-regioes",
+        "title": "Gente de várias regiões",
+        "reference": "Mateus 4:23–25",
+        "description": "A notícia sobre Jesus se espalha e multidões vêm de regiões como Galileia, Decápolis e Judeia. O trecho mostra como seu ministério alcança pessoas além dos lugares onde ele ensina.",
+        "point": [
+          0.56,
+          0.56
+        ],
+        "scene": "lago-da-galileia",
+        "study": "trilha-jesus-em-ordem"
+      }
+    ]
+  },
+  "nova-jerusalem": {
+    "acontecimentos": [
+      {
+        "id": "visao-da-nova-jerusalem",
+        "title": "A visão da Nova Jerusalém",
+        "reference": "Apocalipse 21:1–5",
+        "description": "João descreve a cidade santa descendo do céu e a promessa de Deus habitar com seu povo. O ponto representa a visão narrada em Apocalipse.",
+        "point": [
+          0.56,
+          0.48
+        ],
+        "characters": [
+          "joao-apostolo"
+        ],
+        "study": "estudo-apocalipse"
+      }
+    ],
+    "personagens": [
+      {
+        "id": "nova-jerusalem-joao",
+        "title": "João e a visão da cidade",
+        "reference": "Apocalipse 1:9–11; 21:9–14",
+        "description": "João recebe a ordem de escrever o que vê. Mais adiante, um anjo lhe mostra a Nova Jerusalém.",
+        "point": [
+          0.56,
+          0.48
+        ],
+        "characters": [
+          "joao-apostolo"
+        ],
+        "study": "estudo-apocalipse"
+      }
+    ],
+    "povos": [
+      {
+        "id": "nacoes-na-visao",
+        "title": "As nações na visão",
+        "reference": "Apocalipse 21:22–27; 22:1–2",
+        "description": "A visão descreve as nações caminhando à luz da cidade. A imagem da árvore da vida aparece de novo, ligando o fim da Bíblia ao tema do Éden.",
+        "point": [
+          0.56,
+          0.48
+        ],
+        "study": "estudo-apocalipse"
+      }
+    ]
+  }
+}

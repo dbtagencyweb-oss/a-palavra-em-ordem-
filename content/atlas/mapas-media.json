@@ -1,0 +1,927 @@
+{
+  "antioquia": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/antioquia-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 23520
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/antioquia-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 23520
+      },
+      {
+        "path": "/media/atlas/maps/antioquia-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 278910
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Antioch_32cd74e3.jpg"
+  },
+  "atenas": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/atenas-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 16936
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/atenas-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 16936
+      },
+      {
+        "path": "/media/atlas/maps/atenas-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 211670
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Athens_4484eab1.jpg"
+  },
+  "cafarnaum": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/cafarnaum-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 15902
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/cafarnaum-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 15902
+      },
+      {
+        "path": "/media/atlas/maps/cafarnaum-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 188376
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Capernaum_ad096772.jpg"
+  },
+  "corinto": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/corinto-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 15922
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/corinto-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 15922
+      },
+      {
+        "path": "/media/atlas/maps/corinto-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 183156
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Corinth_6a09af15.jpg"
+  },
+  "emaus": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/emaus-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 28340
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/emaus-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 28340
+      },
+      {
+        "path": "/media/atlas/maps/emaus-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 329460
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Emmaus_1b29cc90.jpg"
+  },
+  "efeso": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/efeso-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 19146
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/efeso-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 19146
+      },
+      {
+        "path": "/media/atlas/maps/efeso-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 234004
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Ephesus_80119834.jpg"
+  },
+  "jerico": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/jerico-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 20440
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/jerico-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 20440
+      },
+      {
+        "path": "/media/atlas/maps/jerico-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 232364
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Jericho_7b852b04.jpg"
+  },
+  "jerusalem": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/jerusalem-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 30464
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/jerusalem-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 30464
+      },
+      {
+        "path": "/media/atlas/maps/jerusalem-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 322792
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Jerusalem_86b810f8.jpg"
+  },
+  "moabe": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/moabe-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 17844
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/moabe-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 17844
+      },
+      {
+        "path": "/media/atlas/maps/moabe-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 204626
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Moab_378668b5.jpg"
+  },
+  "filipos": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/filipos-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 21844
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/filipos-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 21844
+      },
+      {
+        "path": "/media/atlas/maps/filipos-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 259080
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Philippi_7fe7c2bd.jpg"
+  },
+  "roma": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/roma-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 22008
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/roma-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 22008
+      },
+      {
+        "path": "/media/atlas/maps/roma-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 252304
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Rome_4366d7ea.jpg"
+  },
+  "siquem": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/siquem-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 23686
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/siquem-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 23686
+      },
+      {
+        "path": "/media/atlas/maps/siquem-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 286518
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Shechem_caf59814.jpg"
+  },
+  "susa": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/susa-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 21926
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/susa-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 21926
+      },
+      {
+        "path": "/media/atlas/maps/susa-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 244206
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Susa_7d719ca5.jpg"
+  },
+  "ur": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/ur-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 22196
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/ur-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 22196
+      },
+      {
+        "path": "/media/atlas/maps/ur-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 247254
+      }
+    ],
+    "source": "Aerial_view_of_ancient_Ur_768cebf5.jpg"
+  },
+  "betania": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/betania-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 26162
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/betania-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 26162
+      },
+      {
+        "path": "/media/atlas/maps/betania-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 307244
+      }
+    ],
+    "source": "Aerial_view_of_Bethany_486181bd.jpg"
+  },
+  "belem": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/belem-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 27046
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/belem-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 27046
+      },
+      {
+        "path": "/media/atlas/maps/belem-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 327208
+      }
+    ],
+    "source": "Aerial_view_of_Bethlehem_947fb449.jpg"
+  },
+  "cana": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/cana-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 25288
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/cana-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 25288
+      },
+      {
+        "path": "/media/atlas/maps/cana-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 309546
+      }
+    ],
+    "source": "Aerial_view_of_Cana_village_fe35dea1.jpg"
+  },
+  "hara": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/hara-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 19444
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/hara-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 19444
+      },
+      {
+        "path": "/media/atlas/maps/hara-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 227700
+      }
+    ],
+    "source": "Aerial_view_of_Haran_7fabf0bc.jpg"
+  },
+  "sinai": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/sinai-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 16902
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/sinai-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 16902
+      },
+      {
+        "path": "/media/atlas/maps/sinai-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 192916
+      }
+    ],
+    "source": "Aerial_view_of_Mount_Sinai_6334b376.jpg"
+  },
+  "nazare": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/nazare-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 22840
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/nazare-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 22840
+      },
+      {
+        "path": "/media/atlas/maps/nazare-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 292620
+      }
+    ],
+    "source": "Aerial_view_of_Nazareth_ca6211b3.jpg"
+  },
+  "damasco": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/damasco-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 20502
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/damasco-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 20502
+      },
+      {
+        "path": "/media/atlas/maps/damasco-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 249734
+      }
+    ],
+    "source": "Damascus_as_a_green_oasis_42f004de.jpg"
+  },
+  "egito": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/egito-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 13538
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/egito-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 13538
+      },
+      {
+        "path": "/media/atlas/maps/egito-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 131080
+      }
+    ],
+    "source": "Satellite_view_of_ancient_Egypt_85732905.jpg"
+  },
+  "chipre": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/chipre-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 9110
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/chipre-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 9110
+      },
+      {
+        "path": "/media/atlas/maps/chipre-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 81648
+      }
+    ],
+    "source": "Satellite_view_of_Cyprus_073b7b8b.jpg"
+  },
+  "eden": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/eden-360.webp",
+      "width": 360,
+      "height": 202,
+      "bytes": 23202
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/eden-360.webp",
+        "width": 360,
+        "height": 202,
+        "bytes": 23202
+      },
+      {
+        "path": "/media/atlas/maps/eden-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 244748
+      }
+    ],
+    "source": "Satellite_view_of_Garden_of_27a04cf2.jpg"
+  },
+  "visao-geral": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/visao-geral-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 47660
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/visao-geral-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 47660
+      },
+      {
+        "path": "/media/atlas/maps/visao-geral-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 244748
+      }
+    ],
+    "source": "Horizontal_satellite_style_Bible…_8dc44e71.jpg"
+  },
+  "regiao-terra-santa": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-terra-santa-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 30642
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-terra-santa-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30642
+      },
+      {
+        "path": "/media/atlas/maps/regiao-terra-santa-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 179020
+      }
+    ],
+    "source": "Relief_map_of_Israel_1d954475.jpg"
+  },
+  "regiao-exodo": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-exodo-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 39736
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-exodo-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 39736
+      },
+      {
+        "path": "/media/atlas/maps/regiao-exodo-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 222964
+      }
+    ],
+    "source": "Satellite_relief_map_Egypt_Canaan_ad8c3ee3.jpg"
+  },
+  "regiao-levante": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-levante-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 34036
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-levante-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34036
+      },
+      {
+        "path": "/media/atlas/maps/regiao-levante-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 161758
+      }
+    ],
+    "source": "Relief_map_of_Levant_6d8adc76.jpg"
+  },
+  "regiao-assiria": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-assiria-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 56646
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-assiria-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 56646
+      },
+      {
+        "path": "/media/atlas/maps/regiao-assiria-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 258196
+      }
+    ],
+    "source": "Relief_map_of_Assyrian_World_5c4a60ba.jpg"
+  },
+  "regiao-babilonia": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-babilonia-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 50056
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-babilonia-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 50056
+      },
+      {
+        "path": "/media/atlas/maps/regiao-babilonia-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 241378
+      }
+    ],
+    "source": "Satellite_relief_map_of_region_3387b38b.jpg"
+  },
+  "regiao-mesopotamia": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-mesopotamia-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 62922
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-mesopotamia-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 62922
+      },
+      {
+        "path": "/media/atlas/maps/regiao-mesopotamia-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 339794
+      }
+    ],
+    "source": "Satellite_map_of_Mesopotamia_rivers_14ce73a5.jpg"
+  },
+  "regiao-romana": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-romana-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 48106
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-romana-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 48106
+      },
+      {
+        "path": "/media/atlas/maps/regiao-romana-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 218406
+      }
+    ],
+    "source": "Satellite_relief_map_of_Mediterr…_7eed9c2b.jpg"
+  },
+  "regiao-oriente": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-oriente-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 50988
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-oriente-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 50988
+      },
+      {
+        "path": "/media/atlas/maps/regiao-oriente-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 221730
+      }
+    ],
+    "source": "Relief_map_of_Ancient_Near_8ab7ac2f.jpg"
+  },
+  "regiao-evangelhos": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-evangelhos-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 46592
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-evangelhos-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 46592
+      },
+      {
+        "path": "/media/atlas/maps/regiao-evangelhos-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 268010
+      }
+    ],
+    "source": "Satellite_relief_map_of_Gospels_6bca6e5b.jpg"
+  },
+  "regiao-jerusalem": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-jerusalem-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 65638
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-jerusalem-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 65638
+      },
+      {
+        "path": "/media/atlas/maps/regiao-jerusalem-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 390192
+      }
+    ],
+    "source": "Satellite_relief_map_of_Jerusalem_068c0200.jpg"
+  },
+  "regiao-paulo": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-paulo-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 46512
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-paulo-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 46512
+      },
+      {
+        "path": "/media/atlas/maps/regiao-paulo-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 209468
+      }
+    ],
+    "source": "Satellite_relief_map_of_Paul's_c91c7397.jpg"
+  },
+  "regiao-jordao": {
+    "width": 2720,
+    "height": 1530,
+    "preview": {
+      "path": "/media/atlas/maps/regiao-jordao-640.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 34948
+    },
+    "variants": [
+      {
+        "path": "/media/atlas/maps/regiao-jordao-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34948
+      },
+      {
+        "path": "/media/atlas/maps/regiao-jordao-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 200440
+      }
+    ],
+    "source": "Relief_map_of_Jordan_Valley_0a257159.jpg"
+  }
+}

@@ -6,7 +6,7 @@ import { isAmbientId } from '../sound/sounds'
 import { soundManager } from '../sound/SoundManager'
 import { useNarration } from '../sound/useNarration'
 import { MediaPlaceholder } from './MediaPlaceholder'
-import { posterPath, videoSources } from './paths'
+import { imagePath, posterPath, videoSources } from './paths'
 
 interface Props {
   id: string
@@ -29,6 +29,8 @@ interface Props {
  */
 export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narracao }: Props) {
   const reduced = useReducedMotion()
+  const stillScene = getMidia(id)?.tipo === 'imagem'
+  const poster = stillScene ? imagePath(id) : posterPath(id)
   const [posterOk, setPosterOk] = useState(false)
   const [videoOk, setVideoOk] = useState(false)
   const [videoMissing, setVideoMissing] = useState(false)
@@ -63,11 +65,11 @@ export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narra
   useEffect(() => {
     const img = new Image()
     img.onload = () => setPosterOk(true)
-    img.src = posterPath(id)
+    img.src = poster
     return () => {
       img.onload = null
     }
-  }, [id])
+  }, [poster])
 
   const sources = videoSources(id)
 
@@ -85,8 +87,8 @@ export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narra
         className="absolute inset-0 flex flex-col justify-end overflow-hidden text-left"
       >
         {!posterOk && !videoOk && <MediaPlaceholder id={id} fill />}
-        {posterOk && <img src={posterPath(id)} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-        {!reduced && !videoMissing && (
+        {posterOk && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+        {!stillScene && !reduced && !videoMissing && (
           <motion.video
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${videoOk ? 'opacity-100' : 'opacity-0'}`}
             animate={{ scale: videoEnded && narracao ? (zoomOut ? 1.015 : 1.13) : zoomOut ? 1.13 : 1 }}
@@ -97,7 +99,7 @@ export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narra
             autoPlay
             loop={!narracao}
             preload="auto"
-            poster={posterOk ? posterPath(id) : undefined}
+            poster={posterOk ? poster : undefined}
             onLoadedData={() => {
               setVideoEnded(false)
               setVideoOk(true)

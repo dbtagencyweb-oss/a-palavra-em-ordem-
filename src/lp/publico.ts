@@ -7,8 +7,8 @@ import { useSyncExternalStore } from 'react'
 import data from '../../content/lp-publicos.json'
 import { ScrollTrigger } from './motion'
 
-export type Publico = 'inicio' | 'crente'
-export const PUBLICOS: Publico[] = ['inicio', 'crente']
+export type Publico = 'inicio' | 'crente' | 'aprofundar'
+export const PUBLICOS: Publico[] = ['inicio', 'crente', 'aprofundar']
 const KEY = data.seletor.storageKey
 
 export const asPublico = (v: string | null | undefined): Publico | null => ((PUBLICOS as string[]).includes(v ?? '') ? (v as Publico) : null)

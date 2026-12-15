@@ -1,30 +1,27 @@
-// First-touch campaign (docs/07, Prompt 11): the utm_* the person first arrived with (the landing
-// page passes them on to the app). Kept on the device and sent with every analytics event, so the
-// /admin funnel can be filtered by campaign. Shared by the app and the landing page.
-const KEY = 'pao:utm'
-const FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
-export type Utm = Partial<Record<(typeof FIELDS)[number], string>>
+﻿import { growthConsent } from './growth'
+import { growthTags, type GrowthTags } from './growthTags'
 
-/** Reads utm_* from the address the first time there are any; returns the stored first touch. */
+const KEY = 'pao:utm'
+type Utm = Pick<GrowthTags,'utm_source'|'utm_medium'|'utm_campaign'|'utm_content'|'utm_term'|'utm_id'>
+
+/** Keep legacy admin filters on consented and validated first-touch labels only. */
 export function captureUtm(search = typeof window !== 'undefined' ? window.location.search : ''): Utm | null {
+  if (typeof document === 'undefined') return null
+  const visitor = growthConsent()
+  if (!visitor || visitor === 'off') return null
   try {
-    const stored = localStorage.getItem(KEY)
-    if (stored) return JSON.parse(stored) as Utm
-    const q = new URLSearchParams(search)
-    const utm: Utm = {}
-    for (const f of FIELDS) {
-      const v = q.get(f)
-      if (v) utm[f] = v.slice(0, 120)
+    const raw = localStorage.getItem(KEY)
+    if (raw) {
+      const stored = JSON.parse(raw)
+      if (stored.visitor===visitor) return growthTags(new URLSearchParams(stored.tags))
     }
-    if (!Object.keys(utm).length) return null
-    localStorage.setItem(KEY, JSON.stringify(utm))
-    return utm
-  } catch {
-    return null
-  }
+    const tags = Object.fromEntries(Object.entries(growthTags(new URLSearchParams(search))).filter(([key])=>key.startsWith('utm_')))
+    if (!Object.keys(tags).length) return null
+    localStorage.setItem(KEY, JSON.stringify({visitor,tags}))
+    return tags
+  } catch { return null }
 }
 
-/** The same visitor id as the app's analytics (same origin: the landing page lives at /lp/). */
 export function anonId(): string {
   try {
     const existing = localStorage.getItem('pao:anon-id')
@@ -32,7 +29,5 @@ export function anonId(): string {
     const id = crypto.randomUUID()
     localStorage.setItem('pao:anon-id', id)
     return id
-  } catch {
-    return crypto.randomUUID()
-  }
+  } catch { return crypto.randomUUID() }
 }

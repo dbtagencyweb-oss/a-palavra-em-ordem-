@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useMemo, useRef, useState } from 'react'
 import landing from '../../../content/landing.json'
 import livrosJson from '../../../content/livros.json'
@@ -27,11 +27,32 @@ const POSITION = [
   { x: 20, y: 72 },
   { x: 16, y: 50 },
 ] as const
+const CONNECTION_ORDER: GroupId[] = ['historicos', 'lei', 'poeticos', 'profetas', 'apocalipse', 'evangelhos', 'cartas', 'atos']
 
 function connectorPath(id: GroupId, x: number, y: number) {
+  if (id === 'historicos') return `M${x} ${y} L500 325`
   if (id === 'lei' || id === 'cartas') return `M500 325 L380 ${y} L${x} ${y}`
   if (id === 'poeticos' || id === 'evangelhos') return `M500 325 L620 ${y} L${x} ${y}`
   return `M500 325 L${x} ${y}`
+}
+
+function Connector({ group, path, progress, selected, reduced }: {
+  group: Group
+  path: string
+  progress: MotionValue<number>
+  selected: boolean
+  reduced: boolean
+}) {
+  const order = CONNECTION_ORDER.indexOf(group.id)
+  const start = order === 0 ? 0 : 0.34 + (order - 1) * 0.065
+  const length = useTransform(progress, [start, start + (order === 0 ? 0.34 : 0.22)], [0, 1])
+  return <>
+    <path d={path} fill="none" stroke="#B8A98D" strokeOpacity={0.28} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+    <motion.path d={path} fill="none" stroke={group.cor} strokeOpacity={selected ? 1 : 0.72}
+      strokeWidth={selected ? 5 : 3} vectorEffect="non-scaling-stroke"
+      strokeLinecap="round" strokeLinejoin="round"
+      style={selected || reduced ? undefined : { pathLength: length }} />
+  </>
 }
 
 function booksFor(group: Group) {
@@ -77,15 +98,19 @@ function GroupButton({ group, active, visited, onSelect, compact = false }: { gr
 
 export function BookOrganization() {
   const root = useRef<HTMLElement>(null)
+  const map = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: map, offset: ['start 88%', 'center 42%'] })
   useReveal(root)
   const reduced = useReducedMotion()
   const groups = content.grupos
   const [activeId, setActiveId] = useState<GroupId>(groups[0].id)
+  const [interacted, setInteracted] = useState(false)
   const [visited, setVisited] = useState<Set<GroupId>>(() => new Set([groups[0].id]))
   const active = groups.find((group) => group.id === activeId) ?? groups[0]
   const activeBooks = useMemo(() => booksFor(active), [active])
 
   function select(id: GroupId) {
+    setInteracted(true)
     setActiveId(id)
     setVisited((current) => new Set(current).add(id))
     lpSound.play('tap')
@@ -93,12 +118,13 @@ export function BookOrganization() {
 
   return (
     <section id="organizacao" ref={root} className="relative overflow-hidden bg-paper-2 px-5 py-20 text-ink md:px-10 md:py-28">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,197,128,0.24),transparent_68%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,180,151,0.24),transparent_68%)]" />
       <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
           <p data-reveal className="text-sm font-bold tracking-[0.16em] text-gold-ink">{content.eyebrow}</p>
           <h2 data-reveal className="mt-3 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em] md:text-[44px]">{content.titulo}</h2>
           <p data-reveal className="mx-auto mt-5 max-w-[46em] text-[16px] leading-[1.65] text-ink-2 md:text-lg">{content.texto}</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-ink-2">A ordem cronológica ajuda a estudar os acontecimentos. A organização tradicional continua disponível na Biblioteca.</p>
         </div>
 
         <div data-reveal className="mt-12 md:hidden">
@@ -109,27 +135,15 @@ export function BookOrganization() {
           </div>
         </div>
 
-        <div data-reveal className="relative mt-8 hidden h-[650px] md:block" aria-label="Mapa interativo dos grupos de livros da Bíblia">
-          <svg viewBox="0 0 1000 650" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+        <div ref={map} data-reveal className="relative mt-8 hidden h-[650px] md:block" aria-label="Mapa interativo dos grupos de livros da Bíblia">
+          <svg viewBox="0 0 1000 650" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
             {groups.map((group, index) => {
               const p = POSITION[index]
               const x = p.x * 10
               const y = p.y * 6.5
-              const isActive = group.id === activeId
               return (
-                <motion.path
-                  key={group.id}
-                  d={connectorPath(group.id, x, y)}
-                  fill="none"
-                  stroke={isActive ? group.cor : '#B8A98D'}
-                  strokeOpacity={isActive ? 0.95 : 0.28}
-                  strokeWidth={isActive ? 5 : 2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  initial={false}
-                  animate={{ pathLength: isActive ? 1 : 0.92 }}
-                  transition={{ duration: reduced ? 0 : 0.55, ease: 'easeOut' }}
-                />
+                <Connector key={group.id} group={group} path={connectorPath(group.id, x, y)}
+                  progress={scrollYProgress} reduced={Boolean(reduced)} selected={interacted && group.id === activeId} />
               )
             })}
           </svg>
@@ -202,7 +216,7 @@ export function BookOrganization() {
 
 function BibleHub({ active }: { active: Group }) {
   return (
-    <div className="relative mx-auto grid h-[174px] w-[174px] place-items-center rounded-full border-[3px] border-gold/70 bg-[radial-gradient(circle_at_42%_35%,#FFF9EB,#EFE1C4)] text-center shadow-[0_20px_50px_-24px_rgba(74,49,20,0.8),inset_0_0_0_8px_rgba(184,137,58,0.08)] md:h-[196px] md:w-[196px]">
+    <div className="relative mx-auto grid h-[174px] w-[174px] place-items-center rounded-full border-[3px] border-gold/70 bg-[radial-gradient(circle_at_42%_35%,#FFF9EB,#EFE1C4)] text-center shadow-[0_20px_50px_-24px_rgba(74,49,20,0.8),inset_0_0_0_8px_rgba(169,104,69,0.08)] md:h-[196px] md:w-[196px]">
       <span aria-hidden="true" className="absolute inset-3 rounded-full border border-gold/25" />
       <div className="relative px-5">
         <span className="mx-auto mb-1 grid h-9 w-12 place-items-center text-gold-ink"><GroupIcon id={active.id} /></span>

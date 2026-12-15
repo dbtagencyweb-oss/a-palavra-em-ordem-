@@ -30,6 +30,21 @@ function Svg({ size = 24, className, children, stroke = 1.8 }: P & { children: R
 
 // ---- Actions ----
 
+export function AtlasControlIcon({ kind, size = 19 }: { kind: 'list' | 'gallery' | 'timeline' | 'map' | 'in' | 'out' | 'center' | 'expand' | 'collapse'; size?: number }) {
+  const paths = {
+    list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+    gallery: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    timeline: 'M12 3v18M8 6h4m0 6h4m-8 6h4',
+    map: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15',
+    in: 'M15.5 15.5 21 21M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-7-3v6m-3-3h6',
+    out: 'M15.5 15.5 21 21M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-10 0h6',
+    center: 'M12 2v4m0 12v4M2 12h4m12 0h4M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-7 0h.01',
+    expand: 'M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5',
+    collapse: 'M4 9h5V4m11 5h-5V4m0 16v-5h5M4 15h5v5',
+  }
+  return <Svg size={size}><path d={paths[kind]} /></Svg>
+}
+
 export function FlameSearchIcon({ className }: P) {
   const gold = useId()
   const reduced = useReducedMotion()
@@ -38,9 +53,9 @@ export function FlameSearchIcon({ className }: P) {
     <svg className={className} viewBox="0 0 42 42" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={gold} x1="7" y1="7" x2="28" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#AD8747" />
-          <stop offset=".57" stopColor="#E5C681" />
-          <stop offset="1" stopColor="#D5AD64" />
+          <stop stopColor="#A96845" />
+          <stop offset=".57" stopColor="#F1C9B3" />
+          <stop offset="1" stopColor="#CB8F6C" />
         </linearGradient>
       </defs>
       {/* The arc is centered at (21, 21), with a gap at the top for the flame. */}
@@ -52,7 +67,8 @@ export function FlameSearchIcon({ className }: P) {
         initial={reduced ? false : { opacity: 1 }}
         animate={reduced ? { opacity: 1 } : { opacity: [1, 0.8, 1] }}
         transition={reduced ? { duration: 0 } : loop} />
-      <motion.path d="M20.3 3.8c3.6 2.2 6.6 7.2 6.6 12 0 3.2-1.5 6.4-3.5 8.6.8-3.1-.1-6-1.9-8.1-.7 3.1-2.8 5.6-2.8 8.8 0 1.4.4 2.6 1 3.9-3.4-3.1-4.7-6.6-4.7-10.1 0-5.1 4.6-10.8 5.3-15.1Z" fill={`url(#${gold})`}
+      <g transform="translate(42 0) scale(-1 1)">
+        <motion.path d="M20.3 3.8c3.6 2.2 6.6 7.2 6.6 12 0 3.2-1.5 6.4-3.5 8.6.8-3.1-.1-6-1.9-8.1-.7 3.1-2.8 5.6-2.8 8.8 0 1.4.4 2.6 1 3.9-3.4-3.1-4.7-6.6-4.7-10.1 0-5.1 4.6-10.8 5.3-15.1Z" fill={`url(#${gold})`}
         style={{ originX: 0.5, originY: 0.95 }}
         initial={reduced ? false : { opacity: 1, rotate: 0, scaleY: 1 }}
         animate={reduced ? { opacity: 1, rotate: 0, scaleY: 1 } : {
@@ -61,6 +77,7 @@ export function FlameSearchIcon({ className }: P) {
           scaleY: [1, 0.85, 1.04, 0.94, 1],
         }}
         transition={reduced ? { duration: 0 } : { ...loop, times: [0, 0.22, 0.46, 0.75, 1] }} />
+      </g>
     </svg>
   )
 }
@@ -89,8 +106,8 @@ export const ArrowIcon = ({ size = 20, className = 'text-white' }: P) => (
   </Svg>
 )
 
-export const PlayIcon = ({ size = 20 }: P) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+export const PlayIcon = ({ size = 20, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={className ? 'currentColor' : '#fff'} className={className} aria-hidden="true">
     <path d="M8.5 6.3v11.4c0 .9 1 1.4 1.7.9l8.8-5.7c.7-.4.7-1.4 0-1.8l-8.8-5.7c-.7-.5-1.7 0-1.7.9z" />
   </svg>
 )
@@ -99,6 +116,32 @@ export const PauseIcon = ({ size = 20 }: P) => (
   <Svg size={size} stroke={2.8}>
     <path d="M9 6v12m6-12v12" />
   </Svg>
+)
+
+export const BookmarkIcon = ({ size = 20, className }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" className={className}>
+    <path d="M6 4.5h12v15l-6-4-6 4z" />
+  </svg>
+)
+
+export const RepeatIcon = ({ size = 20, className }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m16 3 4 4-4 4M20 7H7a3 3 0 0 0-3 3m4 11-4-4 4-4m-4 4h13a3 3 0 0 0 3-3" />
+  </svg>
+)
+
+export const MusicIcon = ({ size = 20, className }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M9 18V5l11-2v13M9 8l11-2" />
+    <ellipse cx="6" cy="18" rx="3" ry="2.25" />
+    <ellipse cx="17" cy="16" rx="3" ry="2.25" />
+  </svg>
+)
+
+export const ChevronIcon = ({ size = 16, className }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m9 5 7 7-7 7" />
+  </svg>
 )
 
 export const CheckIcon = ({ size = 26, className }: P) => (
@@ -126,6 +169,13 @@ export const PlusIcon = ({ size = 20, className }: P) => (
   <Svg size={size} className={className}>
     <rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" fillOpacity={ACCENT} />
     <path d="M12 8.5v7M8.5 12h7" />
+  </Svg>
+)
+
+export const CalendarIcon = () => (
+  <Svg size={20}>
+    <rect x="4" y="6" width="16" height="14" rx="2.5" fill="currentColor" fillOpacity={ACCENT} />
+    <path d="M8 4v4m8-4v4M4 10.5h16M8 15h2m3.5 0h2.5" />
   </Svg>
 )
 
@@ -177,7 +227,7 @@ export const StarIcon = ({ size = 22, className }: P) => (
 export const MountainIcon = ({ size = 24, className = 'text-ink' }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M2.5 20.5 9 9.3c.4-.7 1.4-.7 1.8 0l3.1 5.4 1.9-2.7c.4-.6 1.3-.6 1.7 0l5 8.5z" />
-    <path d="M7.7 11.6l1.6 1 1.4-1.2" fill="none" stroke="#F5EFE3" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" opacity=".55" />
+    <path d="M7.7 11.6l1.6 1 1.4-1.2" fill="none" stroke="#f6eee6" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" opacity=".55" />
     <circle cx="17.5" cy="5.5" r="2.5" />
   </svg>
 )
@@ -211,10 +261,24 @@ export const NavStudies = ({ active }: NavP) => (
   </Svg>
 )
 
+export const NavGuideVerbo = ({ active }: NavP) => (
+  <Svg className="h-[22px] w-[22px]">
+    <path d="M21 14a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4H4.5A2.5 2.5 0 0 1 2 14V6.5A2.5 2.5 0 0 1 4.5 4h14A2.5 2.5 0 0 1 21 6.5Z" {...accent(active)} />
+    <path d="M8 9h7m-7 3h4" />
+  </Svg>
+)
+
 export const NavProfile = ({ active }: NavP) => (
   <Svg className="h-[22px] w-[22px]">
     <circle cx="12" cy="8" r="3.8" {...accent(active)} />
     <path d="M4.5 20.5c.9-3.9 4-6 7.5-6s6.6 2.1 7.5 6" />
+  </Svg>
+)
+
+export const GroupIcon = () => (
+  <Svg className="h-5 w-5">
+    <circle cx="9" cy="8" r="3" />
+    <path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19m2-14a3 3 0 0 1 0 6m.5 2a4 4 0 0 1 3.5 4v2" />
   </Svg>
 )
 
@@ -223,8 +287,8 @@ export const NavProfile = ({ active }: NavP) => (
 export function LampHero() {
   return (
     <svg width="150" height="150" viewBox="0 0 150 150" className="relative" aria-hidden="true">
-      <path d="M30 92 h90 c-6 24-24 34-45 34 s-39-10-45-34z" fill="#F5EFE3" />
-      <path d="M120 98 c18 0 24-14 13-21" fill="none" stroke="#F5EFE3" strokeWidth="7" strokeLinecap="round" />
+      <path d="M30 92 h90 c-6 24-24 34-45 34 s-39-10-45-34z" fill="#f6eee6" />
+      <path d="M120 98 c18 0 24-14 13-21" fill="none" stroke="#f6eee6" strokeWidth="7" strokeLinecap="round" />
       <path d="M75 86 c-16-14-11-36 0-56 c11 20 16 42 0 56z" fill="#C4572E" />
       <path d="M75 82 c-7-7-5-18 0-28 c5 10 7 21 0 28z" fill="#F6C99A" />
     </svg>
@@ -241,14 +305,14 @@ export function WelcomeArt() {
         </radialGradient>
       </defs>
       <circle cx="130" cy="95" r="95" fill="url(#g1)" />
-      <path d="M20 230 C 70 200, 70 160, 120 150 S 190 120, 170 80 S 200 30, 240 22" fill="none" stroke="#1E2230" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
+      <path d="M20 230 C 70 200, 70 160, 120 150 S 190 120, 170 80 S 200 30, 240 22" fill="none" stroke="#222231" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
       <circle cx="20" cy="230" r="7" fill="#5D6B3B" />
       <circle cx="120" cy="150" r="7" fill="#C4572E" />
-      <circle cx="170" cy="80" r="6" fill="#E2D8C5" stroke="#1E2230" strokeWidth="1.5" />
-      <circle cx="240" cy="22" r="6" fill="#E2D8C5" stroke="#1E2230" strokeWidth="1.5" />
+      <circle cx="170" cy="80" r="6" fill="#e4d4c8" stroke="#222231" strokeWidth="1.5" />
+      <circle cx="240" cy="22" r="6" fill="#e4d4c8" stroke="#222231" strokeWidth="1.5" />
       <g transform="translate(96 152)">
-        <path d="M6 30 h56 c-4 14-14 20-28 20 s-24-6-28-20z" fill="#1E2230" />
-        <path d="M62 34 c10 0 14-8 8-12" fill="none" stroke="#1E2230" strokeWidth="4" strokeLinecap="round" />
+        <path d="M6 30 h56 c-4 14-14 20-28 20 s-24-6-28-20z" fill="#222231" />
+        <path d="M62 34 c10 0 14-8 8-12" fill="none" stroke="#222231" strokeWidth="4" strokeLinecap="round" />
         <path d="M34 26 c-9-8-6-20 0-30 c6 10 9 22 0 30z" fill="#C4572E" />
         <path d="M34 24 c-4-4-3-10 0-15 c3 5 4 11 0 15z" fill="#F6C99A" />
       </g>

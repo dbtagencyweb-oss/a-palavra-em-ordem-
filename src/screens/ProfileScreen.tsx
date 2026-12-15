@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { MyPlan } from '../access/MyPlan'
 import { AnnualSwitchOffer } from '../access/PlanNotices'
 import { FamilySection } from '../access/FamilySection'
@@ -6,34 +6,71 @@ import { useAuth } from '../auth/AuthContext'
 import { AccountSettings } from '../auth/AccountSettings'
 import { SignInForm } from '../auth/SignInForm'
 import { PremiumAccountForm } from '../auth/PremiumAccountForm'
-import { TOTAL_DAYS, ui } from '../content'
-import { canPromptInstall, isStandalone, needsIosInstallGuide, onInstallAvailabilityChange, promptInstall } from '../pwa/install'
+import { ProfileAvatar, saveProfileAvatar } from '../auth/ProfileAvatar'
+import { TOTAL_DAYS, trilha, ui } from '../content'
 import { notificationStatus, requestPermission, type NotificationStatus } from '../reminder/notifications'
 import { isValidTime, type ReminderPrefs } from '../reminder/reminder'
 import { soundManager, useMuted } from '../sound/useSound'
 import { useNarrationOn } from '../sound/useNarration'
 import { useProgress } from '../store/ProgressContext'
+import { setMapEffects, useMapEffects } from '../pilgrimage/mapEffects'
+import { BackIcon, ChevronIcon, LampIcon, StepsIcon } from '../ui/icons'
+import { Meter, ScreenHeader, Segmented, Switch } from '../ui/Glass'
+import { JourneyMedal } from '../ui/JourneyMedal'
+import { InstallAppCard } from '../ui/InstallApp'
+import { SavedBibleReadings } from '../ui/SavedBibleReadings'
+import { eraOf } from '../ui/eras'
 import { useToast } from '../ui/Toast'
 
 interface Props {
+  onBack(): void
   reminder: ReminderPrefs
   onReminderChange(prefs: ReminderPrefs): void
   onShowIosGuide(): void
+  installAvailable: boolean
+  onInstall(): void
   onOffer(origem: string): void
   onDownloads(): void
   onStudies(): void
 }
 
-export function ProfileScreen({ reminder, onReminderChange, onShowIosGuide, onOffer, onDownloads, onStudies }: Props) {
+const profileSections = [
+  { id: 'jornada', label: 'Jornada' },
+  { id: 'salvos', label: 'Salvos' },
+  { id: 'conta', label: 'Conta' },
+] as const
+type ProfileSection = (typeof profileSections)[number]['id']
+
+export function ProfileScreen({ onBack, reminder, onReminderChange, onShowIosGuide, installAvailable, onInstall, onOffer, onDownloads, onStudies }: Props) {
   const { progress } = useProgress()
   const auth = useAuth()
   const toast = useToast()
   const muted = useMuted()
   const narrationOn = useNarrationOn()
+  const mapEffects = useMapEffects()
+  const [savingPhoto, setSavingPhoto] = useState(false)
+  const [photoError, setPhotoError] = useState('')
+  const [section, setSection] = useState<(typeof profileSections)[number]['id']>('jornada')
   const [status, setStatus] = useState<NotificationStatus>(() => notificationStatus())
-  const installable = useSyncExternalStore(onInstallAvailabilityChange, canPromptInstall)
   const diag = ui.diagnostico.opcoes.find((o) => o.id === progress.diagnosis)
   const done = Object.keys(progress.completedDays).length
+  const displayName = auth.name || 'Meu perfil'
+  const earnedSeals = new Set(progress.symbols)
+
+  async function changePhoto(file: File) {
+    const userId = auth.session?.user.id
+    if (!userId || savingPhoto) return
+    setPhotoError('')
+    setSavingPhoto(true)
+    try {
+      await saveProfileAvatar(userId, file)
+      toast('Foto de perfil atualizada.')
+    } catch (error) {
+      setPhotoError(error instanceof Error ? error.message : 'Não foi possível atualizar a foto.')
+    } finally {
+      setSavingPhoto(false)
+    }
+  }
 
   useEffect(() => {
     const refresh = () => setStatus(notificationStatus())
@@ -53,25 +90,98 @@ export function ProfileScreen({ reminder, onReminderChange, onShowIosGuide, onOf
   }
 
   return (
-    <section className="screen pb-[calc(84px+env(safe-area-inset-bottom))]">
-      <header className="px-5 pb-2 pt-[22px]">
-        <h2 className="text-[26px]">Minha jornada</h2>
-        {diag && <p className="mt-1.5 text-sm leading-normal text-ink-2">Ponto de partida: “{diag.texto}”</p>}
-      </header>
+    <section className="screen mx-auto w-full max-w-[1040px] pb-[calc(84px+env(safe-area-inset-bottom))]">
+      <div className="profile-back relative z-[2] px-4 pt-3">
+        <button type="button" onClick={onBack} aria-label="Voltar à jornada" className="kit-back">
+          <BackIcon size={18} /> Jornada
+        </button>
+      </div>
+      <ScreenHeader
+        title={displayName}
+        eyebrow="Seu perfil"
+        subtitle={diag?.texto}
+        className="profile-hero text-center"
+        leading={
+          <div className="relative mx-auto mb-4 w-fit">
+            <span className="profile-avatar grid size-[96px] place-items-center overflow-hidden rounded-full bg-paper text-[34px] font-display text-ember-ink">
+              <ProfileAvatar />
+            </span>
+            {auth.session && (
+              <label className="kit-icon-btn absolute -bottom-1 -right-1 cursor-pointer !text-gold-ink focus-within:ring-2 focus-within:ring-gold" title="Alterar foto">
+                <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Alterar foto de perfil" aria-describedby={photoError ? 'profile-photo-error' : undefined} disabled={savingPhoto} className="sr-only"
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0]
+                    event.currentTarget.value = ''
+                    if (file) void changePhoto(file)
+                  }} />
+                {savingPhoto ? <span role="status" aria-label="Salvando foto">…</span> : (
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+                    <path d="M4 7h4l2-3h4l2 3h4v13H4z" /><circle cx="12" cy="13" r="3" />
+                  </svg>
+                )}
+              </label>
+            )}
+          </div>
+        }
+      />
+      {photoError && <p id="profile-photo-error" role="alert" className="mx-5 mb-2 rounded-btn border border-line bg-card px-3 py-2 text-sm text-ember-ink">{photoError}</p>}
 
-      <dl className="mt-1">
-        <Row label="Lâmpada acesa" value={`${progress.streak} ${progress.streak === 1 ? 'dia' : 'dias'}`} />
-        <Row label="Graça disponível" value={String(progress.grace)} />
-        <Row label="Passos na jornada" value={String(progress.steps)} />
-        <Row label="Lições concluídas" value={`${done} de ${TOTAL_DAYS}`} />
-        <Row label="Símbolos" value={`${progress.symbols.length} de ${TOTAL_DAYS}`} />
-        <Row label="Registros no diário" value={String(progress.diary.length)} />
+      <Segmented<ProfileSection> label="Seções do perfil" value={section} onChange={setSection} className="mx-5 mt-2"
+        items={profileSections.map(({ id, label }) => ({ id, label, controls: `perfil-${id}` }))} />
+
+      <div id="perfil-jornada" role="tabpanel" hidden={section !== 'jornada'} className="profile-journey kit-reveal pt-5">
+      <dl className="mx-5 grid grid-cols-2 gap-2.5">
+        <div className="kit-stat">
+          <span className="kit-stat-icon"><LampIcon /></span>
+          <dt>Lâmpada acesa</dt>
+          <dd>{progress.streak} {progress.streak === 1 ? 'dia' : 'dias'}</dd>
+        </div>
+        <div className="kit-stat">
+          <span className="kit-stat-icon"><StepsIcon /></span>
+          <dt>Passos na jornada</dt>
+          <dd>{progress.steps}</dd>
+        </div>
       </dl>
+      <section className="kit-stat mx-5 mt-2.5 !p-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-lg">Mapa em 7 dias</h2>
+          <span className="text-xs font-semibold text-ink-2">{done} de {TOTAL_DAYS}</span>
+        </div>
+        <span role="progressbar" aria-valuemin={0} aria-valuemax={TOTAL_DAYS} aria-valuenow={done} aria-label="Lições concluídas no Mapa em 7 dias" className="mb-4 mt-2.5 block">
+          <Meter value={done / TOTAL_DAYS} from={0} />
+        </span>
+        <h3 className="mb-2 text-sm">Selos da jornada</h3>
+        <ul className="grid grid-cols-7 gap-1">
+          {trilha.dias.map(({ n, simbolo }) => {
+            const earned = earnedSeals.has(simbolo.id)
+            const label = earned ? simbolo.nome : `Selo do dia ${n} ainda não conquistado`
+            return (
+              <li key={n} title={label} aria-label={label} className="grid aspect-square min-w-0 place-items-center rounded-full">
+                {earned ? <JourneyMedal id={simbolo.midia} n={n} era={eraOf(n)} /> : (
+                  <span aria-hidden="true" className="grid h-full w-full place-items-center rounded-full border border-dashed border-line text-xs text-ink-3">{n}</span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        <p className="mt-3 text-xs text-ink-2">{progress.grace} de graça disponível · {progress.diary.length} no diário</p>
+      </section>
 
+      <div className="kit-group mt-2.5">
+        <button type="button" onClick={onStudies} className="kit-row font-semibold">
+          Estudos por livro <ChevronIcon className="kit-row-chevron" />
+        </button>
+      </div>
+      </div>
+
+      <section id="perfil-salvos" role="tabpanel" hidden={section !== 'salvos'} className="kit-reveal mx-5 pt-5">
+        <h2 className="mb-3 text-lg">Marcações bíblicas</h2>
+        {section === 'salvos' && <SavedBibleReadings backLabel="Voltar ao perfil" />}
+      </section>
+
+      <div id="perfil-conta" role="tabpanel" hidden={section !== 'conta'} className="kit-reveal">
+      {installAvailable && <InstallAppCard onOpen={onInstall} />}
       <MyPlan onOffer={() => onOffer('perfil')} onDownloads={onDownloads} />
-      <button type="button" onClick={onStudies} className="mx-5 mt-3 flex min-h-12 w-[calc(100%-2.5rem)] items-center justify-between rounded-btn border border-line bg-card px-4 text-left text-[14px] font-semibold">
-        Estudos por livro <span className="text-ink-3" aria-hidden="true">›</span>
-      </button>
       <AnnualSwitchOffer />
       <FamilySection />
 
@@ -97,8 +207,8 @@ export function ProfileScreen({ reminder, onReminderChange, onShowIosGuide, onOf
         </section>
       )}
 
-      <h3 className="px-5 pb-1 pt-7 text-lg">Preferências</h3>
-      <div className="mx-5">
+      <h3 className="kit-group-title">Preferências</h3>
+      <div className="kit-group">
         <SwitchRow
           label="Som"
           hint="Efeitos das lições e das conquistas"
@@ -114,36 +224,27 @@ export function ProfileScreen({ reminder, onReminderChange, onShowIosGuide, onOf
           checked={narrationOn}
           onChange={() => soundManager.setNarration(!narrationOn)}
         />
+        <SwitchRow label="Efeitos do mapa" hint="Névoa, candeia flutuando e pinos que pulsam na Jornada" checked={mapEffects} onChange={() => setMapEffects(!mapEffects)} />
         <SwitchRow label="Lembrete diário" hint={reminderHint(status, reminder.enabled)} checked={reminder.enabled} onChange={toggleReminder} />
         {reminder.enabled && (
-          <label className="flex min-h-[56px] items-center justify-between border-b border-line text-[14.5px]">
+          <label className="kit-row">
             <span>Horário do lembrete</span>
             <input
               type="time"
               value={reminder.time}
               onChange={(e) => isValidTime(e.target.value) && onReminderChange({ ...reminder, time: e.target.value })}
-              className="min-h-[44px] rounded-lg border border-line bg-card px-3 font-bold text-ink"
+              className="min-h-[40px] rounded-xl border-0 bg-[rgba(120,90,60,.09)] px-3 font-bold text-ink"
             />
           </label>
         )}
         {status === 'needs-install' && (
-          <button type="button" onClick={onShowIosGuide} className="mt-3 min-h-[44px] text-[13.5px] font-bold text-ember-ink">
-            Como adicionar à tela inicial →
+          <button type="button" onClick={onShowIosGuide} className="kit-row font-semibold text-ember-ink">
+            Como adicionar à tela inicial <ChevronIcon className="kit-row-chevron" />
           </button>
         )}
       </div>
 
-      {!isStandalone() && (installable || needsIosInstallGuide()) && (
-        <div className="px-5 pb-2 pt-6">
-          <button
-            type="button"
-            className="btn btn-ghost border-[1.5px] border-line"
-            onClick={() => (installable ? void promptInstall() : onShowIosGuide())}
-          >
-            Instalar o app
-          </button>
-        </div>
-      )}
+      </div>
       <div className="h-6" />
     </section>
   )
@@ -156,33 +257,14 @@ function reminderHint(status: NotificationStatus, enabled: boolean) {
   return enabled ? 'Um aviso por dia, se a lição ainda não foi feita' : 'Um aviso gentil no horário que você escolher'
 }
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="mx-5 flex justify-between border-b border-line py-4 text-[14.5px]">
-      <dt>{label}</dt>
-      <dd className="font-bold">{value}</dd>
-    </div>
-  )
-}
-
 function SwitchRow({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange(): void }) {
   return (
-    <div className="flex min-h-[64px] items-center justify-between gap-4 border-b border-line py-3">
+    <div className="kit-row">
       <div>
-        <div className="text-[14.5px]">{label}</div>
-        <div className="mt-0.5 text-xs text-ink-3">{hint}</div>
+        <div>{label}</div>
+        <small>{hint}</small>
       </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        data-sound="none"
-        onClick={onChange}
-        className={`relative h-[30px] w-[52px] flex-none rounded-full transition-colors ${checked ? 'bg-olive' : 'bg-line'}`}
-      >
-        <span className={`absolute top-[3px] h-6 w-6 rounded-full bg-white shadow transition-[left] ${checked ? 'left-[25px]' : 'left-[3px]'}`} />
-      </button>
+      <Switch checked={checked} onChange={onChange} label={label} />
     </div>
   )
 }

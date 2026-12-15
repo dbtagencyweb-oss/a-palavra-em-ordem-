@@ -1,7 +1,11 @@
-import { useReducedMotion, type Transition, type Variants } from 'framer-motion'
+import { useReducedMotion, type MotionProps, type Transition, type Variants } from 'framer-motion'
 
 // Timings from the "Movimento" table in docs/02-design-som-midia.md.
 export const EASE_OUT: Transition['ease'] = [0.22, 1, 0.36, 1]
+/** The app's one spring: glass morphs, sliding pills, menus. Same feel as the reader's Aa panel. */
+export const SPRING: Transition = { type: 'spring', stiffness: 430, damping: 33, mass: .9 }
+/** Bottom sheets rising and settling, iOS-like. */
+export const SHEET_SPRING: Transition = { type: 'spring', stiffness: 380, damping: 38, mass: .9 }
 const REDUCED: Transition = { duration: 0.15 }
 const fade: Variants = { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } }
 
@@ -29,16 +33,20 @@ export function useSceneMotion() {
   return { variants, transition: { duration: 0.6, ease: EASE_OUT } as Transition }
 }
 
-/** Screens: short fade with a 6px rise. */
+/** A short fade with a restrained spring so adjacent screens feel connected. */
 export function useScreenMotion() {
   const reduced = useReducedMotion()
   if (reduced) return { variants: fade, transition: REDUCED }
   const variants: Variants = {
-    enter: { opacity: 0, y: 6 },
-    center: { opacity: 1, y: 0 },
-    exit: { opacity: 0 },
+    enter: { opacity: 0, y: 8, scale: .992 },
+    center: { opacity: 1, y: 0, scale: 1 },
+    exit: { opacity: 0, scale: .997 },
   }
-  return { variants, transition: { duration: 0.35, ease: 'easeOut' } as Transition }
+  const transition: Transition = {
+    default: { type: 'spring', stiffness: 360, damping: 34, mass: .8 },
+    opacity: { duration: .19, ease: 'easeOut' },
+  }
+  return { variants, transition }
 }
 
 /** List items enter one by one, 70 ms apart, 250 ms each. */
@@ -50,5 +58,17 @@ export function useListItemMotion(index: number, baseDelay = 0.15) {
     initial: { opacity: 0, y: 8 },
     animate: { opacity: 1, y: 0 },
     transition: { delay: baseDelay + index * STAGGER_S, duration: 0.25, ease: EASE_OUT } as Transition,
+  }
+}
+
+/** A tab panel or section swapping in place: soft blur and a short rise. Use with AnimatePresence mode="wait". */
+export function usePanelMotion(): MotionProps {
+  const reduced = useReducedMotion()
+  if (reduced) return { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: REDUCED }
+  return {
+    initial: { opacity: 0, y: 10, filter: 'blur(4px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    exit: { opacity: 0, y: -6, filter: 'blur(3px)' },
+    transition: { duration: .22, ease: EASE_OUT },
   }
 }

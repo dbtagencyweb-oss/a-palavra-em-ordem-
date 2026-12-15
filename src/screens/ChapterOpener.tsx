@@ -34,7 +34,7 @@ export function ChapterOpener({ dayN, trail = MAPA, review, onStart, onExit, onP
   return (
     <section className="screen relative" style={{ backgroundColor: era.deep, color: era.light }} aria-label={`Dia ${dayN}: ${day.titulo}`}>
       <div className="relative z-[2] flex px-6 pt-4">
-        <button type="button" onClick={onExit} aria-label="Fechar" className="-ml-3 grid h-11 w-11 place-items-center rounded-full" style={{ color: era.light }}>
+        <button type="button" onClick={onExit} aria-label="Fechar" className="kit-icon-btn -ml-2" data-tone="dark" style={{ color: era.light }}>
           <CloseIcon />
         </button>
       </div>
@@ -117,7 +117,7 @@ export function ChapterOpener({ dayN, trail = MAPA, review, onStart, onExit, onP
           </div>
         </motion.div>
 
-        <motion.div {...rise(0.6)} className="mt-9">
+        <motion.div {...rise(0.6)} className="chapter-actions mt-9">
           <button
             type="button"
             data-sound="card_next"

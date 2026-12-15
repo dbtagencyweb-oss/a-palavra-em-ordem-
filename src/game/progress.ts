@@ -1,5 +1,6 @@
 import { devUnlockAll } from '../dev/unlockAll'
-import { addDays, daysBetween, weekKey, type DateKey } from './dates'
+import { addDays, daysBetween, localMidnight, weekKey, type DateKey } from './dates'
+import type { VerseMarks } from './verseMarks'
 
 export const STEPS_PER_LESSON = 50
 export const STEPS_PER_FIRST_TRY = 10
@@ -24,6 +25,11 @@ export interface Progress {
   trails: Record<string, Record<number, DateKey>>
   /** Chapter ids marked individually in the reading order. Guided lessons use trails. */
   readChapters: string[]
+  chapterReadChanges?: Record<string, { read: boolean; updatedAt: string }>
+  verseMarks: VerseMarks
+  lastBibleReading?: BibleReadingPosition
+  bibleBookmarks?: Record<string, BibleReadingPosition & { saved: boolean }>
+  bibleSoundtracks?: Record<string, { trackId: string | null; updatedAt: string }>
   streak: number
   /** Last calendar day covered by the lamp (a lesson or a grace). */
   lastStreakDate: DateKey | null
@@ -36,6 +42,8 @@ export interface Progress {
   diary: DiaryEntry[]
 }
 
+export type BibleReadingPosition = { bookId: string; chapter: number; updatedAt: string }
+
 export function createProgress(): Progress {
   return {
     version: 1,
@@ -45,6 +53,7 @@ export function createProgress(): Progress {
     completedDays: {},
     trails: {},
     readChapters: [],
+    verseMarks: {},
     streak: 0,
     lastStreakDate: null,
     grace: MAX_GRACE,
@@ -122,13 +131,19 @@ export function isDayCompleted(p: Progress, n: number, trail = MAIN_TRAIL): bool
  * Day 1 is always open. Day n opens at local midnight after day n-1 was completed.
  * Completed days stay open for free review.
  */
-export function isDayUnlocked(p: Progress, n: number, today: DateKey, trail = MAIN_TRAIL): boolean {
+export function isDayUnlocked(p: Progress, n: number, today: DateKey, trail = MAIN_TRAIL, canAdvanceToday = false): boolean {
   // DEV panel → "Liberar tudo": every day open, for testing (always off in production).
   if (devUnlockAll()) return true
   if (isDayCompleted(p, n, trail)) return true
   if (n === 1) return true
   const prev = completedOf(p, trail)[n - 1]
-  return prev !== undefined && prev < today
+  const allowsSameDay = canAdvanceToday && (trail === MAIN_TRAIL || trail.startsWith('estudo-'))
+  return prev !== undefined && (prev < today || (allowsSameDay && prev === today))
+}
+
+export function mapDayUnlockAt(progress: Progress, day: number, today: DateKey, now = new Date()): number | undefined {
+  const previous = progress.completedDays[day - 1]
+  if (previous && previous >= today) return localMidnight(now, daysBetween(today, previous) + 1)
 }
 
 /** The first day not yet completed, or null when the whole track is done. */
@@ -169,12 +184,13 @@ export function completeDay(
   firstTryActivities: number,
   today: DateKey,
   trail = MAIN_TRAIL,
+  canAdvanceMapToday = false,
 ): CompletionResult {
   const refreshed = refreshForToday(input, today)
   let p = refreshed.progress
   const firstTime = !isDayCompleted(p, day.n, trail)
 
-  if (!firstTime || !isDayUnlocked(p, day.n, today, trail)) {
+  if (!firstTime || !isDayUnlocked(p, day.n, today, trail, canAdvanceMapToday)) {
     return {
       progress: p,
       firstTime: false,

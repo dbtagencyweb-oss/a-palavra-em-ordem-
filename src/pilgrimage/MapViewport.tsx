@@ -3,7 +3,9 @@ import { frameCamera, moveCamera, zoomCamera, type CameraSpace, type Size } from
 import { MapImage } from './MapImage'
 import type { Area, Camera, MapAsset, Point } from './territories'
 
-export type MapFrame = { id: string; asset: MapAsset; initial: Camera; area?: Area; minZoom?: number }
+export type MapFrame = { id: string; asset: MapAsset; initial: Camera; area?: Area; minZoom?: number; maxZoom?: number }
+type VectorMapFrame = Omit<MapFrame, 'asset'> & { width: number; height: number; art: ReactNode }
+type ViewportFrame = MapFrame | VectorMapFrame
 export type MapControls = {
   camera(): Camera
   width(frame: MapFrame): number
@@ -15,8 +17,10 @@ export type MapControls = {
 const MAX_ZOOM = 3.6
 const MAP_CROSSFADE_MS = 360
 
-function spaceFor(frame: MapFrame, viewport: Size): CameraSpace {
-  return { viewport, ratio: frame.asset.width / frame.asset.height, minZoom: frame.minZoom ?? 1, maxZoom: MAX_ZOOM, area: frame.area }
+function spaceFor(frame: ViewportFrame, viewport: Size): CameraSpace {
+  const dimensions = 'asset' in frame ? frame.asset : frame
+  return { viewport, ratio: dimensions.width / dimensions.height, minZoom: frame.minZoom ?? 1,
+    maxZoom: frame.maxZoom ?? MAX_ZOOM, area: frame.area }
 }
 
 function stageStyle(space: CameraSpace, camera: Camera): CSSProperties {
@@ -30,12 +34,13 @@ function stageStyle(space: CameraSpace, camera: Camera): CSSProperties {
 }
 
 type Props = {
-  frame: MapFrame
+  frame: ViewportFrame
   incoming: MapFrame | null
   busy: boolean
   reduced: boolean
   onIncomingShown(): void
   discoveries: ReactNode
+  overlay?: ReactNode
   children: ReactNode
 }
 
@@ -43,7 +48,7 @@ const center = (size: Size): Point => [size.width / 2, size.height / 2]
 const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const middle = (a: Point, b: Point): Point => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
 
-export const MapViewport = forwardRef<MapControls, Props>(function MapViewport({ frame, incoming, busy, reduced, onIncomingShown, discoveries, children }, ref) {
+export const MapViewport = forwardRef<MapControls, Props>(function MapViewport({ frame, incoming, busy, reduced, onIncomingShown, discoveries, overlay, children }, ref) {
   const root = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const discoveryLayer = useRef<HTMLDivElement>(null)
@@ -142,7 +147,8 @@ export const MapViewport = forwardRef<MapControls, Props>(function MapViewport({
     return () => observer.disconnect()
   }, [])
 
-  useLayoutEffect(() => { draw(frame.initial) }, [frame])
+  const { point: [initialX, initialY], zoom: initialZoom } = frame.initial
+  useLayoutEffect(() => { draw({ point: [initialX, initialY], zoom: initialZoom }) }, [frame.id, initialX, initialY, initialZoom])
   useLayoutEffect(() => { draw(pose.current) }, [size])
   useEffect(() => () => {
     stopFlight.current?.()
@@ -240,7 +246,10 @@ export const MapViewport = forwardRef<MapControls, Props>(function MapViewport({
       onKeyDown={key}
     >
       <div ref={stage} className="pilgrimage-stage" style={{ width, height }}>
-        {size.width > 1 && <MapImage key={frame.asset.preview.path} asset={frame.asset} width={width} />}
+        {'asset' in frame
+          ? size.width > 1 && <MapImage key={frame.asset.preview.path} asset={frame.asset} width={width} />
+          : frame.art}
+        {!incoming && overlay}
         {!incoming && children}
       </div>
       <div ref={discoveryLayer} className="pilgrimage-discoveries">

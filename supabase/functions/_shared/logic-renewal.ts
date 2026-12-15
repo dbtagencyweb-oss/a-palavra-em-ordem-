@@ -67,8 +67,8 @@ export function renewalEmail(d: RenewalDue, link: string, price: number) {
     d.founderSeat ? `Como Fundador, você renova por ${precoTxt}, o mesmo preço de quando entrou.` : `A renovação é de ${precoTxt} por mais 12 meses.`,
   ]
   const text = `${lines.join('\n\n')}\n\nRenovar: ${link}\n\nA Palavra em Ordem`
-  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#F5EFE3;font-family:Georgia,serif;color:#1E2230">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5EFE3;padding:32px 16px"><tr><td align="center">
+  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#F6EEE6;font-family:Georgia,serif;color:#222231">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6EEE6;padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px">
 <tr><td style="font-size:13px;letter-spacing:.18em;color:#8A6420;font-family:Arial,sans-serif;font-weight:bold;padding-bottom:18px">A PALAVRA EM ORDEM</td></tr>
 ${lines.map((l) => `<tr><td style="font-size:17px;line-height:1.55;padding-bottom:14px">${l}</td></tr>`).join('\n')}

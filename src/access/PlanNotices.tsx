@@ -24,6 +24,7 @@ export function PlanBanner() {
   const { session } = useAuth()
   const n = planNotices(entitlements)
   const uid = session?.user.id ?? null
+  const renewal = renewalLink(isFounderSeat(entitlements))
   if (!n.atraso && !n.renovacao) return null
   return (
     <div className="mx-5 mt-2 flex-none space-y-2" role="status" data-testid="aviso-plano">
@@ -38,9 +39,9 @@ export function PlanBanner() {
       {n.renovacao && (
         <p className="flex items-center gap-3 rounded-btn border border-gold/40 bg-gold-soft/60 px-3.5 py-2.5 text-[13px] leading-snug text-gold-ink">
           <span className="flex-1">{n.renovacao.dias <= 0 ? t.renovacaoHoje : t.renovacao.replace('{data}', formatDate(n.renovacao.vence))}</span>
-          <button type="button" onClick={() => open(renewalLink(isFounderSeat(entitlements)), uid, 'renovacao')} className="min-h-11 flex-none font-bold underline underline-offset-2">
+          {renewal && <button type="button" onClick={() => open(renewal, uid, 'renovacao')} className="min-h-11 flex-none font-bold underline underline-offset-2">
             {t.renovacaoBotao}
-          </button>
+          </button>}
         </p>
       )}
     </div>
@@ -50,7 +51,7 @@ export function PlanBanner() {
 export function AnnualSwitchOffer() {
   const { entitlements } = useAccess()
   const { session } = useAuth()
-  const eligible = planNotices(entitlements).trocaAnual
+  const eligible = Boolean(links.trocaAnual) && planNotices(entitlements).trocaAnual
   // Shown once: decided when the Profile opens, remembered so it never comes back.
   const [show] = useState(() => {
     try {

@@ -50,6 +50,13 @@ describe('SignInForm', () => {
     expect(url.pathname).toBe('/obrigado')
     expect(url.searchParams.get('utm_source')).toBe('ig')
   })
+
+  it('keeps the admin callback on the same origin and opens the admin route', async () => {
+    const { redirectTo } = await vi.importActual<typeof import('./AuthContext')>('./AuthContext')
+    const url = new URL(redirectTo('', '/admin'))
+    expect(url.origin).toBe(window.location.origin)
+    expect(url.pathname).toBe('/admin')
+  })
 })
 
 describe('checkoutUrl', () => {

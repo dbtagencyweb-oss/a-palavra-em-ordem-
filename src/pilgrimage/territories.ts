@@ -18,6 +18,7 @@ type Hotspot = {
   point: Point
   worldPoint: Point
   scene?: string
+  characters?: string[]
   lessonLabel?: string
   locality?: { asset: string; camera: Camera }
 }
@@ -47,7 +48,7 @@ const specs: TerritorySpec[] = [
     hotspots: [{
       id: 'arvore-da-vida', title: 'Árvore da Vida', reference: 'Gênesis 2:8–17; 3:22–24',
       description: 'Deus planta o jardim do Éden. Depois da queda, o caminho para a árvore da vida fica guardado.',
-      point: [0.64, 0.55], worldPoint: [0.70, 0.692], scene: 'arvore-da-vida',
+      point: [0.64, 0.55], worldPoint: [0.70, 0.692], scene: 'arvore-da-vida', characters: ['adao', 'eva'],
     }],
   },
   {
@@ -57,7 +58,7 @@ const specs: TerritorySpec[] = [
     hotspots: [{
       id: 'acampamento-de-abraao', title: 'Acampamento de Abraão', reference: 'Gênesis 12:1–9',
       description: 'Abraão parte para Canaã. Ali, Deus promete dar a terra à sua descendência.',
-      point: [0.29, 0.52], worldPoint: [0.37, 0.566], scene: 'acampamento-de-abraao',
+      point: [0.29, 0.52], worldPoint: [0.37, 0.566], scene: 'acampamento-de-abraao', characters: ['abraao', 'sara'],
     }],
   },
   {
@@ -68,7 +69,7 @@ const specs: TerritorySpec[] = [
     hotspots: [{
       id: 'mar-vermelho', title: 'À beira do Mar Vermelho', reference: 'Êxodo 14',
       description: 'Com o exército egípcio atrás deles, os israelitas atravessam o mar em terra seca.',
-      point: [0.32, 0.62], worldPoint: [0.28, 0.468], scene: 'mar-vermelho', lessonLabel: 'Abrir a lição do Sinai',
+      point: [0.32, 0.62], worldPoint: [0.28, 0.468], scene: 'mar-vermelho', lessonLabel: 'Abrir a lição do Sinai', characters: ['moises', 'miria'],
     }],
   },
   {
@@ -79,12 +80,12 @@ const specs: TerritorySpec[] = [
       {
         id: 'jerusalem', title: 'Jerusalém', reference: '2 Samuel 5:6–10; 1 Reis 8',
         description: 'Davi estabelece sua capital em Jerusalém. Mais tarde, Salomão dedica o templo na cidade.',
-        point: [0.46, 0.37], worldPoint: [0.35, 0.242], scene: 'jerusalem',
+        point: [0.46, 0.37], worldPoint: [0.35, 0.242], scene: 'jerusalem', characters: ['davi', 'salomao'],
       },
       {
         id: 'babilonia', title: 'Babilônia', reference: '2 Reis 25:1–21',
         description: 'Jerusalém cai, e parte do povo de Judá é levada para o exílio na Babilônia.',
-        point: [0.69, 0.64], worldPoint: [0.67, 0.306], scene: 'babilonia',
+        point: [0.69, 0.64], worldPoint: [0.67, 0.306], scene: 'babilonia', characters: ['daniel'],
       },
     ],
   },
@@ -95,7 +96,7 @@ const specs: TerritorySpec[] = [
     hotspots: [{
       id: 'lago-da-galileia', title: 'Lago da Galileia', reference: 'Marcos 1:16–20; 4:35–41',
       description: 'Jesus chama pescadores para segui-lo e, mais tarde, acalma uma tempestade no lago.',
-      point: [0.56, 0.56], worldPoint: [0.70, 0.197], scene: 'lago-da-galileia',
+      point: [0.56, 0.56], worldPoint: [0.70, 0.197], scene: 'lago-da-galileia', characters: ['jesus', 'pedro', 'joao-apostolo'],
     }],
   },
   {

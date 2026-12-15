@@ -1,3 +1,4 @@
+import { accountInput, PasswordField } from './PasswordField'
 import { useId, useState, type FormEvent } from 'react'
 import { track } from '../analytics/track'
 import { useAuth, type PasswordPurpose } from './AuthContext'
@@ -40,8 +41,12 @@ export function PremiumAccountForm({ origem, initialMode = 'login', dark = false
         ? await auth.signInWithPassword(address, password)
         : await auth.requestPasswordLink(address, mode)
       if (result.error) {
+        if ('rateLimited' in result && result.rateLimited) {
+          setError('Muitas tentativas de login. Aguarde alguns minutos antes de tentar novamente.')
+          return
+        }
         setError(mode === 'login'
-          ? 'Não foi possível entrar. Confira o e-mail e a senha ou use o primeiro acesso.'
+          ? 'Não foi possível entrar. Confira o e-mail e a senha ou peça um link de acesso.'
           : 'Não foi possível enviar o link agora. Confira o e-mail e tente em instantes.')
         return
       }
@@ -60,7 +65,7 @@ export function PremiumAccountForm({ origem, initialMode = 'login', dark = false
     <div>
       {sent ? (
         <p role="status" className="rounded-btn border border-current/20 p-4 text-sm leading-relaxed">
-          {mode === 'activation' ? 'Enviamos um link para confirmar seu e-mail e criar sua senha.' : 'Se houver uma conta nesse e-mail, você receberá um link para redefinir a senha.'}
+          {mode === 'activation' ? 'Enviamos um link para confirmar seu e-mail e entrar no app.' : 'Se houver uma conta nesse e-mail, você receberá um link para redefinir a senha.'}
           {' '}Confira sua caixa de entrada e a pasta de spam.
         </p>
       ) : (
@@ -71,11 +76,8 @@ export function PremiumAccountForm({ origem, initialMode = 'login', dark = false
               onChange={(event) => setEmail(event.target.value)} className={accountInput} placeholder="seu@email.com" />
           </label>
           {mode === 'login' && (
-            <label htmlFor={id + '-password'} className="block text-sm font-semibold">
-              Senha
-              <input id={id + '-password'} type="password" autoComplete="current-password" required value={password} disabled={busy}
-                onChange={(event) => setPassword(event.target.value)} className={accountInput} />
-            </label>
+            <PasswordField id={id + '-password'} label="Senha" autoComplete="current-password" required
+              value={password} disabled={busy} onChange={setPassword} />
           )}
           {error && <p role="alert" className={dark ? 'text-sm text-ember-soft' : 'text-sm text-ember-ink'}>{error}</p>}
           <button type="submit" className="btn" disabled={busy}>{busy ? 'Aguarde…' : titles[mode]}</button>
@@ -83,7 +85,7 @@ export function PremiumAccountForm({ origem, initialMode = 'login', dark = false
       )}
       <div className="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold">
         {mode !== 'login' && <button type="button" className="min-h-11 underline underline-offset-2" disabled={busy} onClick={() => changeMode('login')}>Entrar com senha</button>}
-        {mode === 'login' && <button type="button" className="min-h-11 underline underline-offset-2" disabled={busy} onClick={() => changeMode('activation')}>Primeiro acesso</button>}
+        {mode === 'login' && <button type="button" className="min-h-11 underline underline-offset-2" disabled={busy} onClick={() => changeMode('activation')}>Entrar por e-mail</button>}
         {mode === 'login' && <button type="button" className="min-h-11 underline underline-offset-2" disabled={busy} onClick={() => changeMode('recovery')}>Esqueci minha senha</button>}
         {sent && <button type="button" className="min-h-11 underline underline-offset-2" onClick={() => changeMode(mode)}>Usar outro e-mail</button>}
       </div>
@@ -91,4 +93,4 @@ export function PremiumAccountForm({ origem, initialMode = 'login', dark = false
   )
 }
 
-export const accountInput = 'mt-1.5 min-h-[52px] w-full rounded-btn border border-line bg-card px-4 text-base font-normal text-ink outline-none focus:border-gold'
+export { accountInput } from './PasswordField'

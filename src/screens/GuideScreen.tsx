@@ -1,144 +1,129 @@
-import { useState } from 'react'
-import { trilha, ui } from '../content'
-import { characterEras, findCharacters, type CharacterTestament } from '../content/characters'
-import { isDayUnlocked } from '../game/progress'
-import { useProgress } from '../store/ProgressContext'
-import { PassageLink } from '../ui/PassageLink'
-import { BackIcon } from '../ui/icons'
+import { lazy, Suspense, useRef, useState, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import type { AtlasEntry } from '../content/characters'
+import { collections, coreCollections } from '../content/atlasKnowledge'
+import { getPiece, isOpen, type MuseumPiece } from '../content/museum'
+import { atlasMaps } from '../content/atlasMaps'
+import { mapPreviewImage } from '../content/atlasMapPreviews'
+import { ChevronIcon } from '../ui/icons'
+import { MuseumShowcase } from '../museum/MuseumShowcase'
+import { BookmarkBookAnim, ColumnsAnim, IconRun, MapAnim, PersonAnim, PinAnim, RoadAnim, ScrollAnim, useIconReplay, WavesAnim } from '../ui/AnimatedIcons'
 import { StudyShortcuts } from '../ui/StudyShortcuts'
+import { ScreenHeader } from '../ui/Glass'
+import { StudyBookshelf } from './StudyBookshelf'
+import './studies.css'
 
-const t = ui.guiaVerbo
-const testaments = { AT: 'Antigo Testamento', NT: 'Novo Testamento' } as const
-const filters: { id: CharacterTestament | ''; name: string }[] = [
-  { id: '', name: 'Todos' },
-  { id: 'AT', name: testaments.AT },
-  { id: 'NT', name: testaments.NT },
-]
-const fieldClass = 'min-h-11 w-full rounded-btn border border-line bg-card px-3 text-ink shadow-sm'
+const MuseumPieceSheet = lazy(() => import('../atlas/ImmersivePrototype').then(({ MuseumPieceSheet }) => ({ default: MuseumPieceSheet })))
+
+const categoryPreviews = {
+  character: '/media/personagens/abraao-256.webp',
+  people: '/media/atlas/peoples/egipcios-thumb.webp',
+  place: '/media/atlas/maps/jerusalem-360.webp',
+  event: '/media/atlas/events/travessia-do-mar-thumb.webp',
+}
 
 interface Props {
-  onOpenDay(n: number): void
+  /** Open the 3D temple on arrival (the landing page links to /imersivo/templo). */
+  openTemple?: boolean
+  onAtlas(entry: AtlasEntry): void
   onCollection(): void
   onBiblia(): void
   onStudies(): void
   onContinueJesus(): void
 }
 
-export function GuideScreen({ onOpenDay, onCollection, onBiblia, onStudies, onContinueJesus }: Props) {
-  const { progress, today } = useProgress()
-  const [showCharacters, setShowCharacters] = useState(false)
-  const [query, setQuery] = useState('')
-  const [testament, setTestament] = useState<CharacterTestament | ''>('')
-  const [era, setEra] = useState('')
-  const [openId, setOpenId] = useState<string | null>(null)
-  const matches = findCharacters(query, testament, era)
+function StudyTile({ title, meta, image, icon, onClick, tone, label, position, children }: {
+  title: string; meta?: string; image: string; icon?: ReactNode; onClick(): void; tone: string; label?: string; position?: string; children?: ReactNode
+}) {
+  const reduced = useReducedMotion()
+  const button = useRef<HTMLButtonElement>(null)
+  const { run, replay } = useIconReplay(button)
+  return <div className="study-tile-wrap" data-tone={tone}>
+    <motion.button ref={button} type="button" className="study-tile-art" aria-label={label} onClick={onClick}
+      onPointerEnter={replay}
+      whileTap={reduced ? undefined : { scale: .975 }}
+      transition={{ type: 'spring', stiffness: 480, damping: 31 }}>
+      <img src={image} alt="" loading="lazy" decoding="async" style={position ? { objectPosition: position } : undefined} />
+      {icon && <span className="study-tile-icon" aria-hidden="true"><span className="kit-shape"><IconRun run={run}>{icon}</IconRun></span></span>}
+      <span className="study-tile-title">
+        <span>{title}</span>
+        {meta && <small>{meta}</small>}
+      </span>
+      <span className="study-tile-go" aria-hidden="true"><ChevronIcon size={13} /></span>
+    </motion.button>
+    {children}
+  </div>
+}
 
-  if (!showCharacters) {
-    return (
-      <section key="studies" className="screen pb-[calc(84px+env(safe-area-inset-bottom))]">
-        <header className="px-5 pb-4 pt-6">
-          <h1 className="text-[30px]">Estudos bíblicos</h1>
-          <p className="mt-2 text-sm leading-normal text-ink-2">Consulte os livros e personagens da Bíblia ou escolha uma trilha para estudar.</p>
-        </header>
-        <StudyShortcuts onCollection={onCollection} onBiblia={onBiblia} onStudies={onStudies} guide={{ onCharacters: () => setShowCharacters(true), onContinueJesus }} />
-        <details className="mx-5 mb-5 mt-1 rounded-btn border border-line bg-card px-3.5">
-          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{t.titulo} · {t.emBreve}</summary>
-          <p role="note" className="pb-3 text-xs leading-relaxed text-ink-2">{t.aviso}</p>
-          <ul className="space-y-1 pb-3 text-sm text-ink-2">
-            {t.comandos.map((command) => <li key={command}>{command}</li>)}
-          </ul>
-        </details>
-      </section>
-    )
-  }
+const atlasTiles = {
+  character: { title: 'Personagens da Bíblia', meta: 'Quem é quem', icon: <PersonAnim /> },
+  people: { title: 'Povos e Civilizações', meta: 'Culturas e impérios', icon: <ColumnsAnim /> },
+  place: { title: 'Cidades e Regiões', meta: 'Onde aconteceu', icon: <PinAnim /> },
+  event: { title: 'Passagens e Relatos', meta: 'Os grandes relatos', icon: <WavesAnim /> },
+} as const
 
+function MoreButton({ label, onClick }: { label?: string; onClick(): void }) {
+  return <button type="button" aria-label={label} onClick={onClick}>Ver mais <ChevronIcon size={12} /></button>
+}
+export function GuideScreen({ openTemple = false, onAtlas, onCollection, onBiblia, onStudies, onContinueJesus }: Props) {
+  const [piece, setPiece] = useState<MuseumPiece | undefined>(() => {
+    const temple = getPiece('templo-de-salomao')
+    return openTemple && temple && isOpen(temple) ? temple : undefined
+  })
+  const mapsCarousel = useRef<HTMLDivElement>(null)
+  const moveMaps = (direction: -1 | 1) => mapsCarousel.current?.scrollBy({
+    left: direction * mapsCarousel.current.clientWidth * .88,
+    behavior: 'smooth',
+  })
   return (
-    <section key="characters" className="screen pb-[calc(84px+env(safe-area-inset-bottom))]">
-      <header className="px-5 pb-4 pt-2">
-        <button type="button" onClick={() => setShowCharacters(false)} className="-ml-2 mb-1 inline-flex min-h-11 items-center gap-1 rounded-btn px-2 text-sm font-semibold text-ink-2">
-          <BackIcon size={16} /> Voltar aos estudos
-        </button>
-        <h1 className="text-[30px]">Personagens da Bíblia</h1>
-        <p className="mt-2 text-sm leading-normal text-ink-2">Encontre quem você ouviu mencionar e veja onde sua história aparece na Bíblia.</p>
-      </header>
-      <div className="space-y-2.5 px-5">
-        <label className="block">
-          <span className="sr-only">Buscar personagem</span>
-          <input type="search" className={fieldClass} placeholder="Ex. João, Saulo ou Moisés" value={query} onChange={(event) => {
-            setQuery(event.target.value)
-            setOpenId(null)
-          }} />
-        </label>
-        <div role="group" aria-label="Testamento" className="grid grid-cols-3 gap-1.5">
-          {filters.map(({ id, name }) => (
-            <button key={name} type="button" aria-pressed={testament === id} className={`min-h-11 rounded-btn border px-1 text-xs font-semibold ${testament === id ? 'border-ink bg-ink text-paper' : 'border-line bg-card text-ink-2'}`} onClick={() => {
-              setTestament(id)
-              setOpenId(null)
-            }}>{name}</button>
-          ))}
-        </div>
-        <label className="block">
-          <span className="sr-only">Era bíblica</span>
-          <select value={era} onChange={(event) => {
-            setEra(event.target.value)
-            setOpenId(null)
-          }} className={`${fieldClass} text-sm`}>
-            <option value="">Todas as eras</option>
-            {characterEras.map((option) => <option key={option}>{option}</option>)}
-          </select>
-        </label>
+    <section className="screen guide-screen pb-[calc(84px+env(safe-area-inset-bottom))]">
+      <ScreenHeader eyebrow="Estudos" title="A Grande Bíblia" subtitle="Livros, mapas, personagens e devocionais num só lugar." />
+      <StudyBookshelf onLibrary={onBiblia} />
+      <div className="study-discovery">
+        <section className="study-guide-section study-almanac" aria-labelledby="study-atlas-title">
+          <div className="study-section-heading">
+            <h2 id="study-atlas-title">Almanaque Bíblico</h2>
+            <MoreButton label="Explorar Almanaque completo" onClick={() => onAtlas({ view: 'home' })} />
+          </div>
+          <div className="study-atlas-categories">
+            {coreCollections.map((type) => {
+              const tile = type in atlasTiles ? atlasTiles[type as keyof typeof atlasTiles] : undefined
+              return <StudyTile key={type} tone={type} title={tile?.title ?? collections[type]} meta={tile?.meta} icon={tile?.icon}
+                image={categoryPreviews[type as keyof typeof categoryPreviews]} onClick={() => onAtlas({ view: type })} />
+            })}
+          </div>
+        </section>
+        <section className="study-guide-section study-maps-entry" aria-labelledby="study-maps-title">
+          <div className="study-section-heading">
+            <h2 id="study-maps-title">Mapas bíblicos</h2>
+            <MoreButton onClick={() => onAtlas({ map: {} })} />
+          </div>
+          <div className="study-maps-carousel">
+            <button type="button" className="study-carousel-arrow" aria-label="Mapas anteriores" onClick={() => moveMaps(-1)}>‹</button>
+            <div className="study-maps-grid" ref={mapsCarousel}>
+              {atlasMaps.map((map, index) => <StudyTile key={map.id} title={map.title}
+                image={mapPreviewImage(map.id)}
+                icon={<MapAnim />} tone={index % 3 === 1 ? 'event' : index % 3 === 2 ? 'place' : 'maps'}
+                onClick={() => onAtlas({ map: { id: map.id } })} />)}
+            </div>
+            <button type="button" className="study-carousel-arrow" aria-label="Próximos mapas" onClick={() => moveMaps(1)}>›</button>
+          </div>
+        </section>
+        <section className="study-guide-section study-devotionals" aria-labelledby="study-devotionals-title">
+          <div className="study-section-heading">
+            <h2 id="study-devotionals-title">Devocionais</h2>
+            <MoreButton onClick={onStudies} />
+          </div>
+          <div className="study-devotional-grid">
+            <StudyTile title="Jesus em Ordem" meta="Os 4 Evangelhos em ordem" icon={<RoadAnim />} image="/media/img/capa-jesus-em-ordem-540.webp" position="50% 46%" tone="jesus" onClick={onContinueJesus} />
+            <StudyTile title="Estudos por livro" meta="Romanos, Salmos e Apocalipse" icon={<BookmarkBookAnim />} image="/estudos/capa-estudo-romanos-640.webp" tone="study" onClick={onStudies} />
+            <StudyTile title="Profecias Messiânicas" meta="Do Antigo ao Novo" icon={<ScrollAnim />} image="/media/personagens/isaias-500.webp" tone="prophecy" onClick={onStudies} />
+          </div>
+        </section>
+        <MuseumShowcase onOpen={setPiece} />
       </div>
-      <p role="status" className="px-5 pb-2 pt-4 text-xs text-ink-2">
-        {matches.length === 1 ? '1 personagem encontrado' : `${matches.length} personagens encontrados`}
-      </p>
-      {matches.length ? (
-        <ol className="space-y-2 px-5">
-          {matches.map((character) => {
-            const expanded = openId === character.id
-            const detailId = `personagem-${character.id}`
-            const day = trilha.dias.find(({ n }) => n === character.dia)
-            return (
-              <li key={character.id} className="rounded-card border border-line bg-card shadow-[0_3px_9px_rgba(45,34,22,.07)]">
-                <button type="button" aria-expanded={expanded} aria-controls={detailId} className="flex min-h-14 w-full items-center gap-3 rounded-card px-3.5 py-3 text-left" onClick={() => setOpenId(expanded ? null : character.id)}>
-                  <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg font-display text-base ${character.testamento === 'AT' ? 'bg-gold-soft text-gold-ink' : 'bg-olive-soft text-olive'}`}>{character.nome[0]}</span>
-                  <span className="min-w-0 flex-1">
-                    <strong className="block font-display text-lg leading-tight">{character.nome}</strong>
-                    <span className="mt-0.5 block text-xs leading-snug text-ink-2">{character.descricao}</span>
-                  </span>
-                  <span aria-hidden="true" className="shrink-0 text-lg leading-none text-gold-ink">{expanded ? '−' : '+'}</span>
-                </button>
-                <div id={detailId} hidden={!expanded} className="border-t border-line px-3.5 pb-3.5 pt-3">
-                  {expanded && (
-                    <>
-                      <p className="text-xs font-semibold text-gold-ink">{testaments[character.testamento]} · {character.era}</p>
-                      {!!character.outrosNomes?.length && <p className="mt-1 text-xs text-ink-2">Também encontrado como {character.outrosNomes.join(', ')}</p>}
-                      <p className="mt-2 text-sm leading-relaxed">{character.resumo}</p>
-                      <h2 className="mb-1.5 mt-4 text-base">Por onde começar a ler</h2>
-                      <ul className="space-y-1.5">
-                        {character.passagens.map(({ referencia, titulo }) => (
-                          <li key={referencia}>
-                            <PassageLink reference={referencia} className="min-h-11 w-full rounded-btn border border-line bg-paper px-3 py-2 text-left text-sm font-semibold text-ember-ink">
-                              {`${referencia} · ${titulo}`}
-                            </PassageLink>
-                          </li>
-                        ))}
-                      </ul>
-                      {day && (
-                        <div className="mt-3 border-t border-line pt-2 text-xs text-ink-2">
-                          <p>Na Jornada · Dia {day.n} · {day.lugar}</p>
-                          {isDayUnlocked(progress, day.n, today) && <button type="button" onClick={() => onOpenDay(day.n)} className="min-h-11 text-sm font-semibold text-ember-ink">Abrir lição do Dia {day.n}</button>}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              </li>
-            )
-          })}
-        </ol>
-      ) : (
-        <p className="mx-5 rounded-btn bg-card px-4 py-5 text-center text-sm text-ink-2">Nenhuma ficha corresponde a essa busca. Tente outro nome ou ajuste os filtros.</p>
-      )}
+      <StudyShortcuts onCollection={onCollection} onBiblia={onBiblia} onStudies={onStudies} guide />
+      {piece && <Suspense fallback={null}><MuseumPieceSheet key={piece.id} piece={piece} open onClose={() => setPiece(undefined)} /></Suspense>}
     </section>
   )
 }

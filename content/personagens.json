@@ -1,4 +1,143 @@
 [
+  {"id":"esau","nome":"Esaú","testamento":"AT","era":"Patriarcas","outrosNomes":["Edom"],"descricao":"Filho de Isaque e Rebeca e irmão gêmeo de Jacó.","resumo":"Gênesis relata a venda da primogenitura e o reencontro em que Esaú abraça Jacó.","passagens":[{"referencia":"Gênesis 25:24–34","titulo":"Esaú"},{"referencia":"Gênesis 33:1–11","titulo":"Esaú"}]},
+  {"id":"agar","nome":"Agar","testamento":"AT","era":"Patriarcas","outrosNomes":["Hagar"],"descricao":"Serva egípcia de Sara e mãe de Ismael.","resumo":"No deserto, Agar recebe a promessa de uma descendência para seu filho.","passagens":[{"referencia":"Gênesis 16:1–16","titulo":"Agar"},{"referencia":"Gênesis 21:9–21","titulo":"Agar"}]},
+  {"id":"ismael","nome":"Ismael, filho de Abraão","testamento":"AT","era":"Patriarcas","descricao":"Filho de Abraão e Agar.","resumo":"Gênesis narra seu crescimento no deserto e registra os nomes de seus descendentes.","passagens":[{"referencia":"Gênesis 16:11–16","titulo":"Ismael, filho de Abraão"},{"referencia":"Gênesis 21:9–21","titulo":"Ismael, filho de Abraão"},{"referencia":"Gênesis 25:12–18","titulo":"Ismael, filho de Abraão"}]},
+  {"id":"sifra","nome":"Sifrá","testamento":"AT","era":"Êxodo e deserto","descricao":"Parteira que preservou a vida dos meninos hebreus.","resumo":"Sifrá e Puá desobedeceram à ordem do faraó de matar os meninos.","passagens":[{"referencia":"Êxodo 1:15–21","titulo":"Sifrá"}]},
+  {"id":"pua","nome":"Puá","testamento":"AT","era":"Êxodo e deserto","descricao":"Parteira que agiu com Sifrá para preservar os meninos hebreus.","resumo":"Parteira que agiu com Sifrá para preservar os meninos hebreus.","passagens":[{"referencia":"Êxodo 1:15–21","titulo":"Puá"}]},
+  {"id":"joquebede","nome":"Joquebede","testamento":"AT","era":"Êxodo e deserto","descricao":"Mãe de Moisés, Arão e Miriã, citada nas genealogias.","resumo":"Mãe de Moisés, Arão e Miriã, citada nas genealogias.","passagens":[{"referencia":"Êxodo 6:20","titulo":"Joquebede"},{"referencia":"Números 26:59","titulo":"Joquebede"}]},
+  {"id":"bezalel","nome":"Bezalel","testamento":"AT","era":"Êxodo e deserto","descricao":"Artesão chamado para trabalhar nas obras do tabernáculo.","resumo":"Artesão chamado para trabalhar nas obras do tabernáculo.","passagens":[{"referencia":"Êxodo 31:1–5","titulo":"Bezalel"},{"referencia":"Êxodo 36:1–2","titulo":"Bezalel"}]},
+  {"id":"cora","nome":"Corá, filho de Isar","testamento":"AT","era":"Êxodo e deserto","descricao":"Levita que se levantou contra Moisés e Arão.","resumo":"Levita que se levantou contra Moisés e Arão.","passagens":[{"referencia":"Números 16:1–11","titulo":"Corá, filho de Isar"},{"referencia":"Números 16:27–35","titulo":"Corá, filho de Isar"}]},
+  {"id":"fineias","nome":"Fineias, filho de Eleazar","testamento":"AT","era":"Êxodo e deserto","descricao":"Neto de Arão e filho do sacerdote Eleazar.","resumo":"Neto de Arão e filho do sacerdote Eleazar.","passagens":[{"referencia":"Números 25:6–13","titulo":"Fineias, filho de Eleazar"}]},
+  {"id":"jael","nome":"Jael","testamento":"AT","era":"Terra, juízes e reis","descricao":"Mulher de Héber que matou Sísera após a derrota do exército cananeu.","resumo":"Mulher de Héber que matou Sísera após a derrota do exército cananeu.","passagens":[{"referencia":"Juízes 4:17–22","titulo":"Jael"}]},
+  {"id":"sisera","nome":"Sísera","testamento":"AT","era":"Terra, juízes e reis","descricao":"Comandante do exército de Jabim enfrentado por Baraque.","resumo":"Comandante do exército de Jabim enfrentado por Baraque.","passagens":[{"referencia":"Juízes 4:1–22","titulo":"Sísera"}]},
+  {"id":"boaz","nome":"Boaz","testamento":"AT","era":"Terra, juízes e reis","outrosNomes":["Bôaz"],"descricao":"Parente de Elimeleque que acolheu Rute nos campos e se casou com ela.","resumo":"Rute registra Boaz e Rute como pais de Obede.","passagens":[{"referencia":"Rute 2:1–12","titulo":"Boaz"},{"referencia":"Rute 4:9–17","titulo":"Boaz"}]},
+  {"id":"obede","nome":"Obede, filho de Rute","testamento":"AT","era":"Terra, juízes e reis","descricao":"Filho de Boaz e Rute, pai de Jessé e avô de Davi.","resumo":"Filho de Boaz e Rute, pai de Jessé e avô de Davi.","passagens":[{"referencia":"Rute 4:13–22","titulo":"Obede, filho de Rute"}]},
+  {"id":"jesse","nome":"Jessé","testamento":"AT","era":"Terra, juízes e reis","descricao":"Pai de Davi, em cuja casa Samuel foi enviado para ungir o futuro rei.","resumo":"Pai de Davi, em cuja casa Samuel foi enviado para ungir o futuro rei.","passagens":[{"referencia":"Rute 4:17–22","titulo":"Jessé"},{"referencia":"1 Samuel 16:1–13","titulo":"Jessé"}]},
+  {"id":"mical","nome":"Mical","testamento":"AT","era":"Terra, juízes e reis","descricao":"Filha de Saul que ajudou Davi a fugir.","resumo":"Filha de Saul que ajudou Davi a fugir.","passagens":[{"referencia":"1 Samuel 18:20–28","titulo":"Mical"},{"referencia":"1 Samuel 19:11–17","titulo":"Mical"}]},
+  {"id":"abigail","nome":"Abigail, mulher de Nabal","testamento":"AT","era":"Terra, juízes e reis","descricao":"Interveio para impedir que Davi atacasse a casa de Nabal.","resumo":"Interveio para impedir que Davi atacasse a casa de Nabal.","passagens":[{"referencia":"1 Samuel 25:14–42","titulo":"Abigail, mulher de Nabal"}]},
+  {"id":"nabal","nome":"Nabal","testamento":"AT","era":"Terra, juízes e reis","descricao":"Homem que recusou o pedido de ajuda de Davi.","resumo":"Homem que recusou o pedido de ajuda de Davi.","passagens":[{"referencia":"1 Samuel 25:2–38","titulo":"Nabal"}]},
+  {"id":"natan-profeta","nome":"Natã, o profeta","testamento":"AT","era":"Terra, juízes e reis","descricao":"Profeta que transmitiu a promessa à casa de Davi e confrontou o rei.","resumo":"Profeta que transmitiu a promessa à casa de Davi e confrontou o rei.","passagens":[{"referencia":"2 Samuel 7:1–17","titulo":"Natã, o profeta"},{"referencia":"2 Samuel 12:1–15","titulo":"Natã, o profeta"}]},
+  {"id":"joabe","nome":"Joabe","testamento":"AT","era":"Terra, juízes e reis","outrosNomes":["Joab"],"descricao":"Comandante do exército de Davi, ativo na revolta de Absalão.","resumo":"Liderava os homens de Davi e tomou parte na morte de Absalão.","passagens":[{"referencia":"2 Samuel 18:9–17","titulo":"Joabe"},{"referencia":"1 Reis 2:28–34","titulo":"Joabe"}]},
+  {"id":"mefibosete","nome":"Mefibosete, filho de Jônatas","testamento":"AT","era":"Terra, juízes e reis","descricao":"Filho de Jônatas acolhido à mesa de Davi.","resumo":"Davi devolveu a Mefibosete as terras de Saul por causa de seu compromisso com Jônatas.","passagens":[{"referencia":"2 Samuel 9:1–13","titulo":"Mefibosete, filho de Jônatas"}]},
+  {"id":"roboao","nome":"Roboão","testamento":"AT","era":"Terra, juízes e reis","descricao":"Filho de Salomão durante cujo reinado o reino se dividiu.","resumo":"Filho de Salomão durante cujo reinado o reino se dividiu.","passagens":[{"referencia":"1 Reis 12:1–24","titulo":"Roboão"}]},
+  {"id":"nabote","nome":"Nabote","testamento":"AT","era":"Terra, juízes e reis","descricao":"Dono da vinha que Acabe desejava adquirir.","resumo":"Dono da vinha que Acabe desejava adquirir.","passagens":[{"referencia":"1 Reis 21:1–19","titulo":"Nabote"}]},
+  {"id":"acabe","nome":"Acabe","testamento":"AT","era":"Terra, juízes e reis","descricao":"Rei de Israel no tempo do profeta Elias e marido de Jezabel.","resumo":"Rei de Israel no tempo do profeta Elias e marido de Jezabel.","passagens":[{"referencia":"1 Reis 18:16–39","titulo":"Acabe"},{"referencia":"1 Reis 21:1–19","titulo":"Acabe"}]},
+  {"id":"joiada","nome":"Joiada, o sacerdote","testamento":"AT","era":"Terra, juízes e reis","descricao":"Sacerdote que organizou a coroação de Joás.","resumo":"Sacerdote que organizou a coroação de Joás.","passagens":[{"referencia":"2 Reis 11:4–20","titulo":"Joiada, o sacerdote"}]},
+  {"id":"atalia","nome":"Atalia","testamento":"AT","era":"Terra, juízes e reis","descricao":"Mulher que assumiu o poder em Judá e foi deposta com a coroação de Joás.","resumo":"Mulher que assumiu o poder em Judá e foi deposta com a coroação de Joás.","passagens":[{"referencia":"2 Reis 11:1–20","titulo":"Atalia"}]},
+  {"id":"nabucodonosor","nome":"Nabucodonosor","testamento":"AT","era":"Exílio e retorno","descricao":"Rei da Babilônia associado ao cerco de Jerusalém e aos relatos de Daniel.","resumo":"Rei da Babilônia associado ao cerco de Jerusalém e aos relatos de Daniel.","passagens":[{"referencia":"2 Reis 25:1–12","titulo":"Nabucodonosor"},{"referencia":"Daniel 2:1–19","titulo":"Nabucodonosor"}]},
+  {"id":"sadraque","nome":"Sadraque","testamento":"AT","era":"Exílio e retorno","outrosNomes":["Hananias"],"descricao":"Nome dado a Hananias, um dos três jovens lançados na fornalha.","resumo":"Daniel relata que ele, Mesaque e Abede-Nego recusaram adorar a estátua do rei.","passagens":[{"referencia":"Daniel 1:6–7","titulo":"Sadraque"},{"referencia":"Daniel 3:12–30","titulo":"Sadraque"}]},
+  {"id":"mesaque","nome":"Mesaque","testamento":"AT","era":"Exílio e retorno","outrosNomes":["Misael"],"descricao":"Nome dado a Misael, um dos três jovens lançados na fornalha.","resumo":"Daniel relata sua recusa em adorar a estátua do rei.","passagens":[{"referencia":"Daniel 1:6–7","titulo":"Mesaque"},{"referencia":"Daniel 3:12–30","titulo":"Mesaque"}]},
+  {"id":"abede-nego","nome":"Abede-Nego","testamento":"AT","era":"Exílio e retorno","outrosNomes":["Azarias"],"descricao":"Nome dado a Azarias, um dos três jovens lançados na fornalha.","resumo":"Daniel relata que os três saíram vivos da fornalha.","passagens":[{"referencia":"Daniel 1:6–7","titulo":"Abede-Nego"},{"referencia":"Daniel 3:12–30","titulo":"Abede-Nego"}]},
+  {"id":"ciro","nome":"Ciro, rei da Pérsia","testamento":"AT","era":"Exílio e retorno","descricao":"Rei que autorizou o retorno e a reconstrução do templo em Jerusalém.","resumo":"Rei que autorizou o retorno e a reconstrução do templo em Jerusalém.","passagens":[{"referencia":"Esdras 1:1–8","titulo":"Ciro, rei da Pérsia"}]},
+  {"id":"mardoqueu","nome":"Mardoqueu","testamento":"AT","era":"Exílio e retorno","outrosNomes":["Mordecai"],"descricao":"Parente de Ester que a criou e pediu que intercedesse por seu povo.","resumo":"O livro de Ester o apresenta nas portas do palácio e nas decisões que antecedem a intervenção de Ester.","passagens":[{"referencia":"Ester 2:5–11","titulo":"Mardoqueu"},{"referencia":"Ester 4:1–17","titulo":"Mardoqueu"}]},
+  {"id":"hama","nome":"Hamã","testamento":"AT","era":"Exílio e retorno","descricao":"Oficial que tramou a destruição dos judeus no reinado de Assuero.","resumo":"Oficial que tramou a destruição dos judeus no reinado de Assuero.","passagens":[{"referencia":"Ester 3:1–15","titulo":"Hamã"},{"referencia":"Ester 7:1–10","titulo":"Hamã"}]},
+  {"id":"herodes-antipas","nome":"Herodes Antipas","testamento":"NT","era":"Jesus e os Evangelhos","descricao":"Governante que mandou prender João Batista e interrogou Jesus.","resumo":"Governante que mandou prender João Batista e interrogou Jesus.","passagens":[{"referencia":"Mateus 14:1–12","titulo":"Herodes Antipas"},{"referencia":"Lucas 23:6–12","titulo":"Herodes Antipas"}]},
+  {"id":"herodias","nome":"Herodias","testamento":"NT","era":"Jesus e os Evangelhos","descricao":"Mulher ligada à prisão e à morte de João Batista.","resumo":"Mulher ligada à prisão e à morte de João Batista.","passagens":[{"referencia":"Marcos 6:17–28","titulo":"Herodias"}]},
+  {"id":"cleofas","nome":"Cleofas","testamento":"NT","era":"Jesus e os Evangelhos","outrosNomes":["Cléopas"],"descricao":"Um dos dois discípulos que encontraram Jesus no caminho de Emaús.","resumo":"Cleofas conversa com Jesus sem reconhecê-lo de imediato e retorna a Jerusalém após reconhecê-lo.","passagens":[{"referencia":"Lucas 24:13–35","titulo":"Cleofas"}]},
+  {"id":"ananias-de-damasco","nome":"Ananias, discípulo de Damasco","testamento":"NT","era":"Igreja primitiva","descricao":"Discípulo enviado a Saulo em Damasco.","resumo":"Discípulo enviado a Saulo em Damasco.","passagens":[{"referencia":"Atos 9:10–19","titulo":"Ananias, discípulo de Damasco"},{"referencia":"Atos 22:12–16","titulo":"Ananias, discípulo de Damasco"}]},
+  {"id":"ananias-marido-de-safira","nome":"Ananias, marido de Safira","testamento":"NT","era":"Igreja primitiva","descricao":"Homem que, com Safira, reteve parte do valor da venda de uma propriedade.","resumo":"Homem que, com Safira, reteve parte do valor da venda de uma propriedade.","passagens":[{"referencia":"Atos 5:1–11","titulo":"Ananias, marido de Safira"}]},
+  {"id":"safira","nome":"Safira","testamento":"NT","era":"Igreja primitiva","descricao":"Mulher de Ananias, citada no relato sobre a venda de uma propriedade.","resumo":"Mulher de Ananias, citada no relato sobre a venda de uma propriedade.","passagens":[{"referencia":"Atos 5:1–11","titulo":"Safira"}]},
+  {"id":"filipe-evangelista","nome":"Filipe, o evangelista","testamento":"NT","era":"Igreja primitiva","descricao":"Um dos sete escolhidos em Atos, que anunciou o evangelho na Samaria e ao oficial etíope.","resumo":"Um dos sete escolhidos em Atos, que anunciou o evangelho na Samaria e ao oficial etíope.","passagens":[{"referencia":"Atos 6:1–6","titulo":"Filipe, o evangelista"},{"referencia":"Atos 8:4–40","titulo":"Filipe, o evangelista"},{"referencia":"Atos 21:8–9","titulo":"Filipe, o evangelista"}]},
+  {"id":"agabo","nome":"Ágabo","testamento":"NT","era":"Igreja primitiva","descricao":"Profeta que anunciou uma fome e depois advertiu Paulo sobre a prisão.","resumo":"Profeta que anunciou uma fome e depois advertiu Paulo sobre a prisão.","passagens":[{"referencia":"Atos 11:27–30","titulo":"Ágabo"},{"referencia":"Atos 21:10–14","titulo":"Ágabo"}]},
+  {"id":"eutico","nome":"Êutico","testamento":"NT","era":"Igreja primitiva","descricao":"Jovem que caiu de uma janela em Trôade enquanto Paulo falava.","resumo":"Jovem que caiu de uma janela em Trôade enquanto Paulo falava.","passagens":[{"referencia":"Atos 20:7–12","titulo":"Êutico"}]},
+  {"id":"sergio-paulo","nome":"Sérgio Paulo","testamento":"NT","era":"Igreja primitiva","descricao":"Procônsul em Chipre que chamou Barnabé e Saulo para ouvir a palavra de Deus.","resumo":"Procônsul em Chipre que chamou Barnabé e Saulo para ouvir a palavra de Deus.","passagens":[{"referencia":"Atos 13:6–12","titulo":"Sérgio Paulo"}]},
+  {"id":"elimas","nome":"Elimas","testamento":"NT","era":"Igreja primitiva","outrosNomes":["Barjesus"],"descricao":"Mago que tentou afastar Sérgio Paulo da fé.","resumo":"Atos o chama também de Barjesus.","passagens":[{"referencia":"Atos 13:6–12","titulo":"Elimas"}]},
+  {"id":"caim","nome":"Caim","testamento":"AT","era":"Origens","descricao":"Filho de Adão e Eva e irmão de Abel.","resumo":"Caim trabalha na terra. Depois das ofertas, mata Abel e passa a viver ao oriente do Éden.","passagens":[{"referencia":"Gênesis 4:1–16","titulo":"Caim"}]},
+  {"id":"abel","nome":"Abel","testamento":"AT","era":"Origens","descricao":"Filho de Adão e Eva, pastor de ovelhas.","resumo":"Sua oferta é acolhida e ele é morto por seu irmão Caim.","passagens":[{"referencia":"Gênesis 4:2–10","titulo":"Abel"}]},
+  {"id":"enoque-filho-de-caim","nome":"Enoque, filho de Caim","testamento":"AT","era":"Origens","descricao":"Filho de Caim e pai de Irade.","resumo":"Caim dá à cidade que edificou o nome de seu filho Enoque.","passagens":[{"referencia":"Gênesis 4:17–18","titulo":"Enoque, filho de Caim"}]},
+  {"id":"lameque-descendente-de-caim","nome":"Lameque, descendente de Caim","testamento":"AT","era":"Origens","descricao":"Filho de Metusael e marido de Ada e Zilá.","resumo":"Gênesis registra os nomes de sua família e o discurso de Lameque às duas mulheres.","passagens":[{"referencia":"Gênesis 4:18–24","titulo":"Lameque, descendente de Caim"}]},
+  {"id":"ada-mulher-de-lameque","nome":"Ada, mulher de Lameque","testamento":"AT","era":"Origens","descricao":"Mãe de Jabal e Jubal.","resumo":"Mãe de Jabal e Jubal.","passagens":[{"referencia":"Gênesis 4:19–23","titulo":"Ada, mulher de Lameque"}]},
+  {"id":"zila","nome":"Zilá","testamento":"AT","era":"Origens","descricao":"Mulher de Lameque e mãe de Tubalcaim e Naamá.","resumo":"Mulher de Lameque e mãe de Tubalcaim e Naamá.","passagens":[{"referencia":"Gênesis 4:19–23","titulo":"Zilá"}]},
+  {"id":"sete","nome":"Sete, filho de Adão","testamento":"AT","era":"Origens","descricao":"Filho de Adão e Eva e pai de Enos.","resumo":"Filho de Adão e Eva e pai de Enos.","passagens":[{"referencia":"Gênesis 4:25–26","titulo":"Sete, filho de Adão"},{"referencia":"Gênesis 5:3–8","titulo":"Sete, filho de Adão"}]},
+  {"id":"enos","nome":"Enos","testamento":"AT","era":"Origens","descricao":"Filho de Sete e pai de Cainã.","resumo":"Filho de Sete e pai de Cainã.","passagens":[{"referencia":"Gênesis 4:26","titulo":"Enos"},{"referencia":"Gênesis 5:6–11","titulo":"Enos"}]},
+  {"id":"caina","nome":"Cainã, filho de Enos","testamento":"AT","era":"Origens","descricao":"Filho de Enos e pai de Maalalel.","resumo":"Filho de Enos e pai de Maalalel.","passagens":[{"referencia":"Gênesis 5:9–14","titulo":"Cainã, filho de Enos"}]},
+  {"id":"maalalel","nome":"Maalalel","testamento":"AT","era":"Origens","descricao":"Filho de Cainã e pai de Jarede.","resumo":"Filho de Cainã e pai de Jarede.","passagens":[{"referencia":"Gênesis 5:12–17","titulo":"Maalalel"}]},
+  {"id":"jarede","nome":"Jarede","testamento":"AT","era":"Origens","descricao":"Filho de Maalalel e pai de Enoque.","resumo":"Filho de Maalalel e pai de Enoque.","passagens":[{"referencia":"Gênesis 5:15–20","titulo":"Jarede"}]},
+  {"id":"enoque-filho-de-jarede","nome":"Enoque, filho de Jarede","testamento":"AT","era":"Origens","descricao":"Pai de Matusalém na genealogia anterior ao dilúvio.","resumo":"Gênesis descreve Enoque como alguém que caminhou com Deus.","passagens":[{"referencia":"Gênesis 5:18–24","titulo":"Enoque, filho de Jarede"}]},
+  {"id":"matusalem","nome":"Matusalém","testamento":"AT","era":"Origens","descricao":"Filho de Enoque e pai de Lameque.","resumo":"Filho de Enoque e pai de Lameque.","passagens":[{"referencia":"Gênesis 5:21–27","titulo":"Matusalém"}]},
+  {"id":"lameque-pai-de-noe","nome":"Lameque, pai de Noé","testamento":"AT","era":"Origens","descricao":"Filho de Matusalém na genealogia de Sete.","resumo":"Lameque dá ao filho o nome de Noé e expressa esperança de alívio no trabalho da terra.","passagens":[{"referencia":"Gênesis 5:25–31","titulo":"Lameque, pai de Noé"}]},
+  {"id":"sem","nome":"Sem, filho de Noé","testamento":"AT","era":"Origens","descricao":"Filho de Noé e pai de Arfaxade.","resumo":"Filho de Noé e pai de Arfaxade.","passagens":[{"referencia":"Gênesis 5:32","titulo":"Sem, filho de Noé"},{"referencia":"Gênesis 6:10","titulo":"Sem, filho de Noé"},{"referencia":"Gênesis 7:13","titulo":"Sem, filho de Noé"},{"referencia":"Gênesis 9:18–27","titulo":"Sem, filho de Noé"},{"referencia":"Gênesis 10:21–31","titulo":"Sem, filho de Noé"},{"referencia":"Gênesis 11:10–11","titulo":"Sem, filho de Noé"}]},
+  {"id":"cam","nome":"Cam, filho de Noé","testamento":"AT","era":"Origens","descricao":"Filho de Noé e pai de Canaã.","resumo":"Filho de Noé e pai de Canaã.","passagens":[{"referencia":"Gênesis 5:32","titulo":"Cam, filho de Noé"},{"referencia":"Gênesis 6:10","titulo":"Cam, filho de Noé"},{"referencia":"Gênesis 7:13","titulo":"Cam, filho de Noé"},{"referencia":"Gênesis 9:18–27","titulo":"Cam, filho de Noé"},{"referencia":"Gênesis 10:6–20","titulo":"Cam, filho de Noé"}]},
+  {"id":"jafe","nome":"Jafé, filho de Noé","testamento":"AT","era":"Origens","descricao":"Um dos três filhos de Noé.","resumo":"Um dos três filhos de Noé.","passagens":[{"referencia":"Gênesis 5:32","titulo":"Jafé, filho de Noé"},{"referencia":"Gênesis 6:10","titulo":"Jafé, filho de Noé"},{"referencia":"Gênesis 7:13","titulo":"Jafé, filho de Noé"},{"referencia":"Gênesis 9:18–27","titulo":"Jafé, filho de Noé"},{"referencia":"Gênesis 10:2–5","titulo":"Jafé, filho de Noé"}]},
+  {"id":"arfaxade","nome":"Arfaxade","testamento":"AT","era":"Origens","descricao":"Filho de Sem e pai de Salá.","resumo":"Filho de Sem e pai de Salá.","passagens":[{"referencia":"Gênesis 11:10–13","titulo":"Arfaxade"}]},
+  {"id":"sala","nome":"Salá, filho de Arfaxade","testamento":"AT","era":"Origens","descricao":"Pai de Héber na genealogia de Sem.","resumo":"Pai de Héber na genealogia de Sem.","passagens":[{"referencia":"Gênesis 11:12–15","titulo":"Salá, filho de Arfaxade"}]},
+  {"id":"heber","nome":"Héber","testamento":"AT","era":"Origens","descricao":"Filho de Salá e pai de Pelegue.","resumo":"Filho de Salá e pai de Pelegue.","passagens":[{"referencia":"Gênesis 11:14–17","titulo":"Héber"}]},
+  {"id":"pelegue","nome":"Pelegue","testamento":"AT","era":"Origens","descricao":"Filho de Héber e pai de Reú.","resumo":"Filho de Héber e pai de Reú.","passagens":[{"referencia":"Gênesis 11:16–19","titulo":"Pelegue"}]},
+  {"id":"reu","nome":"Reú","testamento":"AT","era":"Origens","descricao":"Filho de Pelegue e pai de Serugue.","resumo":"Filho de Pelegue e pai de Serugue.","passagens":[{"referencia":"Gênesis 11:18–21","titulo":"Reú"}]},
+  {"id":"serugue","nome":"Serugue","testamento":"AT","era":"Origens","descricao":"Filho de Reú e pai de Naor, avô de Abraão.","resumo":"Filho de Reú e pai de Naor, avô de Abraão.","passagens":[{"referencia":"Gênesis 11:20–23","titulo":"Serugue"}]},
+  {"id":"milca-mulher-de-naor","nome":"Milca, mulher de Naor","testamento":"AT","era":"Patriarcas","descricao":"Filha de Harã, mãe de Betuel e avó de Rebeca.","resumo":"Filha de Harã, mãe de Betuel e avó de Rebeca.","passagens":[{"referencia":"Gênesis 11:29","titulo":"Milca, mulher de Naor"},{"referencia":"Gênesis 22:20–24","titulo":"Milca, mulher de Naor"},{"referencia":"Gênesis 24:15–24","titulo":"Milca, mulher de Naor"},{"referencia":"Gênesis 24:47","titulo":"Milca, mulher de Naor"}]},
+  {"id":"isca","nome":"Iscá","testamento":"AT","era":"Patriarcas","descricao":"Filha de Harã e irmã de Milca.","resumo":"Filha de Harã e irmã de Milca.","passagens":[{"referencia":"Gênesis 11:29","titulo":"Iscá"}]},
+  {"id":"betuel","nome":"Betuel","testamento":"AT","era":"Patriarcas","descricao":"Filho de Milca e Naor e pai de Rebeca.","resumo":"Filho de Milca e Naor e pai de Rebeca.","passagens":[{"referencia":"Gênesis 22:20–24","titulo":"Betuel"},{"referencia":"Gênesis 24:15–24","titulo":"Betuel"},{"referencia":"Gênesis 24:47–51","titulo":"Betuel"}]},
+  {"id":"labao","nome":"Labão","testamento":"AT","era":"Patriarcas","descricao":"Irmão de Rebeca e pai de Lia e Raquel.","resumo":"Labão acolhe Jacó, que trabalha para ele e se casa com suas filhas.","passagens":[{"referencia":"Gênesis 24:29–33","titulo":"Labão"},{"referencia":"Gênesis 29:5–30","titulo":"Labão"},{"referencia":"Gênesis 31:1–55","titulo":"Labão"}]},
+  {"id":"lia","nome":"Lia","testamento":"AT","era":"Patriarcas","descricao":"Filha de Labão e mulher de Jacó.","resumo":"A narrativa apresenta Lia como mãe de seis filhos de Jacó e de Diná.","passagens":[{"referencia":"Gênesis 29:16–35","titulo":"Lia"},{"referencia":"Gênesis 30:9–21","titulo":"Lia"},{"referencia":"Gênesis 35:23","titulo":"Lia"}]},
+  {"id":"dina","nome":"Diná","testamento":"AT","era":"Patriarcas","descricao":"Filha de Lia e Jacó.","resumo":"Filha de Lia e Jacó.","passagens":[{"referencia":"Gênesis 30:21","titulo":"Diná"},{"referencia":"Gênesis 34:1–31","titulo":"Diná"}]},
+  {"id":"bila","nome":"Bila","testamento":"AT","era":"Patriarcas","descricao":"Serva de Raquel e mãe de Dã e Naftali.","resumo":"Serva de Raquel e mãe de Dã e Naftali.","passagens":[{"referencia":"Gênesis 29:29","titulo":"Bila"},{"referencia":"Gênesis 30:3–8","titulo":"Bila"},{"referencia":"Gênesis 35:22–25","titulo":"Bila"}]},
+  {"id":"zilpa","nome":"Zilpa","testamento":"AT","era":"Patriarcas","descricao":"Serva de Lia e mãe de Gade e Aser.","resumo":"Serva de Lia e mãe de Gade e Aser.","passagens":[{"referencia":"Gênesis 29:24","titulo":"Zilpa"},{"referencia":"Gênesis 30:9–13","titulo":"Zilpa"},{"referencia":"Gênesis 35:26","titulo":"Zilpa"}]},
+  {"id":"simeao-filho-de-jaco","nome":"Simeão, filho de Jacó","testamento":"AT","era":"Patriarcas","descricao":"Filho de Lia e Jacó.","resumo":"Filho de Lia e Jacó.","passagens":[{"referencia":"Gênesis 29:33","titulo":"Simeão, filho de Jacó"},{"referencia":"Gênesis 34:25–31","titulo":"Simeão, filho de Jacó"},{"referencia":"Gênesis 35:23","titulo":"Simeão, filho de Jacó"},{"referencia":"Gênesis 42:24","titulo":"Simeão, filho de Jacó"},{"referencia":"Gênesis 46:10","titulo":"Simeão, filho de Jacó"}]},
+  {"id":"issacar","nome":"Issacar","testamento":"AT","era":"Patriarcas","descricao":"Filho de Lia e Jacó.","resumo":"Filho de Lia e Jacó.","passagens":[{"referencia":"Gênesis 30:17–18","titulo":"Issacar"},{"referencia":"Gênesis 35:23","titulo":"Issacar"},{"referencia":"Gênesis 46:13","titulo":"Issacar"}]},
+  {"id":"zebulom","nome":"Zebulom","testamento":"AT","era":"Patriarcas","descricao":"Filho de Lia e Jacó.","resumo":"Filho de Lia e Jacó.","passagens":[{"referencia":"Gênesis 30:19–20","titulo":"Zebulom"},{"referencia":"Gênesis 35:23","titulo":"Zebulom"},{"referencia":"Gênesis 46:14","titulo":"Zebulom"}]},
+  {"id":"naftali","nome":"Naftali","testamento":"AT","era":"Patriarcas","descricao":"Filho de Bila e Jacó.","resumo":"Filho de Bila e Jacó.","passagens":[{"referencia":"Gênesis 30:7–8","titulo":"Naftali"},{"referencia":"Gênesis 35:25","titulo":"Naftali"},{"referencia":"Gênesis 46:24","titulo":"Naftali"}]},
+  {"id":"tamar-nora-de-juda","nome":"Tamar, nora de Judá","testamento":"AT","era":"Patriarcas","descricao":"Mulher de Er e mãe dos gêmeos Perez e Zerá.","resumo":"Mulher de Er e mãe dos gêmeos Perez e Zerá.","passagens":[{"referencia":"Gênesis 38:6–30","titulo":"Tamar, nora de Judá"}]},
+  {
+    "id": "tera", "nome": "Terá", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Pai de Abrão, Naor e Harã.",
+    "resumo": "Terá saiu de Ur dos caldeus com Abrão, Sarai e seu neto Ló em direção a Canaã. A família se estabeleceu em Harã, onde Terá morreu.",
+    "passagens": [{ "referencia": "Gênesis 11:24–32", "titulo": "A família e a viagem de Terá" }]
+  },
+  {
+    "id": "naor-avo-de-abraao", "nome": "Naor, avô de Abraão", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho de Serugue e pai de Terá.",
+    "resumo": "Este Naor aparece na genealogia de Gênesis entre Serugue e Terá. Seu neto Abrão tinha um irmão também chamado Naor.",
+    "passagens": [{ "referencia": "Gênesis 11:22–25", "titulo": "De Serugue a Terá" }]
+  },
+  {
+    "id": "naor-irmao-de-abraao", "nome": "Naor, irmão de Abraão", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho de Terá, marido de Milca e avô de Rebeca.",
+    "resumo": "Naor casou-se com Milca, filha de seu irmão Harã. Entre seus filhos estava Betuel, pai de Rebeca.",
+    "passagens": [{ "referencia": "Gênesis 11:26–29", "titulo": "Os filhos de Terá" }, { "referencia": "Gênesis 22:20–24", "titulo": "A família de Naor" }, { "referencia": "Gênesis 24:15–24", "titulo": "A família de Rebeca" }, { "referencia": "Gênesis 24:47", "titulo": "Rebeca identifica sua família" }]
+  },
+  {
+    "id": "hara-pai-de-lo", "nome": "Harã, pai de Ló", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho de Terá e irmão de Abrão e Naor.",
+    "resumo": "Harã foi pai de Ló, Milca e Iscá. Morreu em Ur dos caldeus enquanto seu pai, Terá, ainda vivia.",
+    "passagens": [{ "referencia": "Gênesis 11:26–31", "titulo": "Harã e sua família" }]
+  },
+  {
+    "id": "jo", "nome": "Jó", "testamento": "AT", "era": "Época não indicada",
+    "descricao": "O homem de Uz que enfrenta perdas e questiona seu sofrimento.",
+    "resumo": "Jó perde bens, filhos e saúde. Seus amigos tentam explicar o sofrimento, e Jó leva suas perguntas a Deus. O livro não informa em que período histórico Jó viveu.",
+    "passagens": [{ "referencia": "Jó 1:1-5", "titulo": "Jó na terra de Uz" }, { "referencia": "Jó 42:1-6", "titulo": "A resposta de Jó" }]
+  },
+  {
+    "id": "gideao", "nome": "Gideão", "outrosNomes": ["Jerubaal"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Juiz chamado para libertar Israel dos midianitas.",
+    "resumo": "Gideão recebe o chamado enquanto malha trigo escondido. Ele derruba o altar de Baal e, mais tarde, conduz um grupo reduzido contra os midianitas.",
+    "passagens": [{ "referencia": "Juízes 6:11-16", "titulo": "O chamado de Gideão" }, { "referencia": "Juízes 6:25-32", "titulo": "O altar derrubado e o nome Jerubaal" }, { "referencia": "Juízes 7:15-22", "titulo": "A vitória sobre os midianitas" }]
+  },
+  {
+    "id": "isaias", "nome": "Isaías", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Profeta de Judá em tempos de ameaça assíria.",
+    "resumo": "Isaías narra seu chamado numa visão e leva a palavra de Deus a Judá. Quando Jerusalém é ameaçada pelo rei da Assíria, o rei Ezequias procura o profeta.",
+    "passagens": [{ "referencia": "Isaías 6:1-8", "titulo": "A visão e o chamado" }, { "referencia": "Isaías 37:1-7", "titulo": "Ezequias procura Isaías" }]
+  },
+  {
+    "id": "jeremias", "nome": "Jeremias", "testamento": "AT", "era": "Exílio e retorno", "dia": 5,
+    "descricao": "Profeta que anunciou juízo e esperança antes da queda de Jerusalém.",
+    "resumo": "Jeremias anuncia a palavra de Deus a Judá, enfrenta oposição e presencia a queda de Jerusalém. Entre suas mensagens de esperança está a promessa de uma nova aliança.",
+    "passagens": [{ "referencia": "Jeremias 1:4-10", "titulo": "O chamado de Jeremias" }, { "referencia": "Jeremias 31:31-34", "titulo": "A promessa de uma nova aliança" }, { "referencia": "Jeremias 39:1-10", "titulo": "A queda de Jerusalém" }]
+  },
+  {
+    "id": "neemias", "nome": "Neemias", "testamento": "AT", "era": "Exílio e retorno",
+    "descricao": "Copeiro do rei da Pérsia que liderou a reconstrução do muro de Jerusalém.",
+    "resumo": "Neemias recebe notícias da situação de Jerusalém, ora e pede autorização ao rei para ir à cidade. Ali mobiliza o povo para reconstruir o muro em meio à oposição.",
+    "passagens": [{ "referencia": "Neemias 2:1-8", "titulo": "O pedido ao rei" }, { "referencia": "Neemias 2:11-18", "titulo": "A inspeção dos muros" }, { "referencia": "Neemias 6:15-16", "titulo": "O muro concluído" }]
+  },
+  {
+    "id": "timoteo", "nome": "Timóteo", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Discípulo que viajou e trabalhou com Paulo.",
+    "resumo": "Paulo encontra Timóteo na região de Listra e o leva consigo. Mais tarde, em carta, descreve seu serviço no evangelho e o cuidado que ele demonstra pela comunidade.",
+    "passagens": [{ "referencia": "Atos 16:1-5", "titulo": "Timóteo acompanha Paulo" }, { "referencia": "Filipenses 2:19-23", "titulo": "O cuidado de Timóteo pela igreja" }]
+  },
   {
     "id": "adao", "nome": "Adão", "testamento": "AT", "era": "Origens", "dia": 2,
     "descricao": "O primeiro homem na narrativa de Gênesis.",
@@ -174,9 +313,513 @@
     "passagens": [{ "referencia": "Atos 6:1-8", "titulo": "A escolha dos sete" }, { "referencia": "Atos 7:54-60", "titulo": "O testemunho final de Estêvão" }]
   },
   {
-    "id": "paulo", "nome": "Paulo", "outrosNomes": ["Saulo", "Saulo de Tarso"], "testamento": "NT", "era": "Igreja primitiva",
+    "id": "paulo", "nome": "Paulo", "outrosNomes": ["Saulo", "Saulo de Tarso", "Paulo de Tarso"], "testamento": "NT", "era": "Igreja primitiva",
     "descricao": "De perseguidor dos cristãos a missionário entre as nações.",
     "resumo": "Saulo perseguia os seguidores de Jesus até seu encontro com o Senhor no caminho de Damasco. Atos também o chama de Paulo. Ele viaja para anunciar o evangelho e escreve cartas a comunidades cristãs.",
     "passagens": [{ "referencia": "Atos 9:1-19", "titulo": "O encontro no caminho de Damasco" }, { "referencia": "Atos 13:1-12", "titulo": "O envio de Barnabé e Saulo" }, { "referencia": "Romanos 1:1-7", "titulo": "Como Paulo apresenta sua missão" }]
+  },
+  {
+    "id": "absalao", "nome": "Absalão", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Filho de Davi que se rebelou contra o pai.",
+    "resumo": "Absalão conquista o apoio de parte do povo e se proclama rei em Hebrom. Davi deixa Jerusalém durante a revolta e, ao receber a notícia da morte do filho, lamenta profundamente.",
+    "passagens": [{ "referencia": "2 Samuel 15:1-14", "titulo": "Absalão reúne apoio e se rebela" }, { "referencia": "2 Samuel 18:31-33", "titulo": "Davi lamenta a morte do filho" }]
+  },
+  {
+    "id": "aca", "nome": "Acã", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Israelita que escondeu bens tomados em Jericó.",
+    "resumo": "Depois da derrota de Israel em Ai, Josué descobre que Acã tomou para si parte dos bens de Jericó que estavam sob proibição. Acã confessa que os escondeu debaixo da tenda.",
+    "passagens": [{ "referencia": "Josué 7:16-23", "titulo": "Acã confessa o que escondeu" }]
+  },
+  {
+    "id": "ana-profetisa", "nome": "Ana, a profetisa", "outrosNomes": ["Ana do templo"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Profetisa que reconheceu Jesus no templo.",
+    "resumo": "Ana é apresentada como uma viúva da tribo de Aser que serve a Deus no templo com jejuns e orações. Ao chegar na apresentação de Jesus, agradece a Deus e fala sobre o menino aos que esperavam a redenção de Jerusalém.",
+    "passagens": [{ "referencia": "Lucas 2:36-38", "titulo": "Ana dá graças e fala sobre Jesus" }]
+  },
+  {
+    "id": "andre", "nome": "André", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Pescador e apóstolo, irmão de Simão Pedro.",
+    "resumo": "André ouve João Batista apontar para Jesus, passa um tempo com ele e depois leva seu irmão Simão ao encontro do Mestre. Na alimentação da multidão, André menciona o menino que traz pães e peixes.",
+    "passagens": [{ "referencia": "João 1:35-42", "titulo": "André leva Simão a Jesus" }, { "referencia": "João 6:8-11", "titulo": "André encontra os pães e os peixes" }]
+  },
+  {
+    "id": "apolo", "nome": "Apolo", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Pregador de Alexandria conhecido por seu domínio das Escrituras.",
+    "resumo": "Apolo ensina em Éfeso, onde Priscila e Áquila lhe explicam o caminho de Deus com mais precisão. Ele segue para a Acaia e ajuda os que haviam crido. Paulo descreve o trabalho de ambos com a imagem de plantar e regar.",
+    "passagens": [{ "referencia": "Atos 18:24-28", "titulo": "O ensino de Apolo em Éfeso e na Acaia" }, { "referencia": "1 Coríntios 3:5-9", "titulo": "Paulo planta e Apolo rega" }]
+  },
+  {
+    "id": "aquila", "nome": "Áquila", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Artesão e colaborador de Paulo, marido de Priscila.",
+    "resumo": "Áquila e Priscila recebem Paulo em Corinto e trabalham com ele no mesmo ofício. Mais tarde, em Éfeso, o casal ouve Apolo e o ajuda a compreender melhor o que ensina.",
+    "passagens": [{ "referencia": "Atos 18:1-4", "titulo": "Paulo trabalha com Áquila e Priscila" }, { "referencia": "Atos 18:24-26", "titulo": "O casal orienta Apolo" }]
+  },
+  {
+    "id": "arao", "nome": "Arão", "outrosNomes": ["Aarão"], "testamento": "AT", "era": "Êxodo e deserto",
+    "descricao": "Irmão de Moisés e sacerdote de Israel.",
+    "resumo": "Arão é chamado para falar em nome de Moisés. Ele o acompanha na missão de tirar os israelitas do Egito e, mais tarde, é separado com seus filhos para o serviço sacerdotal.",
+    "passagens": [{ "referencia": "Êxodo 4:10-16", "titulo": "Arão recebe a missão de falar" }, { "referencia": "Êxodo 28:1-4", "titulo": "Arão e seus filhos são separados para o sacerdócio" }]
+  },
+  {
+    "id": "balaao", "nome": "Balaão", "testamento": "AT", "era": "Êxodo e deserto",
+    "descricao": "Chamado por Balaque para amaldiçoar Israel.",
+    "resumo": "Balaque, rei de Moabe, procura Balaão por medo de Israel. Na viagem, a jumenta de Balaão percebe um anjo que ele ainda não vê. Diante do rei, Balaão pronuncia bênçãos sobre Israel.",
+    "passagens": [{ "referencia": "Números 22:21-35", "titulo": "Balaão, a jumenta e o anjo" }, { "referencia": "Números 23:5-12", "titulo": "A primeira bênção de Balaão" }]
+  },
+  {
+    "id": "baraque", "nome": "Baraque", "outrosNomes": ["Barac"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Liderou o combate contra Sísera com Débora.",
+    "resumo": "Débora transmite a Baraque a ordem de reunir tropas no monte Tabor. Ele pede que ela o acompanhe. Depois da vitória, os dois cantam sobre a libertação de Israel.",
+    "passagens": [{ "referencia": "Juízes 4:4-16", "titulo": "Débora e Baraque enfrentam Sísera" }, { "referencia": "Juízes 5:1-5", "titulo": "O cântico após a vitória" }]
+  },
+  {
+    "id": "bartimeu", "nome": "Bartimeu", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Homem cego que chamou por Jesus perto de Jericó.",
+    "resumo": "À beira do caminho, Bartimeu ouve que Jesus está passando e clama por misericórdia. Jesus o chama, pergunta o que ele deseja e, depois de recuperar a visão, Bartimeu o segue.",
+    "passagens": [{ "referencia": "Marcos 10:46-52", "titulo": "Bartimeu pede para voltar a enxergar" }]
+  },
+  {
+    "id": "bartolomeu", "nome": "Bartolomeu", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Um dos doze apóstolos escolhidos por Jesus.",
+    "resumo": "Bartolomeu aparece nas listas dos Doze, ao lado de Filipe. Atos também dá seu nome entre os apóstolos reunidos em Jerusalém depois da ascensão de Jesus.",
+    "passagens": [{ "referencia": "Mateus 10:1-4", "titulo": "Os nomes dos doze apóstolos" }, { "referencia": "Atos 1:12-14", "titulo": "Os discípulos reunidos em Jerusalém" }]
+  },
+  {
+    "id": "bate-seba", "nome": "Bate-Seba", "outrosNomes": ["Betsabé", "Bate Seba"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Mulher de Urias e, depois, de Davi. Foi mãe de Salomão.",
+    "resumo": "Davi manda buscar Bate-Seba enquanto Urias está na guerra e depois ordena que Urias seja exposto ao combate. Mais tarde, na disputa pela sucessão de Davi, Bate-Seba intervém a favor de Salomão.",
+    "passagens": [{ "referencia": "2 Samuel 11:1-17", "titulo": "Davi, Bate-Seba e Urias" }, { "referencia": "1 Reis 1:15-21", "titulo": "Bate-Seba fala a Davi sobre a sucessão" }]
+  },
+  {
+    "id": "benjamin", "nome": "Benjamim", "outrosNomes": ["Benjamin", "Benoni"], "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho mais novo de Jacó e irmão de José.",
+    "resumo": "Raquel morre ao dar à luz e chama o filho de Benoni. Jacó lhe dá o nome Benjamim. Anos depois, no Egito, José põe os irmãos à prova ao mandar colocar sua taça na bagagem de Benjamim.",
+    "passagens": [{ "referencia": "Gênesis 35:16-20", "titulo": "O nascimento de Benjamim" }, { "referencia": "Gênesis 44:1-17", "titulo": "A taça na bagagem de Benjamim" }]
+  },
+  {
+    "id": "bernabe", "nome": "Barnabé", "outrosNomes": ["Bernabé"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Colaborador que acolheu Saulo e viajou com ele.",
+    "resumo": "Barnabé apresenta Saulo aos apóstolos quando ainda havia receio por causa das perseguições. Os dois servem em Antioquia e são enviados juntos para anunciar o evangelho.",
+    "passagens": [{ "referencia": "Atos 9:26-28", "titulo": "Barnabé apresenta Saulo aos apóstolos" }, { "referencia": "Atos 13:1-5", "titulo": "O envio de Barnabé e Saulo" }]
+  },
+  {
+    "id": "caifas", "nome": "Caifás", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Sumo sacerdote no período da morte de Jesus.",
+    "resumo": "Caifás participa da deliberação do conselho após a ressurreição de Lázaro e defende que um homem morra pelo povo. Mateus situa na casa do sumo sacerdote o interrogatório de Jesus.",
+    "passagens": [{ "referencia": "João 11:45-53", "titulo": "Caifás toma a palavra no conselho" }, { "referencia": "Mateus 26:57-68", "titulo": "Jesus diante do sumo sacerdote" }]
+  },
+  {
+    "id": "calebe", "nome": "Calebe", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Um dos homens enviados para examinar Canaã.",
+    "resumo": "Calebe incentiva o povo a confiar que poderá entrar em Canaã. Anos mais tarde, já idoso, recorda a promessa que recebera e pede a Josué a região de Hebrom como herança.",
+    "passagens": [{ "referencia": "Números 13:25-33", "titulo": "Calebe apresenta sua avaliação de Canaã" }, { "referencia": "Josué 14:6-15", "titulo": "Calebe recebe Hebrom" }]
+  },
+  {
+    "id": "cornelio", "nome": "Cornélio", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Centurião romano que recebeu Pedro em Cesareia.",
+    "resumo": "Orientado numa visão, Cornélio envia mensageiros a Pedro. Quando Pedro anuncia Jesus em sua casa, o Espírito Santo vem sobre quem escuta, e os ouvintes são batizados.",
+    "passagens": [{ "referencia": "Atos 10:1-8", "titulo": "Cornélio manda chamar Pedro" }, { "referencia": "Atos 10:34-48", "titulo": "O evangelho na casa de Cornélio" }]
+  },
+  {
+    "id": "dalila", "nome": "Dalila", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Mulher que revelou aos filisteus o segredo de Sansão.",
+    "resumo": "Os governantes filisteus oferecem dinheiro a Dalila para descobrir a origem da força de Sansão. Depois de insistir, ela ouve dele a explicação sobre o cabelo e prepara sua captura.",
+    "passagens": [{ "referencia": "Juízes 16:4-21", "titulo": "Dalila descobre o segredo de Sansão" }]
+  },
+  {
+    "id": "dorcas", "nome": "Dorcas", "outrosNomes": ["Tabita", "Tabitha"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Discípula de Jope lembrada por suas boas obras.",
+    "resumo": "Quando Tabita morre, as viúvas mostram a Pedro as roupas que ela fazia. Pedro ora, e ela volta à vida. O relato preserva tanto o nome Tabita quanto sua tradução, Dorcas.",
+    "passagens": [{ "referencia": "Atos 9:36-42", "titulo": "As viúvas de Jope e a oração de Pedro" }]
+  },
+  {
+    "id": "ebede-meleque", "nome": "Ebede-Meleque", "outrosNomes": ["Ebede-Melec"], "testamento": "AT", "era": "Exílio e retorno",
+    "descricao": "Oficial cuxita que salvou Jeremias de uma cisterna.",
+    "resumo": "Ao saber que Jeremias foi lançado numa cisterna, Ebede-Meleque fala com o rei Zedequias e obtém autorização para resgatá-lo. Durante a queda de Jerusalém, Jeremias transmite a ele uma promessa de proteção.",
+    "passagens": [{ "referencia": "Jeremias 38:7-13", "titulo": "Ebede-Meleque resgata Jeremias" }, { "referencia": "Jeremias 39:15-18", "titulo": "A promessa de livramento" }]
+  },
+  {
+    "id": "efraim", "nome": "Efraim", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho mais novo de José do Egito.",
+    "resumo": "Efraim e Manassés nascem no Egito antes dos anos de fome. Ao abençoar os dois, Jacó cruza as mãos e põe a direita sobre Efraim, mesmo sendo ele o mais novo.",
+    "passagens": [{ "referencia": "Gênesis 41:50-52", "titulo": "O nascimento dos filhos de José" }, { "referencia": "Gênesis 48:13-20", "titulo": "Jacó abençoa Efraim e Manassés" }]
+  },
+  {
+    "id": "eliseu", "nome": "Eliseu", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Profeta que sucedeu Elias.",
+    "resumo": "Elias chama Eliseu enquanto ele lavra a terra. Depois da partida de Elias, Eliseu assume sua missão profética. Entre os relatos sobre ele está a cura do comandante sírio Naamã.",
+    "passagens": [{ "referencia": "1 Reis 19:19-21", "titulo": "Elias chama Eliseu" }, { "referencia": "2 Reis 5:9-15", "titulo": "Eliseu orienta Naamã" }]
+  },
+  {
+    "id": "esdras", "nome": "Esdras", "testamento": "AT", "era": "Exílio e retorno",
+    "descricao": "Sacerdote e escriba que ensinou a Lei em Jerusalém.",
+    "resumo": "Esdras vai da Babilônia a Jerusalém com autorização do rei Artaxerxes. Dedica-se a estudar, praticar e ensinar a Lei, que mais tarde lê diante do povo reunido.",
+    "passagens": [{ "referencia": "Esdras 7:6-10", "titulo": "A missão de Esdras" }, { "referencia": "Neemias 8:1-8", "titulo": "Esdras lê a Lei ao povo" }]
+  },
+  {
+    "id": "eunice", "nome": "Eunice", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Mãe de Timóteo, lembrada por sua fé.",
+    "resumo": "A segunda carta a Timóteo fala da fé sincera que habitou primeiro em Lóide e em Eunice. A menção à família aparece numa carta que também recorda que Timóteo conhece as Escrituras desde a infância.",
+    "passagens": [{ "referencia": "2 Timóteo 1:3-7", "titulo": "A fé de Lóide e Eunice" }, { "referencia": "2 Timóteo 3:14-17", "titulo": "Timóteo e as Escrituras desde a infância" }]
+  },
+  {
+    "id": "eunuco-etiope", "nome": "Eunuco etíope", "outrosNomes": ["Oficial etíope", "Tesoureiro da Etiópia"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Oficial que pediu a Filipe ajuda para entender Isaías.",
+    "resumo": "No caminho de volta de Jerusalém, um alto funcionário da rainha etíope lê Isaías. Filipe se aproxima, anuncia Jesus a partir da passagem e o batiza quando encontram água.",
+    "passagens": [{ "referencia": "Atos 8:26-39", "titulo": "Filipe explica Isaías e batiza o oficial" }]
+  },
+  {
+    "id": "ezequias", "nome": "Ezequias", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Rei de Judá durante a ameaça assíria a Jerusalém.",
+    "resumo": "Ezequias é lembrado por confiar no Senhor e remover antigos locais de culto. Quando recebe a ameaça do rei da Assíria, leva a carta ao templo e ora pela cidade.",
+    "passagens": [{ "referencia": "2 Reis 18:1-8", "titulo": "Ezequias assume o reinado" }, { "referencia": "2 Reis 19:14-20", "titulo": "A oração de Ezequias" }]
+  },
+  {
+    "id": "ezequiel", "nome": "Ezequiel", "testamento": "AT", "era": "Exílio e retorno",
+    "descricao": "Sacerdote e profeta entre os exilados na Babilônia.",
+    "resumo": "Às margens do rio Quebar, Ezequiel recebe visões e é chamado a falar ao povo. Na visão do vale de ossos secos, Deus usa a imagem de um povo voltando à vida para anunciar sua restauração.",
+    "passagens": [{ "referencia": "Ezequiel 1:1-3", "titulo": "Ezequiel entre os exilados" }, { "referencia": "Ezequiel 37:1-14", "titulo": "A visão do vale de ossos secos" }]
+  },
+  {
+    "id": "febe", "nome": "Febe", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Serviu a igreja de Cencreia e ajudou muitas pessoas.",
+    "resumo": "Paulo recomenda Febe à comunidade de Roma e pede que a receba e a ajude no que for necessário. Ele a identifica com a igreja de Cencreia e lembra que ela prestou auxílio a muitos, inclusive a ele.",
+    "passagens": [{ "referencia": "Romanos 16:1-2", "titulo": "Paulo recomenda Febe aos romanos" }]
+  },
+  {
+    "id": "filemon", "nome": "Filemom", "outrosNomes": ["Filêmon", "Filemon"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Destinatário da carta de Paulo sobre Onésimo.",
+    "resumo": "Paulo agradece pela fé e pelo amor de Filemom. Na mesma carta, intercede por Onésimo e pede que Filemom o receba como irmão amado.",
+    "passagens": [{ "referencia": "Filemom 1:1-7", "titulo": "Saudação a Filemom e à igreja em sua casa" }, { "referencia": "Filemom 1:15-21", "titulo": "Paulo pede que Filemom acolha Onésimo" }]
+  },
+  {
+    "id": "filipe", "nome": "Filipe, o apóstolo", "outrosNomes": ["Felipe"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Chamado por Jesus, convidou Natanael a conhecê-lo.",
+    "resumo": "Filipe, de Betsaida, recebe o convite para seguir Jesus e chama Natanael. Mais tarde, alguns gregos se aproximam de Filipe porque querem ver Jesus, e ele leva o pedido a André.",
+    "passagens": [{ "referencia": "João 1:43-46", "titulo": "Jesus chama Filipe, que procura Natanael" }, { "referencia": "João 12:20-22", "titulo": "Alguns gregos pedem para ver Jesus" }]
+  },
+  {
+    "id": "gamaliel", "nome": "Gamaliel", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Mestre da Lei conhecido por seu conselho de prudência.",
+    "resumo": "Quando o conselho quer agir contra os apóstolos, Gamaliel aconselha cautela e pede que sejam deixados em paz. Anos depois, Paulo menciona que foi instruído por ele em Jerusalém.",
+    "passagens": [{ "referencia": "Atos 5:33-39", "titulo": "O conselho de Gamaliel" }, { "referencia": "Atos 22:1-5", "titulo": "Paulo recorda sua formação" }]
+  },
+  {
+    "id": "golias", "nome": "Golias", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Guerreiro filisteu de Gate enfrentado por Davi.",
+    "resumo": "Golias desafia Israel a indicar um homem para combatê-lo. Davi aceita o desafio e o derruba com uma pedra lançada de sua funda.",
+    "passagens": [{ "referencia": "1 Samuel 17:4-11", "titulo": "Golias desafia Israel" }, { "referencia": "1 Samuel 17:40-50", "titulo": "Davi enfrenta Golias" }]
+  },
+  {
+    "id": "herodes-o-grande", "nome": "Herodes, o Grande", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Rei da Judeia no relato do nascimento de Jesus.",
+    "resumo": "Os magos chegam a Jerusalém perguntando pelo rei dos judeus que havia nascido. Herodes investiga o anúncio e depois ordena a morte dos meninos de Belém. José já havia levado a família ao Egito.",
+    "passagens": [{ "referencia": "Mateus 2:1-12", "titulo": "Os magos diante de Herodes" }, { "referencia": "Mateus 2:13-18", "titulo": "A fuga para o Egito e a ordem de Herodes" }]
+  },
+  {
+    "id": "isabel", "nome": "Isabel", "outrosNomes": ["Elisabete"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Mãe de João Batista e parente de Maria.",
+    "resumo": "Isabel e Zacarias já são idosos quando recebem a notícia de que terão um filho. Maria visita Isabel, que a acolhe com alegria. Depois do nascimento, Isabel afirma que o menino se chamará João.",
+    "passagens": [{ "referencia": "Lucas 1:39-45", "titulo": "Maria visita Isabel" }, { "referencia": "Lucas 1:57-63", "titulo": "Isabel confirma o nome de João" }]
+  },
+  {
+    "id": "jairo", "nome": "Jairo", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Chefe da sinagoga que procurou Jesus por sua filha.",
+    "resumo": "Jairo pede que Jesus vá até sua casa porque sua filha está morrendo. No caminho ele recebe a notícia da morte dela. Jesus o encoraja a crer e, ao entrar na casa, chama a menina a se levantar.",
+    "passagens": [{ "referencia": "Marcos 5:21-24", "titulo": "Jairo pede ajuda a Jesus" }, { "referencia": "Marcos 5:35-43", "titulo": "Jesus levanta a filha de Jairo" }]
+  },
+  {
+    "id": "jefte", "nome": "Jefté", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Juiz chamado para enfrentar os amonitas.",
+    "resumo": "Afastado pelos irmãos, Jefté volta quando os anciãos de Gileade pedem sua ajuda contra Amom. Antes da batalha, faz um voto cujo desfecho o confronta com a própria filha.",
+    "passagens": [{ "referencia": "Juízes 11:1-11", "titulo": "Os anciãos buscam a ajuda de Jefté" }, { "referencia": "Juízes 11:29-40", "titulo": "O voto de Jefté e seu desfecho" }]
+  },
+  {
+    "id": "jeroboao", "nome": "Jeroboão I", "outrosNomes": ["Jeroboão, filho de Nebate"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Primeiro rei do reino do norte após a divisão de Israel.",
+    "resumo": "Jeroboão, filho de Nebate, assume o governo das tribos que rompem com Roboão. Com receio de que o povo retorne a Jerusalém para adorar, estabelece centros de culto em Betel e Dã.",
+    "passagens": [{ "referencia": "1 Reis 12:16-20", "titulo": "As tribos do norte fazem Jeroboão rei" }, { "referencia": "1 Reis 12:25-33", "titulo": "Os centros de culto em Betel e Dã" }]
+  },
+  {
+    "id": "jetro", "nome": "Jetro", "testamento": "AT", "era": "Êxodo e deserto",
+    "descricao": "Sacerdote de Midiã e sogro de Moisés.",
+    "resumo": "Jetro visita Moisés no deserto. Ao ver que o genro julga sozinho as questões de todo o povo, recomenda que escolha pessoas capazes para dividir a responsabilidade.",
+    "passagens": [{ "referencia": "Êxodo 18:1-12", "titulo": "Jetro visita Moisés" }, { "referencia": "Êxodo 18:13-24", "titulo": "Jetro aconselha Moisés a dividir o trabalho" }]
+  },
+  {
+    "id": "jezebel", "nome": "Jezabel", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Rainha de Israel, mulher de Acabe.",
+    "resumo": "Jezabel ameaça Elias após o confronto no Carmelo. Em outro episódio, organiza falsas acusações contra Nabote para que Acabe se apodere da vinha dele.",
+    "passagens": [{ "referencia": "1 Reis 19:1-3", "titulo": "Jezabel ameaça Elias" }, { "referencia": "1 Reis 21:5-16", "titulo": "Jezabel trama contra Nabote" }]
+  },
+  {
+    "id": "jonas", "nome": "Jonas", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Profeta enviado para anunciar uma mensagem a Nínive.",
+    "resumo": "Jonas foge na direção oposta à sua missão e é engolido por um grande peixe após ser lançado ao mar. Depois de pregar em Nínive, fica indignado com a misericórdia que Deus demonstra à cidade.",
+    "passagens": [{ "referencia": "Jonas 1:1-17", "titulo": "Jonas foge de sua missão" }, { "referencia": "Jonas 3:1-10", "titulo": "Nínive ouve a mensagem de Jonas" }]
+  },
+  {
+    "id": "jonatas", "nome": "Jônatas", "outrosNomes": ["Jonatã"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Filho de Saul e amigo leal de Davi.",
+    "resumo": "Jônatas faz uma aliança com Davi. Quando percebe que Saul pretende matar o amigo, usa um sinal combinado para avisá-lo do perigo e os dois se despedem.",
+    "passagens": [{ "referencia": "1 Samuel 18:1-4", "titulo": "A aliança entre Jônatas e Davi" }, { "referencia": "1 Samuel 20:35-42", "titulo": "O aviso e a despedida" }]
+  },
+  {
+    "id": "jose-de-arimetia", "nome": "José de Arimateia", "outrosNomes": ["José de Arimeteia"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Pediu a Pilatos o corpo de Jesus para sepultá-lo.",
+    "resumo": "José, homem de Arimateia, procura Pilatos após a morte de Jesus. Recebe permissão para retirar o corpo e participa do sepultamento. João registra que Nicodemos também esteve presente.",
+    "passagens": [{ "referencia": "Marcos 15:42-47", "titulo": "José pede o corpo de Jesus" }, { "referencia": "João 19:38-42", "titulo": "José e Nicodemos sepultam Jesus" }]
+  },
+  {
+    "id": "josias", "nome": "Josias", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Rei de Judá que conduziu uma reforma após a descoberta do Livro da Lei.",
+    "resumo": "Durante a restauração do templo, o sacerdote Hilquias encontra o Livro da Lei. Josias ouve sua leitura, convoca o povo e renova publicamente a aliança.",
+    "passagens": [{ "referencia": "2 Reis 22:8-13", "titulo": "O Livro da Lei é encontrado" }, { "referencia": "2 Reis 23:1-3", "titulo": "Josias renova a aliança" }]
+  },
+  {
+    "id": "juda", "nome": "Judá", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho de Jacó que se ofereceu no lugar de Benjamim.",
+    "resumo": "Judá participa da venda do irmão José. Anos depois, no Egito, pede para ficar como servo no lugar de Benjamim a fim de que o irmão mais novo possa voltar para casa.",
+    "passagens": [{ "referencia": "Gênesis 37:25-28", "titulo": "Judá propõe vender José" }, { "referencia": "Gênesis 44:30-34", "titulo": "Judá se oferece no lugar de Benjamim" }]
+  },
+  {
+    "id": "judas-iscariotes", "nome": "Judas Iscariotes", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Um dos Doze que entregou Jesus às autoridades.",
+    "resumo": "Judas combina com os chefes dos sacerdotes a entrega de Jesus. No jardim, usa um beijo para identificá-lo. Depois da condenação, Mateus conta que ele devolve o dinheiro recebido.",
+    "passagens": [{ "referencia": "Mateus 26:47-50", "titulo": "O sinal combinado para identificar Jesus" }, { "referencia": "Mateus 27:3-5", "titulo": "Judas devolve as moedas" }]
+  },
+  {
+    "id": "judas-tadeu", "nome": "Judas Tadeu", "outrosNomes": ["Tadeu", "Judas de Tiago"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Apóstolo conhecido como Tadeu na tradição cristã.",
+    "resumo": "Mateus e Marcos trazem Tadeu na lista dos Doze, enquanto Lucas nomeia Judas de Tiago. A tradição associa esses nomes a um mesmo discípulo, distinto de Judas Iscariotes.",
+    "passagens": [{ "referencia": "Marcos 3:16-19", "titulo": "Tadeu na lista dos Doze" }, { "referencia": "Lucas 6:12-16", "titulo": "Judas de Tiago na lista de Lucas" }]
+  },
+  {
+    "id": "lazaro", "nome": "Lázaro de Betânia", "outrosNomes": ["Lázaro"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Irmão de Marta e Maria que Jesus chamou para fora do túmulo.",
+    "resumo": "Jesus chega a Betânia depois da morte de Lázaro. Diante do túmulo, manda tirar a pedra e chama Lázaro pelo nome. Mais adiante, Lázaro está à mesa num jantar em honra a Jesus.",
+    "passagens": [{ "referencia": "João 11:38-44", "titulo": "Jesus chama Lázaro para fora do túmulo" }, { "referencia": "João 12:1-3", "titulo": "Lázaro à mesa em Betânia" }]
+  },
+  {
+    "id": "levi", "nome": "Levi, filho de Jacó", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho de Jacó e Lia, antepassado dos levitas.",
+    "resumo": "Gênesis registra o nascimento de Levi e a origem de seu nome. Na bênção final aos filhos, Jacó relembra a violência de Levi e Simeão. Em Números, a tribo de Levi é separada para o serviço do santuário.",
+    "passagens": [{ "referencia": "Gênesis 29:31-35", "titulo": "O nascimento de Levi" }, { "referencia": "Números 3:5-10", "titulo": "A tribo de Levi e o serviço do santuário" }]
+  },
+  {
+    "id": "lidia", "nome": "Lídia", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Comerciante de púrpura que acolheu Paulo em Filipos.",
+    "resumo": "Lídia, natural de Tiatira, ouve a mensagem de Paulo junto a um rio em Filipos. Depois do batismo dela e de sua casa, oferece hospedagem aos missionários.",
+    "passagens": [{ "referencia": "Atos 16:13-15", "titulo": "Lídia ouve Paulo e oferece sua casa" }, { "referencia": "Atos 16:35-40", "titulo": "Paulo e Silas voltam à casa de Lídia" }]
+  },
+  {
+    "id": "lo", "nome": "Ló", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Sobrinho de Abraão que se estabeleceu perto de Sodoma.",
+    "resumo": "Por causa de conflitos entre os pastores, Ló e Abraão se separam. Ló escolhe a região do Jordão e se aproxima de Sodoma, de onde mais tarde foge com a família.",
+    "passagens": [{ "referencia": "Gênesis 13:5-13", "titulo": "Ló escolhe a região do Jordão" }, { "referencia": "Gênesis 19:12-22", "titulo": "Ló e sua família fogem de Sodoma" }]
+  },
+  {
+    "id": "loide", "nome": "Lóide", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Avó de Timóteo, citada pela sinceridade de sua fé.",
+    "resumo": "Paulo recorda com carinho a fé de Timóteo e a liga à fé de duas gerações de sua família. Lóide aparece ao lado de Eunice, mãe de Timóteo.",
+    "passagens": [{ "referencia": "2 Timóteo 1:3-7", "titulo": "Paulo recorda a fé de três gerações" }]
+  },
+  {
+    "id": "lucas", "nome": "Lucas", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Médico e colaborador mencionado nas cartas de Paulo.",
+    "resumo": "A carta aos Colossenses o chama de médico amado. A tradição cristã atribui a Lucas o Evangelho que leva seu nome e Atos, dois livros dirigidos a Teófilo.",
+    "passagens": [{ "referencia": "Colossenses 4:12-14", "titulo": "A saudação de Lucas, o médico" }, { "referencia": "Lucas 1:1-4", "titulo": "O prólogo do Evangelho a Teófilo" }]
+  },
+  {
+    "id": "manasses", "nome": "Manassés, filho de José", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Filho mais velho de José do Egito e irmão de Efraim.",
+    "resumo": "José dá ao primogênito o nome Manassés, associando seu nascimento ao alívio das aflições passadas. Jacó abençoa os dois netos, mas dá precedência a Efraim.",
+    "passagens": [{ "referencia": "Gênesis 41:50-52", "titulo": "José dá nome a Manassés" }, { "referencia": "Gênesis 48:13-20", "titulo": "A bênção dos dois filhos de José" }]
+  },
+  {
+    "id": "marcos", "nome": "Marcos", "outrosNomes": ["João Marcos"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Colaborador de Barnabé e Paulo, também conhecido como João.",
+    "resumo": "A mãe de João Marcos recebe em sua casa pessoas que oravam por Pedro. Mais tarde, Marcos é motivo de desacordo entre Barnabé e Paulo sobre quem levar numa viagem. A tradição cristã o associa ao Evangelho de Marcos.",
+    "passagens": [{ "referencia": "Atos 12:11-12", "titulo": "A casa da mãe de João Marcos" }, { "referencia": "Atos 15:36-39", "titulo": "Barnabé decide viajar com Marcos" }]
+  },
+  {
+    "id": "maria-de-betania", "nome": "Maria de Betânia", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Irmã de Marta e Lázaro, ouviu os ensinos de Jesus e ungiu seus pés.",
+    "resumo": "Ao receber Jesus em casa, Maria senta-se aos pés dele para escutar. Em outro encontro, narrado por João, ela unge os pés de Jesus com perfume e os enxuga com os cabelos.",
+    "passagens": [{ "referencia": "Lucas 10:38-42", "titulo": "Maria escuta Jesus" }, { "referencia": "João 12:1-8", "titulo": "Maria unge os pés de Jesus" }]
+  },
+  {
+    "id": "mateus", "nome": "Mateus", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Cobrador de impostos que passou a seguir Jesus.",
+    "resumo": "Jesus encontra Mateus sentado no posto de cobrança e o chama para segui-lo. O Evangelho atribuído a Mateus o inclui entre os Doze e destaca a misericórdia de Jesus ao comer com cobradores e pecadores.",
+    "passagens": [{ "referencia": "Mateus 9:9-13", "titulo": "O chamado de Mateus" }, { "referencia": "Mateus 10:1-4", "titulo": "Mateus entre os doze apóstolos" }]
+  },
+  {
+    "id": "matias", "nome": "Matias", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Escolhido para ocupar o lugar deixado por Judas Iscariotes.",
+    "resumo": "Depois da ascensão, Pedro propõe que alguém que acompanhou Jesus se junte aos apóstolos como testemunha da ressurreição. O grupo ora, lança sortes, e Matias é contado entre os onze.",
+    "passagens": [{ "referencia": "Atos 1:21-26", "titulo": "A escolha de Matias" }]
+  },
+  {
+    "id": "melquisedeque", "nome": "Melquisedeque", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Rei de Salém e sacerdote que abençoou Abraão.",
+    "resumo": "Melquisedeque traz pão e vinho e abençoa Abrão, que lhe entrega a décima parte dos bens. Hebreus retoma a figura de Melquisedeque ao explicar o sacerdócio de Jesus.",
+    "passagens": [{ "referencia": "Gênesis 14:18-20", "titulo": "Melquisedeque abençoa Abrão" }, { "referencia": "Hebreus 7:1-4", "titulo": "Melquisedeque na carta aos Hebreus" }]
+  },
+  {
+    "id": "naama", "nome": "Naamã", "outrosNomes": ["Naaman"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Comandante sírio que procurou o profeta Eliseu.",
+    "resumo": "Por sugestão de uma jovem israelita, Naamã vai a Israel em busca de cura. Ele resiste à instrução de Eliseu, mas aceita o conselho de seus servos, mergulha no Jordão e volta ao profeta curado.",
+    "passagens": [{ "referencia": "2 Reis 5:1-5", "titulo": "Uma jovem israelita sugere procurar Eliseu" }, { "referencia": "2 Reis 5:9-15", "titulo": "Naamã mergulha no Jordão" }]
+  },
+  {
+    "id": "nicodemos", "nome": "Nicodemos", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Fariseu que procurou Jesus à noite.",
+    "resumo": "Nicodemos conversa com Jesus sobre nascer de novo e sobre o Reino de Deus. Após a crucificação, leva aromas e ajuda José de Arimateia a preparar o corpo de Jesus para o sepultamento.",
+    "passagens": [{ "referencia": "João 3:1-12", "titulo": "Nicodemos pergunta sobre nascer de novo" }, { "referencia": "João 19:38-42", "titulo": "Nicodemos ajuda no sepultamento de Jesus" }]
+  },
+  {
+    "id": "ninrode", "nome": "Ninrode", "outrosNomes": ["Nimrode", "Nimrod"], "testamento": "AT", "era": "Origens",
+    "descricao": "Descendente de Cuxe, lembrado como grande caçador.",
+    "resumo": "Na lista dos povos depois do dilúvio, Gênesis apresenta Ninrode como um homem poderoso e associa o começo de seu reino a Babel e a outras cidades na terra de Sinar.",
+    "passagens": [{ "referencia": "Gênesis 10:6-12", "titulo": "Ninrode na lista dos descendentes de Cuxe" }]
+  },
+  {
+    "id": "noemi", "nome": "Noemi", "outrosNomes": ["Mara"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Sogra de Rute, voltou de Moabe para Belém.",
+    "resumo": "Após perder o marido e os filhos em Moabe, Noemi volta a Belém acompanhada por Rute. O fim do livro mostra Noemi acolhendo Obede, filho de Rute e Boaz.",
+    "passagens": [{ "referencia": "Rute 1:6-22", "titulo": "Noemi e Rute voltam a Belém" }, { "referencia": "Rute 4:13-17", "titulo": "Noemi acolhe Obede" }]
+  },
+  {
+    "id": "onesimo", "nome": "Onésimo", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Homem escravizado por quem Paulo intercedeu junto a Filemom.",
+    "resumo": "Paulo fala de Onésimo com afeto numa carta escrita enquanto estava preso. Pede a Filemom que o receba como irmão amado e se oferece para reparar qualquer prejuízo.",
+    "passagens": [{ "referencia": "Filemom 1:8-20", "titulo": "Paulo intercede por Onésimo" }]
+  },
+  {
+    "id": "poncio-pilatos", "nome": "Pôncio Pilatos", "outrosNomes": ["Pilatos"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Governador romano que entregou Jesus para ser crucificado.",
+    "resumo": "Jesus é levado à presença de Pilatos, que o interroga. Os relatos descrevem a pressão da multidão e a decisão do governador de soltar Barrabás e entregar Jesus para a crucificação.",
+    "passagens": [{ "referencia": "João 18:33-38", "titulo": "Pilatos interroga Jesus" }, { "referencia": "Marcos 15:6-15", "titulo": "Pilatos solta Barrabás e entrega Jesus" }]
+  },
+  {
+    "id": "priscila", "nome": "Priscila", "outrosNomes": ["Prisca"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Colaboradora de Paulo e esposa de Áquila.",
+    "resumo": "Priscila e Áquila viajam de Corinto para Éfeso e ali instruem Apolo. Na carta aos Romanos, Paulo agradece o apoio do casal e saúda a igreja reunida em sua casa.",
+    "passagens": [{ "referencia": "Atos 18:18-26", "titulo": "Priscila e Áquila ajudam Apolo" }, { "referencia": "Romanos 16:3-5", "titulo": "Paulo saúda o casal e a igreja em sua casa" }]
+  },
+  {
+    "id": "raabe", "nome": "Raabe", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Moradora de Jericó que escondeu os mensageiros de Josué.",
+    "resumo": "Raabe acolhe os espias israelitas, esconde-os e pede proteção para sua família. A família é poupada quando Jericó cai. Mateus inclui Raabe na genealogia de Jesus.",
+    "passagens": [{ "referencia": "Josué 2:1-14", "titulo": "Raabe acolhe os espias e pede proteção" }, { "referencia": "Josué 6:22-25", "titulo": "A família de Raabe é poupada" }]
+  },
+  {
+    "id": "rainha-de-saba", "nome": "Rainha de Sabá", "outrosNomes": ["Rainha do Sul"], "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Visitou Salomão para colocar sua sabedoria à prova.",
+    "resumo": "Após ouvir a fama de Salomão, a rainha vai a Jerusalém com presentes e perguntas difíceis. Ao ver sua sabedoria e a organização da corte, bendiz o Deus de Israel.",
+    "passagens": [{ "referencia": "1 Reis 10:1-13", "titulo": "A rainha de Sabá visita Salomão" }]
+  },
+  {
+    "id": "raquel", "nome": "Raquel", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Mulher de Jacó e mãe de José e Benjamim.",
+    "resumo": "Jacó conhece Raquel junto a um poço e trabalha para se casar com ela. Raquel dá à luz José e, anos depois, morre no nascimento de Benjamim.",
+    "passagens": [{ "referencia": "Gênesis 29:9-20", "titulo": "Jacó conhece Raquel" }, { "referencia": "Gênesis 35:16-20", "titulo": "O nascimento de Benjamim e a morte de Raquel" }]
+  },
+  {
+    "id": "rebeca", "nome": "Rebeca", "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Mulher de Isaque e mãe de Esaú e Jacó.",
+    "resumo": "Rebeca oferece água ao servo de Abraão e a seus camelos. Aceita partir para se casar com Isaque. Anos mais tarde, ajuda Jacó a receber a bênção que Isaque pretendia dar a Esaú.",
+    "passagens": [{ "referencia": "Gênesis 24:15-27", "titulo": "Rebeca oferece água junto ao poço" }, { "referencia": "Gênesis 27:5-17", "titulo": "Rebeca orienta Jacó" }]
+  },
+  {
+    "id": "ruben", "nome": "Rúben", "outrosNomes": ["Rubem"], "testamento": "AT", "era": "Patriarcas",
+    "descricao": "Primogênito de Jacó e Lia.",
+    "resumo": "Quando os irmãos planejam matar José, Rúben propõe que o deixem num poço, com a intenção de resgatá-lo depois. Ao voltar, encontra o poço vazio.",
+    "passagens": [{ "referencia": "Gênesis 29:31-32", "titulo": "O nascimento de Rúben" }, { "referencia": "Gênesis 37:18-30", "titulo": "Rúben tenta salvar José" }]
+  },
+  {
+    "id": "sansao", "nome": "Sansão", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Juiz de Israel conhecido por sua força no conflito com os filisteus.",
+    "resumo": "Seu nascimento é anunciado com a instrução de que ele seria consagrado a Deus. Depois de revelar a Dalila o segredo sobre seu cabelo, Sansão é capturado. No fim, pede forças a Deus mais uma vez.",
+    "passagens": [{ "referencia": "Juízes 13:2-5", "titulo": "O anúncio do nascimento de Sansão" }, { "referencia": "Juízes 16:15-30", "titulo": "A captura e o último pedido de Sansão" }]
+  },
+  {
+    "id": "saul", "nome": "Saul, rei de Israel", "testamento": "AT", "era": "Terra, juízes e reis",
+    "descricao": "Primeiro rei de Israel, ungido pelo profeta Samuel.",
+    "resumo": "Saul procura as jumentas perdidas do pai quando encontra Samuel. O profeta o unge, e ele é apresentado ao povo como rei. Mais tarde, o relacionamento de Saul com Davi passa da admiração à hostilidade.",
+    "passagens": [{ "referencia": "1 Samuel 10:1-8", "titulo": "Samuel unge Saul" }, { "referencia": "1 Samuel 18:6-12", "titulo": "Saul passa a desconfiar de Davi" }]
+  },
+  {
+    "id": "silas", "nome": "Silas", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Colaborador de Paulo em suas viagens missionárias.",
+    "resumo": "Silas leva a Antioquia a decisão tomada em Jerusalém e depois viaja com Paulo. Presos em Filipos, os dois oram e cantam. Após um terremoto, anunciam Jesus ao carcereiro e à sua família.",
+    "passagens": [{ "referencia": "Atos 15:22-32", "titulo": "Silas leva a decisão a Antioquia" }, { "referencia": "Atos 16:22-34", "titulo": "Paulo e Silas na prisão de Filipos" }]
+  },
+  {
+    "id": "simao-de-cirene", "nome": "Simão de Cirene", "outrosNomes": ["Cireneu"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Foi obrigado a carregar a cruz de Jesus.",
+    "resumo": "Simão, que vinha do campo, é detido pelos soldados no caminho da crucificação. Marcos o identifica como pai de Alexandre e Rufo, e Lucas conta que ele carregou a cruz atrás de Jesus.",
+    "passagens": [{ "referencia": "Marcos 15:20-22", "titulo": "Simão é chamado a levar a cruz" }, { "referencia": "Lucas 23:26-27", "titulo": "Simão segue atrás de Jesus" }]
+  },
+  {
+    "id": "simao", "nome": "Simão, o Zelote", "outrosNomes": ["Simão Cananeu", "Simão Cananita"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Um dos Doze, conhecido como o Zelote.",
+    "resumo": "Lucas distingue este Simão de Simão Pedro pelo título Zelote. Ele aparece na lista de apóstolos escolhidos por Jesus e entre os discípulos reunidos em Jerusalém após a ascensão.",
+    "passagens": [{ "referencia": "Lucas 6:12-16", "titulo": "Simão, o Zelote, entre os Doze" }, { "referencia": "Atos 1:12-14", "titulo": "Simão entre os discípulos em Jerusalém" }]
+  },
+  {
+    "id": "simeao-niger", "nome": "Simeão, chamado Níger", "outrosNomes": ["Simeão Níger", "Simão Níger"], "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Citado entre os profetas e mestres da igreja de Antioquia.",
+    "resumo": "Simeão, chamado Níger, é mencionado junto a Barnabé, Lúcio, Manaém e Saulo. O grupo aparece no relato da igreja de Antioquia que ora e envia Barnabé e Saulo para sua missão.",
+    "passagens": [{ "referencia": "Atos 13:1-3", "titulo": "Simeão e os demais líderes de Antioquia" }]
+  },
+  {
+    "id": "simeao", "nome": "Simeão, do templo", "outrosNomes": ["Simeão de Jerusalém"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Reconheceu Jesus durante sua apresentação no templo.",
+    "resumo": "Simeão esperava a consolação de Israel e vai ao templo movido pelo Espírito. Toma Jesus nos braços, agradece a Deus e fala a Maria sobre o que aconteceria por causa do menino.",
+    "passagens": [{ "referencia": "Lucas 2:25-35", "titulo": "Simeão toma Jesus nos braços" }]
+  },
+  {
+    "id": "tiago-filho-de-alfeu", "nome": "Tiago, filho de Alfeu", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Um dos apóstolos de Jesus, identificado pelo nome do pai.",
+    "resumo": "As listas dos Doze distinguem Tiago, filho de Alfeu, de Tiago, irmão de João. Atos o inclui entre os apóstolos que retornam a Jerusalém e perseveram em oração.",
+    "passagens": [{ "referencia": "Mateus 10:1-4", "titulo": "Tiago, filho de Alfeu, entre os Doze" }, { "referencia": "Atos 1:12-14", "titulo": "Tiago entre os discípulos reunidos" }]
+  },
+  {
+    "id": "tiago-filho-de-zebedeu", "nome": "Tiago, filho de Zebedeu", "outrosNomes": ["Tiago Maior", "Tiago, irmão de João"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Pescador e apóstolo, irmão de João.",
+    "resumo": "Tiago deixa o barco e o pai para seguir Jesus com João. É um dos três discípulos presentes na transfiguração. Em Atos, Herodes manda matá-lo.",
+    "passagens": [{ "referencia": "Marcos 1:19-20", "titulo": "Jesus chama Tiago e João" }, { "referencia": "Marcos 9:2-8", "titulo": "Tiago presencia a transfiguração" }, { "referencia": "Atos 12:1-2", "titulo": "A morte de Tiago" }]
+  },
+  {
+    "id": "tito", "nome": "Tito", "testamento": "NT", "era": "Igreja primitiva",
+    "descricao": "Colaborador a quem Paulo confiou trabalho em Creta.",
+    "resumo": "A carta a Tito registra que ele ficou em Creta para organizar o que faltava e estabelecer presbíteros. Em 2 Coríntios, Paulo lembra o consolo que recebeu quando Tito chegou com notícias da comunidade.",
+    "passagens": [{ "referencia": "Tito 1:4-9", "titulo": "A tarefa de Tito em Creta" }, { "referencia": "2 Coríntios 7:5-7", "titulo": "Tito traz notícias de Corinto" }]
+  },
+  {
+    "id": "tome", "nome": "Tomé", "outrosNomes": ["Dídimo"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Apóstolo que pediu para ver as marcas de Jesus ressuscitado.",
+    "resumo": "Tomé não estava presente no primeiro encontro de Jesus ressuscitado com o grupo. Depois de ouvir o relato dos outros, pede para ver as marcas. Quando Jesus aparece novamente, Tomé o chama de seu Senhor e seu Deus.",
+    "passagens": [{ "referencia": "João 20:24-29", "titulo": "Tomé encontra Jesus ressuscitado" }]
+  },
+  {
+    "id": "zacarias", "nome": "Zacarias, pai de João Batista", "outrosNomes": ["Zacarias, o sacerdote"], "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Sacerdote que recebeu de Gabriel o anúncio do nascimento de João.",
+    "resumo": "Enquanto serve no templo, Zacarias ouve de Gabriel que Isabel terá um filho. Ele fica sem falar até o momento em que confirma por escrito o nome de João. Em seguida, bendiz a Deus e profetiza.",
+    "passagens": [{ "referencia": "Lucas 1:8-20", "titulo": "Gabriel fala com Zacarias no templo" }, { "referencia": "Lucas 1:57-79", "titulo": "Zacarias confirma o nome de João e louva a Deus" }]
+  },
+  {
+    "id": "zaqueu", "nome": "Zaqueu", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Chefe dos cobradores em Jericó que recebeu Jesus em casa.",
+    "resumo": "Zaqueu sobe numa árvore para ver Jesus passar. Jesus o chama pelo nome e vai à sua casa. Zaqueu anuncia que repartirá seus bens com os pobres e restituirá o que tomou indevidamente.",
+    "passagens": [{ "referencia": "Lucas 19:1-10", "titulo": "Jesus vai à casa de Zaqueu" }]
+  },
+  {
+    "id": "zebedeu", "nome": "Zebedeu", "testamento": "NT", "era": "Jesus e os Evangelhos",
+    "descricao": "Pai dos apóstolos Tiago e João.",
+    "resumo": "Os Evangelhos o mostram no barco com os filhos quando Jesus os chama. Tiago e João deixam o trabalho para seguir Jesus, e Marcos registra que Zebedeu fica no barco com os empregados.",
+    "passagens": [{ "referencia": "Mateus 4:21-22", "titulo": "Jesus chama os filhos de Zebedeu" }, { "referencia": "Marcos 1:19-20", "titulo": "Zebedeu fica no barco" }]
   }
 ]

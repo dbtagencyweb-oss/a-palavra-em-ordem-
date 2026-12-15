@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Creator: CorelDRAW -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="699px" height="490px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 259.54 181.68"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil213 {fill:#7C4528;fill-rule:nonzero}
+    .fil4 {fill:#7E4629;fill-rule:nonzero}
+    .fil5 {fill:#7F482A;fill-rule:nonzero}
+    .fil6 {fill:#81492B;fill-rule:nonzero}
+    .fil7 {fill:#834A2C;fill-rule:nonzero}
+    .fil8 {fill:#854C2E;fill-rule:nonzero}
+    .fil9 {fill:#864D2F;fill-rule:nonzero}
+    .fil10 {fill:#884E30;fill-rule:nonzero}
+    .fil11 {fill:#8A5031;fill-rule:nonzero}
+    .fil12 {fill:#8C5132;fill-rule:nonzero}
+    .fil13 {fill:#8D5233;fill-rule:nonzero}
+    .fil14 {fill:#8F5434;fill-rule:nonzero}
+    .fil15 {fill:#915535;fill-rule:nonzero}
+    .fil16 {fill:#935637;fill-rule:nonzero}
+    .fil17 {fill:#945838;fill-rule:nonzero}
+    .fil18 {fill:#965939;fill-rule:nonzero}
+    .fil19 {fill:#985B3A;fill-rule:nonzero}
+    .fil20 {fill:#9A5C3B;fill-rule:nonzero}
+    .fil21 {fill:#9B5D3C;fill-rule:nonzero}
+    .fil22 {fill:#9C5D3C;fill-rule:nonzero}
+    .fil23 {fill:#9C5E3C;fill-rule:nonzero}
+    .fil24 {fill:#9C5E3D;fill-rule:nonzero}
+    .fil25 {fill:#9D5E3D;fill-rule:nonzero}
+    .fil26 {fill:#9D5F3D;fill-rule:nonzero}
+    .fil27 {fill:#9E5F3E;fill-rule:nonzero}
+    .fil28 {fill:#9E603E;fill-rule:nonzero}
+    .fil29 {fill:#9F603E;fill-rule:nonzero}
+    .fil30 {fill:#9F603F;fill-rule:nonzero}
+    .fil31 {fill:#9F613F;fill-rule:nonzero}
+    .fil32 {fill:#A0613F;fill-rule:nonzero}
+    .fil33 {fill:#A16240;fill-rule:nonzero}
+    .fil34 {fill:#A26341;fill-rule:nonzero}
+    .fil35 {fill:#A36442;fill-rule:nonzero}
+    .fil36 {fill:#A36543;fill-rule:nonzero}
+    .fil37 {fill:#A46544;fill-rule:nonzero}
+    .fil38 {fill:#A56645;fill-rule:nonzero}
+    .fil39 {fill:#A56745;fill-rule:nonzero}
+    .fil40 {fill:#A66846;fill-rule:nonzero}
+    .fil41 {fill:#A76847;fill-rule:nonzero}
+    .fil42 {fill:#A76948;fill-rule:nonzero}
+    .fil43 {fill:#A86A49;fill-rule:nonzero}
+    .fil194 {fill:#A96845;fill-rule:nonzero}
+    .fil195 {fill:#A96945;fill-rule:nonzero}
+    .fil44 {fill:#A96B4A;fill-rule:nonzero}
+    .fil196 {fill:#AA6945;fill-rule:nonzero}
+    .fil193 {fill:#AA6946;fill-rule:nonzero}
+    .fil198 {fill:#AA6A44;fill-rule:nonzero}
+    .fil197 {fill:#AA6A45;fill-rule:nonzero}
+    .fil45 {fill:#AA6C4B;fill-rule:nonzero}
+    .fil199 {fill:#AB6A44;fill-rule:nonzero}
+    .fil192 {fill:#AB6A47;fill-rule:nonzero}
+    .fil200 {fill:#AB6B44;fill-rule:nonzero}
+    .fil201 {fill:#AB6C44;fill-rule:nonzero}
+    .fil46 {fill:#AB6D4C;fill-rule:nonzero}
+    .fil47 {fill:#AB6D4D;fill-rule:nonzero}
+    .fil191 {fill:#AC6B49;fill-rule:nonzero}
+    .fil202 {fill:#AC6C44;fill-rule:nonzero}
+    .fil203 {fill:#AC6D44;fill-rule:nonzero}
+    .fil48 {fill:#AC6E4E;fill-rule:nonzero}
+    .fil190 {fill:#AD6C4A;fill-rule:nonzero}
+    .fil204 {fill:#AD6E43;fill-rule:nonzero}
+    .fil205 {fill:#AD6F43;fill-rule:nonzero}
+    .fil49 {fill:#AD6F4E;fill-rule:nonzero}
+    .fil50 {fill:#AD704F;fill-rule:nonzero}
+    .fil189 {fill:#AE6E4C;fill-rule:nonzero}
+    .fil206 {fill:#AE6F43;fill-rule:nonzero}
+    .fil207 {fill:#AE7043;fill-rule:nonzero}
+    .fil51 {fill:#AE7050;fill-rule:nonzero}
+    .fil188 {fill:#AF6F4D;fill-rule:nonzero}
+    .fil209 {fill:#AF7142;fill-rule:nonzero}
+    .fil208 {fill:#AF7143;fill-rule:nonzero}
+    .fil52 {fill:#AF7151;fill-rule:nonzero}
+    .fil210 {fill:#AF7242;fill-rule:nonzero}
+    .fil53 {fill:#AF7252;fill-rule:nonzero}
+    .fil187 {fill:#B0704E;fill-rule:nonzero}
+    .fil211 {fill:#B07242;fill-rule:nonzero}
+    .fil212 {fill:#B07342;fill-rule:nonzero}
+    .fil54 {fill:#B07353;fill-rule:nonzero}
+    .fil186 {fill:#B17150;fill-rule:nonzero}
+    .fil185 {fill:#B17251;fill-rule:nonzero}
+    .fil55 {fill:#B17353;fill-rule:nonzero}
+    .fil184 {fill:#B27453;fill-rule:nonzero}
+    .fil56 {fill:#B27454;fill-rule:nonzero}
+    .fil57 {fill:#B27555;fill-rule:nonzero}
+    .fil183 {fill:#B37554;fill-rule:nonzero}
+    .fil58 {fill:#B37656;fill-rule:nonzero}
+    .fil182 {fill:#B47655;fill-rule:nonzero}
+    .fil59 {fill:#B47657;fill-rule:nonzero}
+    .fil60 {fill:#B47758;fill-rule:nonzero}
+    .fil181 {fill:#B57757;fill-rule:nonzero}
+    .fil61 {fill:#B57858;fill-rule:nonzero}
+    .fil180 {fill:#B67958;fill-rule:nonzero}
+    .fil62 {fill:#B67959;fill-rule:nonzero}
+    .fil63 {fill:#B6795A;fill-rule:nonzero}
+    .fil179 {fill:#B77A5A;fill-rule:nonzero}
+    .fil64 {fill:#B77A5B;fill-rule:nonzero}
+    .fil178 {fill:#B87B5B;fill-rule:nonzero}
+    .fil65 {fill:#B87B5C;fill-rule:nonzero}
+    .fil66 {fill:#B87C5C;fill-rule:nonzero}
+    .fil177 {fill:#B97C5C;fill-rule:nonzero}
+    .fil67 {fill:#B97C5D;fill-rule:nonzero}
+    .fil68 {fill:#BA7D5E;fill-rule:nonzero}
+    .fil69 {fill:#BA7E5F;fill-rule:nonzero}
+    .fil176 {fill:#BB7F5F;fill-rule:nonzero}
+    .fil70 {fill:#BB7F60;fill-rule:nonzero}
+    .fil71 {fill:#BC7F61;fill-rule:nonzero}
+    .fil72 {fill:#BC8061;fill-rule:nonzero}
+    .fil73 {fill:#BD8162;fill-rule:nonzero}
+    .fil74 {fill:#BE8263;fill-rule:nonzero}
+    .fil75 {fill:#BE8264;fill-rule:nonzero}
+    .fil76 {fill:#BF8365;fill-rule:nonzero}
+    .fil77 {fill:#C08465;fill-rule:nonzero}
+    .fil78 {fill:#C08566;fill-rule:nonzero}
+    .fil79 {fill:#C18567;fill-rule:nonzero}
+    .fil175 {fill:#C18668;fill-rule:nonzero}
+    .fil80 {fill:#C28668;fill-rule:nonzero}
+    .fil81 {fill:#C28769;fill-rule:nonzero}
+    .fil82 {fill:#C3886A;fill-rule:nonzero}
+    .fil83 {fill:#C4886A;fill-rule:nonzero}
+    .fil174 {fill:#C4896C;fill-rule:nonzero}
+    .fil84 {fill:#C5896B;fill-rule:nonzero}
+    .fil85 {fill:#C58A6C;fill-rule:nonzero}
+    .fil173 {fill:#C58B6D;fill-rule:nonzero}
+    .fil86 {fill:#C68B6D;fill-rule:nonzero}
+    .fil172 {fill:#C68C6F;fill-rule:nonzero}
+    .fil87 {fill:#C78B6E;fill-rule:nonzero}
+    .fil88 {fill:#C78C6F;fill-rule:nonzero}
+    .fil171 {fill:#C78D70;fill-rule:nonzero}
+    .fil89 {fill:#C88D6F;fill-rule:nonzero}
+    .fil170 {fill:#C88E71;fill-rule:nonzero}
+    .fil90 {fill:#C98E70;fill-rule:nonzero}
+    .fil91 {fill:#C98E71;fill-rule:nonzero}
+    .fil169 {fill:#C98F73;fill-rule:nonzero}
+    .fil92 {fill:#CA8F72;fill-rule:nonzero}
+    .fil168 {fill:#CA9174;fill-rule:nonzero}
+    .fil93 {fill:#CB9073;fill-rule:nonzero}
+    .fil94 {fill:#CB9174;fill-rule:nonzero}
+    .fil167 {fill:#CB9276;fill-rule:nonzero}
+    .fil95 {fill:#CC9174;fill-rule:nonzero}
+    .fil166 {fill:#CC9377;fill-rule:nonzero}
+    .fil96 {fill:#CD9275;fill-rule:nonzero}
+    .fil97 {fill:#CD9376;fill-rule:nonzero}
+    .fil165 {fill:#CD9479;fill-rule:nonzero}
+    .fil98 {fill:#CE9377;fill-rule:nonzero}
+    .fil164 {fill:#CE967A;fill-rule:nonzero}
+    .fil99 {fill:#CF9478;fill-rule:nonzero}
+    .fil100 {fill:#CF9578;fill-rule:nonzero}
+    .fil163 {fill:#CF977B;fill-rule:nonzero}
+    .fil101 {fill:#D09679;fill-rule:nonzero}
+    .fil162 {fill:#D0987D;fill-rule:nonzero}
+    .fil102 {fill:#D1967A;fill-rule:nonzero}
+    .fil103 {fill:#D1977B;fill-rule:nonzero}
+    .fil161 {fill:#D1997E;fill-rule:nonzero}
+    .fil104 {fill:#D2987C;fill-rule:nonzero}
+    .fil160 {fill:#D29A80;fill-rule:nonzero}
+    .fil105 {fill:#D3997D;fill-rule:nonzero}
+    .fil159 {fill:#D39C81;fill-rule:nonzero}
+    .fil158 {fill:#D49D82;fill-rule:nonzero}
+    .fil106 {fill:#D59B80;fill-rule:nonzero}
+    .fil157 {fill:#D59E84;fill-rule:nonzero}
+    .fil156 {fill:#D69F85;fill-rule:nonzero}
+    .fil107 {fill:#D7A086;fill-rule:nonzero}
+    .fil155 {fill:#D7A087;fill-rule:nonzero}
+    .fil154 {fill:#D8A288;fill-rule:nonzero}
+    .fil153 {fill:#D9A389;fill-rule:nonzero}
+    .fil152 {fill:#DAA48B;fill-rule:nonzero}
+    .fil108 {fill:#DAA68C;fill-rule:nonzero}
+    .fil151 {fill:#DBA58C;fill-rule:nonzero}
+    .fil150 {fill:#DCA68E;fill-rule:nonzero}
+    .fil149 {fill:#DDA88F;fill-rule:nonzero}
+    .fil109 {fill:#DDAB92;fill-rule:nonzero}
+    .fil148 {fill:#DEA990;fill-rule:nonzero}
+    .fil147 {fill:#DFAA92;fill-rule:nonzero}
+    .fil110 {fill:#DFB098;fill-rule:nonzero}
+    .fil146 {fill:#E0AB93;fill-rule:nonzero}
+    .fil145 {fill:#E1AC95;fill-rule:nonzero}
+    .fil144 {fill:#E2AE96;fill-rule:nonzero}
+    .fil111 {fill:#E2B59F;fill-rule:nonzero}
+    .fil143 {fill:#E3AF97;fill-rule:nonzero}
+    .fil142 {fill:#E3B099;fill-rule:nonzero}
+    .fil141 {fill:#E4B19A;fill-rule:nonzero}
+    .fil140 {fill:#E5B39C;fill-rule:nonzero}
+    .fil112 {fill:#E5BAA5;fill-rule:nonzero}
+    .fil139 {fill:#E6B59E;fill-rule:nonzero}
+    .fil138 {fill:#E7B6A0;fill-rule:nonzero}
+    .fil113 {fill:#E7C0AB;fill-rule:nonzero}
+    .fil137 {fill:#E8B8A3;fill-rule:nonzero}
+    .fil136 {fill:#E8BAA5;fill-rule:nonzero}
+    .fil135 {fill:#E9BCA7;fill-rule:nonzero}
+    .fil134 {fill:#EABEA9;fill-rule:nonzero}
+    .fil114 {fill:#EAC5B1;fill-rule:nonzero}
+    .fil133 {fill:#EBC0AB;fill-rule:nonzero}
+    .fil132 {fill:#EBC1AD;fill-rule:nonzero}
+    .fil131 {fill:#ECC3B0;fill-rule:nonzero}
+    .fil130 {fill:#EDC5B2;fill-rule:nonzero}
+    .fil129 {fill:#EDC7B4;fill-rule:nonzero}
+    .fil115 {fill:#EDCAB7;fill-rule:nonzero}
+    .fil128 {fill:#EEC9B6;fill-rule:nonzero}
+    .fil127 {fill:#EFCBB8;fill-rule:nonzero}
+    .fil116 {fill:#EFCFBE;fill-rule:nonzero}
+    .fil126 {fill:#F0CCBA;fill-rule:nonzero}
+    .fil125 {fill:#F0CEBD;fill-rule:nonzero}
+    .fil124 {fill:#F1D0BF;fill-rule:nonzero}
+    .fil123 {fill:#F2D2C1;fill-rule:nonzero}
+    .fil117 {fill:#F2D4C4;fill-rule:nonzero}
+    .fil122 {fill:#F3D4C3;fill-rule:nonzero}
+    .fil121 {fill:#F3D6C5;fill-rule:nonzero}
+    .fil120 {fill:#F4D7C8;fill-rule:nonzero}
+    .fil118 {fill:#F5D9CA;fill-rule:nonzero}
+    .fil119 {fill:#F6DBCC;fill-rule:nonzero}
+    .fil1 {fill:url(#id1)}
+    .fil0 {fill:url(#id2)}
+    .fil2 {fill:url(#id3);fill-rule:nonzero}
+    .fil3 {fill:url(#id4);fill-rule:nonzero}
+   ]]>
+  </style>
+     <clipPath id="id0" style="clip-rule:nonzero">
+      <path d="M131.11 60.17c14.45,-22.03 0.26,-31.27 -0.39,-44.82 -0.1,-2.17 -14.52,10.17 -9.18,26.84 0.5,1.56 1.14,3.08 1.8,4.59 0.25,0.56 0.84,0.5 0.84,-0.11 -0.03,-7.61 3.53,-12.94 3.63,-11.85 0.63,6.75 5.78,10.84 2.3,24.81 -0.45,1.81 0.51,1.29 1,0.54z"/>
+     </clipPath>
+  <linearGradient id="id1" gradientUnits="userSpaceOnUse" x1="148.4" y1="68.2" x2="148.4" y2="0.63">
+   <stop offset="0" style="stop-opacity:1; stop-color:#212230"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#383548"/>
+  </linearGradient>
+  <linearGradient id="id2" gradientUnits="userSpaceOnUse" x1="25.13" y1="149.23" x2="25.13" y2="86">
+   <stop offset="0" style="stop-opacity:1; stop-color:#212230"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#4B475D"/>
+  </linearGradient>
+  <linearGradient id="id3" gradientUnits="userSpaceOnUse" x1="139.65" y1="118.75" x2="139.66" y2="-35.88">
+   <stop offset="0" style="stop-opacity:1; stop-color:#7C4528"/>
+   <stop offset="0.121569" style="stop-opacity:1; stop-color:#9B5D3C"/>
+   <stop offset="0.219608" style="stop-opacity:1; stop-color:#A0613F"/>
+   <stop offset="0.380392" style="stop-opacity:1; stop-color:#D49A7E"/>
+   <stop offset="0.501961" style="stop-opacity:1; stop-color:#F6DCCD"/>
+   <stop offset="0.619608" style="stop-opacity:1; stop-color:#E5B29B"/>
+   <stop offset="0.831373" style="stop-opacity:1; stop-color:#A96845"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#B07342"/>
+  </linearGradient>
+  <linearGradient id="id4" gradientUnits="userSpaceOnUse" xlink:href="#id3" x1="153.21" y1="204.24" x2="153.21" y2="53.95">
+  </linearGradient>
+ </defs>
+ <g id="Camada_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_1727074263712">
+   <path class="fil0" d="M20.57 128.78l-5.58 -28.22c-2.53,11.41 -5.06,22.8 -7.59,34.19 2.6,-2.79 7.8,-4.91 11.25,-5.42 0.11,-0.01 0.2,0.06 0.23,0.16l0.47 2.12c0.01,0.06 0,0.11 -0.03,0.16 -0.03,0.05 -0.08,0.08 -0.14,0.09 -7.02,1.14 -12.21,5.33 -13.87,12.43l-0.17 0.71c-0.18,0.86 -0.33,1.72 -0.41,2.54 -0.1,1.05 -0.01,1.83 0.23,2.85 0.01,0.06 0,0.12 -0.04,0.17 -0.04,0.05 -0.1,0.08 -0.16,0.08l-4.55 0c-0.08,0 -0.15,-0.04 -0.19,-0.11 -0.03,-0.07 -0.03,-0.15 0.02,-0.21 1.65,-2.36 2.53,-5.77 3.14,-8.54l9.18 -42.26c0.41,-1.99 0.96,-3.88 0.49,-5.93 -0.02,-0.06 0,-0.12 0.04,-0.17 0.04,-0.05 0.09,-0.08 0.16,-0.08l7.72 0c0.09,0 0.18,0.07 0.2,0.17l10.89 51.85c0.35,1.84 1.07,3.43 2.16,4.96 0.04,0.06 0.05,0.14 0.01,0.21 -0.03,0.07 -0.1,0.11 -0.18,0.11l-8.45 0c-0.1,0 -0.18,-0.06 -0.2,-0.16l-0.59 -2.53 -4.04 -19.17zm35.72 -32.92l0 48.4c0,2.39 -0.05,3.92 1.11,6.08 0.04,0.06 0.04,0.14 0,0.2 -0.04,0.06 -0.1,0.1 -0.18,0.1l-9.26 0c-0.07,0 -0.14,-0.04 -0.18,-0.1 -0.03,-0.06 -0.04,-0.14 0,-0.2 1.16,-2.16 1.11,-3.69 1.11,-6.08l0 -44.7c0,-2.31 0.02,-3.82 -1.11,-5.92 -0.04,-0.06 -0.03,-0.13 0,-0.2 0.04,-0.06 0.11,-0.1 0.18,-0.1l10.32 0c9.18,0 18.16,5.3 18.16,15.32 0,10.65 -8.83,14.66 -18.23,15.18 -0.06,0 -0.11,-0.02 -0.15,-0.06 -0.04,-0.04 -0.06,-0.09 -0.06,-0.14l0 -2.16c0,-0.11 0.08,-0.2 0.18,-0.21 7.66,-0.75 10.54,-5.4 10.54,-12.69 0,-6.88 -2.86,-12.72 -10.52,-12.72l-1.91 0zm56.48 52.26l7.92 0c4.06,0 7.19,-0.62 10.44,-3.29 0.06,-0.05 0.15,-0.06 0.23,-0.02 0.07,0.05 0.11,0.13 0.1,0.21l-0.82 5.45c-0.01,0.1 -0.1,0.17 -0.2,0.17l-26 0c-0.08,0 -0.14,-0.04 -0.18,-0.1 -0.04,-0.06 -0.04,-0.14 0,-0.2 1.16,-2.16 1.11,-3.69 1.11,-6.08l0 -44.7c0,-2.31 0.02,-3.82 -1.11,-5.92 -0.04,-0.06 -0.04,-0.13 0,-0.2 0.04,-0.06 0.1,-0.1 0.18,-0.1l9.26 0c0.07,0 0.13,0.04 0.17,0.09 0.04,0.06 0.05,0.13 0.02,0.19 -0.77,1.93 -1.12,3.87 -1.12,5.94l0 48.56zm63.88 -4.68l9.3 -41.97c0.36,-1.6 0.8,-3.4 0.96,-5.03 0.1,-1.05 0.01,-1.83 -0.23,-2.85 -0.01,-0.06 0,-0.12 0.04,-0.17 0.04,-0.05 0.1,-0.08 0.16,-0.08l4.55 0c0.08,0 0.15,0.04 0.18,0.11 0.04,0.07 0.03,0.15 -0.01,0.22 -1.65,2.36 -2.53,5.76 -3.14,8.54l-9.18 42.26c-0.43,1.98 -0.96,3.88 -0.49,5.92 0.02,0.06 0,0.12 -0.04,0.17 -0.04,0.05 -0.09,0.08 -0.16,0.08l-7.72 0c-0.1,0 -0.18,-0.07 -0.2,-0.16l-10.89 -51.85c-0.35,-1.85 -1.07,-3.44 -2.16,-4.96 -0.04,-0.07 -0.05,-0.15 -0.01,-0.22 0.03,-0.06 0.1,-0.11 0.18,-0.11l8.45 0c0.1,0 0.18,0.07 0.2,0.17l10.21 49.93zm33.1 -20.82c5,9.8 14.07,33.01 23.19,37.84 0.08,0.05 0.12,0.14 0.1,0.23 -0.02,0.09 -0.1,0.16 -0.2,0.16 -8.64,0 -14.06,-4.21 -17.48,-11.02l-13.12 -26.12c-0.02,-0.03 -0.03,-0.05 -0.03,-0.09l0 -2.15c0,-0.11 0.08,-0.2 0.19,-0.21 7.79,-0.73 10.29,-5.39 10.29,-12.68 0,-6.88 -2.87,-12.72 -10.53,-12.72l-1.91 0c0,16.14 0,32.27 0,48.4 0,2.39 -0.05,3.92 1.12,6.08 0.03,0.06 0.03,0.14 -0.01,0.2 -0.04,0.06 -0.1,0.1 -0.17,0.1l-9.27 0c-0.07,0 -0.13,-0.04 -0.17,-0.1 -0.04,-0.06 -0.04,-0.14 -0.01,-0.2 1.16,-2.16 1.12,-3.69 1.12,-6.08l0 -44.7c0,-2.31 0.01,-3.82 -1.12,-5.92 -0.03,-0.06 -0.03,-0.13 0.01,-0.2 0.04,-0.06 0.1,-0.1 0.17,-0.1l10.32 0c9.18,0 18.17,5.3 18.17,15.32 0,7.19 -3.93,11.89 -10.66,13.96zm-120.29 6.16l-5.58 -28.22c-2.53,11.41 -5.06,22.8 -7.59,34.19 2.6,-2.79 7.8,-4.91 11.25,-5.42 0.11,-0.01 0.2,0.06 0.23,0.16l0.47 2.12c0.01,0.06 0,0.11 -0.03,0.16 -0.03,0.05 -0.08,0.08 -0.14,0.09 -7.02,1.14 -12.21,5.33 -13.87,12.43l-0.17 0.71c-0.18,0.86 -0.33,1.72 -0.41,2.54 -0.1,1.05 -0.01,1.83 0.23,2.85 0.01,0.06 0,0.12 -0.04,0.17 -0.04,0.05 -0.1,0.08 -0.16,0.08l-4.55 0c-0.08,0 -0.15,-0.04 -0.19,-0.11 -0.03,-0.07 -0.03,-0.15 0.02,-0.21 1.65,-2.36 2.53,-5.77 3.14,-8.54l9.18 -42.26c0.41,-1.99 0.96,-3.88 0.49,-5.93 -0.02,-0.06 0,-0.12 0.04,-0.17 0.04,-0.05 0.09,-0.08 0.16,-0.08l7.72 0c0.09,0 0.18,0.07 0.2,0.17l10.89 51.85c0.35,1.84 1.07,3.43 2.16,4.96 0.04,0.06 0.05,0.14 0.01,0.21 -0.03,0.07 -0.1,0.11 -0.18,0.11l-8.45 0c-0.1,0 -0.18,-0.06 -0.2,-0.16l-0.59 -2.53 -4.04 -19.17zm63.29 0l-5.58 -28.22c-2.52,11.41 -5.06,22.8 -7.58,34.19 2.59,-2.79 7.79,-4.91 11.25,-5.42 0.1,-0.01 0.2,0.06 0.22,0.16l0.47 2.12c0.02,0.06 0.01,0.11 -0.03,0.16 -0.03,0.05 -0.07,0.08 -0.13,0.09 -7.02,1.14 -12.22,5.33 -13.88,12.43l-0.16 0.71c-0.18,0.86 -0.33,1.72 -0.41,2.54 -0.1,1.05 -0.01,1.83 0.22,2.85 0.02,0.06 0,0.12 -0.04,0.17 -0.04,0.05 -0.09,0.08 -0.16,0.08l-4.55 0c-0.08,0 -0.14,-0.04 -0.18,-0.11 -0.04,-0.07 -0.03,-0.15 0.01,-0.21 1.66,-2.36 2.54,-5.77 3.14,-8.54l9.19 -42.26c0.41,-1.99 0.96,-3.88 0.48,-5.93 -0.01,-0.06 0,-0.12 0.04,-0.17 0.04,-0.05 0.1,-0.08 0.16,-0.08l7.72 0c0.1,0 0.18,0.07 0.2,0.17l10.89 51.85c0.35,1.84 1.07,3.43 2.16,4.96 0.05,0.06 0.05,0.14 0.02,0.21 -0.04,0.07 -0.11,0.11 -0.18,0.11l-8.46 0c-0.09,0 -0.17,-0.06 -0.19,-0.16l-0.6 -2.53 -4.04 -19.17zm93.3 0l-5.58 -28.22c-2.52,11.41 -5.06,22.8 -7.58,34.19 2.59,-2.79 7.79,-4.91 11.25,-5.42 0.1,-0.01 0.2,0.06 0.22,0.16l0.47 2.12c0.02,0.06 0.01,0.11 -0.03,0.16 -0.03,0.05 -0.07,0.08 -0.13,0.09 -7.02,1.14 -12.22,5.33 -13.88,12.43l-0.16 0.71c-0.18,0.86 -0.33,1.72 -0.41,2.54 -0.1,1.05 -0.01,1.83 0.22,2.85 0.02,0.06 0,0.12 -0.04,0.17 -0.04,0.05 -0.09,0.08 -0.16,0.08l-4.55 0c-0.08,0 -0.14,-0.04 -0.18,-0.11 -0.04,-0.07 -0.03,-0.15 0.01,-0.21 1.66,-2.36 2.54,-5.77 3.14,-8.54l9.19 -42.26c0.41,-1.99 0.96,-3.88 0.48,-5.93 -0.01,-0.06 0,-0.12 0.04,-0.17 0.04,-0.05 0.1,-0.08 0.16,-0.08l7.72 0c0.1,0 0.18,0.07 0.2,0.17l10.89 51.85c0.35,1.84 1.07,3.43 2.16,4.96 0.05,0.06 0.05,0.14 0.02,0.21 -0.04,0.07 -0.11,0.11 -0.18,0.11l-8.46 0c-0.09,0 -0.17,-0.06 -0.19,-0.16l-0.6 -2.53 -4.04 -19.17z"/>
+   <path class="fil1" d="M92.44 9.91c0.63,-4.89 1.9,-6.97 6.54,-7.9 13.38,-2.68 48.2,-2.68 61.58,0 4.64,0.93 5.91,3.01 6.55,7.9 1.21,9.4 1.82,15.31 1.83,26.67 0,1.35 -0.29,2.5 -0.93,3.65 -7.92,14.25 -33.2,13.28 -37.71,28.89 -0.05,0.2 -0.16,0.8 -0.43,0.8 -0.27,-0.01 -0.36,-0.62 -0.43,-0.81 -5.44,-15.28 -26.57,-15.14 -37.16,-27.79 -1.13,-1.36 -1.68,-2.92 -1.68,-4.75 0.01,-11.36 0.62,-17.26 1.84,-26.66z"/>
+   <path class="fil2" d="M168.4 55.24c-0.3,4.98 -0.73,9.74 -1.29,14.08 -0.64,4.9 -1.91,6.98 -6.55,7.91 -13.38,2.68 -48.2,2.68 -61.58,0 -4.64,-0.93 -5.91,-3.01 -6.54,-7.91 -0.57,-4.34 -1,-9.1 -1.3,-14.08 -0.02,-0.31 0.11,-0.59 0.35,-0.77 0.24,-0.17 0.53,-0.19 0.79,-0.04 11.75,6.43 34,2.52 36.82,19.43 0.19,1.42 1.18,1.46 1.38,0.04 2.81,-16.91 25.03,-13.04 36.78,-19.47 0.26,-0.15 0.55,-0.13 0.79,0.04 0.24,0.18 0.37,0.46 0.35,0.77z"/>
+   <path class="fil3" d="M18.26 167.26l0 14.3 9.54 0 0 -1.63 -7.73 0 0 -4.82 6.22 0 0 -1.64 -6.22 0 0 -4.57 7.46 0 0 -1.64 -9.27 0zm30.41 0l0 14.3 1.76 0 0 -11.27 4.83 11.27 1.6 0 4.82 -11.27 0 11.27 1.77 0 0 -14.3 -2.25 0 -5.09 11.87 -5.16 -11.87 -2.28 0zm61.16 10.89c0.59,-1.1 0.89,-2.35 0.89,-3.74 0,-1.39 -0.3,-2.63 -0.89,-3.73 -0.58,-1.11 -1.41,-1.97 -2.46,-2.6 -1.05,-0.63 -2.25,-0.94 -3.59,-0.94 -1.35,0 -2.55,0.31 -3.6,0.94 -1.05,0.63 -1.88,1.49 -2.46,2.6 -0.59,1.1 -0.89,2.34 -0.89,3.73 0,1.39 0.3,2.64 0.89,3.74 0.58,1.1 1.41,1.97 2.46,2.6 1.05,0.62 2.25,0.93 3.6,0.93 1.34,0 2.54,-0.31 3.59,-0.93 1.05,-0.63 1.88,-1.5 2.46,-2.6zm-10.5 -0.83c-0.43,-0.85 -0.65,-1.82 -0.65,-2.91 0,-1.09 0.22,-2.06 0.65,-2.91 0.43,-0.85 1.03,-1.52 1.79,-2 0.77,-0.48 1.66,-0.72 2.66,-0.72 0.99,0 1.88,0.24 2.65,0.72 0.76,0.48 1.36,1.15 1.79,2 0.43,0.85 0.65,1.82 0.65,2.91 0,1.09 -0.22,2.06 -0.65,2.91 -0.43,0.85 -1.03,1.52 -1.79,2.01 -0.77,0.48 -1.66,0.72 -2.65,0.72 -1,0 -1.89,-0.24 -2.66,-0.72 -0.76,-0.49 -1.36,-1.16 -1.79,-2.01zm38.07 -10.06l-5.57 0 0 14.3 1.81 0 0 -5.49 3.72 0 3.01 5.49 2.04 0 -3.26 -5.84c0.94,-0.26 1.69,-0.75 2.25,-1.48 0.56,-0.73 0.85,-1.59 0.85,-2.58 0,-0.89 -0.21,-1.66 -0.61,-2.32 -0.4,-0.66 -0.97,-1.17 -1.7,-1.53 -0.74,-0.37 -1.58,-0.55 -2.54,-0.55zm-3.76 7.17l0 -5.53 3.64 0c0.94,0 1.69,0.25 2.26,0.75 0.57,0.51 0.86,1.17 0.86,2.01 0,0.84 -0.29,1.51 -0.86,2.02 -0.57,0.5 -1.33,0.75 -2.28,0.75l-3.62 0zm29.72 -7.17l0 14.3 4.3 0c1.5,0 2.8,-0.29 3.9,-0.89 1.1,-0.59 1.95,-1.43 2.53,-2.51 0.59,-1.08 0.89,-2.33 0.89,-3.75 0,-1.43 -0.3,-2.68 -0.89,-3.76 -0.58,-1.07 -1.43,-1.91 -2.53,-2.5 -1.1,-0.59 -2.4,-0.89 -3.9,-0.89l-4.3 0zm4.3 12.67l-2.49 0 0 -11.03 2.49 0c1.75,0 3.09,0.49 4.04,1.48 0.95,0.99 1.43,2.33 1.43,4.03 0,1.69 -0.48,3.03 -1.44,4.03 -0.95,0.99 -2.3,1.49 -4.03,1.49zm28.43 -12.67l0 14.3 9.54 0 0 -1.63 -7.73 0 0 -4.82 6.21 0 0 -1.64 -6.21 0 0 -4.57 7.46 0 0 -1.64 -9.27 0zm30.4 0l0 14.3 1.77 0 0 -11.27 4.82 11.27 1.61 0 4.82 -11.27 0 11.27 1.76 0 0 -14.3 -2.24 0 -5.09 11.87 -5.16 -11.87 -2.29 0z"/>
+   <g>
+    <g style="clip-path:url(#id0)">
+     <polygon class="fil4" points="137.52,15.69 169.23,16.36 169.27,14.1 "/>
+     <polygon id="_1" class="fil5" points="137.52,15.69 169.27,14.48 169.28,12.6 "/>
+     <polygon id="_2" class="fil6" points="137.52,15.69 169.28,12.98 169.27,11.1 "/>
+     <polygon id="_3" class="fil7" points="137.52,15.69 169.27,11.47 169.24,9.6 "/>
+     <polygon id="_4" class="fil8" points="137.52,15.69 169.24,9.97 169.19,8.1 "/>
+     <polygon id="_5" class="fil9" points="137.52,15.69 169.2,8.48 169.12,6.61 "/>
+     <polygon id="_6" class="fil10" points="137.52,15.69 169.13,6.99 169.03,5.13 "/>
+     <polygon id="_7" class="fil11" points="137.52,15.69 169.05,5.5 168.92,3.65 "/>
+     <polygon id="_8" class="fil12" points="137.52,15.69 168.95,4.02 168.8,2.18 "/>
+     <polygon id="_9" class="fil13" points="137.52,15.69 168.83,2.54 168.65,0.71 "/>
+     <polygon id="_10" class="fil14" points="137.52,15.69 168.69,1.08 168.49,-0.74 "/>
+     <polygon id="_11" class="fil15" points="137.52,15.69 168.53,-0.38 168.3,-2.19 "/>
+     <polygon id="_12" class="fil16" points="137.52,15.69 168.35,-1.83 168.1,-3.62 "/>
+     <polygon id="_13" class="fil17" points="137.52,15.69 168.15,-3.26 167.88,-5.05 "/>
+     <polygon id="_14" class="fil18" points="137.52,15.69 167.94,-4.69 167.65,-6.46 "/>
+     <polygon id="_15" class="fil19" points="137.52,15.69 167.7,-6.1 167.39,-7.85 "/>
+     <polygon id="_16" class="fil20" points="137.52,15.69 167.45,-7.5 167.12,-9.23 "/>
+     <polygon id="_17" class="fil21" points="137.52,15.69 167.18,-8.89 166.82,-10.6 "/>
+     <polygon id="_18" class="fil21" points="137.52,15.69 166.9,-10.26 166.51,-11.95 "/>
+     <polygon id="_19" class="fil22" points="137.52,15.69 166.59,-11.62 166.19,-13.29 "/>
+     <polygon id="_20" class="fil23" points="137.52,15.69 166.27,-12.95 165.84,-14.61 "/>
+     <polygon id="_21" class="fil24" points="137.52,15.69 165.93,-14.28 165.48,-15.91 "/>
+     <polygon id="_22" class="fil24" points="137.52,15.69 165.57,-15.58 165.1,-17.19 "/>
+     <polygon id="_23" class="fil25" points="137.52,15.69 165.2,-16.87 164.71,-18.45 "/>
+     <polygon id="_24" class="fil25" points="137.52,15.69 164.81,-18.13 164.3,-19.69 "/>
+     <polygon id="_25" class="fil26" points="137.52,15.69 164.4,-19.38 163.87,-20.91 "/>
+     <polygon id="_26" class="fil26" points="137.52,15.69 163.98,-20.6 163.43,-22.1 "/>
+     <polygon id="_27" class="fil26" points="137.52,15.69 163.54,-21.8 162.97,-23.28 "/>
+     <polygon id="_28" class="fil27" points="137.52,15.69 163.08,-22.98 162.49,-24.43 "/>
+     <polygon id="_29" class="fil27" points="137.52,15.69 162.61,-24.14 162,-25.55 "/>
+     <polygon id="_30" class="fil28" points="137.52,15.69 162.13,-25.27 161.5,-26.65 "/>
+     <polygon id="_31" class="fil28" points="137.52,15.69 161.63,-26.38 160.98,-27.73 "/>
+     <polygon id="_32" class="fil29" points="137.52,15.69 161.11,-27.46 160.45,-28.78 "/>
+     <polygon id="_33" class="fil29" points="137.52,15.69 160.58,-28.52 159.9,-29.8 "/>
+     <polygon id="_34" class="fil30" points="137.52,15.69 160.04,-29.55 159.34,-30.8 "/>
+     <polygon id="_35" class="fil31" points="137.52,15.69 159.48,-30.55 158.77,-31.77 "/>
+     <polygon id="_36" class="fil32" points="137.52,15.69 158.91,-31.52 158.19,-32.71 "/>
+     <polygon id="_37" class="fil32" points="137.52,15.69 158.33,-32.47 157.59,-33.62 "/>
+     <polygon id="_38" class="fil33" points="137.52,15.69 157.74,-33.39 156.98,-34.5 "/>
+     <polygon id="_39" class="fil33" points="137.52,15.69 157.13,-34.27 156.35,-35.35 "/>
+     <polygon id="_40" class="fil34" points="137.52,15.69 156.51,-35.13 155.72,-36.16 "/>
+     <polygon id="_41" class="fil35" points="137.52,15.69 155.88,-35.96 155.08,-36.95 "/>
+     <polygon id="_42" class="fil36" points="137.52,15.69 155.24,-36.75 154.42,-37.71 "/>
+     <polygon id="_43" class="fil37" points="137.52,15.69 154.59,-37.52 153.76,-38.43 "/>
+     <polygon id="_44" class="fil38" points="137.52,15.69 153.92,-38.25 153.08,-39.12 "/>
+     <polygon id="_45" class="fil39" points="137.52,15.69 153.25,-38.95 152.4,-39.78 "/>
+     <polygon id="_46" class="fil40" points="137.52,15.69 152.57,-39.62 151.71,-40.41 "/>
+     <polygon id="_47" class="fil41" points="137.52,15.69 151.88,-40.25 151,-41 "/>
+     <polygon id="_48" class="fil42" points="137.52,15.69 151.18,-40.85 150.29,-41.56 "/>
+     <polygon id="_49" class="fil43" points="137.52,15.69 150.47,-41.42 149.58,-42.08 "/>
+     <polygon id="_50" class="fil44" points="137.52,15.69 149.76,-41.95 148.85,-42.57 "/>
+     <polygon id="_51" class="fil44" points="137.52,15.69 149.03,-42.44 148.12,-43.02 "/>
+     <polygon id="_52" class="fil45" points="137.52,15.69 148.3,-42.9 147.38,-43.44 "/>
+     <polygon id="_53" class="fil46" points="137.52,15.69 147.57,-43.33 146.64,-43.82 "/>
+     <polygon id="_54" class="fil47" points="137.52,15.69 146.82,-43.72 145.89,-44.17 "/>
+     <polygon id="_55" class="fil48" points="137.52,15.69 146.08,-44.08 145.13,-44.48 "/>
+     <polygon id="_56" class="fil49" points="137.52,15.69 145.32,-44.4 144.37,-44.75 "/>
+     <polygon id="_57" class="fil50" points="137.52,15.69 144.56,-44.68 143.61,-44.99 "/>
+     <polygon id="_58" class="fil51" points="137.52,15.69 143.8,-44.92 142.84,-45.19 "/>
+     <polygon id="_59" class="fil52" points="137.52,15.69 143.04,-45.13 142.07,-45.35 "/>
+     <polygon id="_60" class="fil53" points="137.52,15.69 142.27,-45.31 141.3,-45.48 "/>
+     <polygon id="_61" class="fil54" points="137.52,15.69 141.49,-45.44 140.53,-45.57 "/>
+     <polygon id="_62" class="fil55" points="137.52,15.69 140.72,-45.54 139.75,-45.62 "/>
+     <polygon id="_63" class="fil56" points="137.52,15.69 139.94,-45.61 138.97,-45.64 "/>
+     <polygon id="_64" class="fil57" points="137.52,15.69 139.17,-45.63 138.19,-45.62 "/>
+     <polygon id="_65" class="fil58" points="137.52,15.69 138.39,-45.62 137.41,-45.56 "/>
+     <polygon id="_66" class="fil59" points="137.52,15.69 137.61,-45.57 136.63,-45.47 "/>
+     <polygon id="_67" class="fil60" points="137.52,15.69 136.83,-45.49 135.85,-45.34 "/>
+     <polygon id="_68" class="fil61" points="137.52,15.69 136.05,-45.37 135.08,-45.17 "/>
+     <polygon id="_69" class="fil62" points="137.52,15.69 135.27,-45.21 134.3,-44.96 "/>
+     <polygon id="_70" class="fil63" points="137.52,15.69 134.49,-45.01 133.53,-44.72 "/>
+     <polygon id="_71" class="fil64" points="137.52,15.69 133.72,-44.78 132.75,-44.45 "/>
+     <polygon id="_72" class="fil65" points="137.52,15.69 132.95,-44.51 131.98,-44.13 "/>
+     <polygon id="_73" class="fil66" points="137.52,15.69 132.18,-44.21 131.22,-43.78 "/>
+     <polygon id="_74" class="fil67" points="137.52,15.69 131.41,-43.87 130.46,-43.4 "/>
+     <polygon id="_75" class="fil68" points="137.52,15.69 130.65,-43.49 129.7,-42.98 "/>
+     <polygon id="_76" class="fil69" points="137.52,15.69 129.89,-43.08 128.94,-42.52 "/>
+     <polygon id="_77" class="fil70" points="137.52,15.69 129.13,-42.63 128.2,-42.03 "/>
+     <polygon id="_78" class="fil71" points="137.52,15.69 128.38,-42.15 127.45,-41.5 "/>
+     <polygon id="_79" class="fil72" points="137.52,15.69 127.64,-41.63 126.72,-40.94 "/>
+     <polygon id="_80" class="fil73" points="137.52,15.69 126.9,-41.08 125.99,-40.35 "/>
+     <polygon id="_81" class="fil74" points="137.52,15.69 126.17,-40.49 125.27,-39.72 "/>
+     <polygon id="_82" class="fil75" points="137.52,15.69 125.45,-39.87 124.55,-39.06 "/>
+     <polygon id="_83" class="fil76" points="137.52,15.69 124.73,-39.22 123.84,-38.36 "/>
+     <polygon id="_84" class="fil77" points="137.52,15.69 124.02,-38.53 123.14,-37.63 "/>
+     <polygon id="_85" class="fil78" points="137.52,15.69 123.32,-37.81 122.45,-36.88 "/>
+     <polygon id="_86" class="fil79" points="137.52,15.69 122.62,-37.06 121.77,-36.08 "/>
+     <polygon id="_87" class="fil80" points="137.52,15.69 121.94,-36.28 121.1,-35.26 "/>
+     <polygon id="_88" class="fil81" points="137.52,15.69 121.27,-35.47 120.44,-34.41 "/>
+     <polygon id="_89" class="fil82" points="137.52,15.69 120.6,-34.62 119.78,-33.53 "/>
+     <polygon id="_90" class="fil83" points="137.52,15.69 119.95,-33.74 119.14,-32.61 "/>
+     <polygon id="_91" class="fil84" points="137.52,15.69 119.3,-32.84 118.51,-31.67 "/>
+     <polygon id="_92" class="fil85" points="137.52,15.69 118.67,-31.9 117.89,-30.7 "/>
+     <polygon id="_93" class="fil86" points="137.52,15.69 118.05,-30.94 117.29,-29.7 "/>
+     <polygon id="_94" class="fil87" points="137.52,15.69 117.44,-29.95 116.69,-28.68 "/>
+     <polygon id="_95" class="fil88" points="137.52,15.69 116.84,-28.93 116.11,-27.62 "/>
+     <polygon id="_96" class="fil89" points="137.52,15.69 116.25,-27.89 115.54,-26.55 "/>
+     <polygon id="_97" class="fil90" points="137.52,15.69 115.68,-26.81 114.98,-25.44 "/>
+     <polygon id="_98" class="fil91" points="137.52,15.69 115.12,-25.72 114.44,-24.31 "/>
+     <polygon id="_99" class="fil92" points="137.52,15.69 114.58,-24.59 113.91,-23.16 "/>
+     <polygon id="_100" class="fil93" points="137.52,15.69 114.04,-23.45 113.4,-21.98 "/>
+     <polygon id="_101" class="fil94" points="137.52,15.69 113.53,-22.28 112.9,-20.78 "/>
+     <polygon id="_102" class="fil95" points="137.52,15.69 113.02,-21.08 112.41,-19.56 "/>
+     <polygon id="_103" class="fil96" points="137.52,15.69 112.53,-19.87 111.94,-18.32 "/>
+     <polygon id="_104" class="fil97" points="137.52,15.69 112.06,-18.63 111.49,-17.06 "/>
+     <polygon id="_105" class="fil98" points="137.52,15.69 111.6,-17.37 111.05,-15.78 "/>
+     <polygon id="_106" class="fil99" points="137.52,15.69 111.16,-16.1 110.63,-14.48 "/>
+     <polygon id="_107" class="fil100" points="137.52,15.69 110.73,-14.8 110.22,-13.16 "/>
+     <polygon id="_108" class="fil101" points="137.52,15.69 110.32,-13.48 109.83,-11.82 "/>
+     <polygon id="_109" class="fil102" points="137.52,15.69 109.93,-12.15 109.45,-10.47 "/>
+     <polygon id="_110" class="fil103" points="137.52,15.69 109.55,-10.8 109.1,-9.1 "/>
+     <polygon id="_111" class="fil104" points="137.52,15.69 109.19,-9.44 108.76,-7.71 "/>
+     <polygon id="_112" class="fil105" points="137.52,15.69 108.84,-8.06 108.44,-6.31 "/>
+     <polygon id="_113" class="fil105" points="137.52,15.69 108.52,-6.66 108.13,-4.9 "/>
+     <polygon id="_114" class="fil106" points="137.52,15.69 108.21,-5.25 107.84,-3.48 "/>
+     <polygon id="_115" class="fil107" points="137.52,15.69 107.92,-3.83 107.58,-2.04 "/>
+     <polygon id="_116" class="fil108" points="137.52,15.69 107.64,-2.4 107.32,-0.6 "/>
+     <polygon id="_117" class="fil109" points="137.52,15.69 107.39,-0.96 107.09,0.86 "/>
+     <polygon id="_118" class="fil110" points="137.52,15.69 107.15,0.49 106.88,2.32 "/>
+     <polygon id="_119" class="fil111" points="137.52,15.69 106.93,1.96 106.68,3.8 "/>
+     <polygon id="_120" class="fil112" points="137.52,15.69 106.73,3.43 106.5,5.28 "/>
+     <polygon id="_121" class="fil113" points="137.52,15.69 106.55,4.91 106.34,6.76 "/>
+     <polygon id="_122" class="fil114" points="137.52,15.69 106.38,6.39 106.2,8.25 "/>
+     <polygon id="_123" class="fil115" points="137.52,15.69 106.24,7.88 106.08,9.75 "/>
+     <polygon id="_124" class="fil116" points="137.52,15.69 106.11,9.38 105.98,11.25 "/>
+     <polygon id="_125" class="fil117" points="137.52,15.69 106.01,10.87 105.9,12.75 "/>
+     <polygon id="_126" class="fil118" points="137.52,15.69 105.92,12.38 105.83,14.26 "/>
+     <polygon id="_127" class="fil119" points="137.52,15.69 105.85,13.88 105.79,15.76 "/>
+     <polygon id="_128" class="fil118" points="137.52,15.69 105.8,15.39 105.76,17.27 "/>
+     <polygon id="_129" class="fil120" points="137.52,15.69 105.77,16.89 105.75,18.77 "/>
+     <polygon id="_130" class="fil121" points="137.52,15.69 105.76,18.39 105.77,20.27 "/>
+     <polygon id="_131" class="fil122" points="137.52,15.69 105.76,19.9 105.8,21.77 "/>
+     <polygon id="_132" class="fil123" points="137.52,15.69 105.79,21.4 105.85,23.27 "/>
+     <polygon id="_133" class="fil124" points="137.52,15.69 105.84,22.89 105.92,24.76 "/>
+     <polygon id="_134" class="fil125" points="137.52,15.69 105.9,24.39 106.01,26.24 "/>
+     <polygon id="_135" class="fil126" points="137.52,15.69 105.98,25.87 106.11,27.72 "/>
+     <polygon id="_136" class="fil127" points="137.52,15.69 106.09,27.35 106.24,29.2 "/>
+     <polygon id="_137" class="fil128" points="137.52,15.69 106.21,28.83 106.38,30.66 "/>
+     <polygon id="_138" class="fil129" points="137.52,15.69 106.35,30.29 106.55,32.11 "/>
+     <polygon id="_139" class="fil130" points="137.52,15.69 106.51,31.75 106.73,33.56 "/>
+     <polygon id="_140" class="fil131" points="137.52,15.69 106.69,33.2 106.93,34.99 "/>
+     <polygon id="_141" class="fil132" points="137.52,15.69 106.88,34.63 107.15,36.42 "/>
+     <polygon id="_142" class="fil133" points="137.52,15.69 107.1,36.06 107.39,37.83 "/>
+     <polygon id="_143" class="fil134" points="137.52,15.69 107.33,37.47 107.65,39.22 "/>
+     <polygon id="_144" class="fil135" points="137.52,15.69 107.58,38.87 107.92,40.61 "/>
+     <polygon id="_145" class="fil136" points="137.52,15.69 107.85,40.26 108.21,41.97 "/>
+     <polygon id="_146" class="fil137" points="137.52,15.69 108.14,41.63 108.52,43.32 "/>
+     <polygon id="_147" class="fil138" points="137.52,15.69 108.44,42.99 108.85,44.66 "/>
+     <polygon id="_148" class="fil139" points="137.52,15.69 108.77,44.33 109.19,45.98 "/>
+     <polygon id="_149" class="fil140" points="137.52,15.69 109.11,45.65 109.55,47.28 "/>
+     <polygon id="_150" class="fil141" points="137.52,15.69 109.46,46.95 109.93,48.56 "/>
+     <polygon id="_151" class="fil142" points="137.52,15.69 109.84,48.24 110.33,49.82 "/>
+     <polygon id="_152" class="fil143" points="137.52,15.69 110.23,49.5 110.74,51.06 "/>
+     <polygon id="_153" class="fil144" points="137.52,15.69 110.64,50.75 111.17,52.28 "/>
+     <polygon id="_154" class="fil145" points="137.52,15.69 111.06,51.97 111.61,53.47 "/>
+     <polygon id="_155" class="fil146" points="137.52,15.69 111.5,53.17 112.07,54.65 "/>
+     <polygon id="_156" class="fil147" points="137.52,15.69 111.95,54.35 112.54,55.8 "/>
+     <polygon id="_157" class="fil148" points="137.52,15.69 112.42,55.51 113.03,56.92 "/>
+     <polygon id="_158" class="fil149" points="137.52,15.69 112.91,56.64 113.53,58.03 "/>
+     <polygon id="_159" class="fil150" points="137.52,15.69 113.41,57.75 114.05,59.1 "/>
+     <polygon id="_160" class="fil151" points="137.52,15.69 113.92,58.83 114.58,60.15 "/>
+     <polygon id="_161" class="fil152" points="137.52,15.69 114.45,59.89 115.13,61.17 "/>
+     <polygon id="_162" class="fil153" points="137.52,15.69 115,60.92 115.69,62.17 "/>
+     <polygon id="_163" class="fil154" points="137.52,15.69 115.55,61.92 116.26,63.14 "/>
+     <polygon id="_164" class="fil155" points="137.52,15.69 116.12,62.89 116.85,64.08 "/>
+     <polygon id="_165" class="fil156" points="137.52,15.69 116.7,63.84 117.45,64.99 "/>
+     <polygon id="_166" class="fil157" points="137.52,15.69 117.3,64.76 118.06,65.87 "/>
+     <polygon id="_167" class="fil158" points="137.52,15.69 117.91,65.65 118.68,66.72 "/>
+     <polygon id="_168" class="fil159" points="137.52,15.69 118.53,66.5 119.31,67.54 "/>
+     <polygon id="_169" class="fil160" points="137.52,15.69 119.16,67.33 119.96,68.32 "/>
+     <polygon id="_170" class="fil161" points="137.52,15.69 119.8,68.12 120.61,69.08 "/>
+     <polygon id="_171" class="fil162" points="137.52,15.69 120.45,68.89 121.28,69.8 "/>
+     <polygon id="_172" class="fil163" points="137.52,15.69 121.11,69.62 121.95,70.5 "/>
+     <polygon id="_173" class="fil164" points="137.52,15.69 121.78,70.32 122.64,71.15 "/>
+     <polygon id="_174" class="fil165" points="137.52,15.69 122.47,70.99 123.33,71.78 "/>
+     <polygon id="_175" class="fil166" points="137.52,15.69 123.16,71.62 124.03,72.37 "/>
+     <polygon id="_176" class="fil167" points="137.52,15.69 123.86,72.22 124.74,72.93 "/>
+     <polygon id="_177" class="fil168" points="137.52,15.69 124.56,72.79 125.46,73.45 "/>
+     <polygon id="_178" class="fil169" points="137.52,15.69 125.28,73.32 126.18,73.94 "/>
+     <polygon id="_179" class="fil170" points="137.52,15.69 126,73.81 126.92,74.39 "/>
+     <polygon id="_180" class="fil171" points="137.52,15.69 126.73,74.28 127.65,74.81 "/>
+     <polygon id="_181" class="fil172" points="137.52,15.69 127.47,74.7 128.4,75.19 "/>
+     <polygon id="_182" class="fil173" points="137.52,15.69 128.21,75.09 129.15,75.54 "/>
+     <polygon id="_183" class="fil174" points="137.52,15.69 128.96,75.45 129.9,75.85 "/>
+     <polygon id="_184" class="fil82" points="137.52,15.69 129.71,75.77 130.66,76.12 "/>
+     <polygon id="_185" class="fil81" points="137.52,15.69 130.47,76.05 131.42,76.36 "/>
+     <polygon id="_186" class="fil175" points="137.52,15.69 131.23,76.3 132.19,76.56 "/>
+     <polygon id="_187" class="fil78" points="137.52,15.69 132,76.51 132.96,76.72 "/>
+     <polygon id="_188" class="fil76" points="137.52,15.69 132.77,76.68 133.73,76.85 "/>
+     <polygon id="_189" class="fil74" points="137.52,15.69 133.54,76.82 134.51,76.94 "/>
+     <polygon id="_190" class="fil73" points="137.52,15.69 134.31,76.91 135.29,76.99 "/>
+     <polygon id="_191" class="fil72" points="137.52,15.69 135.09,76.98 136.06,77.01 "/>
+     <polygon id="_192" class="fil176" points="137.52,15.69 135.87,77 136.84,76.99 "/>
+     <polygon id="_193" class="fil68" points="137.52,15.69 136.65,76.99 137.62,76.93 "/>
+     <polygon id="_194" class="fil177" points="137.52,15.69 137.43,76.94 138.4,76.84 "/>
+     <polygon id="_195" class="fil178" points="137.52,15.69 138.21,76.86 139.18,76.71 "/>
+     <polygon id="_196" class="fil179" points="137.52,15.69 138.99,76.74 139.96,76.54 "/>
+     <polygon id="_197" class="fil180" points="137.52,15.69 139.76,76.58 140.74,76.33 "/>
+     <polygon id="_198" class="fil181" points="137.52,15.69 140.54,76.38 141.51,76.09 "/>
+     <polygon id="_199" class="fil182" points="137.52,15.69 141.32,76.15 142.28,75.82 "/>
+     <polygon id="_200" class="fil183" points="137.52,15.69 142.09,75.88 143.05,75.5 "/>
+     <polygon id="_201" class="fil184" points="137.52,15.69 142.86,75.58 143.82,75.15 "/>
+     <polygon id="_202" class="fil185" points="137.52,15.69 143.63,75.24 144.58,74.77 "/>
+     <polygon id="_203" class="fil186" points="137.52,15.69 144.39,74.86 145.34,74.35 "/>
+     <polygon id="_204" class="fil187" points="137.52,15.69 145.15,74.45 146.09,73.89 "/>
+     <polygon id="_205" class="fil188" points="137.52,15.69 145.9,74 146.84,73.4 "/>
+     <polygon id="_206" class="fil189" points="137.52,15.69 146.65,73.52 147.58,72.87 "/>
+     <polygon id="_207" class="fil190" points="137.52,15.69 147.4,73 148.32,72.31 "/>
+     <polygon id="_208" class="fil191" points="137.52,15.69 148.13,72.45 149.05,71.72 "/>
+     <polygon id="_209" class="fil192" points="137.52,15.69 148.86,71.86 149.77,71.09 "/>
+     <polygon id="_210" class="fil193" points="137.52,15.69 149.59,71.24 150.49,70.43 "/>
+     <polygon id="_211" class="fil194" points="137.52,15.69 150.31,70.59 151.19,69.73 "/>
+     <polygon id="_212" class="fil194" points="137.52,15.69 151.02,69.9 151.89,69.01 "/>
+     <polygon id="_213" class="fil195" points="137.52,15.69 151.72,69.19 152.58,68.25 "/>
+     <polygon id="_214" class="fil196" points="137.52,15.69 152.41,68.43 153.27,67.46 "/>
+     <polygon id="_215" class="fil196" points="137.52,15.69 153.09,67.65 153.94,66.63 "/>
+     <polygon id="_216" class="fil196" points="137.52,15.69 153.77,66.84 154.6,65.78 "/>
+     <polygon id="_217" class="fil197" points="137.52,15.69 154.43,65.99 155.25,64.9 "/>
+     <polygon id="_218" class="fil198" points="137.52,15.69 155.09,65.12 155.89,63.98 "/>
+     <polygon id="_219" class="fil198" points="137.52,15.69 155.73,64.21 156.52,63.04 "/>
+     <polygon id="_220" class="fil199" points="137.52,15.69 156.37,63.28 157.14,62.07 "/>
+     <polygon id="_221" class="fil200" points="137.52,15.69 156.99,62.31 157.75,61.07 "/>
+     <polygon id="_222" class="fil200" points="137.52,15.69 157.6,61.32 158.34,60.05 "/>
+     <polygon id="_223" class="fil200" points="137.52,15.69 158.19,60.3 158.93,59 "/>
+     <polygon id="_224" class="fil200" points="137.52,15.69 158.78,59.26 159.5,57.92 "/>
+     <polygon id="_225" class="fil201" points="137.52,15.69 159.35,58.18 160.05,56.81 "/>
+     <polygon id="_226" class="fil201" points="137.52,15.69 159.91,57.09 160.59,55.68 "/>
+     <polygon id="_227" class="fil202" points="137.52,15.69 160.46,55.96 161.12,54.53 "/>
+     <polygon id="_228" class="fil202" points="137.52,15.69 160.99,54.82 161.64,53.35 "/>
+     <polygon id="_229" class="fil203" points="137.52,15.69 161.51,53.65 162.14,52.16 "/>
+     <polygon id="_230" class="fil203" points="137.52,15.69 162.01,52.45 162.62,50.93 "/>
+     <polygon id="_231" class="fil203" points="137.52,15.69 162.5,51.24 163.09,49.69 "/>
+     <polygon id="_232" class="fil203" points="137.52,15.69 162.97,50 163.55,48.43 "/>
+     <polygon id="_233" class="fil204" points="137.52,15.69 163.43,48.74 163.99,47.15 "/>
+     <polygon id="_234" class="fil204" points="137.52,15.69 163.88,47.47 164.41,45.85 "/>
+     <polygon id="_235" class="fil204" points="137.52,15.69 164.3,46.17 164.82,44.53 "/>
+     <polygon id="_236" class="fil204" points="137.52,15.69 164.71,44.86 165.21,43.19 "/>
+     <polygon id="_237" class="fil205" points="137.52,15.69 165.11,43.52 165.58,41.84 "/>
+     <polygon id="_238" class="fil205" points="137.52,15.69 165.49,42.17 165.94,40.47 "/>
+     <polygon id="_239" class="fil206" points="137.52,15.69 165.85,40.81 166.28,39.08 "/>
+     <polygon id="_240" class="fil206" points="137.52,15.69 166.19,39.43 166.6,37.69 "/>
+     <polygon id="_241" class="fil207" points="137.52,15.69 166.52,38.03 166.9,36.27 "/>
+     <polygon id="_242" class="fil207" points="137.52,15.69 166.83,36.63 167.19,34.85 "/>
+     <polygon id="_243" class="fil207" points="137.52,15.69 167.12,35.21 167.46,33.41 "/>
+     <polygon id="_244" class="fil207" points="137.52,15.69 167.39,33.77 167.71,31.97 "/>
+     <polygon id="_245" class="fil208" points="137.52,15.69 167.65,32.33 167.94,30.51 "/>
+     <polygon id="_246" class="fil208" points="137.52,15.69 167.88,30.88 168.16,29.05 "/>
+     <polygon id="_247" class="fil209" points="137.52,15.69 168.1,29.41 168.36,27.58 "/>
+     <polygon id="_248" class="fil209" points="137.52,15.69 168.3,27.94 168.53,26.1 "/>
+     <polygon id="_249" class="fil210" points="137.52,15.69 168.49,26.46 168.69,24.61 "/>
+     <polygon id="_250" class="fil210" points="137.52,15.69 168.65,24.98 168.83,23.12 "/>
+     <polygon id="_251" class="fil211" points="137.52,15.69 168.8,23.49 168.95,21.62 "/>
+     <polygon id="_252" class="fil211" points="137.52,15.69 168.92,21.99 169.06,20.12 "/>
+     <polygon id="_253" class="fil212" points="137.52,15.69 169.03,20.5 169.14,18.62 "/>
+     <polygon id="_254" class="fil212" points="137.52,15.69 169.12,18.99 169.2,17.12 "/>
+     <polygon id="_255" class="fil213" points="137.52,15.69 169.19,17.49 169.24,15.99 "/>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>

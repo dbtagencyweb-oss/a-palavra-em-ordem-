@@ -16,6 +16,7 @@ interface AccessApi {
   entitlements: Entitlement[]
   podeAcessar(content: ContentKey): boolean
   plano: Plan
+  canAdvanceMapToday: boolean
   /** Live bumps and studies. */
   extras: Entitlement[]
   refresh(): void
@@ -31,7 +32,10 @@ export function AccessProvider({ children }: { children: ReactNode }) {
   const dev = useSyncExternalStore(subscribeDevEntitlements, readDevEntitlements)
   const [cloud, setCloud] = useState(() => ({ userId, entries: readCache(userId), checked: false }))
   const [tick, setTick] = useState(0)
-  const refresh = useCallback(() => setTick((n) => n + 1), [])
+  const refresh = useCallback(() => {
+    setCloud((previous) => ({ ...previous, checked: false }))
+    setTick((n) => n + 1)
+  }, [])
 
   useEffect(() => {
     const sb = getSupabase()
@@ -78,11 +82,13 @@ export function AccessProvider({ children }: { children: ReactNode }) {
   const entitlements = useDevStore ? dev : userId && cloud.userId === userId ? cloud.entries : []
   const api = useMemo<AccessApi>(() => {
     const now = new Date()
+    const plano = currentPlan(entitlements, now)
     return {
       ready,
       entitlements,
       podeAcessar: (content) => devUnlockAll() || canAccess(content, entitlements, new Date()),
-      plano: currentPlan(entitlements, now),
+      plano,
+      canAdvanceMapToday: plano.kind === 'fundador' || plano.kind === 'vitalicio',
       extras: extras(entitlements, now),
       refresh,
     }
@@ -97,6 +103,7 @@ const NONE: AccessApi = {
   entitlements: [],
   podeAcessar: (content) => canAccess(content, []),
   plano: currentPlan([]),
+  canAdvanceMapToday: false,
   extras: [],
   refresh: () => {},
 }

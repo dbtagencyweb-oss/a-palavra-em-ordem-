@@ -19,7 +19,7 @@ export function MovimentosCard({ card }: CardProps<CardOf<'movimentos'>>) {
   return (
     <>
       <h2 className="mb-4 text-[28px]">{card.titulo}</h2>
-      <ol className="mt-1.5 grid gap-2.5">
+      <ol className="lesson-movements mt-1.5 grid gap-2.5">
         {card.itens.map((m, i) => (
           <Item key={m.n} item={m} index={i} />
         ))}

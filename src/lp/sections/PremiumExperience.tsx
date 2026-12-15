@@ -1,0 +1,330 @@
+import { Fragment, useEffect, useRef, useState } from 'react'
+import platform from '../../../content/lp-plataforma.json'
+import { imagePath } from '../../media/paths'
+import { BookOpenAnim, CubeAnim, GroupAnim, IconRun, MapAnim, RoadAnim, TimelineAnim, useIconReplay } from '../../ui/AnimatedIcons'
+import { Logo } from '../../ui/Logo'
+import { ToolHologram, hologramTools } from './ToolHologram'
+import { templeHref } from '../links'
+import { lpEvent } from '../track'
+
+type RailProps = { id: string; children: React.ReactNode }
+
+function Arrow({ direction = 'right' }: { direction?: 'left' | 'right' }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" className={direction === 'left' ? 'rotate-180' : ''}><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+}
+
+// The metric icons are the app's own Lottie-like icons: they play when the strip scrolls into view
+// and again on hover or focus.
+const metricIcons = [TimelineAnim, BookOpenAnim, GroupAnim, MapAnim, RoadAnim, CubeAnim]
+
+function Metric({ value, label, index }: { value: string; label: string; index: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { run, replay } = useIconReplay(ref)
+  const Icon = metricIcons[index] ?? TimelineAnim
+  return <div ref={ref} className="premium-metric" onPointerEnter={replay}>
+    <span className="premium-metric-icon" aria-hidden="true"><IconRun run={run}><Icon /></IconRun></span>
+    <strong>{value}</strong><span>{label}</span>
+  </div>
+}
+
+function Rail({ id, children }: RailProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const move = (amount: number) => ref.current?.scrollBy({ left: amount * ref.current.clientWidth * .72, behavior: 'smooth' })
+  return <div className="premium-rail-wrap">
+    <div id={id} ref={ref} className="premium-rail">{children}</div>
+    <div className="premium-rail-controls">
+      <button type="button" aria-label="Voltar" aria-controls={id} onClick={() => move(-1)}><Arrow direction="left" /></button>
+      <button type="button" aria-label="Avançar" aria-controls={id} onClick={() => move(1)}><Arrow /></button>
+    </div>
+  </div>
+}
+
+const people = [
+  { name: 'Ester', era: 'Pérsia', image: '/media/personagens/ester-500.webp', role: 'Rainha que intercedeu por seu povo', reference: 'Ester 1–10' },
+  { name: 'Eunuco etíope', era: 'Missão', image: '/media/personagens/eunuco-etiope-500.webp', role: 'Leitor que encontrou sentido na profecia', reference: 'Atos 8:26–40' },
+  { name: 'Abraão', era: 'Patriarcas', image: '/media/personagens/abraao-500.webp', role: 'Pai de uma grande família de povos', reference: 'Gênesis 12–25' },
+  { name: 'Maria Madalena', era: 'Evangelhos', image: '/media/personagens/maria-madalena-500.webp', role: 'Discípula e testemunha da ressurreição', reference: 'João 20:1–18' },
+  { name: 'Paulo', era: 'Igreja', image: '/media/personagens/paulo-perfil-500.webp', role: 'Apóstolo entre os povos', reference: 'Atos 9–28' },
+  { name: 'Débora', era: 'Juízes', image: '/media/personagens/debora-500.webp', role: 'Profetisa e juíza de Israel', reference: 'Juízes 4–5' },
+  { name: 'Davi', era: 'Reino', image: '/media/personagens/davi-500.webp', role: 'Pastor, salmista e rei', reference: '1 Samuel 16–1 Reis 2' },
+  { name: 'Priscila', era: 'Igreja', image: '/media/personagens/priscila-500.webp', role: 'Mestra e cooperadora do evangelho', reference: 'Atos 18' },
+  { name: 'Daniel', era: 'Exílio', image: '/media/personagens/daniel-500.webp', role: 'Profeta em terras babilônicas', reference: 'Daniel 1–12' },
+  { name: 'Timóteo', era: 'Igreja', image: '/media/personagens/timoteo-500.webp', role: 'Jovem líder e companheiro de missão', reference: 'Atos 16; 1–2 Timóteo' },
+]
+
+const maps = [
+  { name: 'Geografia da Terra Santa', description: 'Uma visão geral das regiões da narrativa.', image: '/media/atlas/maps/regiao-terra-santa-640.webp', tone: 'olive', detail: 'Mar, desertos, montanhas e vales que moldaram a história.' },
+  { name: 'Do Egito a Canaã', description: 'O caminho do Êxodo e a formação de um povo.', image: '/media/atlas/maps/regiao-exodo-640.webp', tone: 'copper', detail: 'A rota entre libertação, deserto e terra prometida.' },
+  { name: 'Terras dos impérios', description: 'Assíria, Babilônia, Pérsia e o mundo bíblico.', image: '/media/atlas/maps/regiao-babilonia-640.webp', tone: 'violet', detail: 'Veja como os grandes impérios cercavam Israel.' },
+  { name: 'Lugares dos Evangelhos', description: 'As cidades e jornadas da vida de Jesus.', image: '/media/atlas/maps/regiao-evangelhos-640.webp', tone: 'blue', detail: 'Galileia, Judeia e os caminhos dos Evangelhos.' },
+  { name: 'Viagens de Paulo', description: 'Rotas que conectaram o Mediterrâneo.', image: '/media/atlas/maps/regiao-paulo-640.webp', tone: 'gold', detail: 'Portos, cidades e comunidades da igreja nascente.' },
+]
+
+const collections = [
+  {
+    name: 'Personagens', scene: 'people', eyebrow: 'João Batista',
+    title: 'Uma voz no deserto.',
+    description: 'Conheça as pessoas, seus vínculos e o lugar que ocupam na história.',
+    background: '/media/lp/atlas-scenes/rio-jordao.jpg',
+    foreground: '/media/lp/atlas-scenes/joao-batista-cutout.png',
+    foregroundAlt: 'João Batista anunciando junto ao rio Jordão',
+  },
+  {
+    name: 'Povos', scene: 'peoples', eyebrow: 'Egito antigo',
+    title: 'Civilizações que moldaram a narrativa.',
+    description: 'Entenda os povos, seus símbolos e os impérios que formaram o cenário das Escrituras.',
+    background: '/media/lp/atlas-scenes/egito-antigo.jpg',
+    foreground: '/media/lp/atlas-scenes/egipcios-cutout.png',
+    foregroundAlt: 'Grupo de personagens do Egito antigo',
+  },
+  {
+    name: 'Lugares', scene: 'places', eyebrow: 'Caminhos de Abraão',
+    title: 'A geografia também conta a história.',
+    description: 'Explore desertos, rios, cidades e rotas que deram forma à jornada bíblica.',
+    background: '/media/lp/atlas-scenes/deserto-abraao.jpg',
+    foreground: '/media/lp/atlas-scenes/abraao-cutout.png',
+    foregroundAlt: 'Abraão caminhando por uma paisagem desértica',
+  },
+  {
+    name: 'Acontecimentos', scene: 'events', eyebrow: 'A travessia do Mar',
+    title: 'O instante em que tudo muda.',
+    description: 'Veja os grandes acontecimentos dentro de seu cenário, época e sequência.',
+    background: '/media/lp/atlas-scenes/mar-vermelho.jpg',
+    foreground: '/media/lp/atlas-scenes/moises-cutout.png',
+    foregroundAlt: 'Moisés diante da travessia do Mar Vermelho',
+  },
+]
+
+export function ImpactMetrics() {
+  return <section className="premium-metrics" aria-label="Dimensão da plataforma"><div className="premium-metrics-inner">
+    {platform.metricas.map(([value, label], index) => <Metric key={label} value={value} label={label} index={index} />)}
+  </div></section>
+}
+
+const bridgeMessages = [
+  'Você abre em Gênesis decidido: dessa vez eu vou até o fim.',
+  'Os primeiros capítulos voam.',
+  'Aí chegam as leis, as genealogias e os reis com nomes parecidos.',
+  'Você já não sabe quem veio antes de quem.',
+  'A leitura para. A culpa fica.',
+]
+
+const BRIDGE_MS = 4200
+
+// The phrases take turns: each one comes in word by word, and the active dash fills up while it
+// stays, so the visitor sees there is a next one. Hover or focus pauses it; the dashes are buttons.
+export function EmotionalBridge() {
+  const [message, setMessage] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    if (still || paused) return
+    const timer = window.setTimeout(() => setMessage((current) => (current + 1) % bridgeMessages.length), BRIDGE_MS)
+    return () => window.clearTimeout(timer)
+  }, [message, paused, still])
+  const words = bridgeMessages[message].split(' ')
+  return <section className="premium-bridge"><div className="premium-bridge-map" aria-hidden="true" /><div className="premium-shell"><div><span className="premium-kicker">O PROBLEMA NUNCA FOI A FALTA DE VONTADE</span><h2>Não é falta de fé.<br /><em>É falta de mapa.</em></h2></div>
+    <div className="premium-bridge-copy" data-paused={paused || still} style={{ '--bridge-ms': `${BRIDGE_MS}ms` } as React.CSSProperties}
+      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <span className="premium-bridge-count" aria-hidden="true"><b key={message}>{String(message + 1).padStart(2, '0')}</b> / {String(bridgeMessages.length).padStart(2, '0')}</span>
+      <p key={message} aria-live="polite">{words.map((word, index) => <Fragment key={index}><span style={{ '--w': index } as React.CSSProperties}>{word}</span>{index < words.length - 1 ? ' ' : ''}</Fragment>)}</p>
+      <small>A Bíblia reúne 66 livros e séculos de história. Quando a sequência aparece, os fragmentos formam uma única narrativa.</small>
+      <div className="premium-bridge-dots">{bridgeMessages.map((_, index) => <button key={index} type="button" aria-label={`Frase ${index + 1} de ${bridgeMessages.length}`} aria-pressed={index === message} onClick={() => setMessage(index)}><i key={index === message ? `on-${message}` : 'off'} data-active={index === message} /></button>)}</div>
+    </div></div></section>
+}
+
+const connectedFlow = [
+  { eyebrow: '01 · VISÃO DO TODO', title: 'Percorra a história no mapa.', text: 'A jornada começa no panorama. Você enxerga épocas, lugares e acontecimentos antes de escolher onde aprofundar.', image: '/media/lp/tour/tour-mapa.webp', alt: 'Mapa da jornada no celular, com o Dia 3 em Canaã' },
+  { eyebrow: '02 · ACONTECIMENTO', title: 'Abra um trecho da narrativa.', text: 'Um toque revela o acontecimento, as pessoas envolvidas e o caminho para continuar nas Escrituras.', image: '/media/lp/tour/tour-acontecimento.webp', alt: 'Acontecimento Acampamento de Abraão aberto no celular' },
+  { eyebrow: '03 · CONTEXTO', title: 'Conheça quem está nessa história.', text: 'O perfil reúne época, lugar, visão geral e as relações que ajudam a compreender cada personagem.', image: '/media/lp/tour/tour-perfil.webp', alt: 'Perfil de Abraão no Atlas Bíblico' },
+  { eyebrow: '04 · CONEXÕES', title: 'Veja como as pessoas se relacionam.', text: 'Família, discípulos e referências aparecem em um mapa visual que transforma nomes soltos em uma rede compreensível.', image: '/media/lp/tour/tour-conexoes.webp', alt: 'Conexões de Abraão com Sara e Isaque' },
+  { eyebrow: '05 · ESCRITURAS', title: 'Volte ao texto com um novo olhar.', text: 'As passagens relacionadas ficam a um toque. A descoberta termina na Bíblia — e abre a próxima pergunta.', image: '/media/lp/tour/tour-biblia.webp', alt: 'Gênesis 12 aberto no leitor, com narração e mapas do contexto' },
+]
+
+export function ConnectedProduct() {
+  const steps = useRef<HTMLOListElement>(null)
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const items = Array.from(steps.current?.querySelectorAll<HTMLElement>('[data-flow-step]') ?? [])
+    if (!items.length) return
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) setActive(Number((visible.target as HTMLElement).dataset.flowStep))
+    }, { rootMargin: '-34% 0px -42% 0px', threshold: [0, .2, .45, .7] })
+    items.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+
+  return <section id="ecossistema" className="premium-ecosystem premium-story-showcase">
+    <div className="premium-shell">
+      <header className="premium-story-heading">
+        <span className="premium-kicker">UM ECOSSISTEMA CONECTADO</span>
+        <h2>Do mapa à passagem.<br /><em>Sem perder o fio da história.</em></h2>
+        <p>Role para acompanhar uma descoberta real dentro da plataforma. Cada tela conduz naturalmente à próxima.</p>
+      </header>
+
+      <div className="premium-story-layout">
+        <ol ref={steps} className="premium-story-steps" aria-label="Fluxo de exploração da plataforma">
+          {connectedFlow.map((step, index) => <li key={step.title} data-flow-step={index} data-active={active === index}>
+            <span>{step.eyebrow}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <i aria-hidden="true" />
+          </li>)}
+        </ol>
+
+        <div className="premium-story-phone-column">
+          <div className="premium-story-phone" aria-live="polite" aria-label={`Tela ${active + 1} de ${connectedFlow.length}: ${connectedFlow[active].title}`}>
+            <span className="premium-device-island" aria-hidden="true" />
+            <div className="premium-story-screens">
+              {connectedFlow.map((screen, index) => <img key={screen.image} src={screen.image} alt={active === index ? screen.alt : ''} aria-hidden={active !== index} data-active={active === index} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />)}
+            </div>
+          </div>
+          <div className="premium-story-progress" aria-hidden="true">{connectedFlow.map((_, index) => <i key={index} data-active={active === index} />)}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+export function AtlasMuseum() {
+  const [category, setCategory] = useState(0)
+  const [person, setPerson] = useState<string | null>(null)
+  const [map, setMap] = useState<string | null>(null)
+  const activeCollection = collections[category]
+  const moveCategory = (direction: number) => setCategory((current) => (current + direction + collections.length) % collections.length)
+  const moveScene = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = ((event.clientX - bounds.left) / bounds.width - .5) * 2
+    const y = ((event.clientY - bounds.top) / bounds.height - .5) * 2
+    event.currentTarget.style.setProperty('--atlas-bg-x', `${x * -7}px`)
+    event.currentTarget.style.setProperty('--atlas-bg-y', `${y * -5}px`)
+    event.currentTarget.style.setProperty('--atlas-person-x', `${x * 13}px`)
+    event.currentTarget.style.setProperty('--atlas-person-y', `${y * 8}px`)
+  }
+  const resetScene = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty('--atlas-bg-x', '0px')
+    event.currentTarget.style.setProperty('--atlas-bg-y', '0px')
+    event.currentTarget.style.setProperty('--atlas-person-x', '0px')
+    event.currentTarget.style.setProperty('--atlas-person-y', '0px')
+  }
+  return <section id="atlas-premium" className="premium-atlas">
+    <div className="premium-shell">
+      <header className="premium-heading-row"><div><span className="premium-kicker">ATLAS BÍBLICO</span><h2>O mundo por trás de cada página.</h2></div><p>Um acervo visual para explorar pessoas, culturas, lugares e acontecimentos — com contexto e referências.</p></header>
+      <div className="premium-category-bar">
+        <div className="premium-category-tabs" role="tablist" aria-label="Coleções do Atlas">
+          {collections.map((collection, i) => <button key={collection.name} type="button" role="tab" aria-selected={category === i} aria-controls="atlas-scene" onClick={() => setCategory(i)}>{collection.name}</button>)}
+        </div>
+        <div className="premium-category-arrows">
+          <button type="button" aria-label="Coleção anterior" onClick={() => moveCategory(-1)}><Arrow direction="left" /></button>
+          <button type="button" aria-label="Próxima coleção" onClick={() => moveCategory(1)}><Arrow /></button>
+        </div>
+      </div>
+      <div id="atlas-scene" className="premium-collection-stage premium-atlas-scene" data-scene={activeCollection.scene} onPointerMove={moveScene} onPointerLeave={resetScene}>
+        <div key={`${activeCollection.scene}-art`} className="premium-atlas-scene-art">
+          <img className="premium-atlas-scene-bg" src={activeCollection.background} alt="" loading={category === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <span className="premium-atlas-scene-haze" aria-hidden="true" />
+          <img className="premium-atlas-scene-person" src={activeCollection.foreground} alt={activeCollection.foregroundAlt} loading="eager" decoding="async" />
+        </div>
+        <div key={`${activeCollection.scene}-copy`} className="premium-atlas-scene-copy">
+          <span>COLEÇÃO {String(category + 1).padStart(2, '0')} · {activeCollection.eyebrow}</span>
+          <h3>{activeCollection.name}</h3>
+          <strong>{activeCollection.title}</strong>
+          <p>{activeCollection.description}</p>
+          <button type="button">Explorar {activeCollection.name.toLocaleLowerCase('pt-BR')} <Arrow /></button>
+        </div>
+      </div>
+      <div className="premium-atlas-scene-dots" aria-hidden="true">{collections.map((collection, index) => <i key={collection.name} data-active={index === category} />)}</div>
+      <div className="premium-subhead"><h3>Personagens em seus tempos</h3><p>Deslize para explorar</p></div>
+      <Rail id="people-rail">{people.map((item) => <button type="button" key={item.name} className="premium-person" aria-expanded={person === item.name} onClick={() => setPerson(person === item.name ? null : item.name)}><img src={item.image} alt={`Retrato ilustrado de ${item.name}`} loading="eager" decoding="async" /><div className="premium-card-title"><span>{item.era}</span><h4>{item.name}</h4><small>Toque para conhecer</small></div><div className="premium-card-reveal"><span>FICHA DO PERSONAGEM</span><h4>{item.name}</h4><p>{item.role}</p><strong>{item.reference}</strong></div></button>)}</Rail>
+      <div className="premium-subhead premium-maps-head"><h3>Mapas para enxergar a história</h3><p>14 temas no catálogo</p></div>
+      <Rail id="maps-rail">{maps.map((item) => <button type="button" key={item.name} data-tone={item.tone} className="premium-map" aria-expanded={map === item.name} onClick={() => setMap(map === item.name ? null : item.name)}><div className="premium-map-art"><img src={item.image} alt="" loading="eager" decoding="async" /></div><div className="premium-map-copy"><h4>{item.name}</h4><p>{item.description}</p><span>{map === item.name ? item.detail : 'Abrir ficha do mapa'}</span></div></button>)}</Rail>
+    </div>
+  </section>
+}
+
+// The temple rises out of the card: the full scene is clipped by the card, while the cut-out temple
+// shares the same frame unclipped, so its towers cross the top edge. Both layers come from the same
+// render (media-bruta/lp-templo), so they line up pixel for pixel.
+export function TempleExperience() {
+  return <section id="templo-3d" className="premium-temple"><div className="premium-shell">
+    <div className="premium-temple-card">
+      <div className="premium-temple-stage" aria-hidden="true">
+        <div className="premium-temple-bg"><div className="premium-temple-frame"><img src="/media/lp/templo/lp-templo-cena.webp" alt="" loading="lazy" decoding="async" /></div></div>
+        <div className="premium-temple-frame premium-temple-rise"><img src="/media/lp/templo/lp-templo-recorte.webp" alt="" loading="lazy" decoding="async" /></div>
+      </div>
+      <div className="premium-temple-copy"><span className="premium-kicker">EXPERIÊNCIA IMERSIVA</span><h2>Entre no Templo de Salomão.</h2><p>Explore espaços, proporções e símbolos em uma reconstrução que transforma descrição em compreensão.</p><a href={templeHref()} onClick={() => lpEvent('lp_click', { tipo: 'imersivo', origem: 'templo-3d' })}>Explorar o Templo em 3D <Arrow /></a></div>
+    </div>
+  </div></section>
+}
+
+const studies = [
+  ['Mapa da Bíblia', '7 dias', '/media/lp/app-mapa.webp'],
+  ['Jesus em Ordem', '10 lições publicadas', '/media/img/capa-jesus-em-ordem.webp'],
+  ['A Bíblia em Ordem', 'Em desenvolvimento', '/media/lp/app-lampada.webp'],
+  ['Estudos por livro', 'Coleção em expansão', '/media/lp/app-licao.webp'],
+  ['Profecias messiânicas', 'Conexões guiadas', '/media/lp/app-atividade.webp'],
+]
+
+const eras = [
+  ['Origens', 'Éden', 'era-d1'], ['Patriarcas', 'Abraão', 'era-d2'], ['Êxodo', 'Moisés', 'era-d3'],
+  ['Reino', 'Davi', 'era-d4'], ['Exílio', 'Profetas', 'era-d5'], ['Messias', 'Jesus', 'era-d6'], ['Igreja', 'Missão', 'era-d7'],
+]
+
+function EraTimeline() {
+  const ref = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && node.setAttribute('data-visible', 'true'), { threshold: .28 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return <ol ref={ref} className="premium-era-timeline" aria-label="As sete eras da história bíblica">
+    {eras.map(([name, figure, image], index) => <li key={name} style={{ '--era-index': index } as React.CSSProperties}>
+      <div className="premium-era-art"><img src={imagePath(image)} alt="" loading="lazy" /></div>
+      <span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong><small>{figure}</small>
+    </li>)}
+  </ol>
+}
+
+export function GuidedJourneys() {
+  return <section id="jornadas" className="premium-journeys"><div className="premium-shell">
+    <header className="premium-heading-row"><div><span className="premium-kicker">JORNADAS GUIADAS</span><h2>Comece pelo todo. Depois vá tão fundo quanto quiser.</h2></div><p>Trilhas editoriais organizam o próximo passo sem transformar estudo em obrigação.</p></header>
+    <EraTimeline />
+    <Rail id="study-rail">{studies.map(([name, meta, image], index) => <article key={name} className={`premium-study premium-study-${index + 1}`}><img src={image} alt="" loading="lazy" /><div><span>{meta}</span><h3>{name}</h3><span className="premium-study-go" aria-hidden="true"><Arrow /></span></div></article>)}</Rail>
+  </div></section>
+}
+
+// Each tool is projected as a hologram over a lamp-light projector. The list picks the tool; on its
+// own the projection takes turns while the section is on screen (never with reduced motion).
+export function PersonalStudy() {
+  const section = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(0)
+  const [chosen, setChosen] = useState(false)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const node = section.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .35 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (chosen || !visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % hologramTools.length), 3800)
+    return () => window.clearTimeout(timer)
+  }, [active, chosen, visible])
+  const pick = (index: number) => { setChosen(true); setActive(index) }
+  return <section id="ferramentas" ref={section} className="premium-tools"><div className="premium-shell premium-tools-grid">
+    <ToolHologram index={active} />
+    <div><span className="premium-kicker">SUA EXPERIÊNCIA PESSOAL</span><h2>Ferramentas que acompanham o seu modo de estudar.</h2><p>Leia, ouça, compare, marque e registre. Tudo permanece conectado à passagem e ao seu progresso.</p>
+      <ul>{hologramTools.map((tool, i) => <li key={tool.name}><button type="button" aria-pressed={active === i} onClick={() => pick(i)} onPointerEnter={() => pick(i)} onFocus={() => pick(i)}><span>{String(i + 1).padStart(2, '0')}</span>{tool.name}</button></li>)}</ul></div>
+  </div></section>
+}
+
+export function FounderInterlude() {
+  return <section className="premium-founder-interlude"><div className="premium-shell"><span className="premium-founder-lamp" aria-hidden="true"><Logo variant="mark" title={null} /></span><div><span className="premium-kicker">EDIÇÃO DE LANÇAMENTO</span><h2>Faça parte do começo desta história.</h2><p>12 meses para acessar o núcleo da plataforma e acompanhar sua evolução, sem renovação automática.</p></div><a href="#oferta">Conhecer o Acesso Fundador <Arrow /></a></div></section>
+}

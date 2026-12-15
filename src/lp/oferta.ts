@@ -9,13 +9,42 @@ import { useSyncExternalStore } from 'react'
 import oferta from '../../content/oferta.json'
 import { seatsLeft } from '../../supabase/functions/_shared/logic-access'
 
-export const OFERTA = oferta
+const brl = (value: number, cents = 0) =>
+  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: oferta.moeda, minimumFractionDigits: cents, maximumFractionDigits: cents }).format(value).replace(/\u00a0/g, ' ')
+
+const displayPrice = (value: number) => ({
+  preco: `${brl(value)}/ano`,
+  precoDia: `Equivale a ${brl(value / oferta.duracaoMeses, 2)} por mês, em pagamento anual.`,
+})
+
+export const OFERTA = {
+  ...oferta,
+  bloco: {
+    ...oferta.bloco,
+    ...displayPrice(oferta.fundadorPreco),
+    recebe: [...oferta.bloco.recebe, oferta.bloco.recebeFundador],
+    rodape: oferta.garantiaConfirmada
+      ? `Garantia de ${oferta.garantiaDias} dias. Pagamento pela Hotmart.`
+      : `Garantia prevista de ${oferta.garantiaDias} dias, sujeita à confirmação na Hotmart.`,
+  },
+  blocoFechado: { ...oferta.blocoFechado, ...displayPrice(oferta.precoApos), recebe: oferta.bloco.recebe },
+}
 const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
-const FOUNDER_CHECKOUT = import.meta.env.VITE_HOTMART_CHECKOUT_URL as string | undefined
-const ANNUAL_CHECKOUT = import.meta.env.VITE_HOTMART_CHECKOUT_ANUAL_URL as string | undefined
+const FOUNDER_CHECKOUT = import.meta.env.VITE_HOTMART_CHECKOUT_FUNDADOR_V1_URL || oferta.checkoutFundadorV1Url
+const ANNUAL_CHECKOUT = import.meta.env.VITE_HOTMART_CHECKOUT_ANUAL_V1_URL as string | undefined
+const publicCheckoutEnabled = oferta.checkoutV1Liberado && oferta.garantiaConfirmada &&
+  (import.meta.env.DEV || import.meta.env.VITE_PURCHASE_ACCESS_VALIDATED === 'true')
+
+export function checkoutEnabled(): boolean {
+  if (import.meta.env.DEV) return new URLSearchParams(window.location.search).get('checkoutPreview') !== '0'
+  return publicCheckoutEnabled
+}
 
 export function offerCheckoutBase(closed: boolean): string {
+  if (!checkoutEnabled()) return ''
+  if (import.meta.env.DEV && !closed) return FOUNDER_CHECKOUT
+  if (!publicCheckoutEnabled || sold === null) return ''
   return (closed ? ANNUAL_CHECKOUT : FOUNDER_CHECKOUT) ?? ''
 }
 
@@ -36,8 +65,8 @@ async function readSold(): Promise<number | null> {
       body: '{}',
     })
     if (!res.ok) return null
-    const n = Number(await res.json())
-    return Number.isFinite(n) ? n : null
+    const n: unknown = await res.json()
+    return typeof n === 'number' && Number.isSafeInteger(n) && n >= 0 ? n : null
   } catch {
     return null
   }
@@ -69,13 +98,21 @@ export interface OfferState {
   limite: number
   /** The Founder seats are gone: annual offer at precoApos. */
   fechada: boolean
+  quaseEsgotada: boolean
   preco: number
 }
 
 function state(): OfferState {
   const restantes = seatsLeft(sold, oferta.fundadorLimite)
   const fechada = restantes === 0
-  return { vendidos: restantes === null ? null : sold, restantes, limite: oferta.fundadorLimite, fechada, preco: fechada ? oferta.precoApos : oferta.fundadorPreco }
+  return {
+    vendidos: oferta.exibirContador ? sold : null,
+    restantes: oferta.exibirContador ? restantes : null,
+    limite: oferta.fundadorLimite,
+    fechada,
+    quaseEsgotada: restantes !== null && restantes > 0 && restantes <= Math.ceil(oferta.fundadorLimite * 0.05),
+    preco: fechada ? oferta.precoApos : oferta.fundadorPreco,
+  }
 }
 
 let snapshot = state()
@@ -98,12 +135,12 @@ export function useOffer(): OfferState {
  * the Founder price the new one. While the offer is open, the copy is unchanged.
  */
 export function offerText(s: string, o: OfferState = snapshot): string {
-  if (!o.fechada) return s
-  return s.replace(/Acesso Fundador/g, oferta.nomeApos).replace(new RegExp(`R\\$ ?${oferta.fundadorPreco}\\b`, 'g'), `R$ ${oferta.precoApos}`)
+  const copy = s.replaceAll('{preco}', brl(o.preco)).replaceAll('{garantia}', String(oferta.garantiaDias))
+  return o.fechada ? copy.replace(/Acesso Fundador/g, oferta.nomeApos) : copy
 }
 
 /** "{vendidos} de {limite}" style templates (singular when one seat is left). */
 export function fill(tpl: string, o: OfferState): string {
-  const out = tpl.replace('{vendidos}', String(o.vendidos ?? '')).replace('{limite}', String(o.limite)).replace('{restantes}', String(o.restantes ?? ''))
+  const out = offerText(tpl, o).replace('{vendidos}', String(o.vendidos ?? '')).replace('{limite}', String(o.limite)).replace('{restantes}', String(o.restantes ?? ''))
   return o.restantes === 1 ? out.replace('1 restantes', '1 restante').replace('1 vagas', '1 vaga') : out
 }

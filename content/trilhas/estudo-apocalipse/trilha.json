@@ -4,6 +4,7 @@
   "subtitulo": "O último livro da Bíblia, lido com calma, em 8 lições",
   "descricao": "Um livro escrito para consolar igrejas que sofriam, não para assustar. Você vai entender como ler os símbolos, conhecer as principais formas de interpretar o fim e terminar onde o livro termina: todas as coisas novas.",
   "livro": "ap",
+  "mapa": { "dia": 7, "lugar": "Nova Jerusalém" },
   "revisao_pastoral": false,
   "orientacao": "O Apocalipse divide as igrejas. Apresente as principais leituras (por exemplo, sobre o milênio e a ordem dos eventos finais) sem tomar partido. Só pode ser publicado depois da revisão do pastor: marque revisao_pastoral: true neste arquivo.",
   "capa": "capa-estudo-apocalipse",

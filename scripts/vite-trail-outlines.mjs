@@ -39,7 +39,7 @@ export function trailOutlines() {
       }
       // Estudos por livro: what the Loja de estudos shows. Editorial notes in trilha.json (such as
       // "orientacao") stay out of the bundle.
-      const STUDY_FIELDS = ['id', 'titulo', 'subtitulo', 'descricao', 'livro', 'capa', 'preco', 'totalDias', 'revisao_pastoral', 'conclusao']
+      const STUDY_FIELDS = ['id', 'titulo', 'subtitulo', 'descricao', 'livro', 'mapa', 'capa', 'preco', 'totalDias', 'revisao_pastoral', 'conclusao']
       const studyMetas = {}
       for (const trail of trails.filter((t) => t.startsWith('estudo-'))) {
         const meta = JSON.parse(readFileSync(join(ROOT, trail, 'trilha.json'), 'utf8'))

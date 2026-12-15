@@ -1,9 +1,16 @@
-// Meta Pixel for the landing page. Loads only when VITE_META_PIXEL_ID is set; otherwise every call
-// is a no-op (in dev the events are logged to the console so the wiring can be checked).
+﻿import { readAdsChoice } from './adsConsent'
 
-type Fbq = ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; callMethod?: (...a: unknown[]) => void; push?: unknown }
+const PIXEL_ID = '2270390756882015'
+const SCRIPT = 'https://connect.facebook.net/en_US/fbevents.js'
+const ORIGIN = 'https://apalavraemordem.com.br'
+const COMMERCIAL_PATHS = new Set(['/', '/lp', '/lp/', '/lp/index.html'])
+const SOCIAL_REFERRERS = new Set(['facebook.com', 'www.facebook.com', 'm.facebook.com',
+  'l.facebook.com', 'lm.facebook.com', 'instagram.com', 'www.instagram.com', 'l.instagram.com'])
+const CLICK_ID_KEY = 'pao:ads-click:v1'
 
-const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID as string | undefined
+type Fbq = ((...args: unknown[]) => void) & {
+  queue: unknown[]; loaded: boolean; version: string; callMethod?: (...args: unknown[]) => void; push: Fbq
+}
 
 declare global {
   interface Window {
@@ -12,53 +19,105 @@ declare global {
   }
 }
 
-export function initPixel() {
-  if (!PIXEL_ID || window.fbq) return
-  // Standard Meta snippet, written out.
-  const fbq: Fbq = function (...args: unknown[]) {
-    if (fbq.callMethod) fbq.callMethod(...args)
-    else fbq.queue!.push(args)
-  } as Fbq
-  fbq.push = fbq
-  fbq.loaded = true
-  fbq.version = '2.0'
-  fbq.queue = []
-  window.fbq = fbq
-  window._fbq = fbq
-  const s = document.createElement('script')
-  s.async = true
-  s.src = 'https://connect.facebook.net/en_US/fbevents.js'
-  document.head.appendChild(s)
-  fbq('init', PIXEL_ID)
-  fbq('track', 'PageView')
+export const metaEvents = {
+  PageView: true,
+  ViewContent: false,
+  Lead: false,
+  CompleteRegistration: false,
+  InitiateCheckout: false,
+  Purchase: false,
+} as const
+
+export function isCommercialPage(url: URL) {
+  return url.origin === ORIGIN && COMMERCIAL_PATHS.has(url.pathname)
 }
 
-type StandardEvent = 'ViewContent' | 'Lead' | 'InitiateCheckout'
-
-export function pixel(event: StandardEvent, params?: Record<string, unknown>) {
-  if (import.meta.env.DEV) console.info('[pixel]', event, params ?? '')
-  window.fbq?.('track', event, params)
+export function adsAvailable() {
+  return import.meta.env.PROD && import.meta.env.VITE_META_PAGEVIEW_ENABLED === 'true' &&
+    isCommercialPage(new URL(window.location.href))
 }
 
-export function pixelCustom(event: string, params?: Record<string, unknown>) {
-  if (import.meta.env.DEV) console.info('[pixel]', event, params ?? '')
-  window.fbq?.('trackCustom', event, params)
-}
-
-/** Fires ScrollDepth once at 25, 50, 75 and 100% of the page. */
-export function trackScrollDepth() {
-  const marks = [25, 50, 75, 100]
-  const sent = new Set<number>()
-  const check = () => {
-    const doc = document.documentElement
-    const max = doc.scrollHeight - window.innerHeight
-    const pct = max <= 0 ? 100 : (window.scrollY / max) * 100
-    for (const m of marks)
-      if (pct >= m - 0.5 && !sent.has(m)) {
-        sent.add(m)
-        pixelCustom('ScrollDepth', { percent: m })
-      }
-    if (sent.size === marks.length) window.removeEventListener('scroll', check)
+export function safeCommercialReferrer(referrer: string) {
+  if (!referrer) return true
+  try {
+    const url = new URL(referrer)
+    return !url.search && !url.hash && (isCommercialPage(url) ||
+      (url.protocol === 'https:' && url.pathname === '/' && SOCIAL_REFERRERS.has(url.hostname)))
+  } catch {
+    return false
   }
-  window.addEventListener('scroll', check, { passive: true })
+}
+
+const incomingClick = new URLSearchParams(window.location.search).get('fbclid')
+let ownedPixel: Fbq | undefined
+let granted = false
+let pageViewSent = false
+
+function updateClickAttribution(hasConsent: boolean) {
+  try {
+    if (!hasConsent || import.meta.env.VITE_CAPTURE_FBCLID !== 'true') {
+      sessionStorage.removeItem(CLICK_ID_KEY)
+    } else if (incomingClick && /^[A-Za-z0-9_-]{1,256}$/.test(incomingClick)) {
+      sessionStorage.setItem(CLICK_ID_KEY, incomingClick)
+    }
+  } catch {
+    // The checkout and consent controls still work when storage is unavailable.
+  }
+}
+
+export function syncMetaConsent() {
+  const allowed = adsAvailable() && readAdsChoice() === 'accepted'
+  updateClickAttribution(allowed)
+  if (!allowed) {
+    if (ownedPixel && granted) ownedPixel('consent', 'revoke')
+    granted = false
+    return
+  }
+  if (!safeCommercialReferrer(document.referrer)) return
+
+  if (!ownedPixel) {
+    if (window.fbq || window._fbq || document.querySelector(`script[src="${SCRIPT}"]`)) return
+    const url = new URL(window.location.href)
+    // The SDK reads the document URL. Attribution stays in first-party storage and link builders.
+    if (url.search || (url.hash && url.hash !== '#oferta')) {
+      try {
+        history.replaceState(history.state, '', url.pathname + (url.hash === '#oferta' ? url.hash : ''))
+      } catch {
+        return
+      }
+    }
+
+    const fbq = ((...args: unknown[]) => {
+      if (fbq.callMethod) fbq.callMethod(...args)
+      else fbq.queue.push(args)
+    }) as Fbq
+    fbq.queue = []
+    fbq.push = fbq
+    fbq.loaded = true
+    fbq.version = '2.0'
+    window.fbq = window._fbq = ownedPixel = fbq
+    fbq('consent', 'grant')
+    fbq('set', 'autoConfig', false, PIXEL_ID)
+    fbq('init', PIXEL_ID)
+    granted = true
+
+    const script = document.createElement('script')
+    script.async = true
+    script.referrerPolicy = 'no-referrer'
+    script.src = SCRIPT
+    document.head.appendChild(script)
+  }
+
+  if (!granted) {
+    ownedPixel('consent', 'grant')
+    granted = true
+  }
+  trackMetaEvent('PageView')
+}
+
+export function trackMetaEvent(event: keyof typeof metaEvents) {
+  if (!metaEvents[event] || !ownedPixel || !granted || !adsAvailable() ||
+      readAdsChoice() !== 'accepted' || (event === 'PageView' && pageViewSent)) return
+  if (event === 'PageView') pageViewSent = true
+  ownedPixel('trackSingle', PIXEL_ID, event)
 }

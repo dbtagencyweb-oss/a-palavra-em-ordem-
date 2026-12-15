@@ -1,0 +1,128 @@
+{
+  "locations": {
+    "eden": { "name": "Jardim do Éden", "territory": "eden", "hotspot": "arvore-da-vida" },
+    "ur": { "name": "Ur dos caldeus" },
+    "hara": { "name": "Harã" },
+    "canaa": { "name": "Canaã", "territory": "canaa", "hotspot": "acampamento-de-abraao" },
+    "canaa-regiao": { "name": "Canaã", "territory": "canaa" },
+    "egito": { "name": "Egito" },
+    "midia": { "name": "Midiã" },
+    "mar": { "name": "Mar da travessia", "territory": "sinai", "hotspot": "mar-vermelho", "note": "O ponto exato da travessia é incerto." },
+    "sinai": { "name": "Sinai", "territory": "sinai", "note": "A identificação moderna do monte é discutida." },
+    "nebo": { "name": "Monte Nebo" },
+    "belem": { "name": "Belém" },
+    "ela": { "name": "Vale de Elá" },
+    "jerusalem": { "name": "Jerusalém", "territory": "jerusalem-babilonia", "hotspot": "jerusalem" },
+    "babilonia": { "name": "Babilônia", "territory": "jerusalem-babilonia", "hotspot": "babilonia" },
+    "galileia": { "name": "Lago da Galileia", "territory": "galileia", "hotspot": "lago-da-galileia" },
+    "damasco": { "name": "Damasco" },
+    "antioquia": { "name": "Antioquia da Síria" },
+    "chipre": { "name": "Chipre" },
+    "roma": { "name": "Roma" }
+  },
+  "profiles": {
+    "adao": { "role": "Origens humanas", "places": ["eden"] },
+    "eva": { "role": "Origens humanas", "places": ["eden"] },
+    "abraao": {
+      "role": "Patriarca",
+      "context": "A narrativa acompanha a família de Abraão entre a Mesopotâmia e Canaã. A aliança e a promessa à descendência dão continuidade à história em Gênesis.",
+      "places": ["ur", "hara", "canaa"],
+      "events": [
+        { "title": "A família parte de Ur e se estabelece em Harã", "place": "hara", "reference": "Gênesis 11:27–32" },
+        { "title": "Abraão parte de Harã e chega a Canaã", "place": "canaa", "reference": "Gênesis 12:1–9" },
+        { "title": "A aliança e o nome Abraão", "reference": "Gênesis 17:1–8" },
+        { "title": "Nascimento de Isaque", "reference": "Gênesis 21:1–7" }
+      ]
+    },
+    "sara": { "role": "Matriarca", "places": ["canaa"] },
+    "isaque": { "role": "Patriarca" },
+    "jaco": { "role": "Patriarca", "places": ["hara", "canaa-regiao", "egito"] },
+    "jose-egito": {
+      "role": "Administrador no Egito",
+      "context": "A fome reúne no Egito a família que havia se separado em Canaã. A narrativa de José mostra como os descendentes de Jacó chegaram ao Egito.",
+      "places": ["canaa-regiao", "egito"],
+      "events": [
+        { "title": "Os irmãos vendem José", "place": "canaa-regiao", "reference": "Gênesis 37:23–28" },
+        { "title": "José é preso no Egito", "place": "egito", "reference": "Gênesis 39:19–23" },
+        { "title": "O faraó entrega a José a administração da terra", "place": "egito", "reference": "Gênesis 41:37–46" },
+        { "title": "José se dá a conhecer aos irmãos", "place": "egito", "reference": "Gênesis 45:1–15" }
+      ]
+    },
+    "moises": {
+      "role": "Líder do Êxodo",
+      "context": "O livro de Êxodo começa com os israelitas submetidos ao trabalho forçado no Egito. A saída, a caminhada no deserto e a aliança no Sinai estruturam essa etapa da narrativa.",
+      "places": ["egito", "midia", "mar", "sinai", "nebo"],
+      "events": [
+        { "title": "Nascimento no Egito", "place": "egito", "reference": "Êxodo 2:1–10" },
+        { "title": "Fuga para Midiã", "place": "midia", "reference": "Êxodo 2:11–22" },
+        { "title": "A travessia do mar", "place": "mar", "reference": "Êxodo 14:21–31" },
+        { "title": "Os mandamentos no Sinai", "place": "sinai", "reference": "Êxodo 19:16–20; 20:1–17" },
+        { "title": "Moisés vê a terra do monte Nebo", "place": "nebo", "reference": "Deuteronômio 34:1–8" }
+      ]
+    },
+    "miria": { "role": "Profetisa", "places": ["mar"] },
+    "josue": { "role": "Líder de Israel" },
+    "gideao": { "role": "Juiz" },
+    "debora": { "role": "Juíza e profetisa" },
+    "rute": { "places": ["belem"] },
+    "samuel": { "role": "Profeta" },
+    "davi": {
+      "role": "Rei de Israel", "days": [5],
+      "context": "Davi sucede Saul na monarquia de Israel e estabelece sua capital em Jerusalém. A promessa à sua casa reaparece na expectativa messiânica.",
+      "places": ["belem", "ela", "jerusalem"],
+      "events": [
+        { "title": "Samuel unge Davi em Belém", "place": "belem", "reference": "1 Samuel 16:1–13" },
+        { "title": "Davi enfrenta Golias no vale de Elá", "place": "ela", "reference": "1 Samuel 17:40–50" },
+        { "title": "Davi foge de Saul", "reference": "1 Samuel 19:9–12" },
+        { "title": "Jerusalém se torna a cidade de Davi", "place": "jerusalem", "reference": "2 Samuel 5:6–10" },
+        { "title": "A promessa à casa de Davi", "reference": "2 Samuel 7:8–16" }
+      ]
+    },
+    "salomao": { "role": "Rei de Israel", "days": [5], "places": ["jerusalem"] },
+    "isaias": { "role": "Profeta", "places": ["jerusalem"] },
+    "jeremias": { "role": "Profeta", "places": ["jerusalem"] },
+    "daniel": { "role": "Servidor na corte do exílio", "places": ["babilonia"] },
+    "neemias": { "role": "Líder da reconstrução", "places": ["jerusalem"] },
+    "jesus": { "role": "Messias", "places": ["galileia"] },
+    "joao-batista": { "role": "Profeta" },
+    "pedro": { "role": "Apóstolo", "places": ["galileia", "jerusalem"], "days": [7] },
+    "joao-apostolo": { "role": "Apóstolo", "places": ["galileia", "jerusalem"] },
+    "estevao": { "places": ["jerusalem"] },
+    "paulo": {
+      "role": "Apóstolo e missionário", "days": [7],
+      "context": "Atos acompanha Paulo em viagens por cidades do Império Romano. Suas cartas mostram como ele orientava comunidades cristãs espalhadas por diferentes regiões.",
+      "places": ["damasco", "antioquia", "chipre", "roma"],
+      "events": [
+        { "title": "O encontro no caminho de Damasco", "place": "damasco", "reference": "Atos 9:1–19" },
+        { "title": "Paulo e Barnabé são enviados de Antioquia e chegam a Chipre", "place": "chipre", "reference": "Atos 13:1–12" },
+        { "title": "Timóteo passa a viajar com Paulo", "reference": "Atos 16:1–5" },
+        { "title": "Paulo chega a Roma", "place": "roma", "reference": "Atos 28:14–16" }
+      ]
+    },
+    "timoteo": { "role": "Discípulo e colaborador" }
+  },
+  "relationships": [
+    { "from": "adao", "to": "eva", "kind": "Casamento", "forward": "Esposa", "reverse": "Marido", "reference": "Gênesis 2:22–25" },
+    { "from": "abraao", "to": "sara", "kind": "Casamento", "forward": "Esposa", "reverse": "Marido", "reference": "Gênesis 17:15–19" },
+    { "from": "abraao", "to": "isaque", "kind": "Família", "forward": "Filho", "reverse": "Pai", "reference": "Gênesis 21:1–7" },
+    { "from": "sara", "to": "isaque", "kind": "Família", "forward": "Filho", "reverse": "Mãe", "reference": "Gênesis 21:1–7" },
+    { "from": "isaque", "to": "jaco", "kind": "Família", "forward": "Filho", "reverse": "Pai", "reference": "Gênesis 25:19–26" },
+    { "from": "jaco", "to": "jose-egito", "kind": "Família", "forward": "Filho", "reverse": "Pai", "reference": "Gênesis 37:2–4" },
+    { "from": "moises", "to": "miria", "kind": "Família", "forward": "Irmã", "reverse": "Irmão", "reference": "Números 26:59" },
+    { "from": "moises", "to": "josue", "kind": "Liderança", "forward": "Sucessor", "reverse": "Antecessor", "reference": "Deuteronômio 31:7–8" },
+    { "from": "samuel", "to": "davi", "kind": "Liderança", "forward": "Ungido por Samuel", "reverse": "Ungiu Davi", "reference": "1 Samuel 16:11–13" },
+    { "from": "davi", "to": "salomao", "kind": "Família", "forward": "Filho", "reverse": "Pai", "reference": "2 Samuel 12:24–25" },
+    { "from": "rute", "to": "davi", "kind": "Descendência", "forward": "Bisneto", "reverse": "Bisavó", "reference": "Rute 4:13–22" },
+    { "from": "jesus", "to": "maria-mae-de-jesus", "kind": "Família", "forward": "Mãe", "reverse": "Filho", "reference": "Lucas 1:26–38" },
+    { "from": "maria-mae-de-jesus", "to": "jose-nazare", "kind": "Casamento", "forward": "Marido", "reverse": "Esposa", "reference": "Mateus 1:18–25" },
+    { "from": "jesus", "to": "pedro", "kind": "Discipulado", "forward": "Discípulo", "reverse": "Mestre", "reference": "Lucas 5:1–11" },
+    { "from": "jesus", "to": "joao-apostolo", "kind": "Discipulado", "forward": "Discípulo", "reverse": "Mestre", "reference": "Marcos 1:19–20" },
+    { "from": "jesus", "to": "maria-madalena", "kind": "Discipulado", "forward": "Discípula", "reverse": "Mestre", "reference": "Lucas 8:1–3" },
+    { "from": "jesus", "to": "joao-batista", "kind": "Acontecimento", "forward": "Batizou Jesus", "reverse": "Batizado por João", "reference": "Mateus 3:13–17" },
+    { "from": "jesus", "to": "mulher-samaritana", "kind": "Encontro", "forward": "Conversou com Jesus no poço", "reverse": "Conversou com a samaritana", "reference": "João 4:4–26" },
+    { "from": "jesus", "to": "marta", "kind": "Encontro", "forward": "Acolheu Jesus em casa", "reverse": "Visitou a casa de Marta", "reference": "Lucas 10:38–42" },
+    { "from": "pedro", "to": "joao-apostolo", "kind": "Colaboração", "forward": "Companheiro em Jerusalém", "reverse": "Companheiro em Jerusalém", "reference": "Atos 4:13–22" },
+    { "from": "pedro", "to": "paulo", "kind": "Encontro", "forward": "Visitou Pedro em Jerusalém", "reverse": "Recebeu a visita de Paulo", "reference": "Gálatas 1:18–19" },
+    { "from": "paulo", "to": "timoteo", "kind": "Colaboração", "forward": "Companheiro de viagem", "reverse": "Companheiro de viagem", "reference": "Atos 16:1–5" }
+  ]
+}

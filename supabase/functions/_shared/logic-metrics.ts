@@ -2,6 +2,8 @@
 // screen does on it (funnel conversion, acceptance rates). Pure, so it's tested and the dev panel
 // can show example numbers without Supabase.
 
+import oferta from './oferta.json' with { type: 'json' }
+
 export interface AdminMetrics {
   visitantes: number
   cliques_compra: number
@@ -80,7 +82,7 @@ export function sampleMetrics(days: number, seed = 1): AdminMetrics {
   }
   const mensal = Math.round(fundadores * 0.35)
   const vendas = [
-    { produto: 'fundador', qtd: fundadores, receita: fundadores * 47 },
+    { produto: 'fundador', qtd: fundadores, receita: fundadores * oferta.fundadorPreco },
     { produto: 'mapa-impresso', qtd: aceite['mapa-impresso'], receita: aceite['mapa-impresso'] * 14.9 },
     { produto: 'familia', qtd: aceite.familia, receita: aceite.familia * 27 },
     { produto: 'audio', qtd: aceite.audio, receita: aceite.audio * 19.9 },

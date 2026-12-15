@@ -5,6 +5,8 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import landing from '../../../content/landing.json'
 import livrosJson from '../../../content/livros.json'
+import readingOrderJson from '../../../content/ordem-leitura.json'
+import { BLOCK_COLORS } from '../../media/Bookshelf'
 import { eraOf } from '../../ui/eras'
 import { gsap, reducedMotion } from '../motion'
 import { useReveal } from '../useReveal'
@@ -13,14 +15,21 @@ const m = landing.mecanismo
 interface Book {
   id: string
   nome: string
+  sigla: string
+  bloco: string
   capitulos: number
 }
-const BOOKS = (livrosJson.livros as Book[]).map((b) => ({ id: b.id, nome: b.nome, capitulos: b.capitulos }))
+const BOOKS = (livrosJson.livros as Book[]).map((b) => ({ id: b.id, nome: b.nome, sigla: b.sigla, bloco: b.bloco, capitulos: b.capitulos }))
 const blockOf = new Map<string, number>()
 m.blocos.forEach((b, i) => b.livros.forEach((id) => blockOf.set(id, i)))
-/** Block colors: the eras' signature colors; Reis and Exílio share an era, so Exílio gets a dusk tone. */
-const blockColor = (i: number) => (m.blocos[i].nome === 'Exílio' ? '#8B7BB0' : eraOf(m.blocos[i].dia).mid)
-const storyIndex = new Map<string, number>(m.blocos.flatMap((b) => b.livros).map((id, i) => [id, i]))
+const eraColor = (i: number) => eraOf(m.blocos[i].dia).mid
+const lpBookColors: Record<string, string> = {
+  ...BLOCK_COLORS,
+  Evangelhos: '#34394D',
+  'Histórico do NT': '#555164',
+}
+const historicalIds = [...new Set(readingOrderJson.flatMap(({ trechos }) => trechos.map((reference) => reference.split(':')[0])))]
+const storyIndex = new Map<string, number>(historicalIds.map((id, i) => [id, i]))
 
 interface Slot {
   x: number
@@ -63,12 +72,11 @@ export function Mechanism() {
     const desk = width >= 640
     const perRow = desk ? 34 : 22
     const gap = desk ? 4 : 3
-    const blockGap = desk ? 14 : 9
-    const w = Math.floor((width - blockGap * 3 - gap * (perRow - 1)) / perRow)
+    const w = Math.floor((width - gap * (perRow - 1)) / perRow)
     const rowH = desk ? 118 : 86
     const start = flow(width, w, gap, rowH, BOOKS.length)
-    const storyOrder = [...BOOKS].sort((a, b) => storyIndex.get(a.id)! - storyIndex.get(b.id)!)
-    const end = flow(width, w, gap, rowH, storyOrder.length, blockGap, (i) => blockOf.get(storyOrder[i].id)!)
+    const storyOrder = [...BOOKS].sort((a, b) => (storyIndex.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (storyIndex.get(b.id) ?? Number.MAX_SAFE_INTEGER))
+    const end = flow(width, w, gap, rowH, storyOrder.length)
     const endById = new Map(storyOrder.map((b, i) => [b.id, end.slots[i]]))
     return { w, rowH, start, end, endById, height: Math.max(start.height, end.height), desk }
   }, [width])
@@ -81,6 +89,7 @@ export function Mechanism() {
     const toEnd = (s: HTMLElement) => layout.endById.get(s.dataset.id!)!
     if (reducedMotion()) {
       spines.forEach((s) => gsap.set(s, { x: toEnd(s).x, y: toEnd(s).y, backgroundColor: s.dataset.color }))
+      gsap.set(q('.spine-copper'), { opacity: 0 })
       gsap.set(q('.mech-path > *, .mech-caption, .mech-label-end'), { opacity: 1 })
       gsap.set(q('.mech-label-start'), { opacity: 0 })
       return
@@ -88,6 +97,7 @@ export function Mechanism() {
     const ctx = gsap.context(() => {
       spines.forEach((s, i) => gsap.set(s, { x: layout.start.slots[i].x, y: layout.start.slots[i].y }))
       gsap.set(q('.mech-path > *'), { opacity: 0, y: 10 })
+      gsap.set(q('.spine-copper'), { opacity: 1 })
       gsap.set(q('.mech-caption, .mech-label-end'), { opacity: 0 })
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -103,6 +113,7 @@ export function Mechanism() {
       })
       // A little restlessness first: the shelf as it is feels jumbled.
       tl.to(spines, { rotation: () => gsap.utils.random(-6, 6), duration: 0.25, stagger: { each: 0.004, from: 'random' } }, 0)
+      tl.to(q('.spine-copper'), { opacity: 0, duration: 0.75, stagger: { each: 0.003, from: 'random' } }, 0.28)
       // Then each book slides to its place in the story and takes its era's color.
       spines.forEach((s) => {
         const e = toEnd(s)
@@ -121,11 +132,11 @@ export function Mechanism() {
     <section id="mecanismo" ref={root} className="relative bg-paper text-ink">
       <div className="mech-stage flex min-h-[100svh] flex-col justify-center px-5 py-16 md:px-10">
         <div className="mx-auto w-full max-w-5xl">
-          <h2 data-reveal className="text-center font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
+          <h2 data-reveal className="mech-title text-center font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
             {m.titulo}
           </h2>
 
-          <div className="relative mt-8 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-3">
+          <div className="mech-labels relative mt-8 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-3">
             <span className="mech-label-start">{m.rotuloInicio}</span>
             <span className="mech-label-end absolute left-0 top-0 text-gold-ink">{m.rotuloFim}</span>
           </div>
@@ -144,13 +155,13 @@ export function Mechanism() {
                   <div
                     key={b.id}
                     data-id={b.id}
-                    data-color={blockColor(blockOf.get(b.id)!)}
-                    title={b.nome}
-                    className="spine absolute left-0 top-0 flex items-start justify-center overflow-hidden rounded-t-[3px] rounded-b-[1px] bg-[#D8CCB3] shadow-[inset_-2px_0_0_rgba(0,0,0,0.12),inset_1px_0_0_rgba(255,255,255,0.25)]"
+                    data-color={lpBookColors[b.bloco] ?? '#8A8D98'}
+                    className="spine absolute left-0 top-0 flex items-start justify-center overflow-hidden rounded-t-[4px] rounded-b-[2px] bg-[#A6755E] shadow-[inset_-2px_0_0_rgba(55,25,18,0.24),inset_1px_0_0_rgba(255,235,224,0.38)]"
                     style={{ width: layout.w, height: h, marginTop: layout.rowH - 12 - h }}
                   >
+                    <i aria-hidden="true" className="spine-copper absolute inset-0" />
                     {layout.desk && (
-                      <span className="mt-1.5 text-[8.5px] font-bold uppercase leading-none text-white/80 [writing-mode:vertical-rl]">{b.id}</span>
+                      <span className="text-[8.5px] font-bold uppercase leading-none text-white/80">{b.sigla}</span>
                     )}
                   </div>
                 )
@@ -158,7 +169,7 @@ export function Mechanism() {
             {/* Shelf boards under each row. */}
             {layout &&
               Array.from({ length: Math.round(layout.height / layout.rowH) }, (_, r) => (
-                <div key={r} aria-hidden="true" className="absolute -inset-x-2 h-[6px] rounded-sm bg-[#B79E78] shadow-[0_3px_6px_rgba(30,34,48,0.18)]" style={{ top: (r + 1) * layout.rowH - 12 }} />
+                <div key={r} aria-hidden="true" className="mech-shelf absolute -inset-x-2 h-[6px] rounded-sm shadow-[0_3px_8px_rgba(58,29,21,0.24)]" style={{ top: (r + 1) * layout.rowH - 12 }} />
               ))}
           </div>
 
@@ -167,7 +178,7 @@ export function Mechanism() {
             {m.blocos.map((b, i) => (
               <li key={b.nome} className="flex items-center gap-1.5">
                 <span className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-[13px] font-semibold shadow-card md:text-sm">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: blockColor(i) }} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: eraColor(i) }} />
                   {b.nome}
                 </span>
                 {i < m.blocos.length - 1 && (

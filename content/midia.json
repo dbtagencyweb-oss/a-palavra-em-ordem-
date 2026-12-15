@@ -225,14 +225,13 @@
     },
     {
       "id": "d7-cidade",
-      "tipo": "video",
+      "tipo": "imagem",
       "dia": 7,
       "onde": "Cena final (Apocalipse 21-22)",
       "prompt": "luminous city with open gates, a crystal river flowing through the main street and a great tree of life on both banks, people from every nation walking in",
-      "movimento": "slow approach through the open gates toward the river and the tree, light grows",
       "ambiente": "amb_city_morning",
       "nota": "Fecha o arco com d2-jardim: mesma árvore, mesmo rio.",
-      "status": "pendente"
+      "status": "pronto"
     },
     {
       "id": "simbolo-lampada",
@@ -302,7 +301,7 @@
       "tipo": "fundo",
       "dia": 1,
       "onde": "Fundo do Dia 1 (Visão do todo): abertura do capítulo, card Continue na Home e Conclusão",
-      "prompt": "a vast landscape seen from a high hill at dusk, one winding road crossing all of it from a garden on the left to a distant glowing city on the horizon, a small oil lamp burning on a stone in the near foreground, color palette dominated by #2A2620 and #B8893A with #F1E3C4 highlights",
+      "prompt": "a vast landscape seen from a high hill at dusk, one winding road crossing all of it from a garden on the left to a distant glowing city on the horizon, a small oil lamp burning on a stone in the near foreground, color palette dominated by #2A2620 and #a96845 with #f1dace highlights",
       "nota": "O texto fica na metade de baixo: ela precisa ser escura e calma.",
       "status": "pronto"
     },
@@ -365,7 +364,7 @@
       "tipo": "fundo",
       "dia": 1,
       "onde": "Trecho 1 do mapa ilustrado da Home (Visão do todo). Os 7 trechos se empilham de baixo para cima: Dia 1 embaixo, Dia 7 no topo.",
-      "prompt": "vertical painterly illustration seen slightly from above, a quiet hillside path among olive trees at golden dawn, an open scroll resting on a flat stone beside the road, a clear open dirt road running through the middle of the frame with empty space for map markers, no people, color palette dominated by #2A2620 and #B8893A with #F1E3C4 highlights",
+      "prompt": "vertical painterly illustration seen slightly from above, a quiet hillside path among olive trees at golden dawn, an open scroll resting on a flat stone beside the road, a clear open dirt road running through the middle of the frame with empty space for map markers, no people, color palette dominated by #2A2620 and #a96845 with #f1dace highlights",
       "nota": "Topo e base do trecho se emendam com os vizinhos num degradê de 25%: evite elementos importantes nas bordas de cima e de baixo.",
       "status": "pronto"
     },
@@ -427,7 +426,7 @@
       "id": "capa-boas-vindas",
       "tipo": "fundo",
       "onde": "Topo da tela de Boas-vindas",
-      "prompt": "soft dawn light over gentle hills, a single path winding from the foreground to a distant glowing horizon, airy and hopeful, very light palette of cream #F5EFE3, warm sand and pale gold, the bottom 35% fades into plain cream #F5EFE3, square 1:1",
+      "prompt": "soft dawn light over gentle hills, a single path winding from the foreground to a distant glowing horizon, airy and hopeful, very light palette of cream #f6eee6, warm sand and pale gold, the bottom 35% fades into plain cream #f6eee6, square 1:1",
       "nota": "Tela clara: nada escuro. A parte de baixo precisa ser creme liso para emendar com a tela.",
       "status": "pronto"
     },
@@ -435,7 +434,7 @@
       "id": "capa-jesus-em-ordem",
       "tipo": "fundo",
       "onde": "Card da Trilha 2 (Jesus em Ordem) na Home",
-      "prompt": "the shore of the Sea of Galilee at sunrise, one figure walking away along the shore far in the distance, seen only from behind, footprints in the wet sand, deep navy #1E2230 and warm gold light, the left half dark and calm for text, landscape 3:2",
+      "prompt": "the shore of the Sea of Galilee at sunrise, one figure walking away along the shore far in the distance, seen only from behind, footprints in the wet sand, deep navy #222231 and warm gold light, the left half dark and calm for text, landscape 3:2",
       "nota": "A figura é Jesus: só de costas e à distância.",
       "status": "pronto"
     },
@@ -452,7 +451,7 @@
       "id": "capa-estudo-romanos",
       "tipo": "fundo",
       "onde": "Capa do estudo Romanos na Loja de estudos",
-      "prompt": "an ancient Roman street at dawn seen from a quiet courtyard, a rolled letter sealed with wax resting on a stone ledge, warm gold light, deep navy #1E2230 shadows, the left half dark and calm for text, landscape 3:2",
+      "prompt": "an ancient Roman street at dawn seen from a quiet courtyard, a rolled letter sealed with wax resting on a stone ledge, warm gold light, deep navy #222231 shadows, the left half dark and calm for text, landscape 3:2",
       "nota": "Sem pessoas em destaque. Só a carta e a cidade.",
       "status": "pronto"
     },
@@ -460,7 +459,7 @@
       "id": "capa-estudo-salmos",
       "tipo": "fundo",
       "onde": "Capa do estudo Salmos na Loja de estudos",
-      "prompt": "a small wooden lyre resting on a rock beside a still pool in a desert valley at first light, mist over distant hills, gentle hopeful gold light, deep navy #1E2230 shadows, the left half dark and calm for text, landscape 3:2",
+      "prompt": "a small wooden lyre resting on a rock beside a still pool in a desert valley at first light, mist over distant hills, gentle hopeful gold light, deep navy #222231 shadows, the left half dark and calm for text, landscape 3:2",
       "nota": "Clima de consolo, nada triste demais.",
       "status": "pronto"
     },
@@ -468,7 +467,7 @@
       "id": "capa-estudo-apocalipse",
       "tipo": "fundo",
       "onde": "Capa do estudo Apocalipse na Loja de estudos",
-      "prompt": "a rocky island coast at sunrise over a calm sea, through parting clouds a radiant golden light breaks over the horizon, hopeful and serene, no monsters and nothing frightening, deep navy #1E2230 and warm gold, the left half dark and calm for text, landscape 3:2",
+      "prompt": "a rocky island coast at sunrise over a calm sea, through parting clouds a radiant golden light breaks over the horizon, hopeful and serene, no monsters and nothing frightening, deep navy #222231 and warm gold, the left half dark and calm for text, landscape 3:2",
       "nota": "Patmos. Esperança, não medo. Deus só como luz.",
       "status": "pronto"
     },

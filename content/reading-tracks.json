@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ancient-echoes",
+    "title": "Ancient Echoes",
+    "mood": "misterio",
+    "src": "/audio/trilhas/Ancient%20Echoes.mp3"
+  },
+  {
+    "id": "ancient-judea-dust-wind",
+    "title": "Ancient Judea: Dust & Wind",
+    "mood": "misterio",
+    "src": "/audio/trilhas/Ancient%20Judea%20Dust%20%26%20Wind.mp3"
+  },
+  {
+    "id": "brisa-no-deserto-extended",
+    "title": "Brisa no Deserto (estendida)",
+    "mood": "contemplativo",
+    "src": "/audio/trilhas/Brisa%20no%20Deserto%20(Extended).mp3"
+  },
+  {
+    "id": "caminho-da-palavra",
+    "title": "Caminho da Palavra",
+    "mood": "inspirador",
+    "src": "/audio/trilhas/Caminho%20da%20Palavra.mp3"
+  },
+  {
+    "id": "campos-de-esperanca",
+    "title": "Campos de Esperança",
+    "mood": "inspirador",
+    "src": "/audio/trilhas/Campos%20de%20Esperan%C3%A7a.mp3"
+  },
+  {
+    "id": "ecos-da-eternidade",
+    "title": "Ecos da Eternidade",
+    "mood": "contemplativo",
+    "src": "/audio/trilhas/Ecos%20da%20Eternidade.mp3"
+  },
+  {
+    "id": "jornada-nas-escrituras-1",
+    "title": "Jornada nas Escrituras (versão alternativa)",
+    "mood": "inspirador",
+    "src": "/audio/trilhas/Jornada%20nas%20Escrituras%20(1).mp3"
+  },
+  {
+    "id": "jornada-nas-escrituras",
+    "title": "Jornada nas Escrituras",
+    "mood": "inspirador",
+    "src": "/audio/trilhas/Jornada%20nas%20Escrituras.mp3"
+  },
+  {
+    "id": "louvor-nas-alturas",
+    "title": "Louvor nas Alturas",
+    "mood": "epico",
+    "src": "/audio/trilhas/Louvor%20nas%20Alturas.mp3"
+  },
+  {
+    "id": "luz-nas-aguas-double-time-harp",
+    "title": "Luz nas Águas (harpa em ritmo dobrado)",
+    "mood": "curioso",
+    "src": "/audio/trilhas/Luz%20nas%20%C3%81guas%20(Double-Time%20Harp).mp3"
+  },
+  {
+    "id": "orvalho-da-manha-extended",
+    "title": "Orvalho da Manhã (estendida)",
+    "mood": "contemplativo",
+    "src": "/audio/trilhas/Orvalho%20da%20Manh%C3%A3%20(Extended).mp3"
+  },
+  {
+    "id": "orvalho-da-manha",
+    "title": "Orvalho da Manhã",
+    "mood": "nostalgico",
+    "src": "/audio/trilhas/Orvalho%20da%20Manh%C3%A3.mp3"
+  },
+  {
+    "id": "silencio-sagrado",
+    "title": "Silêncio Sagrado",
+    "mood": "contemplativo",
+    "src": "/audio/trilhas/Sil%C3%AAncio%20Sagrado.mp3"
+  },
+  {
+    "id": "sopro-de-paz-extended",
+    "title": "Sopro de Paz (estendida)",
+    "mood": "contemplativo",
+    "src": "/audio/trilhas/Sopro%20de%20Paz%20(Extended).mp3"
+  },
+  {
+    "id": "suplica-a-jesus-with-celestial-choir",
+    "title": "Súplica a Jesus (coral celestial)",
+    "mood": "dramatico",
+    "src": "/audio/trilhas/Suplica%20a%20Jesus%20(with%20Celestial%20Choir).mp3"
+  },
+  {
+    "id": "suplica-a-jesus",
+    "title": "Súplica a Jesus",
+    "mood": "melancolico",
+    "src": "/audio/trilhas/Suplica%20a%20Jesus.mp3"
+  },
+  {
+    "id": "voo-sobre-o-deserto",
+    "title": "Voo sobre o Deserto",
+    "mood": "epico",
+    "src": "/audio/trilhas/Voo%20sobre%20o%20Deserto.mp3"
+  }
+]

@@ -1,4 +1,6 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { trilha, ui } from '../content'
+import { EASE_OUT, STAGGER_S } from '../ui/motion'
 import { eraOf } from '../ui/eras'
 import { JourneyMedal } from '../ui/JourneyMedal'
 import { OnboardingTop } from '../ui/TopBar'
@@ -12,8 +14,9 @@ interface Props {
 export function RecommendationScreen({ diagnosis, onBack, onStart }: Props) {
   const opts = ui.diagnostico.opcoes
   const o = opts.find((x) => x.id === diagnosis) ?? opts[0]
+  const reduced = useReducedMotion()
   return (
-    <section className="screen">
+    <section className="screen onboarding-desktop">
       <OnboardingTop step={2} onBack={onBack} />
       <div className="px-6 pt-[18px]">
         <div className="eyebrow">Seu ponto de partida</div>
@@ -27,8 +30,11 @@ export function RecommendationScreen({ diagnosis, onBack, onStart }: Props) {
             {trilha.dias.map((day) => {
               const era = eraOf(day.n)
               return (
-                <li
+                <motion.li
                   key={day.n}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={reduced ? { duration: 0.15 } : { delay: 0.25 + day.n * STAGGER_S, duration: 0.32, ease: EASE_OUT }}
                   className="flex min-h-[56px] items-center gap-2.5 rounded-xl border px-2.5 py-2"
                   style={{
                     background: `linear-gradient(105deg, ${era.light}77, transparent 86%)`,
@@ -48,14 +54,14 @@ export function RecommendationScreen({ diagnosis, onBack, onStart }: Props) {
                     </span>
                     <strong className="mt-0.5 block text-[13.5px] font-semibold leading-snug text-ink">{day.titulo}</strong>
                   </div>
-                </li>
+                </motion.li>
               )
             })}
           </ol>
         </div>
       </div>
       <div className="footer-fade sticky bottom-0 mt-auto px-6 pb-6 pt-4">
-        <button type="button" className="btn btn-ember" onClick={onStart}>
+        <button type="button" className="btn desktop-action" onClick={onStart}>
           Começar o Dia 1
         </button>
       </div>

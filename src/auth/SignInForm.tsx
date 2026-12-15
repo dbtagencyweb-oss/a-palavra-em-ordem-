@@ -37,7 +37,7 @@ export function SignInForm({ origem, tone = 'light' }: { origem: string; tone?: 
     return (
       <div role="status" className={`rounded-btn p-4 text-[14.5px] leading-normal ${dark ? 'bg-white/10 text-paper' : 'bg-olive-soft text-[#3C4626]'}`}>
         <b className="mb-1 block">Pronto!</b>
-        Abra o link que enviamos para <b>{email.trim()}</b>. Pode fechar esta tela.
+        Abra o link que enviamos para <b>{email.trim()}</b>. {origem === 'admin' ? 'Use o mesmo navegador e perfil em que pediu o link.' : 'Pode fechar esta tela.'}
         <span className={`mt-2 block text-[13px] ${dark ? 'text-paper/70' : 'text-[#3C4626]/80'}`}>Não chegou? Olhe também em Spam ou Promoções.</span>
         <span className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
           <button type="button" disabled={wait > 0} onClick={() => void send()} className="min-h-11 font-bold underline underline-offset-2 disabled:no-underline disabled:opacity-60">
@@ -99,7 +99,7 @@ export function SignInForm({ origem, tone = 'light' }: { origem: string; tone?: 
       </div>
       <button
         type="button"
-        className={`btn btn-ghost border-[1.5px] ${dark ? 'border-white/25 !text-paper' : 'border-line'}`}
+        className={`btn ${dark ? 'btn-night' : 'btn-soft'}`}
         onClick={() => {
           track('sign_in_requested', { metodo: 'google', origem })
           void signInWithGoogle()

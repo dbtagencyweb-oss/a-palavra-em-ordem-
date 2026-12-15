@@ -1,19 +1,18 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './lp.css'
+import './lp-v3.css'
 import { Landing } from './Landing'
 import { startSmoothScroll } from './motion'
-import { initPixel, pixel, trackScrollDepth } from './pixel'
-import { getOffer, startSeats } from './oferta'
-import { publicoTag } from './publico'
+import { startSeats } from './oferta'
 import { lpSound } from './state'
-import { lpEvent } from './track'
+import { lpEvent, trackLandingScroll } from './track'
+import { captureGrowthLanding } from '../analytics/growth'
 
-initPixel()
 startSeats()
-pixel('ViewContent', { content_name: 'Acesso Fundador', value: getOffer().preco, currency: 'BRL', publico: publicoTag() })
-trackScrollDepth()
+trackLandingScroll()
 lpEvent('lp_view')
+captureGrowthLanding()
 startSmoothScroll()
 
 // Audio unlocks on the first interaction (it stays muted until the visitor turns it on).

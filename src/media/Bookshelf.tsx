@@ -5,7 +5,7 @@ import { livros } from '../content'
 /** One color per block of books, from the app's warm earth palette. */
 export const BLOCK_COLORS: Record<string, string> = {
   Pentateuco: '#5D6B3B',
-  Históricos: '#B8893A',
+  Históricos: '#a96845',
   'Poéticos e Sapienciais': '#8E5B6E',
   'Profetas Maiores': '#C4572E',
   'Profetas Menores': '#D98A5F',
@@ -13,10 +13,12 @@ export const BLOCK_COLORS: Record<string, string> = {
   'Histórico do NT': '#4F7A8C',
   'Cartas de Paulo': '#7A5C3E',
   'Cartas Gerais': '#A38157',
-  Apocalipse: '#8A672B',
+  Apocalipse: '#854a31',
 }
 
 const MAX_CHAPTERS = 150
+export const bookSpineHeight = (chapters: number, height: number) =>
+  Math.round(height * (0.38 + 0.62 * Math.sqrt(chapters / MAX_CHAPTERS)))
 
 interface Props {
   /** Book ids to light up; the rest stay as faint spines so the whole library is always visible. */
@@ -56,7 +58,7 @@ export function Bookshelf({ highlight, onPick, height = 64, label }: Props) {
     >
       {livros.map((l, i) => {
         const on = lit.has(l.id)
-        const h = Math.round(height * (0.38 + 0.62 * Math.sqrt(l.capitulos / MAX_CHAPTERS)))
+        const h = bookSpineHeight(l.capitulos, height)
         const color = BLOCK_COLORS[l.bloco] ?? '#8A8D98'
         return (
           <motion.span

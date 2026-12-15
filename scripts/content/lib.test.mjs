@@ -114,13 +114,14 @@ describe('leitura guiada', () => {
 })
 
 describe('estudos por livro', () => {
-  it('has the three studies, written and waiting for review', () => {
+  it('has three written studies with the intended publication states', () => {
     for (const [id, n] of [['estudo-romanos', 8], ['estudo-salmos', 10], ['estudo-apocalipse', 8]]) {
       const t = loadTrail(id)
       expect(t.dias).toHaveLength(n)
       expect(t.trilha.acesso).toEqual([id])
       expect(Object.keys(t.trilha.conclusao ?? {}).sort()).toEqual(['mensagem', 'referencia', 'selo', 'titulo'])
-      expect(t.dias.every((d) => d.dia.status === 'em_revisao' && d.dia.cards.length > 0)).toBe(true)
+      const status = id === 'estudo-apocalipse' ? 'em_revisao' : 'publicado'
+      expect(t.dias.every((d) => d.dia.status === status && d.dia.cards.length > 0)).toBe(true)
       expect(validateTrail(t, undefined, mediaIdSet()).errors).toEqual([])
     }
   })

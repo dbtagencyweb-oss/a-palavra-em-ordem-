@@ -20,7 +20,7 @@ export const DEV_EMAIL = 'voce@exemplo.dev'
 export const DEV_MAP: PlatformMap = {
   hotmart: {
     produtos: { 'DEV-FUNDADOR': 'fundador', 'DEV-MAPA': 'mapa-impresso', 'DEV-FAMILIA': 'familia', 'DEV-VITALICIO': 'vitalicio', 'DEV-AUDIO': 'audio', 'DEV-ESTUDO-ROMANOS': 'estudo-romanos', 'DEV-ESTUDO-SALMOS': 'estudo-salmos', 'DEV-ESTUDO-APOCALIPSE': 'estudo-apocalipse', 'DEV-IGREJA': 'igreja', 'DEV-IGREJA-100': 'igreja-100' },
-    ofertas: { 'DEV-OFERTA-MENSAL': 'mensal', 'DEV-OFERTA-ROMANOS-FUNDADOR': 'estudo-romanos' },
+    ofertas: { 'DEV-OFERTA-MENSAL': 'mensal', 'DEV-OFERTA-ROMANOS-FUNDADOR': 'estudo-romanos', 'DEV-GUIA-ATLAS': 'guia-atlas' },
   },
   kiwify: { produtos: { 'DEV-MENSAL': 'mensal' } },
 }
@@ -150,7 +150,7 @@ const lastOrder = (code: string) =>
     .at(-1)?.order_id
 
 /** One button per webhook type, as listed in docs/07 (Prompt 1, item 7). */
-export const DEV_PAYMENTS: { label: string; run(): string }[] = [
+export const DEV_PAYMENTS: { label: string; churchLicense?: boolean; run(): string }[] = [
   { label: 'Compra: Acesso Fundador', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-FUNDADOR')) },
   { label: 'Bump: Mapa para imprimir', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-MAPA')) },
   { label: 'Bump: Acesso Família', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-FAMILIA')) },
@@ -158,8 +158,8 @@ export const DEV_PAYMENTS: { label: string; run(): string }[] = [
   { label: 'Bump: Modo Áudio', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-AUDIO')) },
   { label: 'Estudo: Romanos (preço de Fundador)', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-ESTUDO-ROMANOS', { offer: 'DEV-OFERTA-ROMANOS-FUNDADOR' })) },
   { label: 'Estudo: Salmos', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-ESTUDO-SALMOS')) },
-  { label: 'Licença Igreja (30 vagas)', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-IGREJA')) },
-  { label: 'Licença Igreja (100 vagas)', run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-IGREJA-100')) },
+  { label: 'Licença Igreja (30 vagas)', churchLicense: true, run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-IGREJA')) },
+  { label: 'Licença Igreja (100 vagas)', churchLicense: true, run: () => deliverDevWebhook('hotmart', hotmartPurchase('DEV-IGREJA-100')) },
   {
     label: 'Reembolso do Fundador',
     run: () => {

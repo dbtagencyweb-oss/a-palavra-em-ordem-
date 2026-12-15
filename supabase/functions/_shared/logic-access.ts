@@ -19,6 +19,7 @@ export const PRODUCT_CODES = [
   'estudo-romanos',
   'estudo-salmos',
   'estudo-apocalipse',
+  'guia-atlas',
   'igreja',
   'igreja-100',
 ] as const
@@ -40,7 +41,7 @@ export interface Entitlement {
   starts_at: string
   /** null = no expiry (vitalício and most bumps). */
   expires_at: string | null
-  provider: Provider
+  provider: Provider | 'manual'
   /** Order / transaction id on the platform. */
   order_id: string
   /** Recurring subscription id (monthly plan), to find the entitlement again on renewal. */
@@ -101,6 +102,7 @@ export function isLive(e: Entitlement, now: Date): boolean {
 // ---------- Normalized payment events ----------
 
 export type PaymentKind =
+  | 'pending' // Payment initiated without confirmation.
   | 'approved' // a purchase (or the first charge of a subscription) was approved
   | 'renewed' // a subscription charge after the first one
   | 'refunded'
@@ -112,6 +114,7 @@ export type PaymentKind =
 
 export interface PaymentEvent {
   provider: Provider
+  notificationId?: string
   kind: PaymentKind
   email: string
   orderId: string
@@ -124,6 +127,9 @@ export interface PaymentEvent {
   at: Date
   /** Campaign the sale came from (src on the checkout link: the landing page sets it to utm_source). */
   src?: string | null
+  checkoutSource?: string | null
+  amount?: number
+  currency?: string
 }
 
 export type ParseResult = { ok: true; event: PaymentEvent } | { ok: false; reason: string }
@@ -135,6 +141,7 @@ const str = (v: unknown) => (v === undefined || v === null || v === '' ? null : 
 // ---------- Hotmart (postback 2.0.0) ----------
 
 const HOTMART_KIND: Record<string, PaymentKind> = {
+  PURCHASE_BILLET_PRINTED: 'pending',
   PURCHASE_APPROVED: 'approved',
   PURCHASE_COMPLETE: 'approved',
   PURCHASE_REFUNDED: 'refunded',
@@ -147,6 +154,7 @@ const HOTMART_KIND: Record<string, PaymentKind> = {
 }
 
 interface HotmartPayload {
+  id?: string
   event?: string
   creation_date?: number
   data?: {
@@ -158,6 +166,7 @@ interface HotmartPayload {
       approved_date?: number
       order_date?: number
       recurrence_number?: number
+      price?: { value?: number; currency_value?: string }
       offer?: { code?: string }
       origin?: { xcod?: string; src?: string; sck?: string }
     }
@@ -178,11 +187,22 @@ export function parseHotmart(body: unknown): ParseResult {
   if (!email || !orderId || !productId) return { ok: false, reason: 'faltam e-mail, transação ou produto' }
   const recurrence = d.purchase?.recurrence_number ?? 1
   const kind: PaymentKind = kind0 === 'approved' && recurrence > 1 ? 'renewed' : kind0
-  const ms = d.purchase?.approved_date ?? d.purchase?.order_date ?? p.creation_date
+  const isPaid = kind === 'approved' || kind === 'renewed'
+  const ms = isPaid
+    ? d.purchase?.approved_date ?? p.creation_date ?? d.purchase?.order_date
+    : p.creation_date ?? d.purchase?.order_date
+  if (ms !== undefined && !Number.isFinite(new Date(ms).getTime())) {
+    return { ok: false, reason: 'data hotmart inválida' }
+  }
+  const { value, currency_value: currency } = d.purchase?.price ?? {}
+  const hasPrice = isPaid && !!d.purchase?.transaction && typeof value === 'number' &&
+    Number.isFinite(value) && value >= 0 && value < 10_000_000_000 &&
+    typeof currency === 'string' && /^[A-Z]{3}$/.test(currency)
   return {
     ok: true,
     event: {
       provider: 'hotmart',
+      notificationId: str(p.id) ?? undefined,
       kind,
       email,
       orderId,
@@ -192,6 +212,8 @@ export function parseHotmart(body: unknown): ParseResult {
       userId: uuidOrNull(d.purchase?.origin?.xcod),
       at: ms ? new Date(ms) : new Date(),
       src: str(d.purchase?.origin?.src),
+      checkoutSource: str(d.purchase?.origin?.sck),
+      ...(hasPrice ? { amount: value, currency } : {}),
     },
   }
 }
@@ -272,13 +294,21 @@ export async function kiwifySignatureOk(rawBody: string, signature: string | nul
 
 /** Shape of config/produtos-plataforma.json. */
 export interface PlatformMap {
-  hotmart?: { produtos?: Record<string, string>; ofertas?: Record<string, string> }
+  hotmart?: { produtos?: Record<string, string>; ofertas?: Record<string, string>; produtosPorOferta?: Record<string, string> }
   kiwify?: { produtos?: Record<string, string>; ofertas?: Record<string, string> }
   dev?: { produtos?: Record<string, string>; ofertas?: Record<string, string> }
 }
 
 /** The offer code wins over the product id (one product can have several offers: annual, monthly). */
 export function productFor(event: PaymentEvent, map: PlatformMap): ProductCode | null {
+  if (event.provider === 'hotmart') {
+    const expected = map.hotmart?.produtosPorOferta ?? {}
+    const boundProduct = event.offerCode ? expected[event.offerCode] : undefined
+    if (boundProduct && boundProduct !== event.platformProductId) return null
+    const hasBoundOffer = Object.values(expected).includes(event.platformProductId)
+    const grantsAccess = event.kind === 'approved' || event.kind === 'renewed'
+    if (hasBoundOffer && !boundProduct && (event.offerCode || grantsAccess)) return null
+  }
   const m = map[event.provider]
   const code = (event.offerCode && m?.ofertas?.[event.offerCode]) || m?.produtos?.[event.platformProductId]
   return code && isProductCode(code) ? code : null
@@ -300,6 +330,7 @@ const sameBuyer = (e: Entitlement, ev: PaymentEvent) => e.email === ev.email || 
  * plan keeps access until the paid period ends.
  */
 export function applyPayment(event: PaymentEvent, product: ProductCode, existing: Entitlement[], now = new Date(), founderSeat = true): Entitlement[] {
+  if (event.kind === 'pending') return []
   const mine = existing.filter((e) => sameBuyer(e, event))
   const ofOrder = mine.filter((e) => e.provider === event.provider && e.order_id === event.orderId)
   const ofSubscription = event.subscriptionId ? mine.filter((e) => e.subscription_id === event.subscriptionId) : []
@@ -375,7 +406,7 @@ export function applyPayment(event: PaymentEvent, product: ProductCode, existing
     }
     case 'canceled': {
       // Never paid: no access at all.
-      for (const e of ofOrder) out.push({ ...e, status: 'cancelado', expires_at: iso(at) })
+      for (const e of ofOrder) out.push({ ...e, status: 'cancelado', expires_at: iso(at < now ? at : now) })
       break
     }
     case 'subscription_canceled': {

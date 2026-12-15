@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Entitlement, ProductCode } from '../../supabase/functions/_shared/logic-access'
-import { canAccess, currentPlan, extras, founderDiscount, studyPrice } from './rules'
+import { canAccess, currentPlan, extras } from './rules'
 
 const NOW = new Date('2026-12-01T12:00:00Z')
 const ent = (product_code: ProductCode, over: Partial<Entitlement> = {}): Entitlement => ({
@@ -35,16 +35,34 @@ describe('canAccess', () => {
     expect(canAccess('trilha-jesus-em-ordem', [ent('fundador', { status: 'reembolsado' })], NOW)).toBe(false)
     expect(canAccess('trilha-jesus-em-ordem', [ent('mensal', { status: 'cancelado' })], NOW)).toBe(true) // until it ends
   })
-  it('downloads, audio and studies need their own product', () => {
-    expect(canAccess('download-mapa-impresso', [ent('fundador')], NOW)).toBe(false)
+  it('gives the paid plans map exploration without unlocking individual guides and studies', () => {
+    expect(canAccess('mapa-exploracao', [], NOW)).toBe(false)
+    for (const premium of [ent('anual'), ent('mensal'), ent('fundador', { preco_fundador: false })]) {
+      expect(canAccess('mapa-exploracao', [premium], NOW)).toBe(true)
+      expect(canAccess('guia-atlas', [premium], NOW)).toBe(false)
+      expect(canAccess('estudo-romanos', [premium], NOW)).toBe(false)
+    }
+  })
+  it('allows independent purchases of the digital extras', () => {
     expect(canAccess('download-mapa-impresso', [ent('mapa-impresso', { expires_at: null })], NOW)).toBe(true)
     expect(canAccess('modo-audio-completo', [ent('audio')], NOW)).toBe(true)
-    expect(canAccess('estudo-romanos', [ent('fundador')], NOW)).toBe(false)
     expect(canAccess('estudo-romanos', [ent('estudo-romanos', { expires_at: null })], NOW)).toBe(true)
+    expect(canAccess('guia-atlas', [ent('guia-atlas', { expires_at: null })], NOW)).toBe(true)
   })
-  it('founders get the study discount', () => {
-    expect(founderDiscount([ent('fundador')], NOW)).toBe(0.3)
-    expect(founderDiscount([], NOW)).toBe(0)
+  it('includes all available digital expansions for active Founders and Founder Lifetime', () => {
+    for (const key of ['download-mapa-impresso', 'modo-audio-completo', 'guia-atlas', 'estudo-apocalipse'] as const) {
+      expect(canAccess(key, [ent('fundador', { preco_fundador: true })], NOW)).toBe(true)
+      expect(canAccess(key, [ent('vitalicio', { preco_fundador: false, expires_at: null })], NOW)).toBe(true)
+      expect(canAccess(key, [ent('fundador', { status: 'reembolsado' })], NOW)).toBe(false)
+      expect(canAccess(key, [ent('fundador', { origem: 'convite_familia', preco_fundador: false })], NOW)).toBe(false)
+    }
+  })
+  it('grants the review courtesy Founder access until the grant is revoked', () => {
+    const review = ent('fundador', { provider: 'manual', origem: 'cortesia', preco_fundador: true })
+    expect(currentPlan([review], NOW).kind).toBe('fundador')
+    expect(canAccess('trilha-jesus-em-ordem', [review], NOW)).toBe(true)
+    expect(canAccess('guia-atlas', [review], NOW)).toBe(true)
+    expect(canAccess('guia-atlas', [{ ...review, status: 'expirado' }], NOW)).toBe(false)
   })
 })
 
@@ -62,11 +80,6 @@ describe('currentPlan', () => {
 })
 
 describe('estudos por livro', () => {
-  it('shows Founders the price 30% lower', () => {
-    expect(studyPrice(37, founderDiscount([ent('fundador')], NOW))).toBe(25.9)
-    expect(studyPrice(37, founderDiscount([], NOW))).toBe(37)
-  })
-
   it('gives the study (and only it) through the payment webhook, at either price', async () => {
     const { applyPayment, parseHotmart, productFor } = await import('../../supabase/functions/_shared/logic-access')
     const { DEV_MAP, hotmartPurchase } = await import('./devPayments')

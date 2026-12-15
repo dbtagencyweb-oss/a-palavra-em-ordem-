@@ -1,17 +1,18 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const map = (page: Page) => page.getByTestId('pilgrimage-map')
+const nav = (page: Page) => page.getByTestId('barra-inferior')
 const viewport = (page: Page) => map(page).getByRole('region', { name: /^Mapa interativo/ })
 const pin = (page: Page, n: number) => map(page).getByRole('button', { name: new RegExp(`^Dia ${n} ·`) })
 const stage = (page: Page) => viewport(page).locator('.pilgrimage-stage').first()
 const cssTransform = (page: Page) => stage(page).evaluate((element) => (element as HTMLElement).style.transform)
 
-async function openMap(page: Page, completed = 0) {
+async function openMap(page: Page, completed = 0, checkoutPreview = true) {
   const completedDays = Object.fromEntries(Array.from({ length: completed }, (_, i) => [i + 1, '2020-01-01']))
   await page.addInitScript((days) => localStorage.setItem('pao:progress:v1', JSON.stringify({
     version: 1, started: true, introSeen: true, completedDays: days,
   })), completedDays)
-  await page.goto('/?mapa=v2')
+  await page.goto(checkoutPreview ? '/?mapa=v2' : '/?mapa=v2&checkoutPreview=0')
   await expect(map(page)).toHaveAttribute('data-level', 'world')
   await expect(page.getByTestId('splash')).toBeHidden()
   await expect(stage(page).locator('.pilgrimage-image img[data-loaded=true]')).toBeVisible()
@@ -48,7 +49,7 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { 
     await expect(pin(page, 2)).toHaveAttribute('data-state', 'locked')
     await selectDay(page, 2)
     await expect(map(page).getByRole('button', { name: 'Explorar região' })).toBeDisabled()
-    await map(page).getByRole('button', { name: 'Centralizar na minha posição' }).click()
+    await map(page).getByRole('button', { name: /Onde estou/ }).click()
     await pin(page, 1).click({ trial: true })
     const prior = await cssTransform(page)
     await map(page).getByRole('button', { name: 'Explorar região' }).click()
@@ -57,14 +58,182 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { 
     await expect(map(page)).toHaveAttribute('data-level', 'world')
     await expect.poll(() => cssTransform(page)).toBe(prior)
 
-    await map(page).getByRole('button', { name: 'Mais da jornada' }).click()
+    await expect(map(page).getByRole('button', { name: 'Mais da jornada' })).toHaveCount(0)
+    await nav(page).getByRole('button', { name: 'Mais da jornada' }).click()
     await expect(page.getByRole('heading', { level: 2, name: /Bom dia|Boa tarde|Boa noite/ })).toBeInViewport()
-    await page.getByRole('button', { name: 'Explorar região' }).scrollIntoViewIfNeeded()
+    const backToMap = nav(page).getByRole('button', { name: 'Voltar ao mapa' })
+    await expect(backToMap.locator('svg')).toHaveCSS('rotate', '180deg')
+    await backToMap.click()
+    await expect(nav(page).getByRole('button', { name: 'Mais da jornada' })).toBeVisible()
     await map(page).getByRole('button', { name: 'Abrir a lição' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Visão do todo' })).toBeVisible()
     expect(errors).toEqual([])
   })
 }
+
+test('a seta na barra leva a Jesus em Ordem com a jornada inicial concluída', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pao:dev-liberar-tudo', '1'))
+  await openMap(page, 7)
+  await page.getByTestId('barra-inferior').getByRole('button', { name: 'Ir para Jesus em Ordem' }).click()
+  const heading = page.locator('#trilha-jesus-titulo')
+  await expect(heading).toBeInViewport()
+  await expect(heading).toBeFocused()
+  await nav(page).getByRole('button', { name: 'Voltar ao mapa' }).click()
+  await expect(nav(page).getByRole('button', { name: 'Ir para Jesus em Ordem' })).toBeVisible()
+})
+
+test('a seta mantém os atalhos da Jornada acessíveis no mapa clássico gratuito', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pao:progress:v1', JSON.stringify({
+    version: 1, started: true, introSeen: true, completedDays: {},
+  })))
+  await page.goto('/?mapa=classico')
+  await expect(page.getByTestId('splash')).toBeHidden()
+  await page.getByTestId('barra-inferior').getByRole('button', { name: 'Mais da jornada' }).click()
+  await expect(page.getByRole('heading', { name: 'Mais da jornada' })).toBeFocused()
+  await expect(page.getByTestId('abrir-biblia-em-ordem')).toBeInViewport()
+  await expect(page.getByTestId('abrir-loja-estudos')).toBeInViewport()
+  await nav(page).getByRole('button', { name: 'Voltar ao mapa' }).click()
+  await expect(nav(page).getByRole('button', { name: 'Mais da jornada' })).toBeVisible()
+})
+
+test('a seta também inverte quando a pessoa rola até os atalhos por conta própria', async ({ page }) => {
+  await openMap(page)
+  await page.getByTestId('abrir-loja-estudos').scrollIntoViewIfNeeded()
+  await nav(page).getByRole('button', { name: 'Voltar ao mapa' }).click()
+  await expect(map(page)).toBeInViewport({ ratio: 0.95 })
+})
+
+test('o cabeçalho abre o Perfil e Estudos leva à Biblioteca, com a busca rápida disponível', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await openMap(page)
+  const header = page.locator('.app-header')
+  const profile = header.getByRole('button', { name: 'Perfil', exact: true })
+  await expect(profile).toBeInViewport({ ratio: 1 })
+  await expect(nav(page).getByRole('button', { name: 'Perfil', exact: true })).toHaveCount(0)
+  const layout = await header.evaluate((element) => {
+    const logo = element.querySelector('[role="img"]')!.getBoundingClientRect()
+    const first = element.querySelector('.header-marker')!.getBoundingClientRect()
+    const last = element.querySelector('button[aria-label="Perfil"]')!.getBoundingClientRect()
+    return logo.right < first.left && last.right <= element.getBoundingClientRect().right
+  })
+  expect(layout).toBe(true)
+  await profile.click()
+  await expect(page.getByRole('heading', { name: 'Meu perfil' })).toBeVisible()
+  await page.getByRole('button', { name: 'Voltar à jornada' }).click()
+  await expect(profile).toBeVisible()
+
+  await expect(nav(page).getByRole('button', { name: 'Bíblia', exact: true })).toHaveCount(0)
+  await nav(page).getByRole('button', { name: 'Estudos', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir biblioteca completa' }).click()
+  await expect(page.getByTestId('biblioteca-da-biblia')).toBeVisible()
+  await nav(page).getByRole('button', { name: 'Buscar na Bíblia' }).click()
+  await expect(page.getByLabel('Livro', { exact: true })).toBeVisible()
+})
+
+test('a Home oferece entrada opcional com convite de igreja ou comunidade', async ({ page }) => {
+  await page.route('**/*.supabase.co/**', (route) => route.abort())
+  await openMap(page)
+  await page.getByRole('button', { name: /^Igreja e comunidade/ }).click()
+  const sheet = page.getByRole('dialog', { name: 'Igreja e comunidade' })
+  const invite = sheet.getByLabel('Link ou código do convite')
+  const next = sheet.getByRole('button', { name: 'Continuar com convite' })
+  await next.click()
+  await expect(sheet.getByRole('alert')).toBeVisible()
+  await invite.fill('https://a-palavra-em-ordem.pages.dev/igreja/celula-teste?mapa=v2')
+  await next.click()
+  await expect(page.getByTestId('entrar-grupo')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('pao:grupo-pendente'))).toBe('celula-teste')
+  await page.getByRole('button', { name: 'Voltar à jornada' }).click()
+  await expect(map(page)).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('pao:grupo-pendente'))).toBeNull()
+})
+
+test('o GuiaVerbo orienta a leitura e abre o trecho direto no app', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await openMap(page, 0, false)
+  const guideTab = nav(page).getByRole('button', { name: 'GuiaVerbo', exact: true })
+  await expect(guideTab).toBeInViewport({ ratio: 1 })
+  await guideTab.click()
+  await expect(guideTab).toHaveAttribute('aria-current', 'page')
+  const guide = page.getByTestId('guia-verbo')
+  const start = guide.getByRole('button', { name: 'Por onde começo?' })
+  await expect(start).toHaveAttribute('aria-expanded', 'true')
+
+  const passage = guide.getByRole('button', { name: 'Como leio uma passagem no contexto?' })
+  await passage.click()
+  await expect(start).toHaveAttribute('aria-expanded', 'false')
+  await guide.getByRole('button', { name: 'Ler Lucas 24:13–27' }).click()
+  await expect(page.getByRole('region', { name: 'Texto do capítulo' }).locator('sup').first()).toHaveText('13')
+  await page.getByRole('button', { name: 'Fechar leitor' }).click()
+
+  await guide.getByRole('button', { name: 'Como acompanho a história em ordem?' }).click()
+  await guide.getByRole('button', { name: 'Ver a ordem de leitura' }).click()
+  const library = page.getByTestId('biblioteca-da-biblia')
+  await expect(library.getByRole('tab', { name: 'Ordem de leitura' })).toHaveAttribute('aria-selected', 'true')
+  await library.getByRole('button', { name: 'Voltar' }).click()
+  await expect(guide).toBeVisible()
+  await guide.getByRole('button', { name: 'Por que há quatro Evangelhos?' }).click()
+  await guide.getByRole('button', { name: 'Abrir Jesus em Ordem' }).click()
+  await expect(page.locator('#offer-title')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#offer-title')).toBeHidden()
+  await start.click()
+  await guide.getByRole('button', { name: 'Abrir minha Jornada' }).click()
+  await expect(map(page)).toBeVisible()
+})
+
+test('mostra os 66 livros e preenche a barra ao marcar um capítulo como lido', async ({ page }) => {
+  await openMap(page, 0, false)
+  await nav(page).getByRole('button', { name: 'GuiaVerbo', exact: true }).click()
+  const guide = page.getByTestId('guia-verbo')
+  await guide.getByRole('button', { name: 'Como acompanho a história em ordem?' }).click()
+  await guide.getByRole('button', { name: 'Ver a ordem de leitura' }).click()
+  const library = page.getByTestId('biblioteca-da-biblia')
+  await library.getByText('Progresso por livro', { exact: true }).click()
+  await expect(library.getByRole('button', { name: /capítulos lidos, \d+%/ })).toHaveCount(66)
+  await library.getByRole('button', { name: 'Gênesis, 0 de 50 capítulos lidos, 0%' }).click()
+  await expect(page.getByText('Livro 01', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Marcar como lido e avançar' }).click()
+  await page.getByRole('button', { name: 'Fechar leitor' }).click()
+  await expect(library.getByRole('button', { name: 'Gênesis, 1 de 50 capítulos lidos, 2%' })).toBeVisible()
+  await library.getByRole('button', { name: 'Voltar', exact: true }).click()
+  await nav(page).getByRole('button', { name: 'Diário', exact: true }).click()
+  await page.getByRole('tab', { name: 'Meu progresso' }).click()
+  const progress = page.getByRole('tabpanel', { name: 'Meu progresso' })
+  await expect(progress.getByText('31 de 31.102 versículos', { exact: true })).toBeVisible()
+  await progress.getByRole('radio', { name: 'Versículos', exact: true }).click()
+  await expect(progress.getByRole('button', { name: 'Gênesis, 31 de 1533 versículos lidos, 2%' })).toBeVisible()
+})
+
+test('a candeia sobrepõe a borda direita da medalha, flutua e deixa o balão livre', async ({ page }) => {
+  await openMap(page, 2)
+  const lamp = map(page).getByTestId('pilgrimage-lamp').locator('.oil-lamp-map')
+  const label = map(page).locator('.pilgrimage-pin-label[data-current="true"]')
+  const c = (await lamp.boundingBox())!
+  const medal = (await pin(page, 3).boundingBox())!
+  const title = (await label.boundingBox())!
+  const overlap = medal.x + medal.width - c.x
+  expect(overlap).toBeGreaterThan(0)
+  expect(overlap).toBeLessThan(medal.width / 4)
+  expect(c.y + c.height).toBeGreaterThan(medal.y)
+  expect(c.y + c.height).toBeLessThan(title.y)
+  expect(await lamp.evaluate((el) => getComputedStyle(el, '::before').backgroundImage)).toContain('radial-gradient')
+
+  const colors = await map(page).locator('.pilgrimage-medallion img').evaluateAll((images) =>
+    images.map((image) => getComputedStyle(image.parentElement!).backgroundColor),
+  )
+  expect(new Set(colors).size).toBe(7)
+
+  const burst = () => lamp.evaluate((el) => getComputedStyle(el, '::after').animationName)
+  expect(await burst()).toBe('none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(lamp).toHaveCSS('animation-name', 'oil-lamp-map-float')
+  expect(await burst()).toBe('oil-lamp-map-burst')
+  // Effects are switched off in Perfil; open maps follow the stored choice at once.
+  await page.evaluate(() => { localStorage.setItem('pao:mapa-efeitos', '0'); window.dispatchEvent(new Event('pao:mapa-efeitos')) })
+  await expect(lamp).toHaveCSS('animation-name', 'none')
+  expect(await burst()).toBe('none')
+})
 
 test('revisita os sete territórios, enquadra Canaã e abre a cena do Mar Vermelho', async ({ page }) => {
   await openMap(page, 7)

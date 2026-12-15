@@ -27,6 +27,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 let deferred: BeforeInstallPromptEvent | null = null
+let installed = false
 const listeners = new Set<() => void>()
 
 export function listenForInstallPrompt() {
@@ -36,12 +37,19 @@ export function listenForInstallPrompt() {
     listeners.forEach((fn) => fn())
   })
   window.addEventListener('appinstalled', () => {
+    installed = true
     deferred = null
     listeners.forEach((fn) => fn())
   })
 }
 
-export const canPromptInstall = () => deferred !== null
+export type InstallMethod = 'native' | 'ios' | 'manual'
+
+export function getInstallMethod(): InstallMethod | null {
+  if (installed || isStandalone()) return null
+  if (deferred) return 'native'
+  return needsIosInstallGuide() ? 'ios' : 'manual'
+}
 
 export function onInstallAvailabilityChange(fn: () => void) {
   listeners.add(fn)
@@ -52,9 +60,14 @@ export function onInstallAvailabilityChange(fn: () => void) {
 
 export async function promptInstall(): Promise<boolean> {
   if (!deferred) return false
-  await deferred.prompt()
-  const { outcome } = await deferred.userChoice
-  deferred = null
-  listeners.forEach((fn) => fn())
-  return outcome === 'accepted'
+  const request = deferred
+  try {
+    await request.prompt()
+    const { outcome } = await request.userChoice
+    if (outcome === 'accepted') installed = true
+    return outcome === 'accepted'
+  } finally {
+    if (deferred === request) deferred = null
+    listeners.forEach((fn) => fn())
+  }
 }

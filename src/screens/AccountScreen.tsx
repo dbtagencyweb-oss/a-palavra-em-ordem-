@@ -1,16 +1,19 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useAccess } from '../access/AccessContext'
 import { MAX_ACCOUNT_NAME, useAuth, type PasswordPurpose } from '../auth/AuthContext'
-import { accountInput, PremiumAccountForm } from '../auth/PremiumAccountForm'
+import { accountInput, PasswordField } from '../auth/PasswordField'
+import { PremiumAccountForm } from '../auth/PremiumAccountForm'
 import { Logo } from '../ui/Logo'
 
 interface Props {
   purpose?: PasswordPurpose
+  showPasswordSetup?: boolean
   onBack(): void
   onDone(): void
+  onContinueFree(): void
 }
 
-export function AccountScreen({ purpose, onBack, onDone }: Props) {
+export function AccountScreen({ purpose, showPasswordSetup, onBack, onDone, onContinueFree }: Props) {
   const auth = useAuth()
   const access = useAccess()
   const [token, setToken] = useState(() => new URLSearchParams(window.location.search).get('token_hash'))
@@ -28,8 +31,14 @@ export function AccountScreen({ purpose, onBack, onDone }: Props) {
   const userId = auth.session?.user.id
   const activated = access.plano.kind !== 'gratuito' || access.extras.length > 0
   const needsName = preview || (purpose === 'activation' && !auth.name)
-  const canSetPassword = !!userId && !token && !failure &&
-    (purpose === 'activation' ? access.ready && activated : auth.recovery || verifiedUser === userId)
+  const activationComplete = purpose === 'activation' && !!userId && !token && !failure && access.ready && activated
+  const canSetPassword = purpose === 'activation' ? showPasswordSetup && activationComplete :
+    !!userId && !token && !failure && (auth.recovery || verifiedUser === userId)
+  const continueAfterActivation = activationComplete && !showPasswordSetup && !preview
+
+  useEffect(() => {
+    if (continueAfterActivation) onDone()
+  }, [continueAfterActivation, onDone])
 
   async function confirmEmail() {
     if (!token || !purpose || busy) return
@@ -79,7 +88,7 @@ export function AccountScreen({ purpose, onBack, onDone }: Props) {
     <section className="screen">
       <div className="mx-auto flex w-full max-w-sm flex-col px-7 pb-8 pt-8">
         <button type="button" className="mb-6 min-h-11 self-start text-sm font-semibold text-ink-2" onClick={onBack}>‹ Voltar</button>
-        <Logo variant="full" title="A Palavra em Ordem" className="mb-5 h-14 w-auto self-start text-ink" />
+        <Logo background="light" layout="horizontal" title="A Palavra em Ordem" className="mb-5 h-12 w-auto self-start" />
         <h1 className="mb-2 text-[30px] leading-tight">{purpose === 'recovery' ? 'Recuperar senha' : purpose ? 'Ativar meu acesso' : 'Entrar na minha conta'}</h1>
         {preview && <p className="mb-2 text-sm text-ink-2">Prévia DEV com dados fictícios.</p>}
         {saved ? (
@@ -89,10 +98,12 @@ export function AccountScreen({ purpose, onBack, onDone }: Props) {
           </>
         ) : token && auth.enabled ? (
           <button className="btn mt-4" type="button" disabled={busy || !auth.ready} onClick={() => void confirmEmail()}>
-            {busy ? 'Verificando…' : 'Confirmar e-mail'}
+            {busy ? 'Verificando…' : purpose === 'activation' ? 'Confirmar e entrar no app' : 'Confirmar e-mail'}
           </button>
         ) : !preview && !auth.ready && auth.enabled ? (
           <p role="status" className="mb-5 text-sm">Verificando seu acesso…</p>
+        ) : continueAfterActivation ? (
+          <p role="status" className="mt-4 text-sm">Abrindo seu acesso…</p>
         ) : preview || (purpose && canSetPassword) ? (
           <form className="mt-3 space-y-3" onSubmit={(event) => void save(event)} noValidate>
             <p className="text-sm text-ink-2">{accountEmail}</p>
@@ -102,21 +113,20 @@ export function AccountScreen({ purpose, onBack, onDone }: Props) {
                 <input type="text" autoComplete="given-name" maxLength={MAX_ACCOUNT_NAME} value={name} disabled={busy} onChange={(event) => setName(event.target.value)} className={accountInput} />
               </label>
             )}
-            <label className="block text-sm font-semibold">Nova senha
-              <input type="password" autoComplete="new-password" value={password} disabled={busy} onChange={(event) => setPassword(event.target.value)} className={accountInput} />
-            </label>
-            <label className="block text-sm font-semibold">Confirme sua senha
-              <input type="password" autoComplete="new-password" value={confirmation} disabled={busy} onChange={(event) => setConfirmation(event.target.value)} className={accountInput} />
-            </label>
+            <PasswordField label="Nova senha" value={password} disabled={busy} onChange={setPassword} />
+            <PasswordField label="Confirme sua senha" value={confirmation} disabled={busy} onChange={setConfirmation} />
             {error && <p role="alert" className="text-sm text-ember-ink">{error}</p>}
             <button className="btn" type="submit" disabled={busy}>{busy ? 'Salvando…' : 'Salvar senha'}</button>
           </form>
         ) : purpose === 'activation' && userId && !failure ? (
           <>
             <p role="status" className="mb-5 text-sm text-ink-2">
-              {access.ready ? `Ainda estamos aguardando a confirmação da compra para ${auth.email}.` : 'Verificando a confirmação da compra…'}
+              {access.ready ? `Sua conta está conectada como ${auth.email}. Nenhum acesso pago está disponível para este e-mail no momento.` : 'Verificando a confirmação da compra…'}
             </p>
-            <button type="button" className="btn" onClick={access.refresh}>Verificar compra</button>
+            <button type="button" className="btn" disabled={!access.ready} onClick={access.refresh}>
+              {access.ready ? 'Verificar compra' : 'Verificando…'}
+            </button>
+            <button type="button" className="btn btn-ghost mt-2" onClick={onContinueFree}>Continuar com acesso gratuito</button>
             <button type="button" className="btn btn-ghost mt-2" onClick={() => void auth.signOut()}>Usar outro e-mail</button>
           </>
         ) : !purpose && userId ? (
@@ -124,10 +134,14 @@ export function AccountScreen({ purpose, onBack, onDone }: Props) {
         ) : (
           <>
             <p className="mb-5 text-sm leading-relaxed text-ink-2">
-              {failure ? 'Este link expirou ou já foi usado. Solicite um novo.'
+              {failure ? 'Este link expirou ou já foi usado. Para entrar em outro aparelho, peça um novo link com o e-mail da sua conta.'
+                : purpose === 'activation' ? 'Informe o e-mail usado na compra para ativar seu acesso pago.'
                 : purpose ? 'Peça um novo link no e-mail da sua conta.'
                 : 'Use o e-mail da compra para entrar ou ativar seu primeiro acesso.'}
             </p>
+            {failure && purpose === 'activation' && userId && access.ready && activated && (
+              <button type="button" className="btn mb-4" onClick={onDone}>Continuar como {auth.email}</button>
+            )}
             <PremiumAccountForm origem="conta" initialMode={purpose} />
           </>
         )}

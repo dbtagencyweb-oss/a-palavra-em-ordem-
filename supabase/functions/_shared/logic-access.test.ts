@@ -58,6 +58,15 @@ const find = (list: Entitlement[], code: ProductCode) => list.find((e) => e.prod
 const live = (list: Entitlement[], code: ProductCode, now = T0) => list.some((e) => e.product_code === code && isLive(e, now))
 
 describe('parseHotmart', () => {
+  it('keeps the notification ID and uses the refund timestamp instead of the approval date', () => {
+    const refundAt = new Date(T0.getTime() + DAY)
+    const r = parseHotmart({
+      ...hotmart('PURCHASE_REFUNDED', '9132154'),
+      id: 'refund-event-1',
+      creation_date: refundAt.getTime(),
+    })
+    expect(r.ok && r.event).toMatchObject({ kind: 'refunded', notificationId: 'refund-event-1', at: refundAt })
+  })
   it('normalizes an approved purchase', () => {
     const r = parseHotmart(hotmart('PURCHASE_APPROVED', '111', { xcod: '0b6f1a2e-1111-4222-8333-944455556666' }))
     expect(r.ok && r.event).toMatchObject({ kind: 'approved', email, orderId: 'HP-111', platformProductId: '111', userId: '0b6f1a2e-1111-4222-8333-944455556666' })
@@ -65,6 +74,17 @@ describe('parseHotmart', () => {
   it('treats a later subscription charge as a renewal', () => {
     const r = parseHotmart(hotmart('PURCHASE_APPROVED', '111', { offer: 'MENSAL1', sub: 'S1', recurrence: 2 }))
     expect(r.ok && r.event.kind).toBe('renewed')
+  })
+  it('reads the signed Hotmart notification price and attribution for a paid order', () => {
+    const fixture = hotmart('PURCHASE_APPROVED', '9132154')
+    const purchase = { ...fixture.data.purchase, price: { value: 1.94, currency_value: 'BRL' },
+      origin: { src: 'instagram', sck: 'app_home' } }
+    const r = parseHotmart({ ...fixture, data: { ...fixture.data, purchase } })
+    expect(r.ok && r.event).toMatchObject({ amount: 1.94, currency: 'BRL', src: 'instagram', checkoutSource: 'app_home' })
+    const refund = parseHotmart({ ...fixture, event: 'PURCHASE_REFUNDED', data: { ...fixture.data, purchase } })
+    expect(refund.ok && refund.event).not.toHaveProperty('amount')
+    const invalid = parseHotmart({ ...fixture, data: { ...fixture.data, purchase: { ...purchase, price: { value: -1, currency_value: 'BRL' } } } })
+    expect(invalid.ok && invalid.event).not.toHaveProperty('amount')
   })
   it('ignores events it does not handle', () => {
     expect(parseHotmart({ event: 'CLUB_FIRST_ACCESS' }).ok).toBe(false)
@@ -90,6 +110,15 @@ describe('parseKiwify', () => {
 })
 
 describe('productFor', () => {
+  it('requires the confirmed Founder product and offer pair to grant access', () => {
+    const productionMap = JSON.parse(configApp) as PlatformMap
+    const approved = { provider: 'hotmart', kind: 'approved', platformProductId: '9132154', offerCode: 'cq4a97qp' } as PaymentEvent
+    expect(productFor(approved, productionMap)).toBe('fundador')
+    expect(productFor({ ...approved, platformProductId: '999' }, productionMap)).toBeNull()
+    expect(productFor({ ...approved, offerCode: null }, productionMap)).toBeNull()
+    expect(productFor({ ...approved, offerCode: 'outra-oferta' }, productionMap)).toBeNull()
+    expect(productFor({ ...approved, kind: 'refunded', offerCode: null }, productionMap)).toBe('fundador')
+  })
   it('prefers the offer code over the product id', () => {
     const ev = { provider: 'hotmart', platformProductId: '111', offerCode: 'MENSAL1' } as PaymentEvent
     expect(productFor(ev, map)).toBe('mensal')

@@ -7,6 +7,11 @@ export function toDateKey(date: Date): DateKey {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }
 
+/** Start of a future calendar day in the device's time zone. */
+export function localMidnight(now: Date, daysAhead = 1): number {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead).getTime()
+}
+
 function fromDateKey(key: DateKey): Date {
   const [y, m, d] = key.split('-').map(Number)
   return new Date(y, m - 1, d, 12) // noon avoids DST edge cases

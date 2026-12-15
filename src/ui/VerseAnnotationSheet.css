@@ -1,0 +1,87 @@
+/* Verse actions: a midnight glass panel like the Scripture search, with the brand's shapes. */
+.verse-sheet {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(214 165 143 / .16), transparent 60%),
+    linear-gradient(180deg, #262b3d 0%, #1c2030 100%) !important;
+  color: #f3e6da;
+  box-shadow: inset 0 1px 0 rgb(255 236 222 / .1), 0 -18px 40px -22px rgb(6 8 14 / .8);
+}
+.verse-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.verse-sheet-head h2 { font-size: 23px; line-height: 1.15; color: #fff3ea; }
+.verse-sheet-close {
+  display: grid; flex: none; width: 44px; height: 44px; place-items: center; border-radius: 50%;
+  color: rgb(255 244 236 / .85); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+.verse-sheet-quote {
+  display: -webkit-box; margin-top: 10px; padding: 2px 0 2px 14px; overflow: hidden;
+  -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+  border-left: 2px solid #d6a58f;
+  font-family: var(--font-reading); font-size: 17px; line-height: 1.5; color: rgb(255 244 236 / .92);
+}
+.verse-sheet-kicker {
+  margin: 18px 0 8px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #d6a58f;
+}
+
+/* Purposes: the four highlight colors, each in the brand's tile shape, named by what they are for. */
+.verse-sheet-purposes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.verse-purpose {
+  display: flex; min-height: 64px; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 16px; font-size: 11.5px; font-weight: 700; color: rgb(243 230 218 / .78);
+  -webkit-tap-highlight-color: transparent;
+}
+.verse-purpose[aria-pressed='true'] { color: #fff3ea; background: rgb(255 255 255 / .06); }
+.verse-purpose-swatch {
+  position: relative; display: grid; width: 38px; height: 38px; place-items: center; color: #262137;
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+.verse-sheet-clear { min-height: 44px; font-size: 12px; font-weight: 600; color: rgb(243 230 218 / .7); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Actions: flat copper tiles in the brand's shape. */
+.verse-sheet-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 2px 0; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .08); }
+.verse-action {
+  display: flex; min-height: 72px; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  font-size: 11.5px; white-space: nowrap; font-weight: 700; color: rgb(243 230 218 / .82);
+  -webkit-tap-highlight-color: transparent;
+}
+.verse-action-tile {
+  display: grid; width: 44px; height: 44px; place-items: center; color: #fff1e8;
+  background: linear-gradient(160deg, #a06b55, #865543);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  transition: transform .18s ease;
+}
+.verse-action:active .verse-action-tile { transform: scale(.92); }
+.verse-action[aria-pressed='true'] { color: #fff3ea; }
+.verse-action[aria-pressed='true'] .verse-action-tile { background: linear-gradient(160deg, #d6a58f, #b47f66); color: #2a2233; }
+
+.verse-sheet-note { overflow: hidden; }
+.verse-sheet-note label { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; color: #fff3ea; }
+.verse-sheet-note textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px; resize: vertical; border-radius: 14px;
+  font-family: var(--font-reading); font-size: 16px; line-height: 1.5; color: #fff6ef;
+  background: rgb(8 10 18 / .38); box-shadow: inset 0 0 0 1px rgb(255 240 228 / .12);
+}
+.verse-sheet-note textarea::placeholder { color: rgb(243 230 218 / .45); }
+.verse-sheet-note textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px #d6a58f; }
+
+/* People and places the verse names, opening in the Almanaque. */
+.verse-sheet-mentions { display: flex; flex-wrap: wrap; gap: 8px; }
+.verse-sheet-mentions button {
+  display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 16px;
+  text-align: left; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(214 165 143 / .28);
+}
+.verse-sheet-mentions button > span:last-child { display: flex; flex-direction: column; }
+.verse-mention-face, .verse-mention-tile {
+  flex: none; width: 36px !important; height: 36px !important;
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+}
+.verse-mention-tile { display: grid; place-items: center; font-weight: 800; color: #fff1e8; background: linear-gradient(160deg, #a06b55, #865543); }
+.verse-sheet-mentions strong { font-size: 13.5px; color: #fff3ea; }
+.verse-sheet-mentions small { font-size: 10.5px; font-weight: 600; color: #d6a58f; }
+
+@media (prefers-reduced-motion: reduce) {
+  .verse-action-tile { transition: none; }
+}

@@ -1,10 +1,33 @@
 import { describe, expect, it } from 'vitest'
 import { mergeProgress } from './merge'
 import { createProgress, type Progress } from './progress'
+import { editVerseMark, verseKey } from './verseMarks'
 
 const p = (over: Partial<Progress>): Progress => ({ ...createProgress(), ...over })
 
 describe('mergeProgress (device + account)', () => {
+  it('keeps an explicit unread chapter when merging an older read record', () => {
+    const id = 'gn:1'
+    const change = { read: false, updatedAt: '2026-11-16T11:00:00Z' }
+    const local = p({ chapterReadChanges: { [id]: change } })
+    const remote = p({
+      readChapters: [id],
+      chapterReadChanges: { [id]: { read: true, updatedAt: '2026-11-16T10:00:00Z' } },
+    })
+    expect(mergeProgress(local, remote).chapterReadChanges?.[id]).toEqual(change)
+    expect(mergeProgress(remote, local).chapterReadChanges?.[id]).toEqual(change)
+  })
+
+  it('keeps the latest reading and a more recent bookmark removal', () => {
+    const chapter = { bookId: 'sl', chapter: 117, updatedAt: '2026-11-16T10:00:00Z' }
+    const later = { ...chapter, updatedAt: '2026-11-16T11:00:00Z' }
+    const local = p({ lastBibleReading: chapter, bibleBookmarks: { 'sl:117': { ...later, saved: false } } })
+    const remote = p({ lastBibleReading: { ...later, chapter: 118 }, bibleBookmarks: { 'sl:117': { ...chapter, saved: true } } })
+    for (const merged of [mergeProgress(local, remote), mergeProgress(remote, local)]) {
+      expect(merged.lastBibleReading?.chapter).toBe(118)
+      expect(merged.bibleBookmarks?.['sl:117'].saved).toBe(false)
+    }
+  })
   it('moves a device-only journey into an empty account', () => {
     const local = p({
       started: true,
@@ -52,6 +75,20 @@ describe('mergeProgress (device + account)', () => {
   it('merges separately marked Bible chapters across devices', () => {
     const m = mergeProgress(p({ readChapters: ['gn:1', 'gn:2'] }), p({ readChapters: ['gn:2', 'gn:3'] }))
     expect(new Set(m.readChapters)).toEqual(new Set(['gn:1', 'gn:2', 'gn:3']))
+  })
+
+  it('keeps a verse note and color edited on different devices and honors later removals', () => {
+    const reference = { bookId: 'jo', chapter: 1, verse: 1 }
+    const earlier = '2026-11-18T12:00:00.000Z'
+    const later = '2026-11-19T12:00:00.000Z'
+    const local = p({ verseMarks: editVerseMark({}, reference, { note: ' Minha nota ' }, later) })
+    const remote = p({ verseMarks: editVerseMark({}, reference, { color: 'azul' }, earlier) })
+    const key = verseKey(reference)
+    expect(mergeProgress(local, remote).verseMarks[key]).toMatchObject({ color: { value: 'azul' }, note: { value: 'Minha nota' } })
+
+    const removed = p({ verseMarks: editVerseMark({}, reference, { color: null }, later) })
+    expect(mergeProgress(removed, remote).verseMarks[key].color?.value).toBeNull()
+    expect(mergeProgress(remote, removed).verseMarks[key].color?.value).toBeNull()
   })
 
   it('keeps a spent grace spent within the same week', () => {

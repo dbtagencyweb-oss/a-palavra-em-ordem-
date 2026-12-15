@@ -1,9 +1,9 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { track } from './analytics/track'
 import { useAuth } from './auth/AuthContext'
-import { isDayCompleted, isDayUnlocked, nextDay, type CompletionResult } from './game/progress'
-import { needsIosInstallGuide } from './pwa/install'
+import { isDayCompleted, isDayUnlocked, mapDayUnlockAt, nextDay, type CompletionResult } from './game/progress'
+import { getInstallMethod, onInstallAvailabilityChange, promptInstall, type InstallMethod } from './pwa/install'
 import { syncReminder } from './reminder/notifications'
 import { loadReminder, saveReminder, type ReminderPrefs } from './reminder/reminder'
 import { buildReminderState, journeyNext, lastCompletedAny } from './reminder/state'
@@ -23,7 +23,9 @@ import { BibleLibraryScreen } from './screens/BibleLibraryScreen'
 import { DownloadsScreen } from './screens/DownloadsScreen'
 import { InviteScreen, PENDING_INVITE } from './screens/InviteScreen'
 import { announceNewEtapas } from './access/etapaNotices'
-import { useFounder } from './auth/useFounder'
+import { useAccess } from './access/AccessContext'
+import { studyCheckout } from './access/studies'
+import { checkoutUrl, useFounder } from './auth/useFounder'
 import { useToast } from './ui/Toast'
 import { isStudy, JESUS, MAPA, trailById } from './content/trails'
 import { StudiesScreen, StudyScreen } from './screens/StudiesScreen'
@@ -36,15 +38,27 @@ import { RecommendationScreen } from './screens/RecommendationScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 import { useProgress } from './store/ProgressContext'
 import { BottomNav, type Tab } from './ui/BottomNav'
+import { LockIcon } from './ui/icons'
 import { BibleLookup } from './ui/BibleLookup'
-import { IosInstallGuide } from './ui/IosInstallGuide'
+import { PASSAGE_PARAM } from './ui/shareLinks'
+import { parseBibleLookup } from './content/readingLink'
+import { NowPlaying } from './ui/NowPlaying'
+import { readerAudio } from './sound/readerAudio'
+import { InstallApp } from './ui/InstallApp'
+import { AppUpdateNotice } from './ui/AppUpdateNotice'
 import { Leaving } from './ui/Leaving'
 import { DevPanel } from './ui/DevPanel'
 import { OfferSheet } from './ui/OfferSheet'
+import { checkoutEnabled, getOffer, OFERTA, offerCheckoutBase, startSeats, useOffer } from './lp/oferta'
+import { Sheet } from './ui/Sheet'
 import { useScreenMotion } from './ui/motion'
 import { soundManager } from './sound/SoundManager'
+import type { AtlasEntry } from './content/characters'
+import { AtlasLaunchContext } from './atlas/AtlasIntegration'
 
 const GuideScreen = lazy(() => import('./screens/GuideScreen').then(({ GuideScreen }) => ({ default: GuideScreen })))
+const GuiaVerboScreen = lazy(() => import('./screens/GuiaVerboScreen').then(({ GuiaVerboScreen }) => ({ default: GuiaVerboScreen })))
+const CharacterAtlas = lazy(() => import('./atlas/CharacterAtlas').then(({ CharacterAtlas }) => ({ default: CharacterAtlas })))
 
 type Route =
   | { name: 'welcome' }
@@ -54,15 +68,16 @@ type Route =
   | { name: 'home' }
   | { name: 'collection'; fromGuide?: boolean }
   | { name: 'diary' }
-  | { name: 'guide' }
+  | { name: 'guide'; openTemple?: boolean }
+  | { name: 'guia_verbo' }
   | { name: 'profile' }
   | { name: 'entrar' }
-  | { name: 'ativar-conta' }
+  | { name: 'ativar-conta'; setPassword?: boolean }
   | { name: 'recuperar-senha' }
   | { name: 'obrigado' }
-  | { name: 'biblia'; tab?: 'progresso'; fromGuide?: boolean }
+  | { name: 'biblia'; tab?: 'progresso'; fromGuide?: boolean; fromGuiaVerbo?: boolean }
   | { name: 'downloads' }
-  | { name: 'estudos'; fromGuide?: boolean }
+  | { name: 'estudos'; fromGuide?: boolean; featured?: string }
   | { name: 'grupo' }
   | { name: 'admin' }
   | { name: 'igreja'; codigo: string }
@@ -74,6 +89,10 @@ type Route =
 export function App() {
   const { progress, update, completeDay, today } = useProgress()
   const auth = useAuth()
+  const { podeAcessar, canAdvanceMapToday } = useAccess()
+  const localAtlasPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get('atlas') === 'preview'
+  const atlasAllowed = localAtlasPreview || podeAcessar('guia-atlas')
+  const atlasCheckout = studyCheckout('guia-atlas', auth.session?.user.id ?? null)
   useCloudSync()
   // /obrigado is where the payment platform sends the buyer after checkout.
   const [route, setRoute] = useState<Route>(() =>
@@ -83,6 +102,8 @@ export function App() {
     window.location.pathname.replace(/\/$/, '') === '/recuperar-senha' ? { name: 'recuperar-senha' } :
     window.location.pathname.replace(/\/$/, '') === '/downloads' ? { name: 'downloads' } :
     window.location.pathname.startsWith('/estudos') && progress.started ? { name: 'estudos' } :
+    // The landing page's "Templo de Salomão" button: the Guide with the 3D temple already open.
+    window.location.pathname.replace(/\/$/, '') === '/imersivo/templo' && progress.started ? { name: 'guide', openTemple: true } :
     window.location.pathname.replace(/\/$/, '') === '/grupo' ? { name: 'grupo' } :
     window.location.pathname.replace(/\/$/, '') === '/admin' ? { name: 'admin' } :
     /^\/igreja\/[\w-]+/.test(window.location.pathname) ? { name: 'igreja', codigo: window.location.pathname.split('/')[2] } :
@@ -90,22 +111,92 @@ export function App() {
   )
   const [offerOpen, setOfferOpen] = useState(false)
   const [bibleLookupOpen, setBibleLookupOpen] = useState(false)
+  // A shared passage link (?trecho=João 3:16, from the share sheet) opens the reader on it.
+  const [sharedPassage, setSharedPassage] = useState(() => new URLSearchParams(window.location.search).get(PASSAGE_PARAM))
+  useEffect(() => {
+    if (!sharedPassage) return
+    const url = new URL(window.location.href)
+    url.searchParams.delete(PASSAGE_PARAM)
+    window.history.replaceState(window.history.state, '', url)
+    if (parseBibleLookup(sharedPassage)) setBibleLookupOpen(true)
+    else setSharedPassage(null)
+    // Runs once, for the link the app was opened with.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  // A lesson has its own audio: hold the Bible narration and soundtrack (the mini player can resume them).
+  const inLesson = route.name === 'lesson' || route.name === 'done'
+  useEffect(() => { if (inLesson) readerAudio.pauseAll() }, [inLesson])
+  const [atlas, setAtlas] = useState<{ entry: AtlasEntry; open: boolean } | null>(null)
+  const [atlasOffer, setAtlasOffer] = useState<AtlasEntry | null>(null)
+  const offer = useOffer()
+  const atlasAccessOffer = offer.fechada ? OFERTA.blocoFechado : OFERTA.bloco
+  const atlasOfferView = atlasOffer?.view ?? atlasOffer?.entity?.split(':')[0]
+  const atlasOfferCopy = atlasOfferView === 'people'
+    ? ['Conheça os povos das Escrituras', 'Entenda o contexto dos povos que cruzam a história bíblica nas fichas disponíveis.']
+    : atlasOfferView === 'place'
+      ? ['Explore os lugares da Bíblia', 'Conecte cidades e regiões às passagens e trajetórias que dão significado a cada lugar.']
+      : atlasOfferView === 'event'
+        ? ['Entenda os acontecimentos da Bíblia', 'Explore os acontecimentos disponíveis e descubra como eles se conectam às Escrituras.']
+        : ['Cada personagem. Uma história. Muitas conexões.', 'Explore a coleção inicial de 120 personagens, suas relações, trajetórias, lugares e referências bíblicas.']
+  useEffect(() => {
+    if (atlasOffer && !atlasAllowed) return startSeats()
+  }, [atlasOffer, atlasAllowed])
+  const [atlasLessonOrigin, setAtlasLessonOrigin] = useState<Route | null>(null)
   const [offerOrigin, setOfferOrigin] = useState('home')
+  const paidAccess = useFounder()
+  const checkoutUserId = auth.session?.user.id ?? null
+  useEffect(() => {
+    if (checkoutEnabled()) return startSeats()
+  }, [])
   const openOffer = useCallback((origem: string) => {
+    const checkout = offerCheckoutBase(getOffer().fechada)
+    if (checkout && !paidAccess) {
+      track('offer_click', { origem })
+      window.open(checkoutUrl(checkout, checkoutUserId, origem, true), '_blank', 'noopener')
+      return
+    }
     soundManager.play('offer_open')
     setOfferOrigin(origem)
     setOfferOpen(true)
-  }, [])
+  }, [checkoutUserId, paidAccess])
   const screenMotion = useScreenMotion()
   const closeOffer = useCallback(() => setOfferOpen(false), [])
   const [reminder, setReminder] = useState<ReminderPrefs>(loadReminder)
-  const [iosGuide, setIosGuide] = useState(false)
+  const [installPrompt, setInstallPrompt] = useState<{ method: InstallMethod; showSteps?: boolean } | null>(null)
+  const installMethod = useSyncExternalStore(onInstallAvailabilityChange, getInstallMethod)
+  const shownInstallPrompt = useRef(false)
   // Quick opening on every app open; the current screen mounts underneath meanwhile.
   const [splash, setSplash] = useState(true)
 
+  function installFromProfile() {
+    if (installMethod === 'native') {
+      void promptInstall().catch(() => setInstallPrompt({ method: 'manual' }))
+    } else if (installMethod) {
+      setInstallPrompt({ method: installMethod })
+    }
+  }
+
+  useEffect(() => {
+    if (splash || (route.name !== 'welcome' && route.name !== 'home') || offerOpen || bibleLookupOpen || atlas || atlasOffer || installPrompt || shownInstallPrompt.current) return
+    const preview = import.meta.env.DEV && new URLSearchParams(window.location.search).get('preview-install') === 'ios'
+    const method = preview ? 'ios' : installMethod
+    if (!method || !installMethod || method === 'manual' || (!preview && method === 'ios' && navigator.vendor !== 'Apple Computer, Inc.')) return
+    const key = 'pao:pwa-install-prompt-seen'
+    try {
+      if (!preview && localStorage.getItem(key)) return
+    } catch { /* Storage may be unavailable. */ }
+    const timer = window.setTimeout(() => {
+      shownInstallPrompt.current = true
+      try {
+        if (!preview) localStorage.setItem(key, '1')
+      } catch { /* Show at most once per session when storage is unavailable. */ }
+      setInstallPrompt({ method })
+    }, 450)
+    return () => window.clearTimeout(timer)
+  }, [splash, route.name, offerOpen, bibleLookupOpen, atlas, atlasOffer, installPrompt, installMethod])
+
   // Keep the daily reminder in step with progress and preferences.
   // Retention messages (docs/07, Prompt 11): refreshed each time the app opens or progress changes.
-  const paidAccess = useFounder()
   useEffect(() => {
     void syncReminder(buildReminderState(progress, reminder, toDateKey(new Date()), paidAccess))
   }, [reminder, progress, paidAccess])
@@ -118,7 +209,7 @@ export function App() {
   // Back from the sign-in that an invite link started (magic link / Google land on "/"): finish it.
   useEffect(() => {
     if (!auth.session) return
-    if (/^\/(entrar|ativar-conta|recuperar-senha|obrigado)\/?$/.test(window.location.pathname)) return
+    if (/^\/(entrar|ativar-conta|recuperar-senha|obrigado|admin)\/?$/.test(window.location.pathname)) return
     let code: string | null = null
     try {
       code = localStorage.getItem(PENDING_INVITE)
@@ -137,10 +228,12 @@ export function App() {
 
   // Founders hear about a new stage of A Bíblia em Ordem once, the next time the app opens.
   const founder = useFounder()
-  const jesusHeading = useRef<HTMLHeadingElement>(null)
+  const journeyHeading = useRef<HTMLHeadingElement>(null)
+  const journeyMap = useRef<HTMLDivElement>(null)
+  const [belowJourneyMap, setBelowJourneyMap] = useState(false)
   const mapOverride = new URLSearchParams(window.location.search).get('mapa')
   const pilgrimage = mapOverride === 'v2' || (mapOverride !== 'classico' && (
-    import.meta.env.VITE_PILGRIMAGE_V2 === 'true' || (import.meta.env.DEV && import.meta.env.VITE_PILGRIMAGE_V2 !== 'false')
+    import.meta.env.VITE_PILGRIMAGE_V2 !== 'false'
   ))
   const onTrail2 = founder && nextDay(progress, MAPA.total) === null
   const toastMsg = useToast()
@@ -153,10 +246,38 @@ export function App() {
 
   // "Zerar progresso" (dev) sends the user back to the start.
   useEffect(() => {
-    if (!progress.started && isTab(route.name)) setRoute({ name: 'welcome' })
+    if (!progress.started && (isTab(route.name) || route.name === 'profile' || route.name === 'biblia')) setRoute({ name: 'welcome' })
   }, [progress.started, route.name])
 
   const go = (r: Route) => setRoute(r)
+
+  function showAtlas(entry: AtlasEntry = {}) {
+    if (!atlasAllowed) {
+      setAtlasOffer(entry)
+      return
+    }
+    setAtlas({ entry, open: true })
+  }
+
+  function openAtlasLesson(day: number) {
+    if (route.name === 'lesson' && !route.trail && route.day === day) {
+      setAtlas(null)
+      return
+    }
+    if (!openDay(day, undefined, route.name === 'guide')) return
+    setAtlasLessonOrigin(route)
+    setAtlas((current) => current && { ...current, open: false })
+  }
+
+  function exitLesson(fallback: Route) {
+    if (!atlasLessonOrigin) {
+      go(fallback)
+      return
+    }
+    go(atlasLessonOrigin)
+    setAtlasLessonOrigin(null)
+    setAtlas((current) => current && { ...current, open: true })
+  }
 
   // Where a lesson returns to: the plan, the study, or the journey.
   function backFrom(trail?: string, fromGuide = false): Route {
@@ -166,17 +287,43 @@ export function App() {
   }
 
   function openDay(day: number, trail?: string, fromGuide = false) {
-    if (trail === JESUS.id && !paidAccess) {
-      openOffer('jesus_em_ordem')
+    if ((!trail || trail === MAPA.id) && !isDayUnlocked(progress, day, today, MAPA.id, canAdvanceMapToday)) {
+      toastMsg(day === nextDay(progress, MAPA.total) ? 'A próxima lição ainda está bloqueada.' : 'Siga a trilha em ordem.')
       return
+    }
+    if (isStudy(trail)) {
+      if (!podeAcessar(trail)) {
+        go({ name: 'estudos', fromGuide, featured: trail })
+        return
+      }
+      if (!isDayUnlocked(progress, day, today, trail, canAdvanceMapToday)) {
+        toastMsg('Conclua a lição anterior para avançar no estudo.')
+        return
+      }
+    }
+    if (trail === JESUS.id) {
+      if (!paidAccess) {
+        openOffer('jesus_em_ordem')
+        return
+      }
+      if (nextDay(progress, MAPA.total) !== null) {
+        toastMsg('Jesus em Ordem está incluído no seu plano. Conclua o Mapa da Bíblia em 7 dias para começar.')
+        return
+      }
     }
     track('day_start', { dia: day, revisao: isDayCompleted(progress, day, trail), trilha: trail })
     go({ name: 'lesson', day, trail, fromGuide })
+    return true
   }
 
   function continueWithJesus(origin: string, fromGuide = false) {
     if (!paidAccess) {
       openOffer(origin)
+      return
+    }
+    const nextMapDay = nextDay(progress, MAPA.total)
+    if (nextMapDay !== null) {
+      openDay(nextMapDay)
       return
     }
     const next = JESUS.visible.find((day) => day.status === 'publicado' && !isDayCompleted(progress, day.n, JESUS.id))
@@ -191,19 +338,9 @@ export function App() {
     openDay(next.n, JESUS.id, fromGuide)
   }
 
-  // After the first lesson on an iPhone browser, teach "add to home screen" once.
   function goHomeAfterLesson() {
     // A reading of A Bíblia em Ordem returns to the plan; everything else to the journey.
-    go(route.name === 'done' ? backFrom(route.trail, route.fromGuide) : { name: 'home' })
-    const KEY = 'pao:ios-guide-shown'
-    try {
-      if (needsIosInstallGuide() && !localStorage.getItem(KEY)) {
-        localStorage.setItem(KEY, '1')
-        window.setTimeout(() => setIosGuide(true), 600)
-      }
-    } catch {
-      /* ignore */
-    }
+    exitLesson(route.name === 'done' ? backFrom(route.trail, route.fromGuide) : { name: 'home' })
   }
   const routeKey = route.name === 'lesson' || route.name === 'done' ? `${route.name}-${route.trail ?? ''}${route.day}` : route.name
 
@@ -216,7 +353,12 @@ export function App() {
             track('onboarding_start')
             go(progress.introSeen ? { name: 'diag' } : { name: 'intro' })
           }}
-          onHasAccount={() => go({ name: 'entrar' })}
+          onHasAccount={() => {
+            const url = new URL(window.location.href)
+            url.pathname = '/entrar'
+            window.history.replaceState(null, '', url)
+            go({ name: 'entrar' })
+          }}
         />
       )
       break
@@ -260,7 +402,10 @@ export function App() {
         <HomeScreen
           pilgrimage={pilgrimage}
           onTrail2={onTrail2}
-          jesusHeadingRef={jesusHeading}
+          soundtrackActive={!bibleLookupOpen && !atlas}
+          journeyHeadingRef={journeyHeading}
+          journeyMapRef={journeyMap}
+          onBelowMapChange={setBelowJourneyMap}
           onOpenDay={openDay}
           onOffer={openOffer}
           onContinueJesus={() => continueWithJesus('home')}
@@ -268,6 +413,14 @@ export function App() {
           onBiblia={() => go({ name: 'biblia' })}
           onStudies={() => go({ name: 'estudos' })}
           onGroup={() => go({ name: 'grupo' })}
+          onGroupInvite={(codigo) => go({ name: 'igreja', codigo })}
+          onProfile={() => go({ name: 'profile' })}
+          onCharacter={(characterId) => showAtlas({ characterId })}
+          onMapStudy={(id) => {
+            if (id === JESUS.content) continueWithJesus('mapa_exploracao')
+            else if (isStudy(id) && podeAcessar(id)) go({ name: 'estudo', id })
+            else go({ name: 'estudos', featured: id })
+          }}
         />
       )
       break
@@ -294,7 +447,8 @@ export function App() {
       )
       break
     case 'biblia':
-      screen = <BibleLibraryScreen initialTab={route.tab} onBack={() => go({ name: route.fromGuide ? 'guide' : 'home' })} onOpenDay={(n) => openDay(n, 'biblia-em-ordem', route.fromGuide)} onOffer={openOffer} />
+      screen = <BibleLibraryScreen initialTab={route.tab} onBack={() => go({ name: route.fromGuiaVerbo ? 'guia_verbo' : route.fromGuide ? 'guide' : 'home' })}
+        onOpenDay={(n) => openDay(n, 'biblia-em-ordem', route.fromGuide)} onOffer={openOffer} />
       break
     case 'admin':
       screen = (
@@ -320,8 +474,12 @@ export function App() {
       screen = (
         <GroupJoinScreen
           codigo={route.codigo}
+          onBack={() => {
+            if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
+            go(progress.started ? { name: 'home' } : { name: 'welcome' })
+          }}
           onStart={() => {
-            window.history.replaceState(null, '', '/')
+            if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
             update((p) => ({ ...p, started: true }))
             go({ name: 'home' })
           }}
@@ -331,6 +489,8 @@ export function App() {
     case 'estudos':
       screen = (
         <StudiesScreen
+          onOffer={openOffer}
+          featured={route.featured}
           onBack={() => {
             if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
             go({ name: route.fromGuide ? 'guide' : 'home' })
@@ -340,7 +500,9 @@ export function App() {
       )
       break
     case 'estudo':
-      screen = <StudyScreen id={route.id} onBack={() => go({ name: 'estudos', fromGuide: route.fromGuide })} onOpenDay={(n) => openDay(n, route.id, route.fromGuide)} />
+      screen = <StudyScreen key={route.id} id={route.id} onBack={() => go({ name: 'estudos', fromGuide: route.fromGuide })}
+        onOpenDay={(n) => openDay(n, route.id, route.fromGuide)} onMapLesson={(n) => openDay(n)}
+        onCharacter={(characterId) => showAtlas({ characterId })} />
       break
     case 'collection':
       screen = <CollectionScreen onBack={() => go({ name: route.fromGuide ? 'guide' : 'home' })} />
@@ -352,7 +514,8 @@ export function App() {
       screen = (
         <Suspense fallback={<p role="status" className="px-5 pt-6 text-sm text-ink-2">Carregando estudos…</p>}>
           <GuideScreen
-            onOpenDay={(n) => openDay(n, undefined, true)}
+            openTemple={route.openTemple}
+            onAtlas={showAtlas}
             onCollection={() => go({ name: 'collection', fromGuide: true })}
             onBiblia={() => go({ name: 'biblia', fromGuide: true })}
             onStudies={() => go({ name: 'estudos', fromGuide: true })}
@@ -361,10 +524,32 @@ export function App() {
         </Suspense>
       )
       break
+    case 'guia_verbo':
+      screen = (
+        <Suspense fallback={<p role="status" className="px-5 pt-6 text-sm text-ink-2">Carregando GuiaVerbo…</p>}>
+          <GuiaVerboScreen onJourney={() => go({ name: 'home' })}
+            onReadingOrder={() => go({ name: 'biblia', fromGuiaVerbo: true })}
+            onJesus={() => continueWithJesus('guia_verbo')} />
+        </Suspense>
+      )
+      break
     case 'obrigado':
       screen = (
         <ThankYouScreen
-          onSetPassword={() => go({ name: 'ativar-conta' })}
+          onStudies={() => {
+            window.history.replaceState(null, '', '/')
+            update((p) => ({ ...p, started: true }))
+            go({ name: 'estudos' })
+          }}
+          onExpansion={(id) => {
+            window.history.replaceState(null, '', '/')
+            update((p) => ({ ...p, started: true }))
+            if (id === 'guia-atlas') {
+              go({ name: 'guide' })
+              showAtlas({ view: 'home' })
+            } else go({ name: 'estudo', id, fromGuide: true })
+          }}
+          onSetPassword={() => go({ name: 'ativar-conta', setPassword: true })}
           onOpenJesus={() => {
             window.history.replaceState(null, '', '/')
             update((p) => ({ ...p, started: true }))
@@ -390,6 +575,11 @@ export function App() {
         <AccountScreen
           key={route.name}
           purpose={route.name === 'ativar-conta' ? 'activation' : route.name === 'recuperar-senha' ? 'recovery' : undefined}
+          showPasswordSetup={route.name === 'ativar-conta' && route.setPassword}
+          onContinueFree={() => {
+            window.history.replaceState(null, '', '/')
+            go({ name: progress.started ? 'home' : 'welcome' })
+          }}
           onBack={() => {
             const backToPurchase = route.name === 'ativar-conta' && !!auth.session
             window.history.replaceState(null, '', backToPurchase ? '/obrigado' : '/')
@@ -405,7 +595,9 @@ export function App() {
       )
       break
     case 'profile':
-      screen = <ProfileScreen reminder={reminder} onReminderChange={changeReminder} onShowIosGuide={() => setIosGuide(true)} onOffer={openOffer} onDownloads={() => go({ name: 'downloads' })} onStudies={() => go({ name: 'estudos' })} />
+      screen = <ProfileScreen onBack={() => go({ name: 'home' })} reminder={reminder} onReminderChange={changeReminder} installAvailable={!!installMethod}
+        onInstall={installFromProfile}
+        onShowIosGuide={() => setInstallPrompt({ method: 'ios', showSteps: true })} onOffer={openOffer} onDownloads={() => go({ name: 'downloads' })} onStudies={() => go({ name: 'estudos' })} />
       break
     case 'lesson':
       screen = (
@@ -413,7 +605,9 @@ export function App() {
           key={`${route.trail ?? 'mapa'}-${route.day}`}
           dayN={route.day}
           trail={trailById(route.trail)}
-          onExit={() => go(backFrom(route.trail, route.fromGuide))}
+          onExit={() => exitLesson(backFrom(route.trail, route.fromGuide))}
+          onAtlas={atlasLessonOrigin ? undefined : (day) => showAtlas({ day })}
+          onAtlasWorld={atlasAllowed && !atlasLessonOrigin ? (day) => showAtlas({ world: { day } }) : undefined}
           onOffer={openOffer}
           onOpenDay={(n) => openDay(n, route.trail, route.fromGuide)}
           onFinish={(firstTries, early) => {
@@ -424,18 +618,32 @@ export function App() {
         />
       )
       break
-    case 'done':
-      screen = <DoneScreen dayN={route.day} trail={trailById(route.trail)} result={route.result} onHome={goHomeAfterLesson}
-        onContinueJesus={!route.trail && route.day === MAPA.total ? () => continueWithJesus('conclusao_dia_7') : undefined} />
+    case 'done': {
+      const main = !route.trail || route.trail === MAPA.id
+      const trail = trailById(route.trail)
+      const next = route.day + 1
+      const hasNext = (main || (isStudy(route.trail) && canAdvanceMapToday)) &&
+        trail.visible.some((day) => day.n === next) && !isDayCompleted(progress, next, trail.id)
+      const nextOpen = hasNext && isDayUnlocked(progress, next, today, trail.id, canAdvanceMapToday)
+      const nextUnlockAt = main && hasNext && !nextOpen ? mapDayUnlockAt(progress, next, today) : undefined
+      screen = <DoneScreen dayN={route.day} trail={trail} result={route.result} onHome={goHomeAfterLesson}
+        nextUnlockAt={nextUnlockAt}
+        onAdvance={nextOpen ? () => openDay(next, route.trail, route.fromGuide) : undefined}
+        onContinueJesus={main && route.day === MAPA.total ? () => continueWithJesus('conclusao_dia_7') : undefined} />
       break
+    }
   }
+
+  const lessonView = route.name === 'lesson' || route.name === 'done'
+  const readableView = ['diary', 'guide', 'guia_verbo', 'biblia', 'collection', 'downloads', 'entrar', 'ativar-conta', 'recuperar-senha'].includes(route.name)
 
   return (
     <MotionConfig reducedMotion="user">
+      <AtlasLaunchContext.Provider value={atlasAllowed && !atlasLessonOrigin ? showAtlas : undefined}>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={routeKey}
-          className="flex min-h-0 flex-1 flex-col"
+          className={`flex min-h-0 flex-1 flex-col ${isTab(route.name) || route.name === 'profile' || route.name === 'biblia' ? 'desktop-app-content' : ''} ${lessonView ? 'map-lesson-content' : ''} ${readableView ? 'desktop-readable-content' : ''}`}
           variants={screenMotion.variants}
           initial="enter"
           animate="center"
@@ -445,34 +653,74 @@ export function App() {
           <Leaving>{screen}</Leaving>
         </motion.div>
       </AnimatePresence>
-      {isTab(route.name) && (
+      {(isTab(route.name) || route.name === 'profile' || route.name === 'biblia') && (
         <BottomNav
-          current={route.name}
+          current={isTab(route.name) ? route.name : undefined}
           onChange={(tab) => go({ name: tab })}
           onSearch={() => setBibleLookupOpen(true)}
-          onJesus={route.name === 'home' && pilgrimage && onTrail2 ? () => {
-            const heading = jesusHeading.current
-            heading?.focus({ preventScroll: true })
-            heading?.closest('section')?.scrollIntoView({
-              block: 'start',
-              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-            })
+          searchOpen={bibleLookupOpen}
+          journeyShortcut={route.name === 'home' ? {
+            label: belowJourneyMap ? 'Voltar ao mapa' : onTrail2 ? 'Ir para Jesus em Ordem' : 'Mais da jornada',
+            direction: belowJourneyMap ? 'up' : 'down',
+            onClick: () => {
+              const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+              if (belowJourneyMap) {
+                const map = journeyMap.current
+                const activePin = !pilgrimage && map?.querySelector<HTMLElement>(`[data-node="${nextDay(progress, MAPA.total) ?? MAPA.total}"] button`)
+                const target = activePin || map
+                target?.scrollIntoView({ block: activePin ? 'center' : 'start', behavior })
+                map?.focus({ preventScroll: true })
+              } else {
+                const heading = journeyHeading.current
+                heading?.focus({ preventScroll: true })
+                const target = onTrail2 ? heading?.closest('section') : heading?.closest('[data-journey-summary]') ?? heading
+                target?.scrollIntoView({ block: 'start', behavior })
+              }
+            },
           } : undefined}
         />
       )}
-      <BibleLookup open={bibleLookupOpen} onClose={() => setBibleLookupOpen(false)} onToday={() => {
+      {!lessonView && <NowPlaying aboveNav={isTab(route.name) || route.name === 'profile' || route.name === 'biblia'} belowHeader={route.name === 'home'} />}
+      <BibleLookup open={bibleLookupOpen} reference={sharedPassage} onClose={() => { setBibleLookupOpen(false); setSharedPassage(null) }} onToday={() => {
         const at = journeyNext(progress, paidAccess)
         const trailId = at && at.trail.id !== MAPA.id ? at.trail.id : undefined
-        if (at && isDayUnlocked(progress, at.next.n, today, at.trail.id)) return openDay(at.next.n, trailId)
+        if (at && isDayUnlocked(progress, at.next.n, today, at.trail.id, canAdvanceMapToday)) return openDay(at.next.n, trailId)
         go({ name: 'home' })
         toastMsg(lastCompletedAny(progress) === today ? 'Lâmpada acesa hoje. A próxima lição libera amanhã.' : 'Sua próxima lição libera amanhã.')
       }} />
       <OfferSheet open={offerOpen} origem={offerOrigin} onClose={closeOffer} />
-      <IosInstallGuide open={iosGuide} onClose={() => setIosGuide(false)} />
+      {installPrompt && <InstallApp {...installPrompt}
+        method={installPrompt.method === 'manual' && installMethod === 'native' ? 'native' : installPrompt.method}
+        onClose={() => setInstallPrompt(null)} />}
+      <AppUpdateNotice hidden={splash || !!(installPrompt || offerOpen || bibleLookupOpen || atlas || atlasOffer)} />
+      <Sheet open={Boolean(atlasOffer) && !atlasAllowed} onClose={() => setAtlasOffer(null)} label="Atlas Bíblico">
+        <div className="eyebrow">Atlas Bíblico</div>
+        <h2 className="font-display text-2xl">{atlasOfferCopy[0]}</h2>
+        <p className="mt-2 text-sm text-ink-2">{atlasOfferCopy[1]}</p>
+        <button type="button" className="btn btn-ember atlas-unlock-button mt-4" onClick={() => {
+          setAtlasOffer(null)
+          openOffer(atlasOfferView ? `atlas-${atlasOfferView}` : 'guia-atlas')
+        }}>
+          <span className="atlas-unlock-kicker">
+            {offer.fechada ? 'VER ACESSO ANUAL' : 'DESBLOQUEAR'} <LockIcon size={15} />
+          </span>
+          <strong>{offer.fechada ? atlasAccessOffer.preco : `Acesso Fundador · ${atlasAccessOffer.preco}`}</strong>
+        </button>
+        {atlasCheckout ? (
+          <a href={atlasCheckout} target="_blank" rel="noreferrer"
+            className="btn btn-ghost mt-2">Comprar o guia avulso</a>
+        ) : null}
+        <p className="mt-2 text-sm text-ink-2">Acesso por {OFERTA.duracaoMeses} meses. Sem cobrança automática.</p>
+        <button type="button" className="mt-2 min-h-11 text-sm font-bold text-ember-ink" onClick={() => setAtlasOffer(null)}>Voltar</button>
+      </Sheet>
+      {atlas && atlasAllowed && <Suspense fallback={null}>
+        <CharacterAtlas entry={atlas.entry} open={atlas.open} onClose={() => setAtlas(null)} onLesson={openAtlasLesson} />
+      </Suspense>}
       {import.meta.env.DEV && <DevPanel />}
       {splash && <Splash onDone={() => setSplash(false)} />}
+      </AtlasLaunchContext.Provider>
     </MotionConfig>
   )
 }
 
-const isTab = (name: string): name is Tab => name === 'home' || name === 'diary' || name === 'guide' || name === 'profile'
+const isTab = (name: string): name is Tab => name === 'home' || name === 'diary' || name === 'guide' || name === 'guia_verbo'

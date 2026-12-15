@@ -1,21 +1,28 @@
 // Estudos por livro (docs/07, Prompt 9).
 //  - StudiesScreen, the "Loja de estudos": each study with cover, description, number of lessons and
-//    price. Founders see the price 30% lower with the "Preço de Fundador" seal. The buy button opens
+//    price. Founder access includes the studies. The buy button opens
 //    the study's checkout (config/checkout.json); access arrives through the payment webhook.
 //  - StudyScreen: the lessons of a study the person owns, opened one per day, in order.
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useAccess } from '../access/AccessContext'
-import { founderDiscount, studyPrice } from '../access/rules'
 import { formatBRL, studyCheckout } from '../access/studies'
 import { useAuth } from '../auth/AuthContext'
-import { STUDIES, type StudyMeta } from '../content/trails'
+import { MAPA, STUDIES } from '../content/trails'
 import { completedOf, isDayCompleted, isDayUnlocked } from '../game/progress'
 import { studyCover } from '../media/paths'
 import { TrackCover } from '../media/TrackCover'
 import { useProgress } from '../store/ProgressContext'
-import { BackIcon, CheckIcon, LockIcon, PlayIcon } from '../ui/icons'
+import { BackIcon, CheckIcon, CloseIcon, LockIcon, PlayIcon } from '../ui/icons'
 import { ScrollReward, WaxSeal } from '../ui/ScrollReward'
 import { useToast } from '../ui/Toast'
+import { Sheet } from '../ui/Sheet'
+
+const StudyMap = lazy(() => import('../pilgrimage/PilgrimageMap').then(({ PilgrimageMap }) => ({ default: PilgrimageMap })))
+const studyAccent: Record<string, string> = {
+  'estudo-romanos': '#a96845',
+  'estudo-salmos': '#78865D',
+  'estudo-apocalipse': '#568096',
+}
 
 // The closing scroll opens by itself once per study; after that, from the seal on the study screen.
 const SEEN = (id: string) => `pao:estudo-mensagem:${id}`
@@ -37,24 +44,19 @@ function markScrollSeen(id: string) {
 interface StoreProps {
   onBack(): void
   onOpenStudy(id: string): void
+  onOffer(origem: string): void
+  featured?: string
 }
 
-export function StudiesScreen({ onBack, onOpenStudy }: StoreProps) {
-  const { entitlements, podeAcessar } = useAccess()
+export function StudiesScreen({ onBack, onOpenStudy, onOffer, featured }: StoreProps) {
+  const { podeAcessar } = useAccess()
   const { session } = useAuth()
-  const toast = useToast()
-  const discount = founderDiscount(entitlements)
   const { progress } = useProgress()
-
-  function buy(meta: StudyMeta) {
-    const url = studyCheckout(meta.id, discount > 0, session?.user.id ?? null)
-    if (!url) return toast('Este estudo ainda não está à venda. Avisaremos quando abrir.')
-    window.open(url, '_blank', 'noopener')
-  }
+  const studies = featured ? [...STUDIES].sort((a, b) => Number(b.meta.id === featured) - Number(a.meta.id === featured)) : STUDIES
 
   return (
     <section className="screen bg-paper pb-[calc(90px+env(safe-area-inset-bottom))]" data-testid="loja-estudos">
-      <div className="flex-none">
+      <div className="mx-auto w-full max-w-[1200px] flex-none">
         <header className="flex items-center gap-2 px-3 pt-3">
           <button type="button" onClick={onBack} aria-label="Voltar" className="grid h-11 w-11 place-items-center rounded-full text-ink-2">
             <BackIcon />
@@ -65,14 +67,16 @@ export function StudiesScreen({ onBack, onOpenStudy }: StoreProps) {
           <p className="mt-1 text-sm text-ink-2">Um livro da Bíblia de cada vez, com calma, no mesmo formato das trilhas.</p>
         </div>
 
-        <ul className="mt-3 space-y-4 px-5">
-          {STUDIES.map(({ meta, trail }) => {
+        <ul className="study-store-grid mt-3 grid gap-4 px-5">
+          {studies.map(({ meta, trail }) => {
             const owned = podeAcessar(trail.content)
-            const price = studyPrice(meta.preco, discount)
+            const published = trail.outline.some((day) => day.status === 'publicado')
+            const checkout = published ? studyCheckout(meta.id, session?.user.id ?? null) : null
             const ready = trail.visible.length > 0
             const finished = trail.outline.length > 0 && trail.outline.every((d) => completedOf(progress, trail.id)[d.n])
             return (
-              <li key={meta.id} className="overflow-hidden rounded-card bg-card shadow-card" data-estudo={meta.id} data-comprado={owned}>
+              <li key={meta.id} className="surface-shadow flex min-w-0 flex-col overflow-hidden rounded-card border border-line/70 bg-card" data-estudo={meta.id} data-comprado={owned}>
+                <div aria-hidden="true" className="h-[3px] shrink-0 bg-gold" style={{ backgroundColor: studyAccent[meta.id] }} />
                 <div className="relative aspect-[16/9] bg-ink text-paper">
                   <TrackCover id={meta.capa} src={studyCover(meta.capa)} position="70% 35%" shade="bottom" />
                   <div className="absolute inset-x-0 bottom-0 z-[1] p-4">
@@ -85,8 +89,8 @@ export function StudiesScreen({ onBack, onOpenStudy }: StoreProps) {
                     </span>
                   )}
                 </div>
-                <div className="p-4">
-                  <p className="text-[14px] leading-relaxed text-ink-2">{meta.descricao}</p>
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="flex-1 text-[14px] leading-relaxed text-ink-2">{meta.descricao}</p>
                   {owned ? (
                     <button
                       type="button"
@@ -96,29 +100,29 @@ export function StudiesScreen({ onBack, onOpenStudy }: StoreProps) {
                       {ready ? 'Abrir estudo' : 'Ver as lições'}
                     </button>
                   ) : (
-                    <div className="mt-4 flex items-center gap-3">
-                      <div className="flex-1" data-testid="preco-estudo">
-                        {discount > 0 && (
-                          <span className="mb-1 inline-block rounded-full bg-gold/20 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold-ink">
-                            Preço de Fundador
-                          </span>
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <strong className="font-display text-[24px] leading-none" data-testid="preco-estudo">{formatBRL(meta.preco)}</strong>
+                        {checkout ? (
+                          <a href={checkout} target="_blank" rel="noopener noreferrer"
+                            className="btn btn-ember btn-sm min-h-11 w-auto py-2 text-[15px]">Comprar</a>
+                        ) : (
+                          <button type="button" disabled className="btn btn-ember btn-sm min-h-11 w-auto py-2 text-[15px] disabled:cursor-default">
+                            Comprar
+                          </button>
                         )}
-                        <span className="flex items-baseline gap-2">
-                          <strong className="font-display text-[24px] leading-none">{formatBRL(price)}</strong>
-                          {discount > 0 && (
-                            <s className="text-[13px] text-ink-3" aria-label={`de ${formatBRL(meta.preco)}`}>
-                              {formatBRL(meta.preco)}
-                            </s>
-                          )}
-                        </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => buy(meta)}
-                        className="btn-shine min-h-12 rounded-btn px-5 text-[15px] font-bold"
-                      >
-                        Comprar
-                      </button>
+                      {!checkout && (
+                        <>
+                          <p className="mt-2 text-center text-xs font-semibold text-olive">
+                            {published ? 'Disponível para quem tem Acesso Fundador' : 'Em preparação para o Acesso Fundador'}
+                          </p>
+                          <button type="button" onClick={() => onOffer(`loja_${meta.id}`)}
+                            className="btn btn-ember mt-2 !min-h-11 !py-2 text-sm">
+                            Conhecer o Acesso Fundador
+                          </button>
+                        </>
+                      )}
                     </div>
                   )}
                 </div>
@@ -126,7 +130,9 @@ export function StudiesScreen({ onBack, onOpenStudy }: StoreProps) {
             )
           })}
         </ul>
-        <p className="px-5 pt-4 text-center text-[12px] text-ink-3">Pagamento único. O estudo fica na sua conta.</p>
+        {studies.some(({ meta, trail }) => trail.outline.some((day) => day.status === 'publicado') && studyCheckout(meta.id, null)) && (
+          <p className="px-5 pt-4 text-center text-[12px] text-ink-3">Pagamento único. O estudo fica na sua conta.</p>
+        )}
       </div>
     </section>
   )
@@ -136,15 +142,19 @@ interface StudyProps {
   id: string
   onBack(): void
   onOpenDay(n: number): void
+  onMapLesson(n: number): void
+  onCharacter(id: string): void
 }
 
-export function StudyScreen({ id, onBack, onOpenDay }: StudyProps) {
+export function StudyScreen({ id, onBack, onOpenDay, onMapLesson, onCharacter }: StudyProps) {
   const study = STUDIES.find((s) => s.meta.id === id)
-  const { podeAcessar } = useAccess()
+  const { podeAcessar, canAdvanceMapToday } = useAccess()
   const { progress, today } = useProgress()
   const toast = useToast()
   const finished = Boolean(study && study.trail.outline.length > 0 && study.trail.outline.every((d) => completedOf(progress, study.trail.id)[d.n]))
   const [scrollOpen, setScrollOpen] = useState(false)
+  const [mapOpen, setMapOpen] = useState(false)
+  const [mapHost, setMapHost] = useState<HTMLDivElement | null>(null)
   useEffect(() => {
     if (!finished || !study?.meta.conclusao || seenScroll(id)) return
     // After the screen's own transition, so the scroll is the thing the person sees.
@@ -157,20 +167,21 @@ export function StudyScreen({ id, onBack, onOpenDay }: StudyProps) {
   if (!study) return null
   const { meta, trail } = study
   const access = podeAcessar(trail.content)
+  const mapPlace = access && podeAcessar('mapa-exploracao') ? meta.mapa : undefined
   const completed = completedOf(progress, trail.id)
   const done = trail.outline.filter((d) => completed[d.n]).length
   const next = trail.visible.find((d) => !completed[d.n])
 
   function tap(n: number) {
     if (!access) return onBack()
-    if (isDayCompleted(progress, n, trail.id) || isDayUnlocked(progress, n, today, trail.id)) return onOpenDay(n)
+    if (isDayUnlocked(progress, n, today, trail.id, canAdvanceMapToday)) return onOpenDay(n)
     toast(n === next?.n ? 'Libera amanhã. Uma lição por dia.' : 'Siga o estudo em ordem, uma lição por vez.')
   }
 
   return (
     <section className="screen bg-paper pb-[calc(90px+env(safe-area-inset-bottom))]" data-testid="estudo" data-estudo={id}>
-      <div className="flex-none">
-        <div className="relative aspect-[16/10] bg-ink text-paper">
+      <div className="mx-auto w-full max-w-[960px] flex-none">
+        <div className="study-detail-cover relative aspect-[16/10] bg-ink text-paper">
           <TrackCover id={meta.capa} src={studyCover(meta.capa)} position="70% 35%" shade="bottom" />
           <button type="button" onClick={onBack} aria-label="Voltar" className="absolute left-3 top-3 z-[2] grid h-11 w-11 place-items-center rounded-full bg-ink/40 text-paper">
             <BackIcon />
@@ -181,6 +192,24 @@ export function StudyScreen({ id, onBack, onOpenDay }: StudyProps) {
             <p className="mt-1 max-w-[75%] text-[13px] text-paper/75">{meta.subtitulo}</p>
           </div>
         </div>
+
+        {mapPlace && <button type="button" onClick={() => setMapOpen(true)}
+          className="mx-5 mt-3 min-h-11 rounded-full border border-line bg-card px-4 text-sm font-bold text-ember-ink">
+          Ver {mapPlace.lugar} no mapa <span aria-hidden="true">›</span>
+        </button>}
+        {mapPlace && <Sheet open={mapOpen} onClose={() => setMapOpen(false)} label={mapPlace.lugar} fullscreen tone="dark">
+          <header className="flex items-center justify-between px-4 pt-2">
+            <h2 className="font-display text-xl">{mapPlace.lugar}</h2>
+            <button type="button" className="grid h-11 w-11 place-items-center" aria-label="Voltar ao estudo" onClick={() => setMapOpen(false)}><CloseIcon /></button>
+          </header>
+          <div className="study-map-view relative min-h-0 flex-1" ref={setMapHost}>
+            <Suspense fallback={<p role="status" className="p-4">Carregando mapa…</p>}>
+              <StudyMap current={mapPlace.dia} focus={{ day: mapPlace.dia, region: true }} sceneHost={mapHost}
+                status={MAPA.outline.map(({ n }) => isDayCompleted(progress, n) ? 'done' : isDayUnlocked(progress, n, today) ? 'open' : 'locked')}
+                onLesson={onMapLesson} onCharacter={onCharacter} />
+            </Suspense>
+          </div>
+        </Sheet>}
 
         {/* Finished: the seal, and the closing message again. */}
         {finished && meta.conclusao && (
@@ -214,7 +243,7 @@ export function StudyScreen({ id, onBack, onOpenDay }: StudyProps) {
           <ol className="mx-5 mt-2 divide-y divide-line overflow-hidden rounded-card bg-card shadow-card">
             {trail.visible.map((d) => {
               const isDone = Boolean(completed[d.n])
-              const open = access && !isDone && isDayUnlocked(progress, d.n, today, trail.id)
+              const open = access && !isDone && isDayUnlocked(progress, d.n, today, trail.id, canAdvanceMapToday)
               return (
                 <li key={d.n}>
                   <button

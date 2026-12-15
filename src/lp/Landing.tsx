@@ -1,55 +1,51 @@
 // The sales landing page (/lp/). Sections follow docs/04-landing-page.md; copy lives in
 // content/landing.json.
-import { Corner, FounderStrip, JourneyBar, MobileBuyBar } from './chrome/Chrome'
-import { HeroBookBand } from './HeroBook'
+import { Corner, JourneyBar, MobileBuyBar } from './chrome/Chrome'
+import { PageDivider } from './chrome/PageDivider'
+import { CommercialPrivacy } from './CommercialPrivacy'
 import { useOffer } from './oferta'
-import { usePublico } from './publico'
-import { useWide } from './useWide'
-import { AppInside } from './sections/AppInside'
-import { Audience } from './sections/Audience'
-import { BookOrganization } from './sections/BookOrganization'
-import { Compare } from './sections/Compare'
-import { ExitIntent, Faq, Finale, Offer } from './sections/Closing'
+import { Roadmap } from './sections/AtlasAndRoadmap'
+import { ExitIntent, Faq, Finale, Footer } from './sections/Closing'
 import { Game } from './sections/Game'
 import { Hero } from './sections/Hero'
 import { Mechanism } from './sections/Mechanism'
-import { ForWhom, Journey, Verse } from './sections/Middle'
-import { Pain } from './sections/Pain'
-import { Preloader } from './sections/Preloader'
-import { Turn } from './sections/Turn'
 import { Vsl } from './sections/Vsl'
+import { AtlasMuseum, ConnectedProduct, EmotionalBridge, FounderInterlude, GuidedJourneys, ImpactMetrics, PersonalStudy, TempleExperience } from './sections/PremiumExperience'
+import { PremiumOffer } from './sections/PremiumOffer'
 
 export function Landing() {
   // Re-render on the audience choice: links to the app carry it, and the pain section is rebuilt.
-  const publico = usePublico()
-  const wide = useWide()
   // Re-render when the Founder count changes: prices, links and the offer follow it.
   useOffer()
   return (
     <>
-      <Preloader />
       <JourneyBar />
       <Corner />
       <main>
         <Hero />
-        {!wide && <HeroBookBand />}
-        <Audience />
-        <Pain key={publico ?? 'padrao'} />
-        <Compare />
-        <Turn />
-        <BookOrganization />
+        <ImpactMetrics />
+        <PageDivider color="#eee0cf" />
+        <Vsl />
+        <PageDivider color="#222231" />
+        <EmotionalBridge />
         <Mechanism />
         <Game />
-        <AppInside />
-        <Verse />
-        <Journey />
-        <ForWhom />
-        <Vsl />
-        <Offer />
+        <ConnectedProduct />
+        <PageDivider color="#171823" />
+        <AtlasMuseum />
+        <TempleExperience />
+        <GuidedJourneys />
+        <PageDivider color="#e9d9c7" />
+        <PersonalStudy />
+        <PageDivider color="#222231" />
+        <FounderInterlude />
+        <PremiumOffer />
+        <Roadmap />
         <Faq />
+        <PageDivider color="#f6eee6" />
         <Finale />
       </main>
-      <FounderStrip />
+      <Footer privacy={<CommercialPrivacy />} />
       <MobileBuyBar />
       <ExitIntent />
     </>

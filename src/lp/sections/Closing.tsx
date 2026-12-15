@@ -7,11 +7,11 @@ import { CheckIcon } from '../../ui/icons'
 import { Logo } from '../../ui/Logo'
 import { LIGHT_LAMP_EVENT } from '../chrome/Chrome'
 import { FadeBg } from '../FadeBg'
-import { checkoutHref, freeHref } from '../links'
+import { checkoutHref, freeHref, hasCheckout } from '../links'
 import { fill, OFERTA, offerText, useOffer } from '../oferta'
 import { gsap, reducedMotion } from '../motion'
 import { lpSound } from '../state'
-import { onBuyClick, onFreeClick } from '../track'
+import { lpEvent, onBuyClick, onFreeClick } from '../track'
 import { Listen } from '../Listen'
 import { useReveal } from '../useReveal'
 import { ScrollCue } from '../ScrollCue'
@@ -28,6 +28,18 @@ export function Offer() {
   const offer = useOffer()
   const b = OFERTA.bloco
   const closed = OFERTA.blocoFechado
+
+  useEffect(() => {
+    const section = root.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      lpEvent('lp_offer_view')
+    })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
 
   useLayoutEffect(() => {
     const el = root.current!
@@ -47,92 +59,74 @@ export function Offer() {
 
   return (
     <section id="oferta" ref={root} className="relative overflow-hidden bg-ink px-4 py-20 text-paper md:py-28" data-oferta={offer.fechada ? 'anual' : 'fundador'}>
-      <FadeBg id="capa-jesus-em-ordem" position="50% 70%" opacity={0.6} veil="radial-gradient(ellipse at 50% 45%, rgba(30,34,48,0.7), rgba(30,34,48,0.2) 75%)" />
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-24 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,197,128,0.16),rgba(226,197,128,0)_65%)]" />
+      <FadeBg id="capa-jesus-em-ordem" position="50% 70%" opacity={0.6} veil="radial-gradient(ellipse at 50% 45%, rgba(34,34,49,0.7), rgba(34,34,49,0.2) 75%)" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-24 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,180,151,0.16),rgba(229,180,151,0)_65%)]" />
       <div className="relative mx-auto max-w-[580px]">
         <p data-reveal className="text-center text-xs font-bold tracking-[0.18em] text-gold">
           {offer.fechada ? closed.selo : b.selo}
         </p>
-        <h2 data-reveal className="mt-3 text-center font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.015em] [text-wrap:balance] md:text-[40px]">
-          {offer.fechada ? closed.titulo : b.titulo}
+        <h2 data-reveal className="mt-3 flex flex-wrap items-center justify-center gap-x-3 text-center font-display text-[32px] font-semibold leading-tight md:text-[48px]">
+          <span className="lp-offer-title-icon grid h-9 w-9 place-items-center rounded-full" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m3 7 4.5 4 4.5-6 4.5 6L21 7l-2 10H5L3 7Zm2 13h14" />
+            </svg>
+          </span>
+          <span className="lp-gold-metal">{offer.fechada ? closed.titulo : b.titulo}</span>
         </h2>
         <p data-reveal className="mx-auto mt-4 max-w-[520px] text-center text-[15.5px] leading-relaxed text-paper/80 [text-wrap:pretty]">
-          {offer.fechada ? closed.texto : b.texto}
+          {offer.fechada ? closed.texto : o.subtitulo}
         </p>
 
         {/* The real counter: only when the number came from the database. */}
         {!offer.fechada && offer.vendidos !== null && (
           <div data-reveal className="mx-auto mt-6 max-w-[440px]" data-testid="contador-fundador">
             <div className="h-2.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={offer.limite} aria-valuenow={offer.vendidos} aria-label="Vagas de Fundador preenchidas">
-              <div className="h-full rounded-full bg-[linear-gradient(90deg,#B8893A,#E2C580)] transition-[width] duration-700" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-[linear-gradient(90deg,#a96845,#e5b497)] transition-[width] duration-700" style={{ width: `${pct}%` }} />
             </div>
             <p className="mt-2 text-center text-[13.5px] font-semibold text-gold-soft">{fill(b.contador, offer)}</p>
           </div>
         )}
 
-        <div data-reveal className="mt-9 rounded-[22px] bg-[linear-gradient(150deg,#E2C580,#B8893A_45%,#8A672B)] p-[1.5px] shadow-[0_30px_80px_-30px_rgba(226,197,128,0.55)]">
-          <div className="rounded-[21px] bg-[linear-gradient(170deg,#262A3A,#1E2230)] px-5 pb-6 pt-6 md:px-8 md:pt-8">
-            <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold-soft">{b.recebeTitulo}</h3>
-            <ul className="offer-list mt-3 space-y-3">
-              {b.recebe.map((it) => (
-                <li key={it} className="flex items-start gap-3">
-                  <span className="offer-check mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-gold text-ink">
-                    <CheckIcon size={14} />
-                  </span>
-                  <span className="offer-item-text text-[15.5px] leading-snug text-paper/90">{it}</span>
-                </li>
+        <div data-reveal className="lp-offer-glow relative mt-9 rounded-[22px] bg-[#854a31] p-[1.5px] shadow-[0_30px_80px_-30px_rgba(229,180,151,0.55)]">
+          <div className="rounded-[21px] bg-[linear-gradient(170deg,#262A3A,#222231)] px-5 pb-6 pt-6 md:px-8 md:pt-8">
+            <div className="offer-list grid gap-2.5">
+              {o.grupos.filter(({ fundador }) => !offer.fechada || !fundador).map(({ titulo, itens }) => (
+                <section key={titulo} className="lp-offer-group rounded-xl p-3.5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider">{titulo}</h3>
+                  <ul className="mt-2 space-y-2">
+                    {itens.map((item) => <li key={item} className="flex items-start gap-2 text-sm text-paper/90">
+                      <span className="offer-check mt-0.5 flex-none" aria-hidden="true"><CheckIcon size={14} /></span>
+                      <span className="offer-item-text">{item}</span>
+                    </li>)}
+                  </ul>
+                </section>
               ))}
-            </ul>
-
-            {/* Founder-only bonuses: gone with the seats. Individual price only where docs/06 defines one. */}
-            {!offer.fechada && (
-              <>
-                <h3 className="mt-7 text-[13px] font-bold uppercase tracking-[0.14em] text-gold-soft">{b.bonusTitulo}</h3>
-                <ol className="mt-3 space-y-2.5">
-                  {b.bonus.map((it, i) => {
-                    const price = it.produto ? (b.precosReferencia as Record<string, string>)[it.produto] : null
-                    return (
-                      <li key={it.texto} className="flex items-start gap-3">
-                        <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full border border-gold/60 text-[12px] font-bold text-gold-soft">{i + 1}</span>
-                        <span className="flex-1 text-[15px] leading-snug text-paper/90">
-                          {it.texto}
-                          <span className="mt-0.5 block text-[12px] text-paper/55">{price ? `vale ${price}, incluso` : b.bonusSemPreco}</span>
-                        </span>
-                      </li>
-                    )
-                  })}
-                </ol>
-              </>
-            )}
-
-            {!offer.fechada && OFERTA.bumps.ativos && (
-              <div className="mt-6 border-t border-white/10 pt-4">
-                <h3 className="text-sm font-semibold text-gold-soft">Adicionais opcionais no checkout</h3>
-                <ul className="mt-2 space-y-2 text-sm text-paper/80">
-                  {OFERTA.bumps.itens.map((item) => (
-                    <li key={item.produto}>
-                      <strong>{item.titulo}</strong> · {item.preco}
-                      <span className="block text-paper/60">{item.descricao}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            </div>
 
             <div className="mt-7 border-t border-white/10 pt-6 text-center">
-              <strong className="font-display text-[44px] font-semibold leading-none text-gold-soft md:text-[52px]">{offer.fechada ? closed.preco : b.preco}</strong>
+              <strong className="lp-gold-metal inline-block font-display font-semibold leading-none">
+                <span className="mr-1 inline-block align-top text-[24px] md:text-[30px]">R$</span>{' '}
+                <span className="text-[62px] md:text-[76px]">{offer.preco.toLocaleString('pt-BR')}</span><span className="ml-1 inline-block align-top text-[24px] md:text-[30px]">/ano</span>
+              </strong>
               <p className="mt-1.5 font-serif text-[17px] italic text-paper/70">{offer.fechada ? closed.precoDia : b.precoDia}</p>
               <p className="mt-1 text-[13px] text-paper/60">{b.precoNota}</p>
             </div>
 
-            <a
+            {hasCheckout() ? <a
               href={checkoutHref()}
-              onClick={() => onBuyClick('oferta')}
+              onClick={(e) => { e.currentTarget.href = onBuyClick('oferta', checkoutHref()) }}
               className="lp-shine mt-6 grid min-h-[56px] place-items-center rounded-btn bg-ember-button px-6 text-center text-base font-bold text-white shadow-[0_12px_34px_-8px_rgba(196,87,46,0.75)] transition-transform active:scale-[0.98]"
             >
               {offer.fechada ? closed.botao : b.botao}
-            </a>
-            <p className="mt-3 text-center text-[12.5px] text-paper/65">{b.rodape}</p>
+            </a> : <>
+              <button disabled type="button" aria-describedby="offer-checkout-status" className="lp-shine mt-6 min-h-[56px] w-full cursor-not-allowed rounded-btn bg-ember-button px-4 font-bold text-white">
+                {offer.fechada ? closed.botao : b.botao}
+              </button>
+              <p id="offer-checkout-status" className="mt-2 text-center text-sm text-paper/75" role="status">O checkout desta oferta ainda não está disponível.</p>
+            </>}
+            {!offer.fechada && <p className="mt-3 text-center text-sm text-paper/75">
+              Condição para os primeiros {offer.limite} fundadores. Preço regular planejado: {closed.preco}.
+            </p>}
             <p className="mt-1 text-center text-[12px] text-paper/45">{o.rodape}</p>
           </div>
         </div>
@@ -140,7 +134,7 @@ export function Offer() {
         <div data-reveal className="mt-8 flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.04] p-4">
           <GuaranteeSeal />
           <p className="text-[14.5px] leading-snug text-paper/85">
-            <strong className="text-paper">{o.garantiaTitulo}</strong> {o.garantia}
+            <strong className="lp-gold-metal">{offerText(o.garantiaTitulo, offer)}</strong> {o.garantia}
           </p>
         </div>
 
@@ -166,11 +160,11 @@ function GuaranteeSeal() {
         <defs>
           <path id="seal-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
         </defs>
-        <text fill="#E2C580" fontSize="9.2" fontWeight="700" letterSpacing="1.4" fontFamily="Manrope, sans-serif">
+        <text fill="#e5b497" fontSize="9.2" fontWeight="700" letterSpacing="1.4" fontFamily="var(--font-interface)">
           <textPath href="#seal-ring">{ring}</textPath>
         </text>
       </svg>
-      <div className="absolute inset-[18px] grid place-items-center rounded-full bg-gold text-ink shadow-[0_0_0_3px_rgba(226,197,128,0.25)]">
+      <div className="lp-offer-medallion absolute inset-[18px] grid place-items-center rounded-full text-ink">
         <span className="text-center font-display text-[20px] font-bold leading-none">
           {dias}
           <span className="block text-[9px] font-sans font-bold tracking-wider">DIAS</span>
@@ -226,7 +220,7 @@ export function Faq() {
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-2">{it.r}</p>
+                      <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-2">{offerText(it.r)}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -278,9 +272,9 @@ export function Finale() {
           className="h-full w-full object-cover"
         />
       </div>
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,#1E2230_0%,rgba(30,34,48,0.55)_30%,rgba(30,34,48,0.6)_65%,#1E2230_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,#222231_0%,rgba(34,34,49,0.55)_30%,rgba(34,34,49,0.6)_65%,#222231_100%)]" />
       <div className="relative mx-auto max-w-xl text-center">
-        <Logo variant="mark" title={null} className="mx-auto mb-6 h-14 w-auto drop-shadow-[0_0_18px_rgba(241,217,160,0.6)]" />
+        <Logo variant="mark" title={null} className="mx-auto mb-6 h-14 w-auto drop-shadow-[0_0_18px_rgba(241,201,179,0.6)]" />
         <h2 className="finale-title font-display text-[38px] font-semibold leading-[1.1] tracking-[-0.015em] md:text-6xl" aria-label={c.titulo}>
           {c.titulo.split(' ').map((w, i) => (
             <span key={i} aria-hidden="true" className="inline-block whitespace-nowrap">
@@ -303,8 +297,8 @@ export function Finale() {
         <div data-reveal className="mt-5 flex flex-col items-center gap-2">
           <a
             href={checkoutHref()}
-            onClick={() => onBuyClick('fechamento')}
-            className="lp-shine grid min-h-[56px] w-full max-w-sm place-items-center whitespace-nowrap rounded-btn bg-ember-button px-6 text-[15px] font-bold text-white shadow-[0_12px_34px_-8px_rgba(196,87,46,0.75)]"
+            onClick={(e) => { e.currentTarget.href = onBuyClick('fechamento', checkoutHref()) }}
+            className="lp-shine grid min-h-[56px] w-full max-w-sm place-items-center rounded-btn bg-ember-button px-5 text-center text-[15px] font-bold text-white shadow-[0_12px_34px_-8px_rgba(196,87,46,0.75)]"
           >
             {offerText(c.botaoPrincipal)}
           </a>
@@ -337,11 +331,43 @@ function ScrollLight(el: HTMLElement) {
   return () => io.disconnect()
 }
 
+export function Footer({ privacy }: { privacy?: React.ReactNode }) {
+  return <footer className="border-t border-gold/25 bg-ink px-5 pb-28 pt-10 text-paper md:px-10 md:pb-12">
+    <div className="mx-auto max-w-6xl">
+      <div className="grid gap-8 md:grid-cols-2">
+        <div>
+          <Logo className="h-auto w-36 text-gold-soft" />
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/80">
+            Desenvolvido com propósito para ajudar você a compreender, organizar e viver as Escrituras com mais clareza todos os dias.
+          </p>
+        </div>
+        <div>
+          <h2 className="font-display text-xl text-gold-soft">Precisa de ajuda ou quer falar conosco?</h2>
+          <ul className="mt-2 space-y-2 text-sm text-paper/85">
+            <li>E-mail <a className="underline decoration-gold/60 underline-offset-4" href="mailto:contato@apalavraemordem.com.br">contato@apalavraemordem.com.br</a></li>
+            <li>WhatsApp <a className="underline decoration-gold/60 underline-offset-4" href="https://wa.me/5551985125219" target="_blank" rel="noreferrer">(51) 98512-5219</a></li>
+            <li>Instagram <a className="underline decoration-gold/60 underline-offset-4" href="https://www.instagram.com/apalavraemordem/" target="_blank" rel="noreferrer">@apalavraemordem</a></li>
+          </ul>
+          <p className="mt-3 text-xs text-paper/65">Contatos provisórios, sujeitos à confirmação.</p>
+        </div>
+      </div>
+      <div className="mt-8 border-t border-gold/20 pt-5">
+        <figure>
+          <blockquote className="font-serif text-lg italic text-paper/90">“A exposição das tuas palavras dá luz; dá entendimento aos simples.”</blockquote>
+          <figcaption className="mt-1 text-xs font-semibold text-gold-soft">Salmos 119:130</figcaption>
+        </figure>
+        <p className="mt-5 text-xs text-paper/65">© 2026 <strong>A Palavra em Ordem</strong>. Todos os direitos reservados.</p>
+        {privacy}
+      </div>
+    </div>
+  </footer>
+}
+
 // ---------- Saída da página ----------
 
 /**
  * A light "before you go" window, once per session: on desktop when the cursor leaves through the
- * top of the window; on mobile when the back button is pressed (one extra history entry).
+ * top of the window. Touch devices keep their native back navigation.
  */
 export function ExitIntent() {
   const [open, setOpen] = useState(false)
@@ -355,7 +381,7 @@ export function ExitIntent() {
     } catch {
       /* ignore */
     }
-    if (shown) return
+    if (shown || window.matchMedia('(hover: none)').matches) return
     const show = () => {
       try {
         sessionStorage.setItem(KEY, '1')
@@ -369,15 +395,9 @@ export function ExitIntent() {
     const onLeave = (e: MouseEvent) => {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - armedAt > 6000) show()
     }
-    const touch = window.matchMedia('(hover: none)').matches
-    const onPop = () => show()
-    if (touch) {
-      history.pushState({ lpExit: true }, '')
-      window.addEventListener('popstate', onPop)
-    } else document.addEventListener('mouseout', onLeave)
+    document.addEventListener('mouseout', onLeave)
     function cleanup() {
       document.removeEventListener('mouseout', onLeave)
-      window.removeEventListener('popstate', onPop)
     }
     return cleanup
   }, [])

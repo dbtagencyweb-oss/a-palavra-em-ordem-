@@ -57,7 +57,7 @@ export function Verse() {
           ))}
         </video>
       </div>
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,34,48,0.55),rgba(30,34,48,0.85)_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,34,49,0.55),rgba(34,34,49,0.85)_70%)]" />
       <figure className="relative mx-auto max-w-2xl text-center">
         <blockquote data-reveal className="font-serif text-[28px] italic leading-[1.3] md:text-[44px]">
           “{v.citacao}”
@@ -128,23 +128,23 @@ export function Journey() {
         <h2 data-reveal className="text-center font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
           {j.titulo}
         </h2>
-        <ol className="journey-list relative mt-12 grid gap-6 md:mt-16 md:grid-cols-4 md:gap-6">
+        <ol className="journey-list relative mt-12 grid auto-rows-fr gap-6 md:mt-16 md:grid-cols-4 md:gap-6">
           {/* The road linking the stages: vertical on mobile, horizontal on desktop. */}
           <span aria-hidden="true" className="journey-line absolute bottom-6 left-[19px] top-6 w-[3px] origin-top rounded bg-gradient-to-b from-gold to-gold/30 md:hidden" />
           <span aria-hidden="true" className="journey-line absolute left-6 right-6 top-[19px] hidden h-[3px] origin-left rounded bg-gradient-to-r from-gold to-gold/30 md:block" />
           {j.etapas.map((e, i) => (
-            <li key={e.titulo} data-reveal className="relative pl-14 md:pl-0 md:pt-14">
+            <li key={e.titulo} data-reveal className="relative flex flex-col pl-14 md:pl-0 md:pt-14">
               <span className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-ink font-display text-lg font-semibold text-gold-soft shadow-card md:left-0">
                 {i + 1}
               </span>
-              <div className="overflow-hidden rounded-card bg-card shadow-card">
+              <div className="lp-journey-card flex-1 overflow-hidden rounded-card bg-card">
                 <div className="relative aspect-[16/9] overflow-hidden bg-ink">
                   {e.imagens.length > 1 ? (
                     <EraStrip ids={e.imagens} />
                   ) : e.imagens.length === 1 ? (
                     <img src={imageSmallPath(e.imagens[0])} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '75% 45%' }} />
                   ) : (
-                    <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_60%,#3a3f55,#1E2230)]">
+                    <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_60%,#3a3f55,#222231)]">
                       <span className="font-display text-2xl font-semibold text-gold-soft/90">{e.titulo}</span>
                     </div>
                   )}
@@ -172,7 +172,7 @@ export function ForWhom() {
   useReveal(root)
   const p = landing.paraQuem
   return (
-    <section id="para-quem" ref={root} className="relative bg-paper px-5 py-20 text-ink md:px-10 md:py-28">
+    <section id="para-quem" ref={root} className="relative bg-paper px-5 pb-20 pt-8 text-ink md:px-10 md:pb-28 md:pt-10">
       <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1.4fr_1fr] md:items-start">
         <div>
           <h2 data-reveal className="font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[42px]">

@@ -8,14 +8,9 @@ const withMap = (days: Record<number, string>): Progress => ({ ...createProgress
 const fullMap = (lastOn: string) => withMap({ 1: '2026-12-01', 2: '2026-12-02', 3: '2026-12-03', 4: '2026-12-04', 5: '2026-12-05', 6: '2026-12-06', 7: lastOn })
 
 describe('Trilha 2 unlock', () => {
-  it('stays closed until the 7-day map is finished', () => {
+  it('opens the first lesson independently of the 7-day map schedule', () => {
     const p = withMap({ 1: '2026-12-01' })
-    expect(isDayUnlocked(p, 1, '2026-12-20', J)).toBe(false)
-  })
-  it('opens the day after the map was finished, not the same day', () => {
-    const p = fullMap('2026-12-07')
-    expect(isDayUnlocked(p, 1, '2026-12-07', J)).toBe(false)
-    expect(isDayUnlocked(p, 1, '2026-12-08', J)).toBe(true)
+    expect(isDayUnlocked(p, 1, '2026-12-20', J)).toBe(true)
   })
   it('then one day per calendar day, like Trilha 1', () => {
     let p = fullMap('2026-12-07')
@@ -43,7 +38,7 @@ describe('completing a day of Trilha 2', () => {
     expect(completeDay(p0, { n: 1, symbolId: 'manjedoura' }, 0, '2026-12-08', J).newSymbol).toBe('manjedoura')
   })
   it('does not complete a locked day', () => {
-    const r = completeDay(withMap({}), { n: 1 }, 0, '2026-12-08', J)
+    const r = completeDay(withMap({}), { n: 2 }, 0, '2026-12-08', J)
     expect(r.firstTime).toBe(false)
   })
 })

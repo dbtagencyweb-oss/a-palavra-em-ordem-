@@ -1,0 +1,304 @@
+/* The app's buttons, in the landing page's language.
+   Palette: copper (aged #A6755E, lit #D6A58F), midnight blue (#0D101D, #1C2235, #34394D),
+   desaturated lilac #555164, aged orange for purchase, olive for "done / confirm".
+
+   .btn            copper bar: brushed metal, light rim, warm glow, serif label, and the brand's
+                   flame-and-pages pressed into a cap at the right end (::before) with a light
+                   that glides across now and then (::after).
+   .btn-ember      aged orange, for buying and unlocking.
+   .btn-night      midnight blue with a copper rim, for the second action beside a copper one.
+   .btn-olive      olive metal, for confirming (read, sent, saved).
+   .btn-soft       paper with a copper rim, for quiet actions.
+   .btn-ghost      text only.
+   .btn-sm / min-h-11 compact: no cap.
+   .btn-medal      wide action with a coin for its icon and a badge at the end (MedalButton).
+
+   Selectors stay at one class (:where) so a screen's own `.btn.something` still wins. */
+
+.btn,
+.btn-shine,
+.btn-medal {
+  --btn-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 60 385 330'%3E%3Cg fill='%23d9a085'%3E%3Cpath d='M199.1 295.7c70.98,-108.27 1.25,-153.67 -1.95,-220.26 -0.49,-10.66 -71.36,49.95 -45.1,131.87 2.47,7.68 5.59,15.15 8.85,22.59 1.2,2.73 4.14,2.44 4.13,-0.54 -0.16,-37.44 17.33,-63.59 17.830,-58.25 3.1,33.17 28.4,53.28 11.3,121.91 -2.22,8.9 2.52,6.37 4.94,2.68z'/%3E%3Cpath d='M382.35 271.45c-1.5,24.49 -3.620,47.88 -6.38,69.22 -3.1,24.03 -9.35,34.25 -32.17,38.83 -65.74,13.19 -236.86,13.19 -302.6,0 -22.82,-4.58 -29.07,-14.8 -32.17,-38.83 -2.76,-21.34 -4.88,-44.73 -6.38,-69.22 -0.09,-1.54 0.54,-2.91 1.73,-3.76 1.19,-0.85 2.6,-0.93 3.87,-0.24 57.78,31.64 167.1,12.42 180.94,95.51 0.95,6.99 5.83,7.16 6.78,0.17 13.84,-83.09 123,-64.04 180.78,-95.68 1.27,-0.69 2.69,-0.61 3.870,0.24 1.19,0.85 1.82,2.22 1.73,3.76z'/%3E%3C/g%3E%3C/svg%3E");
+  --btn-metal:
+    linear-gradient(180deg, rgba(255, 226, 206, .26) 0%, rgba(255, 226, 206, .06) 34%, rgba(60, 24, 12, 0) 55%, rgba(60, 24, 12, .26) 100%),
+    linear-gradient(100deg, #8a5240 0%, #a96c55 24%, #b87d64 48%, #d59d81 74%, #b77b62 88%, #93594a 100%);
+  --btn-rim: #dca68d;
+  --btn-text: #fff9f3;
+  --btn-text-shadow: 0 1px 2px rgba(58, 22, 10, .5);
+  --btn-glow: rgba(231, 124, 82, .62);
+  --btn-inset: inset 0 1px 0 rgba(255, 228, 210, .55), inset 0 -2px 5px rgba(62, 26, 14, .32);
+  --btn-groove: linear-gradient(90deg, rgba(255, 220, 198, .32) 0 1px, rgba(70, 30, 16, .32) 1px 2px, rgba(70, 30, 16, .1) 2px, rgba(255, 220, 198, .04));
+  --btn-sheen: rgba(255, 232, 205, .22);
+}
+.btn { --btn-cap: clamp(44px, 3em, 52px); }
+.btn:where(.btn-sm, .btn-ghost, [class*='min-h-11'], [class*='!px-'], [class*='!w-auto']) { --btn-cap: 0px; }
+
+/* ---- Metal body ---- */
+.btn:where(:not(.btn-ghost)),
+.btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--btn-text);
+  text-shadow: var(--btn-text-shadow);
+  background: var(--btn-metal);
+  border: 1.5px solid var(--btn-rim);
+  box-shadow: var(--btn-inset), 0 4px 10px -4px rgba(78, 38, 22, .4), 0 16px 32px -14px var(--btn-glow);
+  transition: filter .2s ease, box-shadow .2s ease, opacity .2s ease, scale .26s cubic-bezier(.3, .7, .4, 1.4);
+}
+@media (hover: hover) {
+  .btn:where(:not(.btn-ghost):not(:disabled)):hover,
+  .btn-shine:where(:not(:disabled)):hover { filter: brightness(1.06) saturate(1.04); }
+}
+.btn:where(:not(.btn-ghost)):focus-visible,
+.btn-shine:focus-visible,
+.btn-medal:focus-visible {
+  outline: 2px solid #d6a58f;
+  outline-offset: 3px;
+}
+.btn:where(:not(.btn-ghost)):disabled,
+.btn-shine:disabled {
+  opacity: .5;
+  filter: saturate(.55) brightness(.97);
+  box-shadow: var(--btn-inset);
+}
+
+/* ---- Brand cap at the right end ---- */
+.btn:where(:not(.btn-ghost))::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: var(--btn-cap);
+  pointer-events: none;
+  background: var(--btn-mark) center 55% / 60% auto no-repeat, var(--btn-groove);
+  filter: drop-shadow(-.8px -1px 0 rgba(255, 226, 206, .55)) drop-shadow(1px 1.5px .6px rgba(58, 22, 10, .7));
+}
+.btn:where(.btn-sm, [class*='min-h-11'], [class*='!px-'], [class*='!w-auto'])::before { display: none; }
+
+/* ---- Gliding light ---- */
+.btn:where(:not(.btn-ghost))::after,
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: -50% auto -50% 0;
+  z-index: 1;
+  width: 70%;
+  background: linear-gradient(100deg, transparent 0%, transparent 25%, var(--btn-sheen) 50%, transparent 75%, transparent 100%);
+  transform: translateX(-150%) skewX(-16deg);
+  animation: btn-sweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn:disabled::after,
+.btn-shine:disabled::after { display: none; }
+@keyframes btn-sweep {
+  0%, 45% { transform: translateX(-150%) skewX(-16deg); }
+  90%, 100% { transform: translateX(260%) skewX(-16deg); }
+}
+
+/* ---- Variants ---- */
+.btn-ember {
+  --btn-metal:
+    linear-gradient(180deg, rgba(255, 222, 180, .34) 0%, rgba(255, 222, 180, .06) 36%, rgba(70, 25, 5, 0) 54%, rgba(70, 25, 5, .24) 100%),
+    linear-gradient(100deg, #8f3f1c 0%, #b4572a 24%, #cd7340 48%, #de9660 72%, #b8602f 88%, #94461f 100%);
+  --btn-rim: #e3a47a;
+  --btn-glow: rgba(206, 98, 42, .66);
+  --btn-text-shadow: 0 1px 2px rgba(80, 28, 6, .55);
+}
+.btn-night {
+  --btn-metal:
+    linear-gradient(180deg, rgba(214, 165, 143, .16) 0%, rgba(255, 255, 255, .03) 36%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .3) 100%),
+    linear-gradient(100deg, #0d101d 0%, #1c2235 30%, #34394d 64%, #1c2235 100%);
+  --btn-rim: rgba(214, 165, 143, .6);
+  --btn-text: #f3d6c6;
+  --btn-text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  --btn-glow: rgba(13, 16, 29, .7);
+  --btn-inset: inset 0 1px 0 rgba(214, 165, 143, .32), inset 0 -2px 5px rgba(0, 0, 0, .4);
+  --btn-groove: linear-gradient(90deg, rgba(214, 165, 143, .4) 0 1px, rgba(0, 0, 0, .45) 1px 2px, rgba(0, 0, 0, .14) 2px, rgba(214, 165, 143, .05));
+  --btn-sheen: rgba(214, 165, 143, .16);
+}
+.btn-olive {
+  --btn-metal:
+    linear-gradient(180deg, rgba(240, 246, 214, .26) 0%, rgba(240, 246, 214, .05) 36%, rgba(20, 26, 8, 0) 55%, rgba(20, 26, 8, .26) 100%),
+    linear-gradient(100deg, #3e4826 0%, #56643a 26%, #75844d 52%, #8a9a5f 72%, #5d6b3b 88%, #434e2a 100%);
+  --btn-rim: #aab681;
+  --btn-text: #fbfbf1;
+  --btn-text-shadow: 0 1px 2px rgba(25, 32, 10, .55);
+  --btn-glow: rgba(93, 107, 59, .6);
+  --btn-inset: inset 0 1px 0 rgba(236, 242, 210, .5), inset 0 -2px 5px rgba(25, 32, 10, .32);
+  --btn-groove: linear-gradient(90deg, rgba(236, 242, 210, .32) 0 1px, rgba(25, 32, 10, .32) 1px 2px, rgba(25, 32, 10, .1) 2px, rgba(236, 242, 210, .04));
+  --btn-sheen: rgba(240, 246, 214, .2);
+}
+.btn-soft {
+  --btn-metal: linear-gradient(180deg, #fffcf9 0%, #fbf3ec 55%, #f3e3d7 100%);
+  --btn-rim: rgba(166, 117, 94, .5);
+  --btn-text: #854a31;
+  --btn-text-shadow: none;
+  --btn-glow: rgba(133, 74, 49, .32);
+  --btn-inset: inset 0 1px 0 #fff, inset 0 -2px 4px rgba(166, 117, 94, .12);
+  --btn-groove: linear-gradient(90deg, rgba(166, 117, 94, .3) 0 1px, rgba(255, 255, 255, .9) 1px 2px, rgba(166, 117, 94, .05) 2px, transparent);
+}
+.btn-soft::after { display: none; }
+.btn-soft::before { filter: drop-shadow(1px 1px 0 #fff) drop-shadow(-.5px -.5px 0 rgba(133, 74, 49, .35)); }
+
+.btn-ghost {
+  color: #854a31;
+  background: transparent;
+}
+
+/* ---- Medal button: a coin for the icon, the copy, a badge at the end.
+   Flat on purpose: one soft tone per bar, a hairline rim, no gliding light. ---- */
+.btn-medal {
+  --medal-bg: linear-gradient(180deg, #b47f66 0%, #a6755e 100%);
+  --medal-rim: rgba(255, 228, 210, .28);
+  --medal-coin: #8e5a46;
+  --medal-ring: rgba(255, 244, 236, .9);
+  --medal-text: #fff8f2;
+  --medal-dot: #f3c4ab;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 12px 8px 10px;
+  border-radius: 20px;
+  color: var(--medal-text);
+  text-align: left;
+  background: var(--medal-bg);
+  border: 1px solid var(--medal-rim);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 10px 22px -16px rgba(40, 22, 14, .7);
+}
+.btn-medal.btn-night {
+  --medal-bg: linear-gradient(180deg, #262c42 0%, #1c2235 100%);
+  --medal-rim: rgba(214, 165, 143, .22);
+  --medal-coin: #a6755e;
+  --medal-ring: rgba(214, 165, 143, .35);
+  --medal-text: #f3e3d9;
+  --medal-dot: #d6a58f;
+}
+.btn-medal.btn-olive {
+  --medal-bg: linear-gradient(180deg, #6c7a47 0%, #5d6b3b 100%);
+  --medal-rim: rgba(240, 246, 214, .22);
+  --medal-coin: #4b5730;
+  --medal-ring: rgba(248, 250, 238, .85);
+  --medal-text: #fbfbf1;
+  --medal-dot: #e3ebc6;
+}
+/* The icon tile: the brand's shape (brand/mascara-icones.svg), flat, in a deeper shade of its bar,
+   with a light icon that plays a short animation (ui/AnimatedIcons). */
+.btn-medal { --coin: linear-gradient(160deg, #94604c, #7f4f3e); --coin-icon: #fff1e8; }
+.btn-medal.btn-night { --coin: linear-gradient(160deg, #b47f66, #a06b55); --coin-icon: #fff6f0; }
+.btn-medal.btn-olive { --coin: linear-gradient(160deg, #4f5b31, #434e29); --coin-icon: #eef3d8; }
+.btn-medal-coin {
+  display: grid;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  margin: 0 4px 0 3px;
+  color: var(--coin-icon);
+  background: var(--coin);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+}
+.btn-medal-coin svg { width: 25px; height: 25px; overflow: visible; }
+.btn-medal-copy { min-width: 0; flex: 1; padding-left: 2px; }
+.btn-medal-copy strong {
+  display: block;
+  font-family: var(--font-interface);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.btn-medal-copy small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; opacity: .84; }
+.btn-medal-end { display: flex; flex: none; align-items: center; }
+.btn-medal-end::before {
+  content: '';
+  width: 10px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .4;
+}
+.btn-medal-end i {
+  width: 7px;
+  height: 7px;
+  margin: 0 6px 0 -1px;
+  border-radius: 999px;
+  background: var(--medal-dot);
+}
+.btn-medal-end b {
+  display: grid;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 7px;
+  place-items: center;
+  border-radius: 999px;
+  color: #854a31;
+  font-family: var(--font-interface);
+  font-size: 13.5px;
+  font-weight: 800;
+  background: #fffaf6;
+  box-shadow: 0 2px 6px -2px rgba(40, 18, 10, .4);
+}
+.btn-medal-end b svg { width: 16px; height: 16px; }
+.btn-medal.btn-olive .btn-medal-end b { color: #4a5630; }
+.btn-medal.btn-night .btn-medal-end b { color: #1c2235; background: #f3e3d9; }
+
+/* Jesus em Ordem banner: a warmer orange, flat, with a clean hairline edge. */
+.btn-shine.home-founder-cta {
+  --btn-metal: linear-gradient(180deg, #ee9358 0%, #dd7742 55%, #cb6532 100%);
+  --btn-rim: rgba(255, 228, 206, .5);
+  --btn-inset: inset 0 1px 0 rgba(255, 238, 224, .35);
+  --btn-glow: rgba(222, 110, 52, .42);
+  --btn-text-shadow: 0 1px 2px rgba(110, 40, 10, .35);
+  border-width: 1px;
+}
+
+/* Aged bordeaux (symbol collection) and a light celestial blue (church and community). */
+.btn-medal.btn-bordeaux {
+  --medal-bg: linear-gradient(180deg, #7c3a3b 0%, #672d31 100%);
+  --medal-rim: rgba(240, 200, 186, .22);
+  --medal-text: #fbefe9;
+  --medal-dot: #e3b1a2;
+  --coin: linear-gradient(160deg, #57232a, #481d23);
+  --coin-icon: #f6e2d6;
+}
+.btn-medal.btn-bordeaux .btn-medal-end b { color: #6a2b30; }
+.btn-medal.btn-sky {
+  --medal-bg: linear-gradient(180deg, #6f9fc8 0%, #5b8bb6 100%);
+  --medal-rim: rgba(236, 246, 255, .3);
+  --medal-text: #ffffff;
+  --medal-dot: #e2f0fb;
+  --coin: linear-gradient(160deg, #3f6f9b, #355f87);
+  --coin-icon: #f2f8fd;
+}
+.btn-medal.btn-sky .btn-medal-end b { color: #2f5a82; }
+
+/* A picture over the right side of the bar, fading out toward the left. */
+.btn-medal:has(> .btn-medal-art) { overflow: hidden; isolation: isolate; }
+.btn-medal-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 0;
+  width: 68%;
+  pointer-events: none;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .62;
+  -webkit-mask: linear-gradient(to left, #000 0%, rgba(0, 0, 0, .7) 40%, transparent 100%);
+  mask: linear-gradient(to left, #000 0%, rgba(0, 0, 0, .7) 40%, transparent 100%);
+}
+.btn-medal.btn-bordeaux .btn-medal-art { background-size: 118px; opacity: .5; }
+.btn-medal:has(> .btn-medal-art) > :not(.btn-medal-art) { position: relative; z-index: 1; }
+.btn-medal:has(> .btn-medal-art) .btn-medal-copy { text-shadow: 0 1px 6px rgba(20, 14, 12, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::after,
+  .btn-shine::after { display: none; }
+}

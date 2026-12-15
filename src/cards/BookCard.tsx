@@ -146,9 +146,33 @@ export function BookCard({ livro, onRead, firstChapter = false }: {
         </Section>
       )}
 
-      <button type="button" aria-haspopup="dialog" onClick={() => onRead()} className="btn btn-ghost library-read-button mt-2 w-full">
-        {firstChapter ? 'Abrir o capítulo 1' : 'Abrir capítulo'}
-      </button>
+      <ChapterButton onRead={onRead} firstChapter={firstChapter} />
+    </article>
+  )
+}
+
+function ChapterButton({ onRead, firstChapter }: { onRead(): void; firstChapter: boolean }) {
+  return (
+    <button type="button" aria-haspopup="dialog" onClick={onRead} className="btn btn-olive mt-2 w-full">
+      {firstChapter ? 'Abrir o capítulo 1' : 'Abrir capítulo'}
+    </button>
+  )
+}
+
+function CompactBookCard({ book, onRead }: { book: Livro; onRead(): void }) {
+  return (
+    <article>
+      <div className="flex items-center gap-3">
+        <div className="brand-tile grid h-12 w-12 shrink-0 place-items-center bg-paper-2 text-sm font-bold text-gold-ink" aria-hidden="true">
+          {book.sigla?.toLocaleUpperCase('pt-BR') ?? book.id.toUpperCase()}
+        </div>
+        <div>
+          <p className="eyebrow">{book.bloco} · {book.capitulos} {book.capitulos === 1 ? 'capítulo' : 'capítulos'}</p>
+          <h3 className="mt-1 text-2xl">{book.nome}</h3>
+        </div>
+      </div>
+      {book.resumo && <p className="mb-2 mt-3 font-serif text-[17px] leading-snug text-ink-2">{book.resumo}</p>}
+      <ChapterButton onRead={onRead} firstChapter />
     </article>
   )
 }
@@ -177,7 +201,7 @@ export function BookNavigation({ index, total, onIndex, onClose, closeLabel = 'F
       <button type="button" className={arrowClass} disabled={index === 0} onClick={() => onIndex(index - 1)} aria-label="Livro anterior">
         <BackIcon size={22} />
       </button>
-      <button ref={closeRef} type="button" className="btn" onClick={onClose} data-autofocus>{closeLabel}</button>
+      <button ref={closeRef} type="button" className="btn btn-soft" onClick={onClose} data-autofocus>{closeLabel}</button>
       <button type="button" className={arrowClass} disabled={index === total - 1} onClick={() => onIndex(index + 1)} aria-label="Próximo livro">
         <BackIcon size={22} className="rotate-180" />
       </button>
@@ -186,7 +210,9 @@ export function BookNavigation({ index, total, onIndex, onClose, closeLabel = 'F
 }
 
 /** Bottom sheet holding a BookCard. */
-export function BookSheet({ livros, index, onClose, onIndex }: { livros: Livro[]; index: number | null; onClose(): void; onIndex(i: number): void }) {
+export function BookSheet({ livros, index, onClose, onIndex, compact = false }: {
+  livros: Livro[]; index: number | null; onClose(): void; onIndex(i: number): void; compact?: boolean
+}) {
   const livro = index !== null ? livros[index] : null
   const [reading, setReading] = useState<{ bookId: string; passage?: BookPassage } | null>(null)
   const openReader = !!livro && reading?.bookId === livro.id
@@ -213,14 +239,15 @@ export function BookSheet({ livros, index, onClose, onIndex }: { livros: Livro[]
       open={!!livro}
       onClose={openReader ? backToBook : onClose}
       label={livro ? (openReader ? `Leitor da Bíblia: ${livro.nome}` : `Ficha de ${livro.nome}`) : 'Ficha do livro'}
-      className={openReader ? '!flex h-[88%] flex-col !overflow-hidden !p-0' : '!pt-6 !pb-6'}
+      className={openReader ? '!flex h-[95%] flex-col !overflow-hidden !p-0' : compact ? '!p-5' : '!pt-6 !pb-6'}
       animateLayout
     >
       {livro && (openReader ? (
         <BibleReader book={livro} open embedded onClose={backToBook} passage={reading?.passage} />
       ) : index !== null && (
         <>
-          <BookCard key={livro.id} livro={livro} firstChapter onRead={(passage) => setReading({ bookId: livro.id, passage })} />
+          {compact ? <CompactBookCard book={livro} onRead={() => setReading({ bookId: livro.id })} />
+            : <BookCard key={livro.id} livro={livro} firstChapter onRead={(passage) => setReading({ bookId: livro.id, passage })} />}
           <BookNavigation index={index} total={livros.length} onIndex={onIndex} onClose={onClose} closeRef={closeButton} />
         </>
       ))}

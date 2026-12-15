@@ -1,4 +1,5 @@
 import type { DiaryEntry, Progress } from './progress'
+import { mergeVerseMarks } from './verseMarks'
 
 /**
  * Combines the progress on this device with the one in the account (first login, or a second device).
@@ -19,6 +20,26 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
   // Grace: the most recent week wins; within the same week, a spent grace stays spent.
   const ga = local.graceWeek ?? ''
   const gb = remote.graceWeek ?? ''
+  const lastBibleReading = (local.lastBibleReading?.updatedAt ?? '') >= (remote.lastBibleReading?.updatedAt ?? '')
+    ? local.lastBibleReading : remote.lastBibleReading
+  const bibleBookmarks = { ...remote.bibleBookmarks }
+  const bibleSoundtracks = { ...remote.bibleSoundtracks }
+  for (const [key, selection] of Object.entries(local.bibleSoundtracks ?? {})) {
+    const other = bibleSoundtracks[key]
+    if (!other || selection.updatedAt > other.updatedAt || (selection.updatedAt === other.updatedAt && selection.trackId === null)) {
+      bibleSoundtracks[key] = selection
+    }
+  }
+  const chapterReadChanges = { ...remote.chapterReadChanges }
+  for (const [key, change] of Object.entries(local.chapterReadChanges ?? {})) {
+    const other = chapterReadChanges[key]
+    if (!other || change.updatedAt > other.updatedAt || (change.updatedAt === other.updatedAt && !change.read)) {
+      chapterReadChanges[key] = change
+    }
+  }
+  for (const [key, mark] of Object.entries(local.bibleBookmarks ?? {})) {
+    if (mark.updatedAt >= (bibleBookmarks[key]?.updatedAt ?? '')) bibleBookmarks[key] = mark
+  }
   const grace =
     ga > gb ? { grace: local.grace, graceWeek: local.graceWeek }
     : gb > ga ? { grace: remote.grace, graceWeek: remote.graceWeek }
@@ -32,6 +53,11 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
     completedDays,
     trails: mergeTrails(local.trails ?? {}, remote.trails ?? {}),
     readChapters: union(remote.readChapters ?? [], local.readChapters ?? []),
+    ...(Object.keys(chapterReadChanges).length ? { chapterReadChanges } : {}),
+    verseMarks: mergeVerseMarks(local.verseMarks ?? {}, remote.verseMarks ?? {}),
+    ...(lastBibleReading ? { lastBibleReading } : {}),
+    ...(Object.keys(bibleBookmarks).length ? { bibleBookmarks } : {}),
+    ...(Object.keys(bibleSoundtracks).length ? { bibleSoundtracks } : {}),
     streak: lamp.streak,
     lastStreakDate: lamp.lastStreakDate,
     ...grace,

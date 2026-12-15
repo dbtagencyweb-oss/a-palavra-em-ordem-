@@ -2,30 +2,28 @@
   "nota": "Textos da landing page de vendas (docs/04-landing-page.md). Revisar junto com o conteúdo do app. Campos entre colchetes precisam de valor real antes de publicar.",
   "meta": {
     "titulo": "A Palavra em Ordem · Acesso Fundador",
-    "descricao": "A Bíblia inteira na sequência da história, um passo por dia, em 5 minutos. Acesso Fundador por R$ 47/ano."
+    "descricao": "Uma plataforma para compreender, explorar e aprofundar as Escrituras."
   },
   "preco": {
-    "botaoCompra": "Quero o Acesso Fundador · R$ 47/ano",
+    "botaoCompra": "Quero o Acesso Fundador · {preco}/ano",
     "barraFixa": {
-      "preco": "R$ 47/ano",
-      "detalhe": "Acesso Fundador",
-      "botao": "Garantir"
+      "preco": "{preco}/ano",
+      "detalhe": "Condição Fundador",
+      "botao": "Ver a oferta"
     }
   },
   "chrome": {
-    "passos": "passos",
     "somLigar": "Ligar som",
     "somDesligar": "Desligar som",
     "progresso": "Sua jornada pela página"
   },
   "hero": {
     "_publicos": "Eyebrow, título e subtítulo do hero ficam em content/lp-publicos.json (versões de público).",
-    "botaoPrincipal": "Quero o Acesso Fundador · R$ 47/ano",
+    "botaoPrincipal": "Quero o Acesso Fundador · {preco}/ano",
     "botaoSecundario": "Prefiro começar pelos 7 dias grátis",
     "_origem": "Hero: sem parâmetro (tráfego frio), o botão principal é o início grátis (campo cta do público em lp-publicos.json) e o link secundário é botaoCompraSecundario. Com ?origem=rt (retargeting), o principal é botaoPrincipal e o secundário é o cta grátis.",
-    "botaoCompraSecundario": "Ou garanta o Acesso Fundador · R$ 47/ano",
+    "botaoCompraSecundario": "Ou garanta o Acesso Fundador · {preco}/ano",
     "confianca": [
-      "Garantia de 30 dias",
       "Acesso sem senha, pelo seu e-mail",
       "Funciona no celular, sem baixar nada"
     ],
@@ -84,8 +82,7 @@
       ],
       "acerto": "Isso. Abraão veio séculos antes de Moisés. Agora imagine enxergar a Bíblia inteira assim.",
       "erro": "Quase todo mundo hesita aqui. É exatamente isso que o mapa resolve.",
-      "passosAcerto": 10,
-      "passosTentativa": 5
+      "conquista": "Você conectou Abraão e Moisés na história."
     }
   },
   "organizacao": {
@@ -104,7 +101,7 @@
         "nome": "Lei",
         "rotulo": "Linha da Lei",
         "testamento": "Antigo Testamento",
-        "cor": "#B8893A",
+        "cor": "#a96845",
         "blocos": ["Pentateuco"],
         "funcao": "Apresenta as origens, a aliança e os fundamentos da vida do povo de Deus."
       },
@@ -291,7 +288,15 @@
     ]
   },
   "jogo": {
-    "titulo": "Experimente 1 minuto do app.",
+    "eyebrow": "UM EXERCÍCIO DO APP",
+    "titulo": "Você não apenas lê.",
+    "tituloDestaque": "Você conecta a história.",
+    "descricao": "Esta é uma amostra dos exercícios interativos que ajudam a organizar acontecimentos, personagens e épocas enquanto você estuda.",
+    "passos": [
+      "Escolha uma etapa da história",
+      "Monte a sequência dos acontecimentos",
+      "Veja a narrativa inteira se conectar"
+    ],
     "instrucao": "Coloque a história da Bíblia em ordem.",
     "ordem": [
       "Criação",
@@ -306,18 +311,17 @@
       "Queda"
     ],
     "vaga": "toque abaixo",
-    "acerto": "Você acabou de entender o esqueleto da Bíblia inteira. Imagine 7 dias assim.",
+    "acerto": "Você conectou Criação, Queda, Redenção e Restauração em uma só história.",
     "botaoAcerto": "Quero continuar a jornada",
     "erro": "Quase. O que vem primeiro, o mundo bom ou o mundo quebrado?",
     "recomecar": "Recomeçar",
-    "passos": 10,
     "modal": {
       "_status": "em_revisao",
       "titulo": "Você acendeu a primeira lâmpada.",
-      "passos": "+10 passos",
-      "texto": "Quer mais um? Agora ligue cada personagem à sua época.",
+      "conquista": "A história começa a fazer sentido.",
+      "texto": "Agora, que tal descobrir em qual época viveram alguns dos principais personagens da Bíblia?",
       "botaoProximo": "Próximo desafio",
-      "botaoGratis": "Começar os 7 dias grátis",
+      "botaoGratis": "Começar minha jornada grátis",
       "fechar": "Fechar"
     },
     "desafio2": {
@@ -332,12 +336,11 @@
         { "nome": "Daniel", "era": "exilio" }
       ],
       "acerto": "Isso. Cada personagem no seu lugar da história.",
-      "fimTitulo": "Duas lâmpadas acesas. É assim todos os dias, em 5 minutos.",
-      "fimPassos": "+20 passos",
-      "botaoGratis": "Começar os 7 dias grátis",
+      "fimTitulo": "Você acendeu outra lâmpada.",
+      "fimTexto": "Agora você sabe onde Abraão, Moisés, Davi e Daniel entram na história. Continue a jornada para descobrir como essas épocas se conectam.",
+      "botaoGratis": "Começar minha jornada grátis",
       "linkOferta": "Ver a oferta de Fundador",
-      "linkOfertaAnual": "Ver a oferta",
-      "passos": 20
+      "linkOfertaAnual": "Ver a oferta"
     }
   },
   "vsl": {
@@ -354,7 +357,13 @@
     "botao": "Começar os 7 dias grátis"
   },
   "app": {
-    "titulo": "O app por dentro",
+    "titulo": "Muito além de um plano de leitura.",
+    "subtitulo": "Um universo inteiro para descobrir.",
+    "pilares": [
+      { "titulo": "Compreenda", "texto": "Jornada Bíblica, Biblioteca dos 66 livros, leitor cronológico, lições guiadas e a etapa publicada de Jesus em Ordem." },
+      { "titulo": "Explore", "texto": "Mapas imersivos e Atlas com mais de 200 personagens, conexões e genealogias disponíveis. Novas fichas históricas em desenvolvimento." },
+      { "titulo": "Aprofunde", "texto": "Bíblia completa em texto, capítulos narrados disponíveis, consulta ao hebraico e Strong conforme cobertura, marcações, Diário e GuiaVerbo." }
+    ],
     "passos": [
       {
         "titulo": "Um mapa que você percorre.",
@@ -370,16 +379,6 @@
         "titulo": "Cenas que você não esquece.",
         "texto": "O mar se abrindo, a sarça, o túmulo vazio, em vídeo, nos momentos marcantes.",
         "video": "d4-mar-aberto"
-      },
-      {
-        "titulo": "Toque, arraste, acerte.",
-        "texto": "Atividades que fixam na memória o que você leu.",
-        "tela": "app-atividade"
-      },
-      {
-        "titulo": "A lâmpada acesa.",
-        "texto": "Cada dia cumprido acende sua lâmpada. Perdeu um dia? A Graça protege sua sequência.",
-        "tela": "app-lampada"
       },
       {
         "titulo": "Sua coleção de símbolos.",
@@ -411,11 +410,11 @@
     "notaRevisao": "Confirmar a redação na tradução que o app adotar."
   },
   "jornada": {
-    "titulo": "A jornada completa",
+    "titulo": "Sete dias são apenas o começo.",
     "etapas": [
       {
         "titulo": "Mapa da Bíblia em 7 dias",
-        "texto": "A visão do todo.",
+        "texto": "Compreenda a grande história das Escrituras e encontre seu ponto de partida.",
         "imagens": [
           "era-d1",
           "era-d2",
@@ -429,23 +428,24 @@
       },
       {
         "titulo": "Jesus em Ordem",
-        "texto": "Os quatro Evangelhos na sequência dos acontecimentos, em 30 dias.",
+        "texto": "Os quatro Evangelhos na sequência dos acontecimentos. A etapa inicial tem 10 lições publicadas.",
+        "selo": "Acesso Fundador",
         "imagens": [
           "capa-jesus-em-ordem"
         ]
       },
       {
         "titulo": "A Bíblia em Ordem",
-        "texto": "A leitura completa na ordem da história, com novas etapas todo mês.",
+        "texto": "Um percurso com contexto, mapas e lições guiadas. A primeira etapa está em revisão.",
+        "selo": "Em desenvolvimento",
         "imagens": [
           "era-d5"
         ]
       },
       {
-        "titulo": "GuiaVerbo",
-        "texto": "Um assistente de estudo para tirar dúvidas, em breve para Fundadores.",
-        "imagens": [],
-        "selo": "Em breve"
+        "titulo": "Seu universo de estudo",
+        "texto": "Atlas, capítulos narrados, conexões, Diário, consulta ao original e as perguntas guiadas do GuiaVerbo.",
+        "imagens": ["era-d6"]
       }
     ]
   },
@@ -453,35 +453,45 @@
     "titulo": "É para você se:",
     "sim": [
       "Já tentou ler a Bíblia inteira e parou no meio.",
-      "Ouve nomes como Abraão, Moisés e Davi, mas não sabe a ordem.",
-      "Chegou à fé há pouco e quer começar do jeito certo.",
-      "Quer voltar a ter constância, um dia de cada vez."
+      "Está conhecendo a Bíblia e quer começar pelo essencial.",
+      "Conhece passagens e quer conectar a história.",
+      "Quer aprofundar os estudos com contexto histórico e cultural.",
+      "Busca ferramentas para organizar suas descobertas.",
+      "Quer desenvolver uma rotina de leitura."
     ],
     "naoTitulo": "Não é para você se:",
-    "nao": "procura um substituto para a igreja, a oração ou o seu pastor. O app é um apoio para a sua leitura, não um lugar no lugar deles."
+    "nao": "O app apoia o estudo das Escrituras. A Bíblia, a oração, a igreja e a orientação pastoral continuam centrais."
   },
   "oferta": {
     "eyebrow": "ACESSO FUNDADOR",
-    "titulo": "Toda a jornada, liberada aos poucos, pelo menor preço que ela vai ter.",
+    "titulo": "Acesso Fundador",
+    "subtitulo": "Faça parte do início desta história.",
+    "grupos": [
+      { "titulo": "Compreenda", "itens": ["Jornada Bíblica, leitor cronológico e lições guiadas", "Jesus em Ordem: lições publicadas"] },
+      { "titulo": "Expanda", "itens": ["Bíblia em texto e capítulos com narração própria", "Hebraico, marcações, Diário, GuiaVerbo e coleção de símbolos"] },
+      { "titulo": "Explore", "itens": ["Mapas imersivos e exploração regional"] },
+      { "titulo": "Biblioteca do Fundador", "fundador": true, "itens": ["Atlas Bíblico com mais de 200 personagens, conexões e genealogias", "Estudos por livro já publicados"] },
+      { "titulo": "Faça parte", "fundador": true, "itens": ["Selo de Fundador e atualizações do núcleo durante o acesso", "Condição especial de renovação sujeita às regras finais da oferta"] }
+    ],
     "itens": [
       "Mapa da Bíblia em 7 dias",
-      "Jesus em Ordem: 30 dias pelos Evangelhos",
+      "Jesus em Ordem: lições publicadas pelos Evangelhos",
       "A Bíblia em Ordem: novas etapas todo mês durante o ano",
       "Cenas em vídeo, áudio das lições e atividades interativas",
       "Diário Espiritual, lâmpada acesa e coleção de símbolos",
-      "GuiaVerbo assim que for lançado"
+      "GuiaVerbo"
     ],
-    "preco": "R$ 47",
+    "preco": "{preco}",
     "periodo": "por ano",
-    "precoDia": "menos de 13 centavos por dia",
+    "precoDia": "Pagamento anual",
     "porQueTitulo": "Por que \"Fundador\"",
-    "porQue": "O app está sendo construído agora. Quem entra nesta fase paga o menor preço que ele vai ter, recebe tudo o que for lançado durante o ano e ajuda a decidir os próximos passos.",
+    "porQue": "Os primeiros fundadores entram com uma condição especial de acesso e ajudam a orientar a evolução da plataforma.",
     "urgencia": null,
     "urgenciaModelo": "O preço de Fundador vale até [DATA REAL]. Depois disso, o valor passa a ser [VALOR REAL].",
     "botao": "Garantir meu Acesso Fundador",
-    "garantiaTitulo": "Garantia incondicional de 30 dias.",
-    "garantia": "Se não fizer sentido para você, devolvemos 100%, sem perguntas.",
-    "rodape": "Pagamento seguro · Pix ou cartão · Acesso enviado na hora"
+    "garantiaTitulo": "Garantia de {garantia} dias.",
+    "garantia": "Condição prevista para o lançamento, sujeita à confirmação na Hotmart.",
+    "rodape": "Pagamento pela Hotmart · Acesso após confirmação"
   },
   "faq": {
     "titulo": "Perguntas frequentes",
@@ -512,12 +522,21 @@
       },
       {
         "p": "Tem garantia?",
-        "r": "Garantia incondicional de 30 dias. Se não fizer sentido para você, devolvemos 100%, sem perguntas."
+        "r": "A condição mantida na oferta é de {garantia} dias. A abertura do checkout depende da confirmação na Hotmart."
       },
       {
         "p": "Posso começar de graça?",
-        "r": "Pode. Os 7 primeiros dias são grátis. Mas o preço de Fundador é para quem entra agora."
-      }
+        "r": "Sim. O Mapa da Bíblia em 7 Dias é gratuito e não exige cartão."
+      },
+      { "p": "O que está incluído no Acesso Fundador?", "r": "O núcleo inclui as jornadas e lições publicadas, mapas, Atlas de personagens, leitor, Diário e ferramentas de estudo disponíveis." },
+      { "p": "Os 30 dias de Jesus em Ordem estão disponíveis?", "r": "A etapa inicial tem 10 lições publicadas. As demais entram na jornada quando estiverem prontas." },
+      { "p": "Posso ouvir a Bíblia completa?", "r": "A Bíblia está completa em texto. A narração própria já está disponível em parte dos capítulos e será ampliada conforme a produção." },
+      { "p": "Preciso ter conhecimento de hebraico?", "r": "Você pode ler em português. A consulta ao original e as referências Strong aparecem onde há cobertura." },
+      { "p": "Como funcionam as atualizações?", "r": "Atualizações ordinárias do núcleo entram durante a vigência do acesso. Produtos especializados podem ter compra própria." },
+      { "p": "O que acontece após os 12 meses?", "r": "O acesso pago termina ao vencer. A renovação é manual e a experiência gratuita continua disponível." },
+      { "p": "Como funciona a proteção do preço Fundador?", "r": "A condição especial depende da elegibilidade e das regras de renovação a confirmar antes da abertura das vendas." },
+      { "p": "Os estudos especializados estão incluídos?", "r": "Na oferta de lançamento, Romanos, Salmos e Apocalipse são produtos avulsos. Direitos de compras anteriores seguem suas condições originais." },
+      { "p": "Como recebo meu acesso após a compra?", "r": "Após a confirmação da Hotmart, entre no app com o e-mail usado no pagamento. O acesso aparecerá na sua conta." }
     ],
     "notaRevisao": "Itens com resposta null não aparecem na página até serem definidos."
   },
@@ -525,7 +544,7 @@
     "titulo": "Hoje pode ser o seu Dia 1.",
     "citacao": "Lâmpada para os meus pés é a tua palavra.",
     "referencia": "Salmo 119:105",
-    "botaoPrincipal": "Quero o Acesso Fundador · R$ 47/ano",
+    "botaoPrincipal": "Quero o Acesso Fundador · {preco}/ano",
     "botaoSecundario": "Começar os 7 dias grátis"
   },
   "saida": {

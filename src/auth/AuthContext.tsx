@@ -2,6 +2,8 @@ import type { Session } from '@supabase/supabase-js'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { cloudEnabled, getSupabase } from '../lib/supabase'
+import { growthSignup } from '../analytics/growth'
+import { growthTags } from '../analytics/growthTags'
 
 interface AuthApi {
   /** False when Supabase isn't configured: account features stay hidden. */
@@ -12,7 +14,7 @@ interface AuthApi {
   name: string
   recovery: boolean
   sendMagicLink(email: string): Promise<{ error?: string }>
-  signInWithPassword(email: string, password: string): Promise<{ error?: string }>
+  signInWithPassword(email: string, password: string): Promise<{ error?: string; rateLimited?: boolean }>
   requestPasswordLink(email: string, purpose: PasswordPurpose): Promise<{ error?: string }>
   verifyPasswordLink(tokenHash: string, purpose: PasswordPurpose): Promise<{ error?: string; userId?: string }>
   updateName(name: string): Promise<{ error?: string }>
@@ -33,11 +35,13 @@ export const MAX_ACCOUNT_NAME = 80
  */
 export function redirectTo(search = window.location.search, pathname = window.location.pathname): string {
   const keep = new URLSearchParams()
-  new URLSearchParams(search).forEach((v, k) => {
-    if (k === 'publico' || k.startsWith('utm_')) keep.set(k, v)
-  })
+  const original = new URLSearchParams(search)
+  const audience = original.get('publico')
+  if (audience && /^[a-z0-9-]{1,50}$/i.test(audience)) keep.set('publico', audience)
+  for (const [k,v] of Object.entries(growthTags(original))) if (k.startsWith('utm_')) keep.set(k,v)
   const q = keep.toString()
-  const returnPath = pathname.replace(/\/$/, '') === '/obrigado' ? '/obrigado' : '/'
+  const requested = pathname.replace(/\/$/, '')
+  const returnPath = requested === '/obrigado' || requested === '/admin' ? requested : '/'
   return window.location.origin + returnPath + (q ? `?${q}` : '')
 }
 
@@ -55,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (cancelled) return
       const { data } = client.auth.onAuthStateChange((event, nextSession) => {
         setSession(nextSession)
+        if (event === 'SIGNED_IN' && nextSession) growthSignup(nextSession.access_token)
         if (event === 'PASSWORD_RECOVERY') setRecoveryUser(nextSession?.user.id ?? null)
         if (event === 'SIGNED_OUT') setRecoveryUser(null)
         setReady(true)
@@ -81,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const sb = getSupabase()
         if (!sb) return { error: 'indisponível' }
         const { error } = await (await sb).auth.signInWithPassword({ email, password })
-        return error ? { error: error.message } : {}
+        return error ? { error: error.message, rateLimited: error.status === 429 } : {}
       },
       requestPasswordLink: async (email, purpose) => {
         const sb = getSupabase()

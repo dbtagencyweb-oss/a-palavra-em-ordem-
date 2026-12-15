@@ -3,22 +3,25 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { PrintPage } from './print/PrintPage'
 import './index.css'
-import { registerSW } from 'virtual:pwa-register'
+import './ui/kit.css'
+import './ui/buttons.css'
 import { capturePublico } from './analytics/publico'
+import { captureGrowthLanding } from './analytics/growth'
 import { supabaseSink } from './analytics/supabaseSink'
 import { track, tracker } from './analytics/track'
 import { AccessProvider } from './access/AccessContext'
-import { AuthProvider } from './auth/AuthContext'
+import { AuthProvider, useAuth } from './auth/AuthContext'
 import { getSupabase } from './lib/supabase'
 import { listenForInstallPrompt } from './pwa/install'
 import { HowlerBackend } from './sound/HowlerBackend'
 import { soundManager } from './sound/SoundManager'
 import { ProgressProvider } from './store/ProgressContext'
+import { LocalProgressStore, PROGRESS_KEY } from './store/LocalProgressStore'
 import { ToastProvider } from './ui/Toast'
 
 soundManager.setBackend(new HowlerBackend())
 capturePublico() // the landing page audience, for the diagnosis
-registerSW({ immediate: true })
+captureGrowthLanding(false)
 listenForInstallPrompt()
 
 // Analytics loads the Supabase client on its first flush, after the first screen is up.
@@ -64,6 +67,21 @@ document.addEventListener(
 // Print pages (/print/...) render alone: no phone frame, no opening, no account (npm run print:export).
 const printRoute = window.location.pathname.match(/^\/print\/([\w-]+)/)?.[1]
 
+function AccountProgress() {
+  const { ready, session } = useAuth()
+  if (!ready) return null
+
+  const userId = session?.user.id
+  const storageKey = userId ? `${PROGRESS_KEY}:account:${userId}` : PROGRESS_KEY
+  return (
+    <ProgressProvider key={storageKey} store={new LocalProgressStore(window.localStorage, storageKey)}>
+      <ToastProvider>
+        <App />
+      </ToastProvider>
+    </ProgressProvider>
+  )
+}
+
 createRoot(document.getElementById('root')!).render(
   printRoute ? (
     <StrictMode>
@@ -74,11 +92,7 @@ createRoot(document.getElementById('root')!).render(
     <div className="device">
       <AuthProvider>
         <AccessProvider>
-          <ProgressProvider>
-            <ToastProvider>
-              <App />
-            </ToastProvider>
-          </ProgressProvider>
+          <AccountProgress />
         </AccessProvider>
       </AuthProvider>
     </div>

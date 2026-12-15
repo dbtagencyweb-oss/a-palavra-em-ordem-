@@ -14,8 +14,8 @@ interface Props {
 }
 
 // Engraved gold medallion: a brushed-gold disc with an inner ring, like a struck coin.
-const GOLD = 'radial-gradient(circle at 32% 28%, #F1E3C4 0%, #D4AE62 28%, #B8893A 58%, #8A672B 100%)'
-const SILHOUETTE = 'radial-gradient(circle at 32% 28%, rgba(30,34,48,.10), rgba(30,34,48,.22))'
+const GOLD = 'radial-gradient(circle at 32% 28%, #f1dace 0%, #c58968 28%, #a96845 58%, #854a31 100%)'
+const SILHOUETTE = 'radial-gradient(circle at 32% 28%, rgba(34,34,49,.10), rgba(34,34,49,.22))'
 
 /** A collection symbol as a medallion: gold when unlocked, a dim silhouette otherwise. */
 export function SymbolEmblem({ midia, unlocked, size = 46, era, revealing = false }: Props) {
@@ -33,7 +33,7 @@ export function SymbolEmblem({ midia, unlocked, size = 46, era, revealing = fals
         width: size,
         height: size,
         background: art ? tone?.mid ?? 'transparent' : unlocked ? coin : SILHOUETTE,
-        boxShadow: unlocked && !art ? 'inset 0 -2px 4px rgba(90,60,20,.35), 0 2px 6px rgba(30,34,48,.25)' : undefined,
+        boxShadow: unlocked && !art ? 'inset 0 -2px 4px rgba(90,60,20,.35), 0 2px 6px rgba(34,34,49,.25)' : undefined,
       }}
     >
       {/* Inner engraved ring */}
@@ -43,7 +43,7 @@ export function SymbolEmblem({ midia, unlocked, size = 46, era, revealing = fals
           className="pointer-events-none absolute rounded-full"
           style={{
             inset: ring,
-            border: `1px solid ${unlocked ? 'rgba(90,60,20,.45)' : 'rgba(30,34,48,.18)'}`,
+            border: `1px solid ${unlocked ? 'rgba(90,60,20,.45)' : 'rgba(34,34,49,.18)'}`,
             boxShadow: unlocked ? 'inset 0 1px 0 rgba(255,255,255,.35)' : undefined,
           }}
         />
@@ -51,7 +51,7 @@ export function SymbolEmblem({ midia, unlocked, size = 46, era, revealing = fals
       {/* The symbol art sits inside the ring */}
       <div
         className={`absolute overflow-hidden rounded-full transition-[filter,opacity] duration-700 ${unlocked ? tone ? 'mix-blend-luminosity' : '' : art ? 'opacity-30 grayscale' : 'opacity-20 brightness-0 grayscale'}`}
-        style={{ inset: art ? 0 : ring * 2.2, filter: art && unlocked ? 'drop-shadow(0 2px 4px rgba(30,34,48,.3))' : undefined }}
+        style={{ inset: art ? 0 : ring * 2.2, filter: art && unlocked ? 'drop-shadow(0 2px 4px rgba(34,34,49,.3))' : undefined }}
       >
         <SmartImage
           id={midia}

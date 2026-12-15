@@ -1,13 +1,11 @@
 // 3 · A virada. On paper: the Bible is not in chronological order, then a one-tap quiz
-// ("Quem veio primeiro?"). Right card: it flips, glows and shows the answer, +10 steps.
-// Wrong card: it shakes gently and a hint appears, +5 steps for trying; the right card can still
-// be tapped. Each card gives its steps only once.
+// ("Quem veio primeiro?"). The correct card reveals the answer; a wrong choice shows a hint.
 import { motion, useReducedMotion } from 'framer-motion'
 import { useRef, useState } from 'react'
 import landing from '../../../content/landing.json'
 import { imageSmallPath } from '../../media/paths'
-import { addSteps, lpSound } from '../state'
-import { pixelCustom } from '../pixel'
+import { lpSound } from '../state'
+import { lpEvent } from '../track'
 import { useReveal } from '../useReveal'
 
 const v = landing.virada
@@ -28,14 +26,12 @@ export function Turn() {
     if (right) return
     if (isRight(o)) {
       setRight(true)
-      addSteps(quiz.passosAcerto)
       lpSound.play('correct')
       lpSound.vibrate('correct')
-      pixelCustom('QuizAnswered', { acertou: true, tentativa: wrongTries + 1 })
+      lpEvent('lp_quiz_answer', { acertou: true })
     } else {
       if (wrongTries === 0) {
-        addSteps(quiz.passosTentativa)
-        pixelCustom('QuizAnswered', { acertou: false, tentativa: 1 })
+        lpEvent('lp_quiz_answer', { acertou: false })
       }
       setWrongTries((n) => n + 1)
       setShaking(o.id)
@@ -93,13 +89,13 @@ export function Turn() {
                     style={{ backfaceVisibility: 'hidden' }}
                   >
                     <img src={imageSmallPath(o.imagem)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-80" />
-                    <span className="absolute inset-0 bg-[linear-gradient(to_top,rgba(30,34,48,0.92)_0%,rgba(30,34,48,0.3)_50%,rgba(30,34,48,0)_75%)]" />
+                    <span className="absolute inset-0 bg-[linear-gradient(to_top,rgba(34,34,49,0.92)_0%,rgba(34,34,49,0.3)_50%,rgba(34,34,49,0)_75%)]" />
                     <strong className="relative font-display text-[26px] font-semibold leading-none md:text-3xl">{o.nome}</strong>
                   </span>
                   {/* Back (right answer): the explanation, in gold light. */}
                   {correct && (
                     <span
-                      className={`absolute inset-0 flex flex-col justify-center rounded-card bg-[linear-gradient(160deg,#FFF8E8,#F1E3C4)] p-4 text-ink shadow-[0_0_0_2px_#B8893A,0_18px_40px_-12px_rgba(184,137,58,0.7)] ${reduced ? (flipped ? '' : 'opacity-0') : ''}`}
+                      className={`absolute inset-0 flex flex-col justify-center rounded-card bg-[linear-gradient(160deg,#FFF8E8,#f1dace)] p-4 text-ink shadow-[0_0_0_2px_#a96845,0_18px_40px_-12px_rgba(169,104,69,0.7)] ${reduced ? (flipped ? '' : 'opacity-0') : ''}`}
                       style={{ backfaceVisibility: 'hidden', transform: reduced ? undefined : 'rotateY(180deg)' }}
                     >
                       <strong className="font-display text-xl font-semibold text-gold-ink">{o.nome}</strong>
@@ -122,7 +118,7 @@ export function Turn() {
           )}
           {right && (
             <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="block font-semibold text-gold-ink">
-              +{quiz.passosAcerto} passos
+              {quiz.conquista}
             </motion.span>
           )}
         </p>

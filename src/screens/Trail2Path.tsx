@@ -5,7 +5,10 @@ import { completedOf, isDayCompleted, isDayUnlocked } from '../game/progress'
 import { CoverImage } from '../media/CoverImage'
 import { TrackCover } from '../media/TrackCover'
 import { useProgress } from '../store/ProgressContext'
-import { CheckIcon, LockIcon, PlayIcon } from '../ui/icons'
+import { Meter } from '../ui/Glass'
+import { CheckIcon, ChevronIcon, LockIcon, PlayIcon } from '../ui/icons'
+import { PageEdge } from '../ui/PageEdge'
+import './trail2.css'
 
 interface Props {
   next: number | null
@@ -27,7 +30,7 @@ export function Trail2Path({ next, headingRef, autoScroll = false, onTapDay }: P
   const cursor = nextLesson ? days.indexOf(nextLesson) : days.length - 1
   const from = showPast ? 0 : Math.max(0, cursor - 2)
   const end = Math.min(days.length, cursor + 4)
-  const lessons = days.slice(from, end).filter((day) => day !== nextLesson)
+  const rows = days.slice(from, end)
   const remaining = JESUS.total - (days[end - 1]?.n ?? 0)
   const section = useRef<HTMLElement>(null)
 
@@ -40,14 +43,14 @@ export function Trail2Path({ next, headingRef, autoScroll = false, onTapDay }: P
   return (
     <section
       ref={section}
-      className={`mx-4 my-4 flex-none overflow-hidden rounded-[24px] border border-line bg-card shadow-card ${autoScroll ? 'scroll-mt-[82px]' : ''}`}
+      className={`trail2 mx-4 my-4 flex-none overflow-hidden rounded-[24px] border border-line bg-card shadow-card ${autoScroll ? 'scroll-mt-[82px]' : ''}`}
       aria-labelledby="trilha-jesus-titulo"
       data-testid="trilha-2-mapa"
     >
       <div className="relative isolate bg-[#1C3140] text-paper">
         <TrackCover id="capa-jesus-em-ordem" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(19,32,47,.78),rgba(25,39,52,.66)_49%,rgba(24,37,50,.98)_100%)]" />
-        <div className="relative px-4 pb-4 pt-5">
+        <div className="relative px-4 pb-5 pt-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="eyebrow !text-gold-soft">Trilha 2</p>
@@ -63,7 +66,7 @@ export function Trail2Path({ next, headingRef, autoScroll = false, onTapDay }: P
               onClick={() => onTapDay(nextLesson.n)}
               className="mt-4 flex min-h-[78px] w-full items-center gap-3 rounded-card border border-gold-soft/30 bg-ink/75 px-3 py-2.5 text-left shadow-[0_8px_18px_rgba(12,17,25,.28)]"
             >
-              <span className="h-12 w-12 flex-none overflow-hidden rounded-xl bg-ink ring-1 ring-paper/25" aria-hidden="true">
+              <span className="brand-tile h-12 w-12 flex-none overflow-hidden bg-ink" aria-hidden="true">
                 <CoverImage key={nextLesson.n} pictures={dayCovers(JESUS, nextLesson.n)} small className="h-full w-full object-cover" />
               </span>
               <span className="min-w-0 flex-1">
@@ -83,60 +86,66 @@ export function Trail2Path({ next, headingRef, autoScroll = false, onTapDay }: P
             </p>
           )}
         </div>
+        <PageEdge shape="nav" color="#182531" className="trail2-edge" />
       </div>
 
-      <div className="space-y-4 px-3.5 py-4">
+      <div className="trail2-body">
         {JESUS.timeline.length > 0 && (
-          <div className="rounded-card border border-line bg-paper/70 px-3 pb-2.5 pt-3 shadow-[0_3px_9px_rgba(45,34,22,.07)]">
-            <h3 className="mb-1 text-[15px]">Linha do tempo de Jesus</h3>
+          <div className="trail2-timeline">
+            <div className="trail2-head">
+              <h3>Linha do tempo de Jesus</h3>
+              <span>{lit.size} de {JESUS.timeline.length} marcos</span>
+            </div>
             <LifeTimeline milestones={JESUS.timeline} lit={lit} current={currentMilestone} tone="light" />
           </div>
         )}
 
-        {(lessons.length > 0 || from > 0 || showPast) && (
+        {rows.length > 0 && (
           <div>
-            <h3 className="mb-2 px-0.5 text-[16px]">Lições da trilha</h3>
+            <div className="trail2-head">
+              <h3>Lições da trilha</h3>
+              <span>{doneCount} de {JESUS.total} concluídas</span>
+            </div>
+            <Meter value={doneCount / JESUS.total} className="trail2-meter" />
             {(from > 0 || showPast) && (
-              <button type="button" onClick={() => setShowPast((value) => !value)} aria-expanded={showPast} className="mb-2 min-h-11 rounded-btn border border-line px-3 text-[13px] font-semibold text-ink-2">
-                {showPast ? 'Recolher dias anteriores' : `Ver dias anteriores (${from})`}
+              <button type="button" onClick={() => setShowPast((value) => !value)} aria-expanded={showPast} className="trail2-past">
+                <ChevronIcon size={15} className={showPast ? '-rotate-90' : 'rotate-90'} />
+                {showPast ? 'Recolher dias anteriores' : `Ver ${from} ${from === 1 ? 'dia anterior' : 'dias anteriores'}`}
               </button>
             )}
-            <ol className="space-y-1.5">
-              {lessons.map((day) => {
+            <ol className="trail2-rail">
+              {rows.map((day) => {
                 const done = isDayCompleted(progress, day.n, JESUS.id)
                 const open = isDayUnlocked(progress, day.n, today, JESUS.id)
+                const here = day === nextLesson
                 const published = day.status === 'publicado'
+                const state = done ? 'done' : here ? 'here' : open ? 'open' : 'locked'
                 return (
-                  <li key={day.n}>
-                    <button
-                      type="button"
-                      onClick={() => onTapDay(day.n)}
-                      aria-label={`Dia ${day.n}: ${day.titulo} (${done ? 'concluído' : open ? 'disponível' : 'bloqueado'})`}
-                      className="flex w-full items-center gap-2.5 rounded-xl border border-line/80 bg-paper/45 px-2.5 py-2 text-left shadow-[0_3px_9px_rgba(45,34,22,.07)]"
-                    >
-                      <span className={`relative h-10 w-10 flex-none overflow-hidden rounded-lg bg-ink ${open ? '' : 'grayscale opacity-65'}`} aria-hidden="true">
+                  <li key={day.n} data-state={state}>
+                    <button type="button" onClick={() => onTapDay(day.n)} className="trail2-day"
+                      aria-label={`Dia ${day.n}: ${day.titulo} (${done ? 'concluído' : open ? 'disponível' : 'bloqueado'})`}>
+                      <span className="trail2-thumb brand-tile" aria-hidden="true">
                         <CoverImage pictures={dayCovers(JESUS, day.n)} small className="h-full w-full object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <small className="block text-[10px] font-bold uppercase leading-tight tracking-[0.075em] text-ember-ink">
-                          Dia {day.n}{day.fase ? ` · ${day.fase}` : ''}
+                        <small>
+                          {here ? (open ? 'Você está aqui · ' : 'Próximo · ') : ''}Dia {day.n}{day.fase ? ` · ${day.fase}` : ''}
                           {!published && import.meta.env.DEV ? ' · Em revisão' : ''}
                         </small>
-                        <strong className="mt-0.5 block font-display text-[14px] font-semibold leading-tight text-ink">{day.titulo}</strong>
-                        {day.passagens && <span className="mt-0.5 block text-[11px] leading-tight text-ink-3">{day.passagens}</span>}
+                        <strong>{day.titulo}</strong>
+                        {day.passagens && <span className="trail2-ref">{day.passagens}</span>}
                       </span>
-                      <span className={`grid h-7 w-7 flex-none place-items-center rounded-full ${done ? 'bg-olive-soft text-olive' : 'bg-paper-2 text-ink-2'}`} aria-hidden="true">
-                        {done ? <CheckIcon size={14} /> : open ? <span className="text-lg leading-none">›</span> : <LockIcon size={13} />}
+                      <span className="trail2-status" aria-hidden="true">
+                        {done ? <CheckIcon size={14} /> : here && open ? <PlayIcon size={13} /> : open ? <ChevronIcon size={15} /> : <LockIcon size={13} />}
                       </span>
                     </button>
                   </li>
                 )
               })}
+              {remaining > 0 && <li data-state="ahead"><p className="trail2-ahead">+ {remaining} {remaining === 1 ? 'dia' : 'dias'} pela frente</p></li>}
             </ol>
           </div>
         )}
-        {remaining > 0 && <p className="px-0.5 text-xs text-ink-3">+ {remaining} dias pela frente</p>}
-      </div>
-    </section>
+      </div>    </section>
   )
 }

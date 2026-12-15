@@ -6,8 +6,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { acceptance, funnel, refundRate, revenue, sampleMetrics, type AdminMetrics } from '../../supabase/functions/_shared/logic-metrics'
 import { useAuth } from '../auth/AuthContext'
 import { SignInForm } from '../auth/SignInForm'
+import { PremiumAccountForm } from '../auth/PremiumAccountForm'
 import { cloudEnabled, getSupabase } from '../lib/supabase'
 import { BackIcon } from '../ui/icons'
+import { AdminCommercial } from './AdminCommercial'
+import { AdminAudience } from './AdminAudience'
+import { AdminGrowth } from './AdminGrowth'
 
 const PRODUCT_NAMES: Record<string, string> = {
   fundador: 'Acesso Fundador',
@@ -19,6 +23,7 @@ const PRODUCT_NAMES: Record<string, string> = {
   'estudo-romanos': 'Estudo Romanos',
   'estudo-salmos': 'Estudo Salmos',
   'estudo-apocalipse': 'Estudo Apocalipse',
+  'guia-atlas': 'Atlas de Personagens da Bíblia',
   igreja: 'Licença Igreja (30)',
   'igreja-100': 'Licença Igreja (100)',
 }
@@ -29,6 +34,15 @@ const dayKey = (d: Date) => d.toISOString().slice(0, 10)
 const PRESETS = [7, 30, 90] as const
 
 type Load = { state: 'loading' } | { state: 'ok'; m: AdminMetrics; example?: boolean } | { state: 'denied' } | { state: 'error'; msg: string }
+const sections = [
+  { id: 'overview', title: 'Visão geral' },
+  { id: 'users', title: 'Usuários' },
+  { id: 'retention', title: 'Retenção e progresso' },
+  { id: 'access', title: 'Acessos' },
+  { id: 'sales', title: 'Vendas' },
+  { id: 'growth', title: 'Growth Analytics' },
+] as const
+type Section = (typeof sections)[number]['id']
 
 export function AdminScreen({ onBack }: { onBack(): void }) {
   const auth = useAuth()
@@ -39,6 +53,14 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
   const [campaign, setCampaign] = useState('')
   const [options, setOptions] = useState<{ sources: string[]; campaigns: string[] }>({ sources: [], campaigns: [] })
   const [load, setLoad] = useState<Load>({ state: 'loading' })
+  const [section, setSection] = useState<Section>('overview')
+  const [signOutError, setSignOutError] = useState(false)
+  const [accessEmail, setAccessEmail] = useState('')
+  const [callbackFailed] = useState(() => {
+    const url = new URL(window.location.href)
+    const fragment = new URLSearchParams(url.hash.slice(1))
+    return ['code', 'error', 'error_code', 'error_description'].some((key) => url.searchParams.has(key) || fragment.has(key))
+  })
   const days = Math.max(1, Math.round((new Date(to).getTime() - new Date(from).getTime()) / 86_400_000) + 1)
 
   useEffect(() => {
@@ -82,24 +104,71 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
 
   if (cloudEnabled && !auth.session)
     return (
-      <Shell onBack={onBack}>
-        <p className="mx-5 text-[14px] text-ink-2">Entre com o e-mail de administrador.</p>
-        <div className="mx-5 mt-4">
+      <Shell onBack={onBack} compact>
+        <p className="text-[14px] text-ink-2">Entre com o e-mail de administrador.</p>
+        <div className="mt-4">
+          {callbackFailed && (
+            <p role="alert" className="mb-3 rounded-btn border border-ember/30 bg-ember-soft/40 p-3 text-sm text-ember-ink">
+              O link não abriu uma sessão. Solicite um novo e abra o e-mail no mesmo navegador e perfil em que você pediu o acesso.
+            </p>
+          )}
           <SignInForm origem="admin" />
+          <details className="mt-4 rounded-card border border-line bg-card p-3">
+            <summary className="cursor-pointer px-1 py-2 text-sm font-semibold">Entrar com e-mail e senha</summary>
+            <div className="mt-3">
+              <PremiumAccountForm origem="admin_senha" />
+            </div>
+          </details>
         </div>
       </Shell>
     )
   if (load.state === 'denied')
     return (
       <Shell onBack={onBack}>
-        <p className="mx-5 rounded-card bg-card p-4 text-[14px] text-ink-2 shadow-card" data-testid="admin-restrito">
-          Esta página é só para o administrador.
-        </p>
+        <div className="mx-5 rounded-card bg-card p-4 text-sm text-ink-2 shadow-card" data-testid="admin-restrito">
+          <p>Esta página é só para o administrador.</p>
+          {auth.email && <p className="mt-2 break-all">Conta conectada: <strong>{auth.email}</strong></p>}
+          {auth.session && (
+            <button type="button" className="mt-2 min-h-11 font-semibold underline" onClick={async () => {
+              setSignOutError(false)
+              try {
+                const result = await auth.signOut()
+                setSignOutError(Boolean(result.error))
+              } catch {
+                setSignOutError(true)
+              }
+            }}>
+              Sair e usar outro e-mail
+            </button>
+          )}
+          {signOutError && <p role="alert">Não foi possível sair da conta. Tente novamente.</p>}
+        </div>
       </Shell>
     )
 
+  const menu = load.state === 'ok' && !load.example && (
+    <nav aria-label="Seções do painel" className="mx-5 mb-4 flex flex-wrap gap-1 rounded-card border border-line bg-card p-1">
+      {sections.map(({ id, title }) => (
+        <button key={id} type="button" aria-pressed={section === id} onClick={() => setSection(id)}
+          className={`min-h-11 rounded-btn px-4 text-sm font-semibold ${section === id ? 'bg-ink text-paper' : 'text-ink-2'}`}>
+          {title}
+        </button>
+      ))}
+    </nav>
+  )
+
+  if (menu && section !== 'overview') return (
+    <Shell onBack={onBack}>
+      {menu}
+      {section === 'growth' ? <AdminGrowth /> : section === 'users' || section === 'retention'
+        ? <AdminAudience key={section} view={section} onAccess={(email) => { setAccessEmail(email); setSection('access') }} />
+        : <AdminCommercial key={section} section={section} initialEmail={section === 'access' ? accessEmail : ''} />}
+    </Shell>
+  )
+
   return (
     <Shell onBack={onBack}>
+      {menu}
       {load.state === 'ok' && load.example && (
         <p className="mx-5 mb-3 rounded-btn border border-dashed border-ember/50 bg-ember-soft/40 px-3 py-2 text-[12.5px] text-ember-ink" data-testid="admin-exemplo">
           Dados de exemplo: sem Supabase configurado. Com o Supabase, os números vêm do banco.
@@ -125,7 +194,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
             )
           })}
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="admin-desktop-grid mt-3 grid grid-cols-2 gap-2">
           <label className="text-[12px] font-semibold text-ink-3">
             De
             <input type="date" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} className="mt-1 block min-h-11 w-full rounded-btn border border-line bg-paper px-2 text-[14px] text-ink" />
@@ -152,7 +221,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
       {m && (
         <>
           {/* Headline numbers. */}
-          <div className="mx-5 mt-4 grid grid-cols-2 gap-2.5">
+          <div className="admin-desktop-grid mx-5 mt-4 grid grid-cols-2 gap-2.5">
             <Stat label="Receita (preço de referência)" value={brl(revenue(m))} dark />
             <Stat label="Acessos Fundador vendidos" value={num(m.fundadores)} />
             <Stat label="Reembolsos" value={`${num(m.reembolsos)} · ${pctTxt(refundRate(m))}`} />
@@ -172,7 +241,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
                   </span>
                 </div>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-line">
-                  <div className="h-full rounded-full bg-[linear-gradient(90deg,#B8893A,#E2C580)]" style={{ width: `${Math.max(s.n ? 1.5 : 0, s.doTopo)}%` }} />
+                  <div className="h-full rounded-full bg-[linear-gradient(90deg,#a96845,#e5b497)]" style={{ width: `${Math.max(s.n ? 1.5 : 0, s.doTopo)}%` }} />
                 </div>
               </li>
             ))}
@@ -187,7 +256,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
                 <tr>
                   <th className="px-4 py-2 font-bold">Produto</th>
                   <th className="px-2 py-2 text-right font-bold">Vendas</th>
-                  <th className="px-4 py-2 text-right font-bold">Receita</th>
+                  <th className="px-4 py-2 text-right font-bold">Receita estimada</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -233,18 +302,17 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
   )
 }
 
-function Shell({ onBack, children }: { onBack(): void; children: React.ReactNode }) {
+function Shell({ onBack, children, compact = false }: { onBack(): void; children: React.ReactNode; compact?: boolean }) {
   return (
     <section className="screen bg-paper pb-[calc(40px+env(safe-area-inset-bottom))]" data-testid="admin">
-      <div className="flex-none">
-        <header className="flex items-center gap-2 px-3 pt-3">
+      <div className={`mx-auto w-full flex-none ${compact ? 'max-w-sm px-7 pt-8' : 'max-w-[1280px]'}`}>
+        <header className={compact ? '-ml-3 mb-6 flex items-center' : 'flex items-center gap-2 px-3 pt-3'}>
           <button type="button" onClick={onBack} aria-label="Voltar" className="grid h-11 w-11 place-items-center rounded-full text-ink-2">
             <BackIcon />
           </button>
         </header>
-        <div className="px-5 pb-4">
-          <small className="eyebrow block">Painel interno</small>
-          <h2 className="text-[28px] leading-tight">Métricas</h2>
+        <div className={compact ? 'pb-2' : 'px-5 pb-4'}>
+          <h2 className={compact ? 'text-[30px] leading-tight' : 'text-[28px] leading-tight'}>Painel comercial</h2>
         </div>
         {children}
       </div>

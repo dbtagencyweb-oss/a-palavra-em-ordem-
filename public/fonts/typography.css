@@ -1,0 +1,54 @@
+﻿@font-face {
+  font-family: 'Playfair Display';
+  src: url('./playfair-display.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('./playfair-display-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Arimo;
+  src: url('./arimo.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Arimo;
+  src: url('./arimo-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Reading face for Scripture and long text: built for screens, with optical sizes. */
+@font-face {
+  font-family: Literata;
+  src: url('./literata.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Literata;
+  src: url('./literata-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --font-literary: 'Playfair Display', Georgia, serif;
+  --font-reading: Literata, Georgia, serif;
+  --font-interface: Arimo, Arial, system-ui, sans-serif;
+}

@@ -49,6 +49,11 @@ async function solveAndAdvance(page: Page, dayN: number, card: AnyCard, isLast: 
   await auditCard(page, dayN, card)
 
   if (card.tipo === 'cena') {
+    if (card.midia === 'd7-cidade') {
+      const scene = page.locator('[data-card-type="cena"]')
+      await expect(scene.locator('img[src$="/d7-cidade.webp"]')).toBeVisible()
+      await expect(scene.locator('video')).toHaveCount(0)
+    }
     await page.locator('button[aria-label*="Toque para seguir"]').click()
     return
   }
@@ -131,7 +136,7 @@ test('Trilha 1 inteira, do Dia 1 ao Dia 7', async ({ page }) => {
   await page.getByRole('button', { name: /Coleção de símbolos/ }).click()
   await expect(page.getByText('7 de 7 desbloqueados.', { exact: false })).toBeVisible()
   await page.getByRole('button', { name: 'Voltar' }).click()
-  await page.getByRole('navigation').getByRole('button', { name: 'Perfil' }).click()
+  await page.locator('.app-header').getByRole('button', { name: 'Perfil' }).click()
   await expect(page.getByText('7 de 7').first()).toBeVisible()
   await expect(page.locator('dl')).toContainText(String(7 * 50 + activities * 10))
   await page.getByRole('navigation').getByRole('button', { name: 'Diário' }).click()

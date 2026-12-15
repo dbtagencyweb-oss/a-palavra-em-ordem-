@@ -27,11 +27,11 @@ function MapPage() {
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-[9%] h-[82%] w-[82%] overflow-visible" aria-hidden="true">
-      <path d={d} fill="none" stroke="#B8893A" strokeWidth="0.9" strokeDasharray="1.6 1.8" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#a96845" strokeWidth="0.9" strokeDasharray="1.6 1.8" strokeLinecap="round" />
       {pts.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="3.4" fill={color(i)} stroke="#FFFCF6" strokeWidth="1" />
-          <text x={x + (x > 50 ? 5.5 : -5.5)} y={y + 1.7} fontSize="5.4" fontWeight="700" fill="#4A4F5E" textAnchor={x > 50 ? 'start' : 'end'} fontFamily="Manrope, sans-serif">
+          <circle cx={x} cy={y} r="3.4" fill={color(i)} stroke="#fffaf6" strokeWidth="1" />
+          <text x={x + (x > 50 ? 5.5 : -5.5)} y={y + 1.7} fontSize="5.4" fontWeight="700" fill="#4A4F5E" textAnchor={x > 50 ? 'start' : 'end'} fontFamily="var(--font-interface)">
             {blocos[i].nome}
           </text>
         </g>
@@ -239,7 +239,7 @@ export function Book3D({ className = '' }: { className?: string }) {
                 <span key={i} className="bk-twinkle" style={{ left: p[0], top: p[1], animationDelay: `${i * 0.37}s` }} />
               ))}
               <div className="bk-cover-frame">
-                <Logo variant="full" title={null} className="w-[70%] text-[#E8D6A6]" />
+                <Logo variant="full" title={null} className="w-[70%] text-[#efd0bd]" />
               </div>
             </div>
             <div className="bk-face bk-face-back bk-cover-in" />

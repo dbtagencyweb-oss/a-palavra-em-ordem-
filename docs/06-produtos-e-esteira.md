@@ -1,22 +1,26 @@
 # 06 · Produtos e esteira de ofertas
 
-Salve como `docs/06-produtos-e-esteira.md`. Preços são sugestões para o primeiro teste; ajuste com os números reais.
+O Acesso Fundador da primeira oferta custa R$ 97 por ano. O preço planejado do Premium anual após o lote é R$ 147 por ano. Os demais valores são referências para ofertas futuras.
 
 ## Visão geral
+
+O plano gratuito mantém a jornada de 7 dias. O Premium regular libera a exploração regional, Jesus em Ordem e A Bíblia em Ordem. O Fundador com vaga ativa e o Fundador Vitalício incluem também os estudos por livro, os guias digitais, o mapa para imprimir e o Modo Áudio à medida que forem publicados. Os convites de Família e as vagas da Licença Igreja têm regras próprias.
 
 | Código | Produto | Tipo | Preço | O que libera no app |
 | --- | --- | --- | --- | --- |
 | `free` | Mapa da Bíblia em 7 dias | Grátis | R$ 0 | Trilha 1 |
-| `fundador` | Acesso Fundador | Principal (anual) | R$ 47/ano | Trilhas 1 e 2, A Bíblia em Ordem, áudio das cenas, diário, coleção |
+| `fundador` | Acesso Fundador | Principal (anual) | R$ 97/ano | Premium, estudos e guias digitais, mapa para imprimir e Modo Áudio |
+| `anual` | Premium anual | Principal (anual) | R$ 147/ano (planejado) | Trilhas 1 e 2, A Bíblia em Ordem e exploração regional |
 | `mapa-impresso` | Mapa da Bíblia para imprimir | Order bump | R$ 14,90 | Página de download (PDF A3 + papéis de parede) |
 | `familia` | Acesso Família (+2 pessoas) | Order bump | R$ 27 | 2 convites que dão o mesmo acesso do comprador |
 | `vitalicio` | Fundador Vitalício | Upsell | R$ 97 | Troca o acesso anual por acesso sem vencimento |
 | `audio` | Modo Áudio | Order bump (fase 2) | R$ 19,90 | Narração de todas as lições |
-| `mensal` | Plano Mensal | Downsell | R$ 9,90/mês | Mesmo acesso do Fundador, cobrado por mês |
+| `mensal` | Plano Mensal | Downsell | R$ 9,90/mês | Acesso Premium regular, cobrado por mês |
 | `estudo-*` | Estudos por livro | Produto avulso (fase 3) | R$ 37 cada | Uma trilha de estudo específica |
+| `guia-atlas` | Atlas de Personagens da Bíblia | Produto avulso | A definir | Perfis, genealogias, relações e rotas dos personagens |
 | `igreja` | Licença Igreja | Venda direta (fase 3) | R$ 297/ano até 30 pessoas | Grupo, convites e painel do líder |
 
-No checkout, use no máximo **2 bumps de cada vez**. No lançamento: `mapa-impresso` + `familia`.
+No checkout, use no máximo **2 bumps de cada vez**. A vaga extra de Família continua avulsa. O mapa para imprimir e o Modo Áudio são avulsos no Premium regular e já fazem parte do Fundador.
 
 ---
 
@@ -27,7 +31,8 @@ No checkout, use no máximo **2 bumps de cada vez**. No lançamento: `mapa-impre
 - Trilha 2: Jesus em Ordem (30 dias), com os dias 1 a 10 prontos no lançamento e o restante em lotes semanais
 - A Bíblia em Ordem: o plano cronológico em etapas mensais, no formato Leitura guiada. Etapa 1 no lançamento ou até 30 dias depois
 - Narração das cenas, Diário, lâmpada acesa, coleção de símbolos
-- GuiaVerbo quando for lançado
+- Exploração regional, guias digitais e estudos por livro conforme forem publicados
+- Mapa para imprimir e Modo Áudio conforme os arquivos forem disponibilizados
 
 A copy de venda já está no `docs/04-landing-page.md`.
 
@@ -136,9 +141,9 @@ Oferecido a quem desistiu do checkout do Fundador (e-mail ou WhatsApp no dia seg
 
 **Copy:**
 > **O ano inteiro pesa agora? Comece pelo mês.**
-> O mesmo acesso de Fundador por R$ 9,90 por mês. Cancele quando quiser.
+> Acesso Premium por R$ 9,90 por mês. Cancele quando quiser.
 
-Atenção: 12 × R$ 9,90 = R$ 118,80, bem acima dos R$ 47 anuais. Isso é intencional: o anual tem que parecer o melhor negócio.
+A oferta mensal e seu preço precisam ser revistos antes de entrarem no checkout, considerando o preço do Premium anual.
 
 ---
 
@@ -154,7 +159,14 @@ Só entra no checkout quando todas as lições da Trilha 1 e os 10 primeiros dia
 
 ## 7 · Estudos por livro (`estudo-*`) · R$ 37 cada (fase 3)
 
-Formato Trilha, de 8 a 10 lições cada. Vendidos dentro do app para quem já é Fundador, com desconto de 30%.
+Formato Trilha, de 8 a 10 lições cada. Cada estudo tem compra avulsa e faz parte do Acesso Fundador enquanto a vaga estiver ativa.
+
+### Publicação da exploração e do Atlas
+
+- `content/mapa-exploracao.json` contém as camadas Acontecimentos, Personagens e Povos de cada região. Os pontos usam coordenadas proporcionais à ilustração. Os resumos trazem a referência para abrir no leitor e podem apontar para personagens e estudos.
+- `content/personagens-atlas.json` mantém as fichas ampliadas, os lugares e as conexões usados pelo Atlas. Perfis e estudos podem devolver o usuário à região correspondente.
+- No desenvolvimento, os dois conjuntos são lidos do repositório. Em produção, são publicados com `npm run content:upload -- mapa-exploracao` e `npm run content:upload -- guia-atlas`, após aplicar a migração de acesso. As políticas de `premium_lessons` verificam a conta antes de entregar os dados.
+- O checkout avulso do Atlas usa `config/checkout.json` e `config/produtos-plataforma.json`. O link e o ID de venda devem ser preenchidos quando a oferta for definida.
 
 **`estudo-romanos` · Romanos: o evangelho explicado (8 lições)**
 1. Por que Paulo escreveu a Roma · 2. Todos precisam (Rm 1–3) · 3. Justificados pela fé (Rm 4–5) · 4. Mortos para o pecado (Rm 6) · 5. A luta interior (Rm 7) · 6. Nenhuma condenação (Rm 8) · 7. Israel e as nações (Rm 9–11) · 8. Uma vida transformada (Rm 12–16)

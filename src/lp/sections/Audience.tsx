@@ -8,7 +8,7 @@ import { CheckIcon } from '../../ui/icons'
 import { freeHref } from '../links'
 import { copyFor, publicoFromUrl, seletor, setPublico, usePublico, type Publico } from '../publico'
 import { ScrollCue } from '../ScrollCue'
-import { lpEvent, onFreeClick } from '../track'
+import { onFreeClick } from '../track'
 
 const SWAP_S = 0.3
 
@@ -20,7 +20,6 @@ export function Audience() {
   const choose = (id: Publico) => {
     if (id === publico) return
     setPublico(id)
-    lpEvent('lp_click', { tipo: 'publico', origem: id })
   }
 
   // Fade and a short slide; with reduced motion, the fade only.
@@ -40,7 +39,7 @@ export function Audience() {
         </h2>
         <p className="mt-1.5 font-serif text-[17px] italic text-paper/70 md:text-lg">{seletor.subtitulo}</p>
         {/* Phone (<640px): stacked, full width. Wider: side by side, same height. */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4" role="group" aria-label={seletor.titulo}>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4" role="group" aria-label={seletor.titulo}>
           {seletor.opcoes.map((o) => {
             const on = o.id === publico
             return (
@@ -48,18 +47,13 @@ export function Audience() {
                 key={o.id}
                 type="button"
                 aria-pressed={on}
+                data-audience={o.id}
                 onClick={() => choose(o.id as Publico)}
-                className={`lp-case group relative flex h-full min-h-[64px] w-full items-center gap-4 rounded-card border px-5 py-4 text-left transition-[border-color,background-color,transform,box-shadow] duration-300 active:scale-[0.985] sm:min-h-[96px] ${
-                  on
-                    ? 'border-gold-soft/80 bg-gold/[0.14] shadow-[0_14px_40px_-18px_rgba(226,197,128,0.55)]'
-                    : 'border-white/15 bg-white/[0.04] hover:border-gold-soft/45 hover:bg-white/[0.07]'
-                }`}
+                className="lp-case relative flex h-full min-h-[64px] w-full items-center gap-4 rounded-card border px-5 py-4 text-left transition-[border-color,background-color,transform,box-shadow] duration-300 active:scale-[0.985] sm:min-h-[96px]"
               >
                 <span
                   aria-hidden="true"
-                  className={`grid h-7 w-7 flex-none place-items-center rounded-full border transition-colors duration-300 ${
-                    on ? 'border-gold-soft bg-gold-soft text-ink' : 'border-white/30 text-transparent group-hover:border-gold-soft/60'
-                  }`}
+                  className="lp-case-mark grid h-7 w-7 flex-none place-items-center rounded-full border transition-colors duration-300"
                 >
                   <CheckIcon size={15} />
                 </span>

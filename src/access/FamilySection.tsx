@@ -72,7 +72,7 @@ export function FamilySection() {
                   <>
                     <p className="mt-1 text-[14.5px]">{t.convitePendente}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      <button type="button" onClick={() => whatsapp(inv.codigo)} className="min-h-11 rounded-btn bg-olive px-3.5 text-[13px] font-bold text-white">
+                      <button type="button" onClick={() => whatsapp(inv.codigo)} className="btn btn-olive btn-sm min-h-11 w-auto py-2 text-[14px]">
                         {t.enviarDeNovo}
                       </button>
                       <button type="button" onClick={() => void copy(inv.codigo)} className="min-h-11 rounded-btn border border-line px-3.5 text-[13px] font-bold">

@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DEV_PAYMENTS, resetDevEntitlements } from '../access/devPayments'
 import { devAcceptInvite, devResetFamily } from '../access/family'
-import { devAddChurchMember, devJoinChurchGroup, devResetGroup } from '../access/group'
+import { devAddChurchMember, devJoinChurchGroup, devResetGroup, devSwitchToChurchLeader, devToggleChurchMemberView, useDevChurchMemberView } from '../access/group'
 import { cloudEnabled } from '../lib/supabase'
 import { devUnlockAll, setDevUnlockAll } from '../dev/unlockAll'
 import { TOTAL_DAYS } from '../content'
@@ -16,9 +16,17 @@ import { useToast } from './Toast'
  */
 export function DevPanel() {
   const { progress, today, devDayOffset, devAdvanceDay, devReset, completeDay } = useProgress()
+  const devMemberView = useDevChurchMemberView()
   const toast = useToast()
   const [open, setOpen] = useState(false)
   const [pay, setPay] = useState(false)
+  const [mobilePreview, setMobilePreview] = useState(false)
+
+  useEffect(() => {
+    const device = document.querySelector('.device')
+    device?.toggleAttribute('data-mobile-preview', mobilePreview)
+    return () => device?.removeAttribute('data-mobile-preview')
+  }, [mobilePreview])
   // The day the journey is on: Trilha 1, then (once it is finished) Trilha 2.
   const mapNext = nextDay(progress, TOTAL_DAYS)
   const trail: Trail = mapNext === null ? JESUS : MAPA
@@ -101,8 +109,20 @@ export function DevPanel() {
               </button>
               {pay && (
                 <div className="grid gap-1.5">
+                  <button type="button" className={btn} onClick={() => toast(devToggleChurchMemberView())}>
+                    {devMemberView ? 'Igreja: voltar à visão de líder' : 'Igreja: ver meu grupo como membro'}
+                  </button>
                   {DEV_PAYMENTS.map((p) => (
-                    <button key={p.label} type="button" className={btn} onClick={() => toast(p.run())}>
+                    <button
+                      key={p.label}
+                      type="button"
+                      className={btn}
+                      onClick={() => {
+                        const message = p.run()
+                        if (p.churchLicense) devSwitchToChurchLeader()
+                        toast(message)
+                      }}
+                    >
                       {p.label}
                     </button>
                   ))}
@@ -133,14 +153,18 @@ export function DevPanel() {
           )}
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Abrir painel de dev"
-          className="relative grid h-[18px] place-items-center rounded-full bg-ink/70 px-2 text-[9px] font-bold tracking-[0.12em] text-gold shadow-card after:absolute after:-inset-3 after:content-['']"
-        >
-          DEV
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button type="button" onClick={() => setOpen(true)} aria-label="Abrir painel de dev"
+            className="rounded-full bg-ink/85 px-2 py-1 text-[9px] font-bold tracking-[0.12em] text-gold shadow-card">
+            DEV
+          </button>
+          <button type="button" aria-pressed={mobilePreview}
+            aria-label={mobilePreview ? 'Voltar ao modo desktop' : 'Simular versão mobile'}
+            onClick={() => setMobilePreview((value) => !value)}
+            className="hidden rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-bold text-paper shadow-card min-[640px]:block">
+            {mobilePreview ? 'Desktop' : 'Mobile'}
+          </button>
+        </div>
       )}
     </div>
   )

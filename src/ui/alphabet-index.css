@@ -1,0 +1,56 @@
+/* A–Z index: sticky over a scrolling list, the current letter follows the scroll.
+   --az-bleed: the list's side padding, so the bar runs edge to edge. */
+.az-index {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  margin: 0 calc(-1 * var(--az-bleed, 18px)) 10px;
+  padding: 6px var(--az-bleed, 18px);
+  background: color-mix(in srgb, #f6eee6 96%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px #e4d4c8, 0 8px 14px -12px #5d392540;
+}
+.az-index-letters {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 14px), transparent);
+}
+.az-index-letters::-webkit-scrollbar { display: none; }
+.az-index-letters button {
+  position: relative;
+  flex: none;
+  width: 30px;
+  min-height: 44px;
+  isolation: isolate;
+  color: #4a4f5e;
+  font-size: 13px;
+  font-weight: 750;
+  transition: color .2s, transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+.az-index-letters button::before {
+  content: '';
+  position: absolute;
+  inset: 6px 1px;
+  z-index: -1;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #9c684c, #744733);
+  opacity: 0;
+  scale: .6;
+  transition: opacity .22s, scale .3s cubic-bezier(.22, 1, .36, 1);
+}
+.az-index-letters button:disabled { color: #c9bcae; }
+.az-index-letters button:not(:disabled):hover { color: #744733; }
+.az-index-letters button:not(:disabled):active { transform: scale(.9); }
+.az-index-letters button[aria-current] { color: #fff8ef; }
+.az-index-letters button[aria-current]::before { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .az-index-letters button, .az-index-letters button::before { transition: none; }
+  .az-index-letters button:active { transform: none; }
+}

@@ -1,0 +1,452 @@
+/* ---- Atlas premium pass: brand-shaped thumbnails, one search header, livelier lists. ---- */
+.atlas-dialog {
+  --brand-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  --atlas-copper: #a6755e;
+  --atlas-copper-deep: #854a31;
+}
+
+/* Search field: a large pill with a magnifier, a copper focus glow and a clear button. */
+.atlas-search { position: relative; grid-column: 1 / -1; }
+.atlas-search label { position: relative; display: block; }
+.atlas-search-icon { position: absolute; left: 16px; top: 50%; color: var(--atlas-copper); transform: translateY(-50%); pointer-events: none; }
+.atlas-dialog .atlas-filters .atlas-search input {
+  width: 100%; min-height: 54px; padding: 0 48px 0 46px; border: 0; border-radius: 18px;
+  background: #fffaf6; color: #222231; font-size: 16px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px #e2cdbd, 0 10px 24px -18px #5a3b2a;
+  transition: box-shadow .2s ease, background-color .2s ease;
+}
+.atlas-dialog .atlas-filters .atlas-search input::placeholder { color: #9a8a84; }
+.atlas-dialog .atlas-filters .atlas-search input:focus {
+  outline: none; background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--atlas-copper), 0 0 0 5px #a6755e1f, 0 12px 26px -18px #5a3b2a;
+}
+.atlas-search input::-webkit-search-cancel-button { display: none; }
+.atlas-search-clear {
+  position: absolute; right: 7px; top: 50%; display: grid; width: 40px; height: 40px; place-items: center;
+  border-radius: 50%; background: #f1e3d7; color: #6e4937; transform: translateY(-50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-search-clear { animation: atlas-pop .22s cubic-bezier(.2, .9, .3, 1.3) both; }
+}
+@keyframes atlas-pop { from { opacity: 0; scale: .6; } }
+
+/* Filter captions: small caps instead of heavy labels. */
+.atlas-dialog .atlas-knowledge-filters :is(label, div) > span[aria-hidden] {
+  margin: 4px 0 5px 4px; color: #8a6a58; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+.atlas-dialog .atlas-knowledge-filters { gap: 10px 8px; }
+.atlas-dialog .atlas-filters .kit-select { min-height: 48px; border-radius: 14px; }
+
+/* Result header: title and a count that pops when it changes. */
+.atlas-result-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.atlas-result-head h2 { margin: 0 !important; }
+.atlas-result-count, .atlas-results p { display: inline-flex; align-items: baseline; gap: 5px; }
+.atlas-result-count b, .atlas-results p b {
+  display: inline-block; min-width: 26px; padding: 2px 8px; border-radius: 999px; text-align: center;
+  background: #a6755e1f; color: var(--atlas-copper-deep); font-size: 12px; font-weight: 800;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-result-count b, .atlas-results p b { animation: atlas-pop .3s cubic-bezier(.2, .9, .3, 1.4) both; }
+}
+
+/* List rows: lighter cards that rise in one after another. */
+.atlas-dialog .atlas-list { gap: 10px; }
+.atlas-dialog .atlas-list > li,
+.atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) button {
+  border: 0; border-radius: 20px; background: #fffaf6;
+  box-shadow: inset 0 0 0 1px #ead9cb, 0 12px 24px -20px #5a3b2a;
+}
+.atlas-dialog .atlas-entity-list { gap: 10px; }
+.atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) button { gap: 14px; padding: 10px 14px 10px 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-dialog :is(.atlas-list, .atlas-entity-list) > li { animation: atlas-row-in .42s cubic-bezier(.2, .75, .3, 1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+  .atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) button,
+  .atlas-dialog .atlas-list-toggle { transition: transform .18s ease, box-shadow .2s ease; }
+  .atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) button:active,
+  .atlas-dialog .atlas-list-toggle:active { transform: scale(.985); }
+}
+@keyframes atlas-row-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Thumbnails take the brand's tile shape. A mask also clips shadows, so none here. */
+.atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) button > .atlas-record-art,
+.atlas-dialog .atlas-list-toggle .atlas-portrait {
+  width: 66px; height: 66px; border-radius: 0; -webkit-mask: var(--brand-mask); mask: var(--brand-mask);
+}
+.atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) button > .atlas-record-art img { object-fit: cover; }
+.atlas-dialog .atlas-list-toggle { grid-template-columns: 66px minmax(0, 1fr) 32px; gap: 14px; min-height: 86px; padding: 10px 12px 10px 10px; }
+.atlas-dialog .atlas-list-toggle strong { font-size: 1.08rem; }
+.atlas-dialog .atlas-list-toggle small { font-size: 12px; line-height: 1.35; color: #5d5960; }
+.atlas-dialog .atlas-list-toggle .atlas-portrait img { object-fit: cover; object-position: 50% 30%; }
+
+/* Expand control: a small copper disc whose plus turns into a cross. */
+.atlas-dialog .atlas-list-toggle > span:last-child {
+  display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%;
+  background: #f3e6da; color: var(--atlas-copper-deep); font-size: 0;
+}
+/* Drawn, not typed: a text "+" sits off-centre by the font's metrics. */
+.atlas-dialog .atlas-list-toggle > span:last-child { position: relative; }
+/* Absolute: the hidden "+"/"−" text is still a grid item and would push the cross up. */
+.atlas-dialog .atlas-list-toggle > span:last-child::before {
+  content: ''; position: absolute; inset: 0; margin: auto; width: 12px; height: 12px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  border-radius: 1px;
+  transition: rotate .25s cubic-bezier(.2, .9, .3, 1.2);
+}
+.atlas-dialog .atlas-list-toggle[aria-expanded='true'] > span:last-child { background: var(--atlas-copper); color: #fff8f2; }
+.atlas-dialog .atlas-list-toggle[aria-expanded='true'] > span:last-child::before { rotate: 45deg; }
+
+/* Arrow on knowledge rows: same disc, with a chevron. */
+.atlas-dialog .atlas-entity-list:not(.atlas-entity-gallery) .atlas-entity-arrow {
+  display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%;
+  background: #f3e6da; font-size: 18px; line-height: 1;
+}
+
+/* Portraits without a picture: a tinted tile with the initial in cream. */
+.atlas-portrait[data-portrait='initial'] {
+  --initial: #8a6a3f;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--initial) 62%, #f6e7d3), var(--initial));
+  color: #fff6ea; text-shadow: 0 1px 6px rgb(0 0 0 / .18);
+}
+.atlas-portrait[data-tint='1'] { --initial: #4f6b84; }
+.atlas-portrait[data-tint='2'] { --initial: #9a5b43; }
+.atlas-portrait[data-tint='3'] { --initial: #5f6f45; }
+.atlas-portrait[data-tint='4'] { --initial: #6d5a86; }
+.atlas-portrait[data-tint='5'] { --initial: #3f7570; }
+
+/* Expanded quick view: softer actions. */
+.atlas-dialog .atlas-quick { border-top-color: #efe3d8; padding: 12px 14px 14px; }
+.atlas-dialog .atlas-quick-actions { gap: 6px; }
+.atlas-dialog .atlas-quick-actions .atlas-action { border: 0; border-radius: 12px; background: #f3e6da; color: #6e4937; }
+.atlas-dialog .atlas-quick-actions .atlas-action:first-child { background: linear-gradient(160deg, #b47f66, #93604c); color: #fff8f2; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-dialog .atlas-quick:not([hidden]) { animation: atlas-row-in .3s cubic-bezier(.2, .75, .3, 1) both; }
+}
+
+/* Records without a picture: the collection icon on a tinted tile. */
+.atlas-entity-image[data-empty] { background: linear-gradient(150deg, color-mix(in srgb, var(--gallery-tint) 55%, #f3e2cc), var(--gallery-tint)); color: #fff4e6; }
+.atlas-entity-image[data-empty] svg { width: 42%; max-width: 30px; stroke-width: 1.6; opacity: 1; }
+.atlas-entity-image[data-empty]::after { display: none; }
+.atlas-entity-gallery .atlas-entity-image[data-empty] svg { max-width: 46px; }
+
+/* Testament switch: "Todos" narrower so both testaments fit on one line. */
+.atlas-dialog .atlas-filters > .atlas-selector { grid-template-columns: .62fr 1fr 1fr; grid-auto-flow: row; }
+.atlas-dialog .atlas-filters > .atlas-selector button { font-size: 12px; white-space: nowrap; padding-inline: 4px; }
+
+.atlas-dialog .atlas-gallery { gap: 6px; padding-inline: 12px; }
+.atlas-dialog .atlas-gallery-tile { border-radius: 16px; }
+.atlas-dialog .atlas-gallery-frame { overflow: hidden; border: 0; background: #efe2d6; box-shadow: inset 0 0 0 1px rgb(166 117 94 / .22), 0 6px 14px -10px rgb(78 46 30 / .45); }
+.atlas-dialog .atlas-gallery-frame > .atlas-portrait img { object-fit: cover; object-position: 50% 28%; }
+/* The name is revealed on a soft fade under the finger or cursor (slide-to-reveal stays intact). */
+.atlas-dialog .atlas-gallery-caption {
+  padding: 22px 8px 8px; border: 0; border-radius: 0;
+  background: linear-gradient(0deg, rgb(12 13 20 / .88), rgb(12 13 20 / .4) 55%, transparent);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #f6e3c6; font-size: clamp(11px, 3cqi, 14px); text-align: left;
+}
+.atlas-dialog .atlas-gallery [data-ripple='center'] .atlas-gallery-caption {
+  padding: 26px 10px 10px; color: #ffe3b8; font-size: clamp(13px, 3.6cqi, 17px); text-align: center;
+}
+.atlas-dialog .atlas-gallery [data-ripple='center'] .atlas-gallery-frame {
+  box-shadow: inset 0 0 0 1.5px #d6a58f, 0 18px 36px -10px #000c;
+}
+
+/* ---- Atlas landing: collection cards like the Estudos tiles ---- */
+.atlas-dialog-knowledge .atlas-collection-featured { gap: 10px; }
+.atlas-dialog .atlas-dialog-knowledge .atlas-collection-card[data-category],
+.atlas-dialog-knowledge .atlas-collection-card[data-category] {
+  min-height: 150px; padding: 12px 40px 12px 13px; border: 0; border-radius: 18px;
+  background: color-mix(in srgb, var(--atlas-accent) 30%, #14131a);
+  box-shadow: inset 0 0 0 1px rgb(255 240 222 / .14), 0 14px 26px -18px #2b1b12;
+}
+.atlas-dialog-knowledge .atlas-collection-card::after {
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--atlas-accent) 32%, #121118) 0%, color-mix(in srgb, var(--atlas-accent) 22%, #12111899) 32%, transparent 68%),
+    linear-gradient(180deg, rgb(10 10 14 / .2), transparent 34%);
+}
+.atlas-dialog-knowledge .atlas-collection-card .atlas-collection-art { opacity: 1; }
+.atlas-dialog-knowledge .atlas-collection-card .atlas-collection-label {
+  position: relative; inset: auto; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.atlas-dialog-knowledge .atlas-collection-card .atlas-collection-label strong {
+  font-family: var(--font-literary); font-size: 1.04rem; font-weight: 600; line-height: 1.12; text-shadow: 0 1px 10px rgb(0 0 0 / .4);
+}
+.atlas-dialog-knowledge .atlas-collection-card .atlas-collection-arrow {
+  right: 10px; bottom: 12px; display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%;
+  background: rgb(255 248 238 / .16); color: #fff8ee; font-size: 1rem; text-shadow: none;
+  box-shadow: inset 0 0 0 1px rgb(255 248 238 / .22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+/* The collection icon returns as a cream tile in the brand's shape. */
+.atlas-dialog-knowledge .atlas-collection-card .atlas-collection-icon {
+  position: absolute; top: 11px; left: 11px; display: grid; width: 34px; height: 34px; border: 0; border-radius: 0;
+  background: linear-gradient(160deg, #fffaf2, #f1e2cf); color: color-mix(in srgb, var(--atlas-accent) 55%, #2b1d16); box-shadow: none;
+  -webkit-mask: var(--brand-mask); mask: var(--brand-mask);
+}
+@container (max-width: 520px) {
+  .atlas-dialog-knowledge .atlas-collection-card .atlas-collection-icon { display: grid; }
+}
+.atlas-dialog .atlas-dialog-knowledge .atlas-collection-card[data-category] .atlas-collection-label strong { font-size: clamp(.92rem, 4.2cqi, 1.1rem); font-family: var(--font-literary); font-weight: 600; }
+.atlas-dialog .atlas-dialog-knowledge .atlas-collection-card[data-category] > .atlas-collection-arrow { color: #fff8ee; }
+
+/* ---- Quick view (expanded list row): tags, a role line, and facts with icons ---- */
+.atlas-dialog .atlas-quick { display: grid; gap: 10px; }
+.atlas-dialog .atlas-quick p { margin: 0; }
+.atlas-quick-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.atlas-quick-tags span {
+  padding: 4px 10px; border-radius: 999px; background: #f3e6da; color: var(--atlas-copper-deep);
+  font-size: 11px; font-weight: 800; letter-spacing: .02em;
+}
+.atlas-quick-tags span + span { background: #fff; box-shadow: inset 0 0 0 1px #ead9cb; color: #6b5a50; }
+.atlas-dialog .atlas-quick .atlas-quick-role { color: #2a2730; font: 600 1.06rem/1.2 var(--font-literary); }
+.atlas-dialog .atlas-quick .atlas-quick-alias { color: #6d6870; font-size: 12px; font-style: italic; }
+.atlas-dialog .atlas-quick .atlas-quick-summary { color: #34313a; font-size: 14px; line-height: 1.55; }
+.atlas-quick-facts { display: grid; gap: 6px; margin: 0; }
+.atlas-quick-facts > div {
+  display: grid; gap: 2px; padding: 8px 11px; border-radius: 13px; background: #f8efe7;
+}
+.atlas-quick-facts dt {
+  display: flex; align-items: center; gap: 6px; color: var(--atlas-copper-deep);
+  font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+}
+.atlas-quick-facts dd { margin: 0 0 0 20px; color: #2a2730; font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-dialog .atlas-quick:not([hidden]) { animation: none; }
+  .atlas-dialog .atlas-quick:not([hidden]) > * { animation: atlas-row-in .38s cubic-bezier(.2, .75, .3, 1) both; }
+  .atlas-dialog .atlas-quick > :nth-child(2) { animation-delay: 40ms; }
+  .atlas-dialog .atlas-quick > :nth-child(3) { animation-delay: 80ms; }
+  .atlas-dialog .atlas-quick > :nth-child(4) { animation-delay: 120ms; }
+  .atlas-dialog .atlas-quick > :nth-child(5) { animation-delay: 160ms; }
+  .atlas-dialog .atlas-quick > :nth-child(n+6) { animation-delay: 200ms; }
+}
+
+/* ---- Profile: section cards like the list rows, headings with an icon tile ---- */
+.atlas-dialog .atlas-profile { gap: 12px; }
+.atlas-dialog .atlas-profile-section {
+  padding: 16px; border: 0; border-radius: 22px; background: #fffaf6;
+  box-shadow: inset 0 0 0 1px #ead9cb, 0 12px 24px -20px #5a3b2a;
+}
+.atlas-dialog .atlas-section-title { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+.atlas-section-icon {
+  display: grid; flex: none; width: 36px; height: 36px; place-items: center;
+  background: linear-gradient(160deg, var(--section-tone, #b47f66), var(--section-tone-deep, #93604c)); color: #fff8ee;
+}
+.atlas-section-icon svg { width: 20px; height: 20px; overflow: visible; }
+.atlas-dialog .atlas-profile-section .atlas-meta {
+  color: #8a6a58; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+}
+
+/* Hero: the portrait settles in with a slow zoom. */
+.atlas-dialog .atlas-profile-hero { border: 0; border-radius: 24px; padding: 12px; box-shadow: 0 22px 40px -22px #1d1410; }
+.atlas-dialog .atlas-profile-hero .atlas-portrait { border-radius: 16px; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-dialog .atlas-profile-hero .atlas-portrait img { animation: atlas-hero-zoom 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+  .atlas-dialog .atlas-profile-section { animation: atlas-row-in .45s cubic-bezier(.2, .75, .3, 1) both; }
+  .atlas-dialog .atlas-profile-section:nth-of-type(2) { animation-delay: 60ms; }
+  .atlas-dialog .atlas-profile-section:nth-of-type(n+3) { animation-delay: 110ms; }
+}
+@keyframes atlas-hero-zoom { from { scale: 1.08; filter: saturate(.7) brightness(.92); } }
+
+/* Scripture rows: softer cards with a copper chevron disc. */
+.atlas-dialog :is(.atlas-passage-list, .atlas-timeline) .atlas-scripture {
+  padding: 9px 10px 9px 13px; border-radius: 14px; background: #f6ece2;
+}
+.atlas-dialog :is(.atlas-passage-list, .atlas-timeline, .atlas-quick) .atlas-scripture > span[aria-hidden] {
+  display: grid; width: 26px; height: 26px; place-items: center; grid-row: 1 / span 2; grid-column: 2;
+  border-radius: 50%; background: #fffaf6; color: var(--atlas-copper-deep); font-size: 16px;
+}
+.atlas-dialog .atlas-passage-list { gap: 6px; }
+
+/* Timeline: a copper rail with ringed stops; the place and the linked event share one row. */
+.atlas-dialog .atlas-timeline { padding-left: 8px; }
+.atlas-dialog .atlas-timeline li { padding: 0 0 14px 18px; border-left: 2px solid #e3cbbb; }
+.atlas-dialog .atlas-timeline li::before {
+  top: 17px; left: -7px; width: 12px; height: 12px; background: var(--atlas-copper); box-shadow: 0 0 0 3px #fffaf6, 0 0 0 4.5px #d9b8a4;
+}
+.atlas-timeline-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 2px 0; }
+.atlas-dialog .atlas-timeline-place { display: inline-flex; align-items: center; gap: 4px; padding: 0; color: #6d5a4e; font-size: 12px; font-weight: 600; }
+.atlas-timeline-place svg { color: var(--atlas-copper); }
+.atlas-timeline-event {
+  position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 12px;
+  border-radius: 999px; background: #f3e6da; color: var(--atlas-copper-deep); font-size: 12px; font-weight: 800;
+}
+.atlas-timeline-event::after { content: ''; position: absolute; inset: -7px -2px; }
+
+/* Route: numbered stops on a rail; the name, the map button on the same line, the note under it. */
+.atlas-dialog .atlas-travel { padding-left: 0; }
+.atlas-dialog .atlas-travel li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
+  min-height: 48px; padding: 0 0 12px; border-left: 0; font-size: 14px;
+}
+.atlas-dialog .atlas-travel li::before {
+  top: 30px; bottom: 2px; left: 13px; width: 2px; height: auto; border-radius: 2px; background: #e3cbbb;
+}
+.atlas-dialog .atlas-travel li:last-child::before { display: none; }
+.atlas-travel-step {
+  display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%;
+  background: linear-gradient(160deg, #b47f66, #93604c); color: #fff8ee; font-size: 12px; font-weight: 800;
+}
+.atlas-dialog .atlas-travel .atlas-travel-name { justify-self: start; min-height: 0; padding: 0; color: #222231; font-size: 15px; font-weight: 700; text-align: left; }
+.atlas-dialog .atlas-travel button.atlas-travel-name { min-height: 44px; color: #222231; }
+.atlas-dialog .atlas-travel button.atlas-travel-name span { color: var(--atlas-copper); }
+.atlas-dialog .atlas-travel .atlas-travel-map {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 11px; border-radius: 999px;
+  background: #f3e6da; color: var(--atlas-copper-deep); font-size: 11.5px; font-weight: 800;
+}
+.atlas-travel-map { position: relative; }
+.atlas-travel-map::after { content: ''; position: absolute; inset: -5px 0; }
+.atlas-dialog .atlas-travel p { grid-column: 2 / -1; margin-top: 2px; color: #6d6870; font-size: 12.5px; line-height: 1.4; }
+
+/* People thumbnails in family and connections take the brand shape too. */
+.atlas-dialog :is(.atlas-connection-previews, .atlas-relation-person, .atlas-tree-root) .atlas-portrait {
+  border-radius: 0; -webkit-mask: var(--brand-mask); mask: var(--brand-mask);
+}
+.atlas-dialog .atlas-connection-previews .atlas-portrait, .atlas-dialog .atlas-relation-person .atlas-portrait { width: 48px; height: 48px; }
+.atlas-dialog .atlas-connection-previews .atlas-portrait img, .atlas-dialog .atlas-relation-person .atlas-portrait img,
+.atlas-dialog .atlas-tree-root .atlas-portrait img { object-fit: cover; object-position: 50% 28%; }
+.atlas-dialog .atlas-connection-previews button { gap: 12px; padding: 8px 12px 8px 8px; border: 0; border-radius: 16px; background: #f8efe7; }
+.atlas-dialog .atlas-connection-previews strong { font: 650 1rem/1.15 var(--font-literary); }
+.atlas-dialog .atlas-tree-root { gap: 12px; }
+.atlas-dialog .atlas-tree-root strong { font: 650 1.1rem/1.15 var(--font-literary); }
+.atlas-dialog .atlas-tree-branch { margin-left: 27px; padding-left: 14px; border-left: 2px solid #e3cbbb; }
+.atlas-dialog .atlas-tree-branch h4 { color: #8a6a58; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+
+/* Secondary actions: copper-tinted pills instead of beige boxes. */
+.atlas-dialog .atlas-profile .atlas-action, .atlas-dialog .atlas-profile ~ .atlas-action {
+  border: 0; border-radius: 14px; padding-inline: 14px; background: #f3e6da; color: var(--atlas-copper-deep);
+}.atlas-dialog :is(.atlas-passage-list, .atlas-timeline, .atlas-quick) .atlas-scripture strong { grid-column: 1; }
+.atlas-dialog .atlas-profile .atlas-journey > .atlas-action { background: #262737; color: #fff2d5; }
+
+/* ---- Knowledge records (peoples, places, events): hero tags, era chips, lighter nested cards ---- */
+.atlas-dialog .atlas-entity-hero {
+  gap: 14px; padding: 12px 12px 16px; border: 0; border-radius: 24px;
+  box-shadow: inset 0 0 0 1px #ead9cb, 0 18px 34px -24px #5a3b2a;
+}
+.atlas-dialog .atlas-entity-hero > div { padding-inline: 4px; }
+.atlas-dialog .atlas-entity-hero .atlas-meta { color: #8a6a58; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.atlas-dialog .atlas-entity-hero h1 { font-size: clamp(2rem, 9cqi, 2.6rem); line-height: 1.05; }
+.atlas-dialog .atlas-entity-hero h1 + .atlas-meta { text-transform: none; letter-spacing: 0; font-size: 12px; font-style: italic; font-weight: 600; }
+.atlas-dialog .atlas-entity-hero h1 ~ p:not(.atlas-meta):not(.atlas-date) { color: #34313a; font-size: 15px; line-height: 1.5; }
+.atlas-dialog .atlas-era-actions { gap: 6px; margin-top: 12px; }
+.atlas-dialog .atlas-era-actions .atlas-action {
+  min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #f3e6da; color: var(--atlas-copper-deep); font-size: 12px;
+}
+.atlas-dialog .atlas-date { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: #f8efe7; }
+.atlas-dialog .atlas-date strong { color: #2a2730; font: 650 1.05rem/1.2 var(--font-literary); }
+.atlas-dialog .atlas-date small { color: #6d6870; font-size: 11.5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-dialog .atlas-entity-hero .atlas-entity-image img { animation: atlas-hero-zoom 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+}
+
+/* Related records inside a section: soft tinted rows, not cards inside a card. */
+.atlas-dialog .atlas-relation-group h3 {
+  margin: 4px 0 8px; color: #8a6a58; font: 800 10px/1.2 var(--font-sans, inherit); letter-spacing: .09em; text-transform: uppercase;
+}
+.atlas-dialog .atlas-relation-group + .atlas-relation-group { margin-top: 14px; }
+.atlas-dialog .atlas-profile-section .atlas-entity-list:not(.atlas-entity-gallery) button {
+  background: #f8efe7; box-shadow: none; border-radius: 18px;
+}
+.atlas-dialog .atlas-profile-section .atlas-entity-list:not(.atlas-entity-gallery) .atlas-entity-arrow { background: #fffaf6; }
+.atlas-dialog .atlas-profile-section .atlas-passage-list .atlas-scripture { background: #f8efe7; }
+.atlas-dialog .atlas-sources a { color: var(--atlas-copper-deep); font-weight: 600; text-underline-offset: 3px; }
+/* Map actions are the main move on a place: copper, with a pin. */
+.atlas-dialog .atlas-action.atlas-locate {
+  gap: 8px; width: 100%; justify-content: center; border: 0; border-radius: 16px;
+  background: linear-gradient(160deg, #b47f66, #93604c); color: #fff8f2; font-size: 13.5px;
+  box-shadow: 0 12px 22px -16px #6b3d28;
+}
+.atlas-dialog .atlas-entity-detail .atlas-profile-section .atlas-action:only-of-type,
+.atlas-dialog .atlas-entity-detail .atlas-profile-section > .atlas-action {
+  background: linear-gradient(160deg, #b47f66, #93604c); color: #fff8f2;
+}
+/* ---- Connections: a constellation on midnight, the person at the centre, relations in orbit ---- */
+.atlas-dialog .atlas-connections { gap: 14px; }
+.atlas-constellation {
+  position: relative; isolation: isolate; width: 100%; max-width: 480px; height: clamp(300px, 86cqi, 380px); margin-inline: auto;
+  overflow: hidden; border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 50%, #3a2b29 0%, #1d1b26 58%, #151721 100%);
+  box-shadow: inset 0 0 0 1px #f1dace1f, 0 22px 40px -24px #0b0a10;
+}
+/* A faint star field. */
+.atlas-constellation::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: radial-gradient(1px 1px at 12% 18%, #f6e3c6 50%, transparent 51%), radial-gradient(1px 1px at 82% 12%, #f6e3c6 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 70% 84%, #f6e3c6 50%, transparent 51%), radial-gradient(1px 1px at 24% 76%, #f6e3c6 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 58%, #f6e3c6 50%, transparent 51%), radial-gradient(1.2px 1.2px at 6% 48%, #f6e3c6 50%, transparent 51%);
+}
+.atlas-constellation-lines { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; }
+.atlas-constellation-lines path { fill: none; stroke: #d6a58f; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .75; }
+.atlas-constellation-orbit { fill: none; stroke: #f1dace; stroke-width: 1; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; opacity: .18; }
+
+.atlas-constellation-root {
+  position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 6px; translate: -50% -42%;
+}
+.atlas-constellation-root .kit-shape-ring { --shape-ring-width: 3px; width: 96px; height: 96px; --shape-ring: linear-gradient(145deg, #ffe3b8, #c38a6f 50%, #f3c9a8); }
+.atlas-constellation-root strong { color: #ffe3b8; font: 650 1.2rem/1.1 var(--font-literary); text-shadow: 0 2px 10px #000a; }
+.atlas-constellation-glow {
+  position: absolute; z-index: -1; top: 48px; left: 50%; width: 190px; height: 190px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #d6a58f55 0%, #d6a58f18 45%, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-constellation-glow { animation: atlas-glow 3.6s ease-in-out infinite; }
+}
+@keyframes atlas-glow { 50% { scale: 1.15; opacity: .7; } }
+
+.atlas-constellation-node {
+  position: absolute; display: grid; justify-items: center; gap: 3px; width: 92px; min-height: 44px; padding: 4px;
+  border-radius: 16px; translate: -50% -38%; text-align: center; color: #f6eee6;
+}
+.atlas-constellation-node .kit-shape-ring { width: 58px; height: 58px; --shape-ring: linear-gradient(145deg, #f3d9c8, #b98068 55%, #e8c1ab); }
+.atlas-constellation-node strong { max-width: 100%; overflow: hidden; color: #f6eee6; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.atlas-constellation-node small {
+  padding: 2px 7px; border-radius: 999px; background: #d6a58f2e; color: #f1d2c1; font-size: 10px; font-weight: 700; line-height: 1.3;
+}
+.atlas-constellation-node:focus-visible { outline: 2px solid #ffe3b8; outline-offset: 2px; }
+.atlas-constellation .atlas-portrait { width: 100%; height: 100%; aspect-ratio: auto; }
+.atlas-constellation .atlas-portrait img { object-fit: cover; object-position: 50% 28%; }
+.atlas-constellation[data-nodes='5'] .atlas-constellation-node, .atlas-constellation[data-nodes='6'] .atlas-constellation-node { width: 84px; }
+.atlas-constellation[data-nodes='5'] .atlas-constellation-node .kit-shape-ring, .atlas-constellation[data-nodes='6'] .atlas-constellation-node .kit-shape-ring { width: 50px; height: 50px; }
+.atlas-constellation[data-nodes='5'] .atlas-constellation-root .kit-shape-ring, .atlas-constellation[data-nodes='6'] .atlas-constellation-root .kit-shape-ring { width: 84px; height: 84px; }
+
+/* Explored path: small pills joined by chevrons. */
+.atlas-dialog .atlas-history { gap: 6px; font-size: 12.5px; }
+.atlas-dialog .atlas-history li { display: inline-flex; align-items: center; gap: 6px; }
+.atlas-dialog .atlas-history li + li::before { margin: 0; color: #b08f7c; }
+.atlas-dialog .atlas-history li[aria-current] { padding: 6px 12px; border-radius: 999px; background: var(--atlas-copper); color: #fff8f2; font-weight: 800; }
+.atlas-dialog .atlas-history button {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; background: #f3e6da; color: var(--atlas-copper-deep);
+  font-weight: 700; text-decoration: none;
+}
+
+/* Relation list under the constellation: tinted rows, brand-shaped faces, the verse as a pill. */
+.atlas-dialog .atlas-relation-list { display: grid; gap: 8px; }
+.atlas-dialog .atlas-relation-list li {
+  gap: 8px; padding: 6px 8px 6px 6px; border: 0; border-radius: 18px; background: #fffaf6;
+  box-shadow: inset 0 0 0 1px #ead9cb;
+}
+.atlas-dialog .atlas-relation-list .atlas-relation-person { gap: 12px; }
+.atlas-dialog .atlas-relation-person strong { font: 650 1rem/1.15 var(--font-literary); }
+.atlas-dialog :is(.atlas-relation-list, .atlas-tree-branch) .atlas-scripture {
+  min-height: 34px; padding: 0 10px; border-radius: 999px; background: #f3e6da; color: var(--atlas-copper-deep); font-size: 11.5px; font-weight: 700;
+}
+.atlas-dialog .atlas-connections > .atlas-action { justify-self: stretch; }.atlas-constellation:is([data-nodes='1'], [data-nodes='2']) { height: clamp(230px, 64cqi, 290px); }
+.atlas-constellation:not([data-nodes='1']):not([data-nodes='2']) { height: clamp(360px, 108cqi, 440px); }
+.atlas-constellation-root { translate: -50% -37.5%; }
+.atlas-constellation-node strong, .atlas-constellation-node small { position: relative; }
+.atlas-constellation-node strong { padding: 0 4px; border-radius: 6px; background: #1b1a24b3; }.atlas-constellation-node strong {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip;
+  background: #1b1a24e6; line-height: 1.2;
+}
+.atlas-constellation-node small { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #3a2c2f; }
+.atlas-constellation:is([data-nodes='3'], [data-nodes='4']) { height: clamp(330px, 98cqi, 400px); }.atlas-constellation.atlas-constellation:is([data-nodes='3'], [data-nodes='4']) { height: clamp(330px, 98cqi, 400px); }
+.atlas-constellation-label {
+  display: grid; justify-items: center; gap: 3px; max-width: 100%; padding: 4px 6px 5px; border-radius: 12px; background: #1b1a24f2;
+}
+.atlas-constellation-node .atlas-constellation-label strong { padding: 0; background: none; }
+.atlas-constellation-node .atlas-constellation-label small { background: #3a2c2f; }/* Route rail runs continuously behind the numbered stops; each stop sits on top of it. */
+.atlas-dialog .atlas-travel li::before { z-index: 0; top: 14px; bottom: -14px; }
+.atlas-travel-step { position: relative; z-index: 1; box-shadow: 0 0 0 3px #fffaf6; }.atlas-travel-step { box-shadow: none; }
+
+/* The A–Z index spans the full-bleed gallery. */
+.atlas-catalog-gallery .az-index { --az-bleed: 0px; padding-inline: max(18px, calc((100% - 900px) / 2)); }

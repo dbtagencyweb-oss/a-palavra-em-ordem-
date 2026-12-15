@@ -4,6 +4,8 @@ import {
   completeDay,
   createProgress,
   isDayUnlocked,
+  MAIN_TRAIL,
+  mapDayUnlockAt,
   nextDay,
   refreshForToday,
   stepsForLesson,
@@ -83,6 +85,30 @@ describe('desbloqueio diário (unlock)', () => {
     expect(isDayUnlocked(p, 2, MON)).toBe(false)
     expect(isDayUnlocked(p, 2, TUE)).toBe(true)
     expect(isDayUnlocked(p, 3, TUE)).toBe(false)
+    expect(mapDayUnlockAt(p, 2, MON, new Date(2026, 10, 16, 23, 59))).toBe(new Date(2026, 10, 17).getTime())
+    expect(mapDayUnlockAt(p, 2, TUE)).toBeUndefined()
+  })
+
+  it('allows Founder to complete the next map lesson on the same day without skipping or increasing the streak twice', () => {
+    const p = completeDay(createProgress(), day(1), 0, MON).progress
+    expect(isDayUnlocked(p, 3, MON, MAIN_TRAIL, true)).toBe(false)
+    const second = completeDay(p, day(2), 0, MON, MAIN_TRAIL, true)
+    expect(second.progress.completedDays[2]).toBe(MON)
+    expect(second.progress.streak).toBe(1)
+    expect(second.stepsGained).toBe(50)
+    expect(isDayUnlocked(second.progress, 3, MON, MAIN_TRAIL, true)).toBe(true)
+    const otherTrail = 'jesus-em-ordem'
+    const tracked = completeDay(p, day(1), 0, MON, otherTrail, true).progress
+    expect(isDayUnlocked(tracked, 2, MON, otherTrail, true)).toBe(false)
+  })
+
+  it('lets Founders advance in a study today after completing the previous lesson', () => {
+    const study = 'estudo-romanos'
+    const first = completeDay(createProgress(), day(1), 0, MON, study).progress
+    expect(isDayUnlocked(first, 2, MON, study)).toBe(false)
+    expect(isDayUnlocked(first, 2, MON, study, true)).toBe(true)
+    expect(isDayUnlocked(first, 3, MON, study, true)).toBe(false)
+    expect(completeDay(first, day(2), 0, MON, study, true).progress.trails?.[study]?.[2]).toBe(MON)
   })
 
   it('opens only one new day even after several days away', () => {

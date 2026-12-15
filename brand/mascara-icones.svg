@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="300px" height="300px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 2669.02 2666.08"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:url(#id0);fill-rule:nonzero}
+   ]]>
+  </style>
+  <radialGradient id="id0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-4.53075 -4.89468 4.89468 -4.53075 591 36809)" cx="3362.97" cy="3679.19" r="1334.51" fx="3362.97" fy="3679.19">
+   <stop offset="0" style="stop-opacity:1; stop-color:#56612B"/>
+   <stop offset="0.0705882" style="stop-opacity:1; stop-color:#6D7A3E"/>
+   <stop offset="0.219608" style="stop-opacity:1; stop-color:#717F40"/>
+   <stop offset="0.419608" style="stop-opacity:1; stop-color:#AABA68"/>
+   <stop offset="0.541176" style="stop-opacity:1; stop-color:#D3E1A2"/>
+   <stop offset="0.670588" style="stop-opacity:1; stop-color:#BECC7D"/>
+   <stop offset="0.831373" style="stop-opacity:1; stop-color:#788646"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#758B44"/>
+  </radialGradient>
+ </defs>
+ <g id="Camada_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <path class="fil0" d="M2669.02 1333.04c0,-416.98 -28.15,-833.9 -84.36,-1054.27l-0.17 -0.66c-24.72,-107.09 -113.14,-189.85 -223.23,-206.16 -221.21,-47.94 -623.96,-71.95 -1026.75,-71.95 -402.79,0 -805.54,24.01 -1026.75,71.95 -110.09,16.31 -198.51,99.07 -223.23,206.16l-0.17 0.66c-56.21,220.37 -84.36,637.29 -84.36,1054.27 0,416.98 28.15,833.9 84.36,1054.27l0.17 0.66c24.72,107.09 113.14,189.85 223.23,206.16 221.21,47.94 623.96,71.95 1026.75,71.95 402.79,0 805.54,-24.01 1026.75,-71.95 110.09,-16.31 198.51,-99.07 223.23,-206.16l0.17 -0.66c56.21,-220.37 84.36,-637.29 84.36,-1054.27z"/>
+ </g>
+</svg>

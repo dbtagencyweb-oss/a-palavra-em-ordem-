@@ -4,15 +4,13 @@
 // captions on (none under reduced motion: only the poster). The click plays from the start with
 // sound and the player's controls; captions stay available in the controls (.vtt). The free-start
 // button shows after 2:30 of the video, or at once for whoever scrolls past without watching.
-// Pixel: VideoPlay, Video50, Video90 (once each).
+// Video milestones are counted in first-party analytics.
 import { useEffect, useRef, useState } from 'react'
 import landing from '../../../content/landing.json'
 import { freeHref } from '../links'
 import { reducedMotion } from '../motion'
-import { pixelCustom } from '../pixel'
-import { publicoTag } from '../publico'
 import { useReveal } from '../useReveal'
-import { onFreeClick } from '../track'
+import { lpEvent, onFreeClick } from '../track'
 
 const v = landing.vsl
 
@@ -50,7 +48,7 @@ function VslSection({ placeholder = false }: { placeholder?: boolean }) {
   const once = (event: string) => {
     if (sent.current.has(event)) return
     sent.current.add(event)
-    pixelCustom(event, { publico: publicoTag() })
+    lpEvent('lp_video_progress', { milestone: event })
   }
 
   // Preview: muted loop of the first seconds, with captions showing, only while on screen.

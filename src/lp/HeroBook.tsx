@@ -484,7 +484,7 @@ function Seal({ src, color }: { src: string | null; color: string }) {
 /** Below the hero, on screens narrower than 1024px: the book after the buttons, full width. */
 export function HeroBookBand() {
   return (
-    <div className="relative overflow-hidden bg-ink px-4 pb-6 md:px-10">
+    <div className="lp-hero-book-band relative overflow-hidden bg-ink px-4 pb-6 md:px-10">
       <HeroBook className="mx-auto max-w-[720px]" />
     </div>
   )

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="314px" height="317px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 423.22 428.04"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:#585570}
+    .fil2 {fill:url(#id2);fill-rule:nonzero}
+    .fil1 {fill:url(#id3);fill-rule:nonzero}
+   ]]>
+  </style>
+    <mask id="id0">
+  <radialGradient id="id1" gradientUnits="userSpaceOnUse" cx="232.36" cy="269.99" r="357.36" fx="232.36" fy="269.99">
+   <stop offset="0" style="stop-opacity:0.996078; stop-color:white"/>
+   <stop offset="1" style="stop-opacity:0.0823529; stop-color:white"/>
+  </radialGradient>
+     <rect style="fill:url(#id1)" x="-1.59" y="-1.59" width="426.4" height="380.87"/>
+    </mask>
+  <linearGradient id="id2" gradientUnits="userSpaceOnUse" x1="178.17" y1="719.74" x2="229" y2="-813.3">
+   <stop offset="0" style="stop-opacity:1; stop-color:#7C4528"/>
+   <stop offset="0.121569" style="stop-opacity:1; stop-color:#9B5D3C"/>
+   <stop offset="0.219608" style="stop-opacity:1; stop-color:#A0613F"/>
+   <stop offset="0.380392" style="stop-opacity:1; stop-color:#D49A7E"/>
+   <stop offset="0.501961" style="stop-opacity:1; stop-color:#F6DCCD"/>
+   <stop offset="0.619608" style="stop-opacity:1; stop-color:#E5B29B"/>
+   <stop offset="0.831373" style="stop-opacity:1; stop-color:#A96845"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#B07342"/>
+  </linearGradient>
+  <linearGradient id="id3" gradientUnits="userSpaceOnUse" xlink:href="#id2" x1="265" y1="641.48" x2="265" y2="-193.81">
+  </linearGradient>
+ </defs>
+ <g id="Camada_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_1727074479584">
+   <path class="fil0" style="mask:url(#id0)" d="M9.93 53.56c3.41,-26.42 10.27,-37.66 35.36,-42.69 72.26,-14.49 260.37,-14.49 332.63,0 25.09,5.03 31.96,16.27 35.37,42.69 6.56,50.74 9.86,82.67 9.92,144.06 0.01,7.25 -1.58,13.47 -5.03,19.68 -42.78,77 -179.32,71.77 -203.69,156.07 -0.31,1.07 -0.88,4.34 -2.35,4.32 -1.47,-0.02 -1.94,-3.32 -2.32,-4.38 -29.36,-82.52 -143.52,-81.76 -200.71,-150.13 -6.1,-7.3 -9.12,-15.77 -9.11,-25.61 0.06,-61.38 3.37,-93.28 9.93,-144.01z"/>
+   <path class="fil1" d="M420.3 298.39c-1.64,26.93 -3.98,52.64 -7.01,76.09 -3.41,26.42 -10.27,37.66 -35.37,42.69 -72.26,14.49 -260.37,14.49 -332.63,0 -25.09,-5.03 -31.95,-16.27 -35.36,-42.69 -3.03,-23.45 -5.37,-49.16 -7.01,-76.09 -0.11,-1.69 0.59,-3.19 1.89,-4.13 1.31,-0.93 2.86,-1.03 4.26,-0.26 63.51,34.77 183.69,13.65 198.9,104.98 1.04,7.69 6.41,7.88 7.45,0.2 15.22,-91.34 135.21,-70.41 198.72,-105.18 1.4,-0.76 2.96,-0.67 4.26,0.26 1.31,0.94 2,2.44 1.9,4.13z"/>
+   <path class="fil2" d="M218.86 325.06c78.03,-119.03 1.38,-168.93 -2.14,-242.13 -0.54,-11.72 -78.44,54.9 -49.57,144.95 2.71,8.45 6.14,16.66 9.72,24.84 1.32,3.01 4.56,2.69 4.54,-0.6 -0.17,-41.15 19.05,-69.89 19.6,-64.03 3.41,36.47 31.23,58.57 12.42,134.02 -2.44,9.78 2.77,7 5.43,2.95z"/>
+   <g>
+    <image x="95.09" y="38.24" width="225.8" height="333.89" xlink:href="icon2_fd_escuro-a-palavra-em-ordem_Images\icon2_fd_escuro-a-palavra-em-ordem_ImgID1.png"/>
+   </g>
+  </g>
+ </g>
+</svg>

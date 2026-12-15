@@ -4,7 +4,7 @@
 import publicos from '../../content/lp-publicos.json'
 
 const KEY = 'pao:publico'
-const IDS = ['inicio', 'crente'] as const
+const IDS = ['inicio', 'crente', 'aprofundar'] as const
 export type Publico = (typeof IDS)[number]
 
 /** Landing page audience → diagnosis option to pre-select (content/lp-publicos.json → diagnosticoApp.mapaUtm). */

@@ -1,0 +1,17 @@
+{
+  "templo-de-salomao": {
+    "sourceFormat": "skp",
+    "sourceVersion": "26.1.194",
+    "sourceSha256": "06E3C3FC951A7EC5A1CDACED696278106E02EF68DCDF42675FD199146437C6B3",
+    "sourcePath": "private/immersive/templo-de-salomao/source.skp",
+    "exportFormat": "glb",
+    "exportPath": "private/immersive/templo-de-salomao/templo-de-salomao.glb",
+    "exportSha256": "0CF100B910AAFAF525F7698DA067406F1DD2E1B8A1C93EE73729A385A8774984",
+    "exportBytes": 9379796,
+    "embeddedTextures": 21,
+    "author": null,
+    "sourceUrl": null,
+    "license": null,
+    "status": "awaiting-visual-review"
+  }
+}

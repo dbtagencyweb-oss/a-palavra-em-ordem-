@@ -28,6 +28,11 @@ export interface MyGroup {
 const NONE: MyGroup = { papel: null }
 export const groupLink = (codigo: string) => `${window.location.origin}/igreja/${codigo}`
 
+export interface ChurchWeeklyPost {
+  mensagem: string
+  pergunta: string
+}
+
 async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
   const sb = getSupabase()
   if (!sb) throw new Error('sem conta')
@@ -49,6 +54,8 @@ interface DevGroup {
   nome: string
   codigo: string
   membros: DevMember[]
+  publicacao?: ChurchWeeklyPost & { semana: string }
+  visualizarComoMembro?: boolean
 }
 const DEV_KEY = 'pao:dev-group'
 const devEmpty = (): DevGroup => ({ membroDe: null, nome: 'Meu grupo', codigo: Math.random().toString(36).slice(2, 12), membros: [] })
@@ -77,6 +84,12 @@ const subscribe = (fn: () => void) => {
   return () => listeners.delete(fn)
 }
 const useDev = !cloudEnabled && import.meta.env.DEV
+
+function weekStart(date: string) {
+  const monday = new Date(`${date}T00:00:00Z`)
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7)
+  return monday.toISOString().slice(0, 10)
+}
 
 const NAMES = ['Ana', 'Bruno', 'Carla', 'Davi', 'Elisa', 'Felipe', 'Gabriela', 'Henrique', 'Isabela', 'João', 'Lívia', 'Marcos', 'Natália', 'Otávio', 'Paula', 'Rafael']
 const dayKey = (offset: number) => {
@@ -107,7 +120,7 @@ function fakeMember(i: number): DevMember {
 export function devAddChurchMember(): string {
   const g = devRead()
   const leader = devLeaderProduct()
-  if (!leader || g.membroDe) return 'Compre a Licença Igreja primeiro (Simular pagamento)'
+  if (!leader || g.membroDe || g.visualizarComoMembro) return 'Abra a visão de líder para simular uma entrada'
   if (g.membros.length >= seatsFor(leader)) return 'O grupo está cheio'
   const m = fakeMember(g.membros.length)
   devWrite({ ...g, membros: [...g.membros, m] })
@@ -123,6 +136,23 @@ export function devJoinChurchGroup(): string {
 export function devResetGroup() {
   devWrite(devEmpty())
 }
+export function devSwitchToChurchLeader() {
+  const group = devRead()
+  if (!devLeaderProduct()) return
+  if (group.membroDe) devResetGroup()
+  else if (group.visualizarComoMembro) devWrite({ ...group, visualizarComoMembro: false })
+}
+export function devToggleChurchMemberView(): string {
+  const group = devRead()
+  if (group.membroDe || !devLeaderProduct()) return 'Simule a Licença Igreja para testar o seu grupo'
+  const visualizarComoMembro = !group.visualizarComoMembro
+  devWrite({ ...group, visualizarComoMembro })
+  return visualizarComoMembro ? 'Visão de membro do seu grupo' : 'Visão de líder do seu grupo'
+}
+export function useDevChurchMemberView() {
+  const group = useSyncExternalStore(subscribe, devRead)
+  return useDev && !group.membroDe && Boolean(group.visualizarComoMembro)
+}
 function devLeaderProduct() {
   const now = new Date()
   return readDevEntitlements().find((e) => e.origem === 'compra' && isChurchProduct(e.product_code) && isLive(e, now))?.product_code ?? null
@@ -132,21 +162,27 @@ function devLeaderProduct() {
 
 export function useChurchGroup() {
   const { session } = useAuth()
+  const userId = session?.user.id
   const { progress, today } = useProgress()
   const dev = useSyncExternalStore(subscribe, devRead)
   useSyncExternalStore(subscribeDevEntitlements, readDevEntitlements)
-  const [cloud, setCloud] = useState<{ group: MyGroup; panel: PanelMember[] }>({ group: NONE, panel: [] })
+  const [cloud, setCloud] = useState<{ userId: string; group: MyGroup; panel: PanelMember[]; weeklyPost: ChurchWeeklyPost | null } | null>(null)
   const [tick, setTick] = useState(0)
   const refresh = useCallback(() => setTick((n) => n + 1), [])
 
   useEffect(() => {
-    if (useDev || !session) return
+    if (useDev || !userId) return
     let alive = true
     void (async () => {
       try {
         const group = { ...NONE, ...((await rpc<MyGroup>('my_church_group')) ?? {}) }
-        const panel = group.papel === 'lider' ? await rpc<PanelMember[]>('church_group_panel') : []
-        if (alive) setCloud({ group, panel })
+        const [panel, weeklyPost] = await Promise.all([
+          group.papel === 'lider' ? rpc<PanelMember[]>('church_group_panel') : [],
+          group.ativo && group.id
+            ? rpc<ChurchWeeklyPost | null>('church_weekly_post', { p_grupo: group.id }).catch(() => null)
+            : null,
+        ])
+        if (alive) setCloud({ userId, group, panel, weeklyPost })
       } catch {
         /* no group */
       }
@@ -154,13 +190,15 @@ export function useChurchGroup() {
     return () => {
       alive = false
     }
-  }, [session, tick])
+  }, [userId, tick, today])
 
-  let group = cloud.group
-  let panel = cloud.panel
+  const ownGroup = cloud?.userId === userId ? cloud : null
+  let group = ownGroup?.group ?? NONE
+  let panel = ownGroup?.panel ?? []
+  let weeklyPost = ownGroup?.weeklyPost ?? null
   if (useDev) {
     const leader = devLeaderProduct()
-    const role = dev.membroDe ? 'membro' : leader ? 'lider' : null
+    const role = dev.membroDe || (leader && dev.visualizarComoMembro) ? 'membro' : leader ? 'lider' : null
     panel = role ? dev.membros.map((m) => panelMember(m.id, m.nome, m.progress, today)) : []
     const me = panelMember('eu', 'Você', progress, today)
     const lamp = collectiveLamp([...panel, me])
@@ -178,12 +216,27 @@ export function useChurchGroup() {
         }
       : NONE
     if (role !== 'lider') panel = []
+    if (leader && !dev.membroDe && dev.publicacao?.semana === weekStart(today)) weeklyPost = dev.publicacao
   }
 
   return {
     group,
     panel,
+    weeklyPost,
     refresh,
+    async publishWeeklyPost(post: ChurchWeeklyPost) {
+      if (group.papel !== 'lider' || !group.ativo || !group.id) throw new Error('Grupo inativo')
+      if (useDev) return devWrite({ ...devRead(), publicacao: { ...post, semana: weekStart(today) } })
+      const saved = await rpc<ChurchWeeklyPost>('publish_church_weekly_post', {
+        p_grupo: group.id,
+        p_mensagem: post.mensagem,
+        p_pergunta: post.pergunta,
+      })
+      const groupId = group.id
+      setCloud((current) => current && current.userId === userId && current.group.id === groupId
+        ? { ...current, weeklyPost: saved }
+        : current)
+    },
     async rename(nome: string) {
       if (useDev) return devWrite({ ...devRead(), nome })
       await rpc('set_church_group_name', { p_nome: nome })

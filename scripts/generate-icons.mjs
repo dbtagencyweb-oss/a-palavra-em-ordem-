@@ -1,47 +1,49 @@
-// Generates the PWA icons and favicons from the logo flame (src/ui/logoArt.ts, taken from
-// reference/logo-palavra-em-ordem.svg): a gold flame on an ink tile.
-// Run: node scripts/generate-icons.mjs
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+﻿import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import sharp from 'sharp'
 
-const art = readFileSync('src/ui/logoArt.ts', 'utf8')
-const FLAME = art.match(/LOGO_FLAME = '([^']+)'/)[1]
-const BOX = { x: 474, y: 0, w: 65.7, h: 164.2 } // the flame's box in the master artwork
+const DIR = 'public/icons'
+const INK = '#222231'
 
-const STOPS = [
-  [0, '#9C7A43'], [0.259, '#AA884D'], [0.38, '#E2C580'], [0.678, '#BD9B5A'], [0.749, '#9C7A43'], [1, '#AA884D'],
-].map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')
-
-/**
- * A 512-unit square icon. `fill` is the flame height as a share of the tile; `radius` rounds the
- * tile (0 for full-bleed icons, which the OS masks itself).
- */
-function iconSvg({ fill, radius = 0, size = 512 }) {
-  const s = (512 * fill) / BOX.h
-  const tx = 256 - (BOX.x + BOX.w / 2) * s
-  const ty = 262 - (BOX.y + BOX.h / 2) * s
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
-<defs>
-<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="579.93" y1="165.9" x2="417.39" y2="89.57">${STOPS}</linearGradient>
-<radialGradient id="g" cx="50%" cy="58%" r="46%"><stop offset="0" stop-color="#E2C580" stop-opacity="0.22"/><stop offset="1" stop-color="#E2C580" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="512" height="512" rx="${radius}" fill="#1E2230"/>
-<rect width="512" height="512" rx="${radius}" fill="url(#g)"/>
-<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${s.toFixed(4)})"><path d="${FLAME}" fill="url(#f)"/></g>
-</svg>`
+function artwork(name) {
+  const path = resolve('brand', name + '.svg')
+  return readFileSync(path, 'utf8')
+    .replace(/<!DOCTYPE[^>]*>/, '')
+    .replace(/xlink:href="([^"#]+\.png)"/g, (_, reference) => {
+      const image = readFileSync(resolve(dirname(path), reference.replaceAll('\\', '/')))
+      return 'xlink:href="data:image/png;base64,' + image.toString('base64') + '"'
+    })
 }
 
-mkdirSync('public/icons', { recursive: true })
-const out = [
-  ['icon-192.png', 192, { fill: 0.56 }],
-  ['icon-512.png', 512, { fill: 0.56 }],
-  ['maskable-512.png', 512, { fill: 0.46 }], // inside the 80% safe zone
-  ['apple-touch-icon.png', 180, { fill: 0.56 }],
-  ['favicon-32.png', 32, { fill: 0.78, radius: 96 }],
+mkdirSync(DIR, { recursive: true })
+const horizontal = artwork('logo_h1-a-palavra-em-ordem')
+const verticalDark = artwork('logo_v2-a-palavra-em-ordem')
+const mark = artwork('icon2_fd_escuro-a-palavra-em-ordem')
+const cleanIcon = artwork('icon1-a-palavra-em-ordem')
+
+const logos = {
+  'brand-horizontal': horizontal,
+  'brand-horizontal-dark': artwork('logo-a-palavra-em-ordem_menu'),
+  'brand-vertical': artwork('logo_v1-a-palavra-em-ordem'),
+  'brand-vertical-dark': verticalDark,
+  'brand-mark': mark,
+  'brand-icon': cleanIcon,
+}
+for (const [name, svg] of Object.entries(logos)) writeFileSync(`${DIR}/${name}.svg`, svg)
+
+const icons = [
+  ['icon-192.png', 192],
+  ['icon-512.png', 512],
+  ['apple-touch-icon.png', 180],
+  ['favicon-32.png', 32],
 ]
-for (const [name, size, opts] of out) {
-  await sharp(Buffer.from(iconSvg({ ...opts, size }))).png({ compressionLevel: 9 }).toFile(`public/icons/${name}`)
-  console.log('wrote public/icons/' + name)
+for (const [name, size] of icons) {
+  await sharp(Buffer.from(cleanIcon), { density: 192 })
+    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9 }).toFile(`${DIR}/${name}`)
 }
-writeFileSync('public/icons/favicon.svg', iconSvg({ fill: 0.72, radius: 112, size: 32 }))
-console.log('wrote public/icons/favicon.svg')
+writeFileSync(`${DIR}/favicon.svg`, cleanIcon)
+
+const emailLogo = await sharp(Buffer.from(verticalDark)).resize({ width: 222, height: 145, fit: 'inside' }).png().toBuffer()
+const emailTile = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="222"><rect width="300" height="222" rx="24" fill="${INK}"/></svg>`)
+await sharp(emailTile).composite([{ input: emailLogo, gravity: 'centre' }]).png().toFile(`${DIR}/logo-email.png`)

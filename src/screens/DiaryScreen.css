@@ -1,0 +1,56 @@
+/* Diário → Escrever: one card per prompt, each with its own tile in the brand's shape. */
+.diary-write-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 20px 14px; padding: 14px 16px;
+  border-radius: 20px; color: #f3e3d9;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(214 165 143 / .18), transparent 60%),
+    linear-gradient(180deg, #262c42 0%, #1c2235 100%);
+  border: 1px solid rgb(214 165 143 / .22);
+}
+.diary-write-head p { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #d6a58f; }
+.diary-write-head strong { display: block; margin-top: 2px; font-family: var(--font-literary); font-size: 19px; font-weight: 600; color: #fff3ea; }
+.diary-write-head strong::first-letter { text-transform: uppercase; }
+.diary-write-count {
+  flex: none; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #1c2235; background: #f3e3d9;
+}
+
+.diary-prompt {
+  margin: 0 20px 12px; padding: 12px 14px 10px; border-radius: 20px; background: #fffaf6;
+  border: 1px solid #e4d4c8; box-shadow: 0 10px 24px -20px rgb(60 40 25 / .45);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.diary-prompt:focus-within { border-color: var(--prompt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--prompt) 18%, transparent); }
+.diary-prompt-label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #222231; }
+.diary-prompt-tile {
+  display: grid; flex: none; width: 36px; height: 36px; place-items: center; color: #fffaf4;
+  background: var(--prompt);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  transition: transform .25s cubic-bezier(.3, .7, .4, 1.4);
+}
+.diary-prompt[data-filled] .diary-prompt-tile { transform: scale(1.06); }
+.diary-prompt textarea {
+  display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 4px 2px; resize: none; border: 0; outline: none;
+  field-sizing: content; background: transparent;
+  font-family: var(--font-literary); font-size: 17px; line-height: 1.45; color: #222231;
+}
+.diary-prompt textarea::placeholder { color: #a39b95; font-style: italic; }
+.diary-prompt-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 4px; }
+.diary-prompt-chips button {
+  min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #6b4c12;
+  background: #f7e3a3; box-shadow: inset 0 0 0 1px #c69427;
+}
+.diary-prompt-chips button[aria-pressed='true'] { opacity: .55; }
+
+/* Registros: each answer carries its prompt's tile, small. */
+.diary-entry-label { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.diary-entry-dot {
+  display: grid; flex: none; width: 20px; height: 20px; place-items: center; color: #fffaf4; background: var(--prompt);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+  mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+}
+.diary-entry-dot svg { width: 12px; height: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-prompt, .diary-prompt-tile { transition: none; }
+}

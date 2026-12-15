@@ -14,10 +14,8 @@ import data from '../../../content/lp-comparacao.json'
 import { desaturate, ERAS } from '../HeroBook'
 import { freeHref } from '../links'
 import { reducedMotion, scrollToEl } from '../motion'
-import { pixelCustom } from '../pixel'
-import { publicoTag } from '../publico'
 import { lpSound } from '../state'
-import { onFreeClick } from '../track'
+import { lpEvent, onFreeClick } from '../track'
 
 type Pergunta = (typeof data.perguntas)[number] & { arco?: { de: string; ate: string; rotulo: string } }
 const PERGUNTAS = data.perguntas as Pergunta[]
@@ -57,7 +55,7 @@ export function Compare() {
   useEffect(() => {
     if (!done || sent.current) return
     sent.current = true
-    pixelCustom('ComparacaoCompleta', { publico: publicoTag() })
+    lpEvent('lp_demo_complete', { origem: 'comparacao' })
   }, [done])
 
   const ask = (id: string) => {
@@ -89,7 +87,7 @@ export function Compare() {
                 onClick={() => ask(p.id)}
                 aria-pressed={isOn}
                 className={`flex min-h-11 w-full items-center gap-2.5 rounded-full border px-2 py-1.5 pr-4 text-left text-[15px] leading-snug transition-colors ${
-                  isOn ? 'border-gold bg-[#F5EFE3] text-ink' : isDone ? 'border-olive/40 bg-white/50 text-ink-2' : 'border-ink/15 bg-white/60 text-ink hover:border-ink/35'
+                  isOn ? 'border-gold bg-[#f6eee6] text-ink' : isDone ? 'border-olive/40 bg-white/50 text-ink-2' : 'border-ink/15 bg-white/60 text-ink hover:border-ink/35'
                 }`}
               >
                 <span
@@ -141,7 +139,7 @@ export function Compare() {
         </div>
 
         {/* With the map: paper, gold detail, the era lit. */}
-        <article className="flex flex-col rounded-card border border-gold/40 bg-[#F5EFE3] p-6 shadow-[0_18px_50px_-28px_rgba(138,100,32,0.55)]">
+        <article className="flex flex-col rounded-card border border-gold/40 bg-[#f6eee6] p-6 shadow-[0_18px_50px_-28px_rgba(138,100,32,0.55)]">
           <header className="flex items-center gap-3">
             <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-gold text-ink" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -185,6 +183,7 @@ export function Compare() {
           {done && (
             <motion.div initial={{ opacity: 0, y: reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
               <p className="font-display text-[22px] font-semibold leading-snug [text-wrap:balance] md:text-[26px]">{data.fim.texto}</p>
+              <p className="mt-3 leading-relaxed">Agora imagine poder fazer essas descobertas enquanto lê a Bíblia, explorando os personagens, os lugares e os acontecimentos de cada época.</p>
               <a
                 href={freeHref()}
                 onClick={() => onFreeClick('comparacao')}
@@ -227,7 +226,7 @@ function EraLine({ active, sweep, focus, arc }: { active: string; sweep: number;
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" role="img" aria-label={`Linha do tempo das sete eras, com ${activeName} em destaque`}>
         <path d={`M${PAD} ${LINE_Y} H${W - PAD}`} stroke="#5A3E1B" strokeOpacity="0.25" strokeWidth="1.5" strokeLinecap="round" />
         {/* The way already travelled, in gold. */}
-        {sweep > 0 && <path d={`M${x0} ${LINE_Y} H${head}`} stroke="#B8893A" strokeOpacity="0.8" strokeWidth="2" strokeLinecap="round" />}
+        {sweep > 0 && <path d={`M${x0} ${LINE_Y} H${head}`} stroke="#a96845" strokeOpacity="0.8" strokeWidth="2" strokeLinecap="round" />}
 
         {ERAS.map((e) => {
           const x = xOf(e.id)
@@ -236,7 +235,7 @@ function EraLine({ active, sweep, focus, arc }: { active: string; sweep: number;
           const focused = focus === e.id
           return (
             <g key={e.id}>
-              {on && <circle cx={x} cy={LINE_Y} r="14" fill="#E2C580" opacity={sweep >= 1 ? 0.45 : 0} className="transition-opacity duration-500" />}
+              {on && <circle cx={x} cy={LINE_Y} r="14" fill="#e5b497" opacity={sweep >= 1 ? 0.45 : 0} className="transition-opacity duration-500" />}
               {focused && !reduced && (
                 <motion.circle
                   key={`focus-${focus}-${arc?.rotulo ?? ''}`}
@@ -244,7 +243,7 @@ function EraLine({ active, sweep, focus, arc }: { active: string; sweep: number;
                   cy={LINE_Y}
                   r="10"
                   fill="none"
-                  stroke="#B8893A"
+                  stroke="#a96845"
                   strokeWidth="2"
                   initial={{ scale: 0.6, opacity: 0.9 }}
                   animate={{ scale: 2, opacity: 0 }}
@@ -269,7 +268,7 @@ function EraLine({ active, sweep, focus, arc }: { active: string; sweep: number;
                 fontSize={on ? 11 : 9.5}
                 fontWeight={on || focused ? 700 : 500}
                 fill={on ? '#3B2A14' : lit ? '#5A4A35' : '#9A8C78'}
-                fontFamily="Manrope, sans-serif"
+                fontFamily="var(--font-interface)"
               >
                 {e.nome}
               </text>
@@ -287,7 +286,7 @@ function EraLine({ active, sweep, focus, arc }: { active: string; sweep: number;
               <motion.path
                 d={`M${xOf(arc.de)} ${LINE_Y - 9} Q${(xOf(arc.de) + xOf(arc.ate)) / 2} ${LINE_Y - 40} ${xOf(arc.ate)} ${LINE_Y - 9}`}
                 fill="none"
-                stroke="#B8893A"
+                stroke="#a96845"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 initial={reduced ? false : { pathLength: 0 }}
@@ -301,7 +300,7 @@ function EraLine({ active, sweep, focus, arc }: { active: string; sweep: number;
                 fontSize="10.5"
                 fontWeight={700}
                 fill="#8A6420"
-                fontFamily="Manrope, sans-serif"
+                fontFamily="var(--font-interface)"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: reduced ? 0 : 0.5 }}

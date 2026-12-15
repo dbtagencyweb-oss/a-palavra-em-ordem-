@@ -1,59 +1,156 @@
-import { useIsPresent } from 'framer-motion'
-import { useEffect, useId, useRef, useState } from 'react'
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion'
+import { Fragment, lazy, memo, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { livros, trilha } from '../content'
 import { downloadBibleText, loadBibleText, offlineBookCount, type BibleText } from '../content/bibleText'
+import { alignedLexiconSource, bibleLexiconSource, loadBookLexicon, originalWord, originalWords, type BookLexicon, type OriginalTerm } from '../content/bibleLexicon'
 import { buildReadingLink, type PassageChapter } from '../content/readingLink'
+import { readBibleChapters, setBibleChapterRead } from '../content/readingOrder'
 import type { Livro } from '../content/types'
 import { useBibleSpeech } from '../sound/useBibleSpeech'
 import { useBibleRecording } from '../sound/useBibleRecording'
+import { readerAudio } from '../sound/readerAudio'
 import { bibleWords } from '../sound/bibleWords'
-import { CloseIcon, DownloadIcon, PauseIcon, PlayIcon } from './icons'
+import { verseKey, type HighlightColor, type VerseReference } from '../game/verseMarks'
+import { useProgress } from '../store/ProgressContext'
+import { BookmarkIcon, CheckIcon, ChevronIcon, CloseIcon, PauseIcon, PlayIcon, RepeatIcon, ShareIcon } from './icons'
 import { Sheet } from './Sheet'
+import { VerseAnnotationSheet, verseHighlightPalette } from './VerseAnnotationSheet'
+import { ExploreScriptureContext, ScriptureMapLinks, useAtlasIntegration, type AtlasReaderNavigation } from '../atlas/AtlasIntegration'
+import { entityKey, collections, type AtlasIndex, type AtlasKey } from '../content/atlasKnowledge'
+import { ReadingSoundtrack } from './ReadingSoundtrack'
+import { AaIcon, GlassPanel, GlassTrigger, ReaderSettings, revealChange, useReaderPrefs } from './ReaderChrome'
+import './BibleReader.css'
+import { GlassSelect } from './Glass'
 
-const FONT_KEY = 'pao:leitor:tamanho'
-const FONT_SIZES = [16, 18, 20, 22, 24, 26]
+const ShareSheet = lazy(() => import('./ShareSheet').then((module) => ({ default: module.ShareSheet })))
+
 const SPEECH_SPEEDS = [0.8, 1, 1.25, 1.5]
-const NAV_BUTTON = 'min-h-11 rounded-btn border border-line bg-card px-1 text-xs font-semibold text-ink-2 shadow-[0_2px_7px_rgba(45,34,22,.08)] disabled:opacity-40 disabled:shadow-none'
+const NO_MENTIONS: ReturnType<AtlasIndex['mentions']> = []
+const mentionKind: Partial<Record<keyof typeof collections, string>> = { character: 'Personagem', people: 'Povo', place: 'Lugar', event: 'Acontecimento' }
+/** One chip per record, however many times the verse names it. */
+function uniqueMentions(mentions: ReturnType<AtlasIndex['mentions']>) {
+  return [...new Map(mentions.map(({ record }) => [entityKey(record), record])).values()]
+}
+const SETTLE = [0.22, 1, 0.36, 1] as const
 
-function getFontSize() {
-  try {
-    const size = Number(localStorage.getItem(FONT_KEY))
-    if (FONT_SIZES.includes(size)) return size
-  } catch {
-    // Optional preference.
-  }
-  return 18
+type SelectedWord = { translated: string; reference: string; term: OriginalTerm }
+type SelectedVerse = { reference: VerseReference; label: string; text: string }
+type LookupWord = (word: string, index: number) => OriginalTerm | null
+const languageTag = { hebraico: 'he', aramaico: 'arc', grego: 'grc' }
+
+function verseText(text: string, wordIndex: number | undefined, lookup: LookupWord | undefined, onWord: (word: string, term: OriginalTerm) => void,
+  mentions: ReturnType<AtlasIndex['mentions']>, onEntity: (key: AtlasKey) => void) {
+  if (!mentions.length && !lookup && (wordIndex === undefined || wordIndex < 0)) return text
+  const words = bibleWords(text)
+  if (!words.length) return text
+  const highlighted = words[wordIndex ?? -1]
+  return <>{words.map(({ word, start, end }, index) => {
+    const mention = mentions.find((item) => start >= item.start && start < item.end)
+    if (mention) {
+      if (start !== mention.start) return null
+      const name = text.slice(start, mention.end)
+      const spoken = highlighted && highlighted.start >= start && highlighted.end <= mention.end
+      return <Fragment key={start}>
+        {text.slice(words[index - 1]?.end ?? 0, start)}
+        <button type="button" aria-label={`Abrir ${name} no Atlas · ${collections[mention.record.type]}`} aria-haspopup="dialog"
+          className="reader-mention" onClick={() => onEntity(entityKey(mention.record))}>
+          {spoken ? <>{text.slice(start, highlighted.start)}<mark data-current-word className="reader-mark">{highlighted.word}</mark>{text.slice(highlighted.end, mention.end)}</> : name}
+        </button>
+        {mention.end >= words.at(-1)!.end && text.slice(mention.end)}
+      </Fragment>
+    }
+    const term = lookup?.(word, index)
+    const spoken = wordIndex === index ? <mark data-current-word className="reader-mark">{word}</mark> : word
+    return <Fragment key={start}>
+      {text.slice(words[index - 1]?.end ?? 0, start)}
+      {term ? <button type="button" onClick={() => onWord(word, term)} aria-haspopup="dialog"
+        aria-label={`Ver ${word} no original`} className="reader-original">{spoken}</button> : spoken}
+      {index === words.length - 1 && text.slice(end)}
+    </Fragment>
+  })}</>
 }
 
-function verseText(text: string, wordIndex: number | undefined) {
-  if (wordIndex === undefined || wordIndex < 0) return text
-  const word = bibleWords(text)[wordIndex]
-  if (!word) return text
-  return <>{text.slice(0, word.start)}<mark data-current-word className="rounded-sm bg-gold-soft text-ink">{word.word}</mark>{text.slice(word.end)}</>
-}
+const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, lexicon, showOriginal, current, wordIndex, onWord, onAnnotation, mentions, onEntity }: {
+  book: Livro
+  chapter: number
+  number: number
+  text: string
+  color?: HighlightColor | null
+  lexicon: BookLexicon | null
+  showOriginal: boolean
+  current: boolean
+  wordIndex?: number
+  onWord(word: SelectedWord): void
+  onAnnotation(verse: SelectedVerse): void
+  mentions: ReturnType<AtlasIndex['mentions']>
+  onEntity(key: AtlasKey): void
+}) {
+  const reference = { bookId: book.id, chapter, verse: number }
+  const label = `${book.nome} ${chapter}:${number}`
+  const curated = showOriginal ? originalWords(reference) : undefined
+  const aligned = showOriginal ? lexicon?.verses[`${chapter}:${number}`] : undefined
+  const lookup: LookupWord | undefined = curated || aligned ? (word, index) => {
+    const checked = curated && originalWord(curated, word)
+    if (checked) return checked
+    const strong = aligned?.[index]
+    const term = strong && lexicon?.terms[strong]
+    return term && strong ? { ...term, strong, automatic: true } : null
+  } : undefined
+
+  return <p aria-current={current || undefined} data-current-verse={current || undefined}
+    data-verse-color={color || undefined} className="reader-verse"
+    style={color ? { '--hl': verseHighlightPalette[color].fill } as CSSProperties : undefined}>
+    <sup className="reader-num">
+      <button type="button" aria-label={`Destacar versículo ${number}`} aria-haspopup="dialog"
+        onClick={() => onAnnotation({ reference, label, text })}>{number}</button>
+    </sup>
+    {verseText(text, wordIndex, lookup, (translated, term) => onWord({ translated, reference: label, term }), mentions, onEntity)}
+  </p>
+})
 
 interface Props {
   book: Livro
   open: boolean
   onClose(): void
   embedded?: boolean
+  initialChapter?: number
+  closeLabel?: string
+  passageBackLabel?: string
   onBackToSearch?(): void
   guided?: { chapter: number; last: boolean; onAdvance(): void }
   passage?: { reference: string; chapters: PassageChapter[] }
+  atlas?: AtlasReaderNavigation
 }
 
-export function BibleReader({ book: initialBook, open, onClose, embedded = false, onBackToSearch, guided, passage }: Props) {
+export function BibleReader({ book: initialBook, open, onClose, embedded = false, initialChapter = 1, closeLabel = 'Fechar leitor', passageBackLabel = 'Voltar à lição', onBackToSearch, guided, passage, atlas }: Props) {
   const present = useIsPresent()
+  const reduced = !!useReducedMotion()
+  const prefs = useReaderPrefs()
+  const { index: atlasIndex, launch: launchAtlas } = useAtlasIntegration(open && present, atlas?.index)
+  const [atlasLinks, setAtlasLinks] = useState(true)
+  const { progress, update } = useProgress()
+  const [continuous, setContinuous] = useState(false)
+  const [autoNext, setAutoNext] = useState<{ scope: string; voice: boolean } | null>(null)
+  const [continuousMessage, setContinuousMessage] = useState('')
+  const [browsedBook, setBrowsedBook] = useState<Livro>()
+  const [continuedVerse, setContinuedVerse] = useState<number>()
+  const [selectedWord, setSelectedWord] = useState<SelectedWord | null>(null)
+  const [annotation, setAnnotation] = useState<SelectedVerse | null>(null)
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null)
   const [passageIndex, setPassageIndex] = useState(0)
+  const [panel, setPanel] = useState<'settings' | 'chapters' | null>(null)
+  const [headerHidden, setHeaderHidden] = useState(false)
+  const [sharing, setSharing] = useState(false)
+  const [single, setSingle] = useState({ index: 0, direction: 1 })
   const passageChapter = passage?.chapters[passageIndex]
-  const book = passageChapter?.book ?? initialBook
-  const excerpt = passageChapter?.firstVerse !== undefined || passageChapter?.lastVerse !== undefined
+  const book = browsedBook ?? passageChapter?.book ?? initialBook
+  const originalPassage = browsedBook ? undefined : passageChapter
+  const excerpt = originalPassage?.firstVerse !== undefined || originalPassage?.lastVerse !== undefined
   const multiPassage = (passage?.chapters.length ?? 0) > 1
   const canBrowse = !guided && (!passage || (!!onBackToSearch && !multiPassage && !excerpt))
-  const chapter = (canBrowse ? selectedChapter : null) ?? passageChapter?.chapter ?? guided?.chapter ?? 1
-  const [fontSize, setFontSize] = useState(getFontSize)
+  const chapter = (canBrowse ? selectedChapter : null) ?? passageChapter?.chapter ?? guided?.chapter ?? initialChapter
   const [loaded, setLoaded] = useState<{ bookId: string; text: BibleText } | null>(null)
+  const [loadedLexicon, setLoadedLexicon] = useState<{ bookId: string; data: BookLexicon } | null>(null)
   const [failedBook, setFailedBook] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [downloaded, setDownloaded] = useState<number | null>(null)
@@ -62,27 +159,143 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
   const [offlineOpen, setOfflineOpen] = useState(false)
   const [fallbackScope, setFallbackScope] = useState<string>()
   const body = useRef<HTMLDivElement>(null)
+  const lastScroll = useRef(0)
   const closeButton = useRef<HTMLButtonElement>(null)
-  const chapterId = useId()
+  const morph = useId()
   const offlineId = useId()
   const external = buildReadingLink(`${book.nome} ${chapter}`, trilha.linkLeitura.modelo)
   const text = loaded?.bookId === book.id ? loaded.text : null
+  const lexicon = loadedLexicon?.bookId === book.id ? loadedLexicon.data : null
   const loadFailed = failedBook === book.id
   const verses = text?.[chapter]
-  const visibleVerses = passageChapter ? verses?.filter(([number]) =>
-    number >= (passageChapter.firstVerse ?? 1) && number <= (passageChapter.lastVerse ?? Infinity),
+  const firstVerse = continuedVerse ?? originalPassage?.firstVerse
+  const lastVerse = originalPassage?.lastVerse
+  const visibleVerses = firstVerse !== undefined || lastVerse !== undefined ? verses?.filter(([number]) =>
+    number >= (firstVerse ?? 1) && number <= (lastVerse ?? Infinity),
   ) : verses
-  const scope = `${book.id}:${chapter}:${passageIndex}:${passage?.reference ?? ''}`
+  const mentionsByVerse = useMemo(() => new Map(atlasIndex && verses ? verses.map(([number, text]) => [
+    number, atlasIndex.mentions(text, { bookId: book.id, testament: book.testamento, chapter, firstVerse: number, lastVerse: number }),
+  ] as const) : []), [atlasIndex, verses, book.id, book.testamento, chapter])
+  const hasAtlasMentions = !!visibleVerses?.some(([number]) => mentionsByVerse.get(number)?.length)
+  const onAtlasEntity = useCallback((entity: AtlasKey) => {
+    if (atlas) atlas.onEntity(entity)
+    else launchAtlas?.({ entity })
+  }, [atlas, launchAtlas])
+  const scope = JSON.stringify([book.id, chapter, passageIndex, passage?.reference, continuedVerse])
+  const bookmarkKey = `${book.id}:${chapter}`
+  const soundtrackKey = excerpt ? `${bookmarkKey}:${originalPassage?.firstVerse ?? ''}-${originalPassage?.lastVerse ?? ''}` : bookmarkKey
+  const bookmarked = !!progress.bibleBookmarks?.[bookmarkKey]?.saved
+  const chapterRead = useMemo(() => readBibleChapters(progress).has(bookmarkKey), [progress, bookmarkKey])
   const fallback = fallbackScope === scope
-  const speech = useBibleSpeech(open && present, scope, visibleVerses)
-  const recording = useBibleRecording(open && present && !fallback, scope, book.id, chapter, verses, passageChapter?.firstVerse, passageChapter?.lastVerse)
+  const nextBook = chapter < book.capitulos ? book : livros[livros.findIndex((item) => item.id === book.id) + 1]
+  const nextChapter = nextBook === book ? chapter + 1 : 1
+  const speech = useBibleSpeech(open && present, scope, visibleVerses, () => advanceAudio(true))
+  const recording = useBibleRecording(open && present && !fallback, scope, book.id, chapter, verses, firstVerse, lastVerse, () => advanceAudio(false))
   const official = recording.available && !fallback
   const playback = official ? recording : speech
-  const singleVerse = passageChapter?.firstVerse !== undefined && passageChapter.firstVerse === passageChapter.lastVerse
+  const singleVerse = originalPassage?.firstVerse !== undefined && originalPassage.firstVerse === lastVerse
+  const canContinue = canBrowse || (!!onBackToSearch && singleVerse)
   const listenLabel = singleVerse ? 'Ouvir versículo' : excerpt ? 'Ouvir trecho' : 'Ouvir capítulo'
+
+  function advanceAudio(voice: boolean) {
+    if (!open || !present || !continuous || !canContinue) return
+    const verse = singleVerse && lastVerse !== undefined ? verses?.find(([number]) => number > lastVerse)?.[0] : undefined
+    const destinationBook = verse === undefined ? nextBook : book
+    if (!destinationBook) return
+    const destinationChapter = verse === undefined ? nextChapter : chapter
+    const nextScope = JSON.stringify([destinationBook.id, destinationChapter, passageIndex, passage?.reference, verse])
+    setAutoNext({ scope: nextScope, voice })
+    if (voice) setFallbackScope(nextScope)
+    setBrowsedBook(destinationBook)
+    setSelectedChapter(destinationChapter)
+    setContinuedVerse(verse)
+  }
+
+  // Each request starts playback once, even if a re-render replays this effect before it clears.
+  const startedAutoNext = useRef<typeof autoNext>(null)
+  useEffect(() => {
+    if (!open || !present || !continuous || autoNext?.scope !== scope) return
+    if (!loadFailed && (!text || recording.loading && !autoNext.voice)) return
+    if (startedAutoNext.current === autoNext) return
+    startedAutoNext.current = autoNext
+    setAutoNext(null)
+    const nextPlayer = autoNext.voice ? speech : recording
+    if (!visibleVerses?.length || !nextPlayer.available) {
+      setContinuousMessage('Reprodução pausada. O áudio não está disponível para este capítulo.')
+      return
+    }
+    nextPlayer.toggle()
+  }, [open, present, continuous, autoNext, scope, loadFailed, text, visibleVerses, speech, recording])
+
+  useEffect(() => {
+    if (!open || !present || !visibleVerses?.length) return
+    update((current) => {
+      const last = current.lastBibleReading
+      if (last?.bookId === book.id && last.chapter === chapter) return current
+      return { ...current, lastBibleReading: { bookId: book.id, chapter, updatedAt: new Date().toISOString() } }
+    })
+  }, [open, present, book.id, chapter, visibleVerses?.length, update])
+
+  // "Ouvir daqui": the reader moves its start to the chosen verse, then plays once that text is in place.
+  const [playFrom, setPlayFrom] = useState<string | null>(null)
+  const startedPlayFrom = useRef<string | null>(null)
+  function listenFrom(verse: number) {
+    setAnnotation(null)
+    cancelAutoNext()
+    if (playback.status === 'playing') playback.toggle()
+    setContinuedVerse(verse)
+    startedPlayFrom.current = null
+    setPlayFrom(JSON.stringify([book.id, chapter, passageIndex, passage?.reference, verse]))
+  }
+  useEffect(() => {
+    if (!playFrom || playFrom !== scope || !open || recording.loading || startedPlayFrom.current === playFrom) return
+    startedPlayFrom.current = playFrom
+    setPlayFrom(null)
+    if (playback.available && playback.status !== 'playing') playback.toggle()
+  }, [playFrom, scope, open, recording.loading, playback])
+
+  // While a reader is on screen the app's mini player steps aside.
+  useEffect(() => {
+    if (open && present) return readerAudio.readerOpened()
+  }, [open, present])
+
+  function cancelAutoNext() {
+    setAutoNext(null)
+    setContinuousMessage('')
+  }
+
+  useEffect(() => {
+    if (open) return
+    setAutoNext(null)
+    setContinuousMessage('')
+    setFallbackScope(undefined)
+    setPanel(null)
+    if (browsedBook) {
+      setBrowsedBook(undefined)
+      setSelectedChapter(null)
+      setContinuedVerse(undefined)
+    }
+  }, [open, browsedBook])
+
+  function toggleBookmark() {
+    update((current) => ({
+      ...current,
+      bibleBookmarks: {
+        ...current.bibleBookmarks,
+        [bookmarkKey]: { bookId: book.id, chapter, saved: !current.bibleBookmarks?.[bookmarkKey]?.saved, updatedAt: new Date().toISOString() },
+      },
+    }))
+  }
+
+  function toggleChapterRead() {
+    update((current) => setBibleChapterRead(current, bookmarkKey, !chapterRead))
+  }
   const playLabel = playback.status === 'playing' ? 'Pausar áudio' : playback.status === 'paused' ? 'Retomar áudio' : listenLabel
   const spokenVerse = official ? recording.verse : speech.verseIndex === null ? undefined : visibleVerses?.[speech.verseIndex]?.[0]
   const spokenWord = playback.word
+  const hasLexicon = !!visibleVerses?.some(([verse]) =>
+    lexicon?.verses[`${chapter}:${verse}`] || originalWords({ bookId: book.id, chapter, verse }),
+  )
 
   useEffect(() => {
     if (!open || text) return
@@ -99,6 +312,15 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
   }, [open, book.id, attempt, text])
 
   useEffect(() => {
+    if (!open || lexicon) return
+    const controller = new AbortController()
+    void loadBookLexicon(book.id, controller.signal).then((data) => {
+      if (!controller.signal.aborted) setLoadedLexicon({ bookId: book.id, data })
+    }).catch(() => { /* The verse text and any reviewed entries remain available. */ })
+    return () => controller.abort()
+  }, [open, book.id, lexicon])
+
+  useEffect(() => {
     if (open && !downloading && 'caches' in window) {
       void offlineBookCount().then(setDownloaded).catch(() => setDownloaded(null))
     }
@@ -106,34 +328,33 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
 
   useEffect(() => {
     if (body.current) body.current.scrollTop = 0
-  }, [book.id, chapter, passageIndex, open])
+    lastScroll.current = 0
+    setHeaderHidden(false)
+    setSelectedWord(null)
+    setAnnotation(null)
+    setSingle({ index: 0, direction: 1 })
+  }, [book.id, chapter, passageIndex, continuedVerse, open])
 
   useEffect(() => {
     if (spokenVerse === undefined) return
+    if (prefs.mode === 'versiculo') {
+      const index = visibleVerses?.findIndex(([number]) => number === spokenVerse) ?? -1
+      if (index >= 0) setSingle((current) => current.index === index ? current : { index, direction: index > current.index ? 1 : -1 })
+      return
+    }
     const container = body.current
     const targetWord = container?.querySelector('[data-current-word]') ?? container?.querySelector('[data-current-verse]')
     if (!container || !targetWord) return
     const bounds = container.getBoundingClientRect()
     const target = targetWord.getBoundingClientRect()
-    if (target.top < bounds.top + 12 || target.bottom > bounds.bottom - 16) {
-      container.scrollTop += target.top - bounds.top - 20
+    if (target.top < bounds.top + 84 || target.bottom > bounds.bottom - 24) {
+      container.scrollTop += target.top - bounds.top - 96
     }
-  }, [spokenVerse, spokenWord])
+  }, [spokenVerse, spokenWord, prefs.mode, visibleVerses])
 
   useEffect(() => {
     if (embedded && open) closeButton.current?.focus()
   }, [embedded, open])
-
-  function changeFont(step: number) {
-    const next = FONT_SIZES[FONT_SIZES.indexOf(fontSize) + step]
-    if (!next) return
-    setFontSize(next)
-    try {
-      localStorage.setItem(FONT_KEY, String(next))
-    } catch {
-      // The size still applies to the current reader.
-    }
-  }
 
   async function download() {
     setDownloading(true)
@@ -147,73 +368,106 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
     }
   }
 
-  const backLabel = onBackToSearch ? 'Voltar à busca' : 'Voltar à lição'
+  const backLabel = onBackToSearch ? 'Voltar à busca' : passageBackLabel
   const showBack = !!(onBackToSearch || passage)
   const showArrows = canBrowse || multiPassage || !!onBackToSearch
+  const canMarkRead = (canBrowse || (!guided && chapterRead)) && !!visibleVerses?.length && continuedVerse === undefined
+  const title = excerpt || multiPassage ? passage?.reference ?? `${book.nome} ${chapter}` : `${book.nome} ${chapter}`
 
   function changeChapter(step: number) {
+    cancelAutoNext()
+    setContinuedVerse(undefined)
     if (canBrowse) setSelectedChapter(chapter + step)
     else if (multiPassage) setPassageIndex(passageIndex + step)
   }
 
+  function onBodyScroll() {
+    const top = body.current?.scrollTop ?? 0
+    const delta = top - lastScroll.current
+    if (Math.abs(delta) < 6) return
+    lastScroll.current = top
+    setHeaderHidden(delta > 0 && top > 90)
+  }
+
+  function moveVerse(step: number) {
+    if (!visibleVerses) return
+    const index = Math.min(Math.max(single.index + step, 0), visibleVerses.length - 1)
+    if (index !== single.index) setSingle({ index, direction: step })
+  }
+
+  const singleIndex = Math.min(single.index, (visibleVerses?.length ?? 1) - 1)
+  const verseLine = (number: number, verse: string) => (
+    <VerseLine key={number} book={book} chapter={chapter} number={number} text={verse}
+      color={progress.verseMarks[verseKey({ bookId: book.id, chapter, verse: number })]?.color?.value}
+      lexicon={lexicon} showOriginal={prefs.original} current={spokenVerse === number} wordIndex={spokenVerse === number ? spokenWord : undefined}
+      onWord={setSelectedWord} onAnnotation={setAnnotation} mentions={(atlasLinks && mentionsByVerse.get(number)) || NO_MENTIONS} onEntity={onAtlasEntity} />
+  )
+
   const content = (
-    <>
-      <header className="shrink-0 border-b border-line px-4 pb-2.5 pt-3.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="eyebrow">Bíblia Livre</p>
-            <h2 className="text-[24px] leading-tight" aria-live="polite">
-              {passage && !multiPassage && !canBrowse ? passage.reference : `${book.nome} ${chapter}`}
-            </h2>
-          </div>
-          <div className="flex shrink-0 items-center gap-1">
-            <button type="button" aria-label="Baixar e ver opções offline" title="Versão e leitura offline" aria-expanded={offlineOpen} aria-controls={offlineId} onClick={() => {
-              if (!offlineOpen && body.current) body.current.scrollTop = 0
-              setOfflineOpen(!offlineOpen)
-            }} className={`grid h-11 w-11 place-items-center rounded-full ${offlineOpen ? 'bg-gold-soft text-gold-ink' : 'bg-paper-2 text-ink-2'}`}><DownloadIcon /></button>
-            <button ref={closeButton} type="button" data-autofocus onClick={onClose} aria-label="Fechar leitor" className="grid h-11 w-11 place-items-center rounded-full bg-paper-2"><CloseIcon /></button>
-          </div>
-        </div>
-        <div className="mt-2.5 flex min-w-0 items-center justify-between gap-1.5">
-          {canBrowse ? <div className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-ink-2">
-            <label htmlFor={chapterId}>Capítulo</label>
-            <select id={chapterId} value={chapter} onChange={(event) => setSelectedChapter(Number(event.target.value))} className="min-h-11 rounded-btn border border-line bg-card px-2">
-              {Array.from({ length: book.capitulos }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
-            </select>
-          </div> : <p className="min-w-0 flex-1 truncate text-xs font-semibold text-ink-2" title={multiPassage ? passage?.reference : undefined}>{multiPassage ? passage?.reference : guided ? 'Ordem de leitura' : `Capítulo ${chapter}`}</p>}
-          <div className="flex shrink-0 items-center gap-1">
-            <button type="button" aria-label="Diminuir letra" disabled={fontSize === FONT_SIZES[0]} onClick={() => changeFont(-1)} className="min-h-11 min-w-11 rounded-btn bg-paper-2 font-semibold disabled:opacity-40">A−</button>
-            <button type="button" aria-label="Aumentar letra" disabled={fontSize === FONT_SIZES.at(-1)} onClick={() => changeFont(1)} className="min-h-11 min-w-11 rounded-btn bg-paper-2 font-semibold disabled:opacity-40">A+</button>
-            {(playback.available || recording.loading) && <button type="button" aria-label={playLabel} title={playLabel} disabled={recording.loading || !visibleVerses?.length} onClick={playback.toggle} className="grid h-11 w-11 place-items-center rounded-btn bg-ink text-paper disabled:opacity-40">
-              {playback.status === 'playing' ? <PauseIcon size={18} /> : <PlayIcon size={18} />}
-            </button>}
-          </div>
-        </div>
-        {(playback.status !== 'idle' || playback.error) && (
-          <div className="mt-1.5 flex items-center justify-between gap-2">
-            {playback.error ? <div className="text-xs text-ember-ink">
-              <p role="status">{playback.error}</p>
-              {official && speech.available && <button type="button" className="min-h-8 font-semibold underline" onClick={() => {
-                setFallbackScope(scope)
-                speech.toggle()
-              }}>Usar voz do aparelho</button>}
-            </div> : <p className="text-xs font-semibold text-gold-ink">{spokenVerse === undefined ? 'Preparando áudio…' : `Versículo ${spokenVerse}`}</p>}
-            <select aria-label="Velocidade da narração" value={playback.speed} onChange={(event) => {
-              const speed = Number(event.target.value)
-              recording.changeSpeed(speed)
-              speech.changeSpeed(speed)
-            }} className="min-h-11 shrink-0 rounded-lg bg-paper-2 px-1.5 text-xs font-semibold text-ink-2">
-              {SPEECH_SPEEDS.map((speed) => <option value={speed} key={speed}>{speed.toLocaleString('pt-BR')}×</option>)}
-            </select>
-          </div>
+    <div className="reader" data-theme={prefs.resolvedTheme} data-mode={prefs.mode}
+      style={{ '--reader-size': `${prefs.fontSize}px`, '--reader-leading': prefs.leadingValue } as CSSProperties}>
+      <header className="reader-header" data-hidden={(headerHidden && !panel) || undefined}>
+        {showBack && <button type="button" aria-label={backLabel} title={backLabel} onClick={onBackToSearch ?? onClose} className="reader-icon reader-press">
+          <ChevronIcon size={20} className="rotate-180" />
+        </button>}
+        {canBrowse ? (
+          <GlassTrigger morphId={`${morph}-chapters`} open={panel === 'chapters'} aria-haspopup="dialog" aria-label={`Escolher capítulo · ${book.nome} ${chapter}`}
+            onClick={() => setPanel(panel === 'chapters' ? null : 'chapters')} className="reader-title-chip">
+            <span className="truncate">{book.nome} <span className="reader-chip-num">{chapter}</span></span>
+            <ChevronIcon size={14} className="shrink-0 rotate-90 opacity-70" />
+          </GlassTrigger>
+        ) : (
+          <p className="reader-title-chip reader-title-static" title={title}><span className="reader-glass" aria-hidden="true" /><span className="reader-trigger-content truncate">{title}</span></p>
         )}
+        <span className="flex-1" />
+        <button type="button" aria-label={bookmarked ? 'Remover marcador' : 'Marcar capítulo'} title={bookmarked ? 'Remover marcador' : 'Marcar capítulo'} aria-pressed={bookmarked}
+          className="reader-icon reader-press" onClick={toggleBookmark}>
+          <BookmarkIcon size={19} className={bookmarked ? 'fill-current' : undefined} />
+        </button>
+        <button type="button" aria-label="Compartilhar este trecho" title="Compartilhar" aria-haspopup="dialog" className="reader-icon reader-press" onClick={() => setSharing(true)}>
+          <ShareIcon size={19} />
+        </button>
+        <GlassTrigger morphId={`${morph}-settings`} open={panel === 'settings'} aria-haspopup="dialog" aria-label="Aparência e leitura" title="Aparência e leitura"
+          onClick={() => setPanel(panel === 'settings' ? null : 'settings')} className="reader-icon">
+          <AaIcon />
+        </GlassTrigger>
+        <button ref={closeButton} type="button" data-autofocus onClick={onClose} aria-label={closeLabel} title={closeLabel} className="reader-icon reader-icon-solid reader-press">
+          <CloseIcon size={17} />
+        </button>
       </header>
 
-      <div ref={body} role="region" aria-label="Texto do capítulo" tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
-        <div id={offlineId} hidden={!offlineOpen} className="mb-4 rounded-btn border border-line bg-card p-3 text-sm text-ink-2 shadow-[0_2px_7px_rgba(45,34,22,.08)]">
-          <h3 className="mb-1.5 text-base">Versão e leitura offline</h3>
-          <p>Bíblia Livre (BLIVRE), edição de fevereiro de 2018. © Diego Santos, Mario Sérgio e Marco Teles. <a href="https://ebible.org/bible/details.php?id=porbr2018" target="_blank" rel="noreferrer" className="underline">Fonte</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY 4.0</a>.</p>
-          {external && <a href={external} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-semibold underline">Ler na NVI no YouVersion</a>}
+      <GlassPanel morphId={`${morph}-settings`} open={panel === 'settings'} onClose={() => setPanel(null)} label="Aparência e leitura" side="right">
+        <ReaderSettings prefs={prefs} showOriginal={hasLexicon} showAtlas={hasAtlasMentions} atlasLinks={atlasLinks} onAtlasLinks={setAtlasLinks}
+          onTheme={(theme, origin) => revealChange(origin, reduced || theme === prefs.theme, () => prefs.setTheme(theme))}
+          onOffline={() => {
+            setPanel(null)
+            setOfflineOpen(true)
+            if (body.current) body.current.scrollTop = 0
+          }} />
+      </GlassPanel>
+      {canBrowse && <GlassPanel morphId={`${morph}-chapters`} open={panel === 'chapters'} onClose={() => setPanel(null)} label={`Capítulos de ${book.nome}`} side="left">
+        <p className="reader-panel-title">{book.nome}</p>
+        <div className="reader-chapters">
+          {Array.from({ length: book.capitulos }, (_, i) => i + 1).map((number) => (
+            <button key={number} type="button" aria-label={`Capítulo ${number}`} aria-current={number === chapter || undefined}
+              className="reader-press" onClick={() => {
+                cancelAutoNext()
+                setContinuedVerse(undefined)
+                setSelectedChapter(number)
+                setPanel(null)
+              }}>{number}</button>
+          ))}
+        </div>
+      </GlassPanel>}
+
+      <div ref={body} role="region" aria-label="Texto do capítulo" tabIndex={0} onScroll={onBodyScroll} className="reader-body">
+        <div id={offlineId} hidden={!offlineOpen} className="reader-offline">
+          <div className="flex items-start justify-between gap-2">
+            <h3>Versão e leitura offline</h3>
+            <button type="button" aria-label="Fechar versão e offline" className="reader-icon reader-press -mr-2 -mt-2" onClick={() => setOfflineOpen(false)}><CloseIcon size={15} /></button>
+          </div>
+          <p>Bíblia Livre (BLIVRE), edição de fevereiro de 2018. © Diego Santos, Mario Sérgio e Marco Teles. <a href="https://ebible.org/bible/details.php?id=porbr2018" target="_blank" rel="noreferrer">Fonte</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
+          {external && <a href={external} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-semibold">Ler na NVI no YouVersion</a>}
           {downloaded !== null && (
             <div>
               {downloaded === livros.length ? <p role="status">Bíblia disponível offline neste dispositivo.</p> : (
@@ -225,48 +479,163 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
             </div>
           )}
         </div>
-        {!text && !loadFailed && <p role="status" className="text-ink-2">Carregando capítulo…</p>}
-        {(loadFailed || (text && !verses)) && (
-          <div role="status" className="text-ink-2">
-            <p>Não foi possível abrir o capítulo. Confira sua conexão e tente de novo.</p>
-            <button type="button" className="mt-2 min-h-11 font-semibold underline" onClick={() => {
-              setLoaded(null)
-              setFailedBook(null)
-              setAttempt((value) => value + 1)
-            }}>Tentar novamente</button>
+
+        <motion.div key={scope} className="reader-page"
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduced ? .15 : .42, ease: SETTLE }}>
+          <p className="reader-eyebrow"><span>Livro {String(book.ordem).padStart(2, '0')}</span> · {book.nome}</p>
+          <h2 className="reader-heading" aria-label={(excerpt || multiPassage) && passage ? passage.reference : `${book.nome} ${chapter}`} aria-live="polite">Capítulo {chapter}</h2>
+          {(excerpt || multiPassage) && passage && <p className="reader-reference">{passage.reference}</p>}
+
+          <div className="reader-soundtrack">
+            <ReadingSoundtrack active={open && present} narrating={playback.status === 'playing' || !!autoNext}
+              passageKey={soundtrackKey} savedTrack={progress.bibleSoundtracks?.[soundtrackKey]?.trackId}
+              onSave={(trackId) => update((current) => ({
+                ...current,
+                bibleSoundtracks: { ...current.bibleSoundtracks, [soundtrackKey]: { trackId, updatedAt: new Date().toISOString() } },
+              }))} />
           </div>
-        )}
-        {verses && visibleVerses?.length === 0 && <p role="status" className="text-ink-2">Não encontrei esses versículos na Bíblia Livre. Confira a numeração ou consulte a NVI nas opções acima.</p>}
-        {!!visibleVerses?.length && (
-          <div className="font-serif leading-relaxed" style={{ fontSize }}>
-            {visibleVerses.map(([number, verse]) => {
-              const current = spokenVerse === number
-              return <p key={number} aria-current={current || undefined} data-current-verse={current || undefined} className="mb-2"><sup className="mr-1.5 font-sans font-semibold text-gold-ink">{number}</sup>{verseText(verse, current ? spokenWord : undefined)}</p>
-            })}
-          </div>
-        )}
+
+          {!text && !loadFailed && <p role="status" className="reader-muted">Carregando capítulo…</p>}
+          {(loadFailed || (text && !verses)) && (
+            <div role="status" className="reader-muted">
+              <p>Não foi possível abrir o capítulo. Confira sua conexão e tente de novo.</p>
+              <button type="button" className="mt-2 min-h-11 font-semibold underline" onClick={() => {
+                setLoaded(null)
+                setFailedBook(null)
+                setAttempt((value) => value + 1)
+              }}>Tentar novamente</button>
+            </div>
+          )}
+          {verses && visibleVerses?.length === 0 && <p role="status" className="reader-muted">Não encontrei esses versículos na Bíblia Livre. Confira a numeração ou consulte a NVI em Versão e leitura offline.</p>}
+          {!!visibleVerses?.length && (
+            <div className="reader-text">
+              {open && <ExploreScriptureContext atlas={atlas} index={atlasIndex} launch={launchAtlas} scope={{ bookId: book.id, chapter, firstVerse, lastVerse }} />}
+              {open && <ScriptureMapLinks passages={[{ book, chapter, firstVerse, lastVerse }]} onMap={atlas?.onMaps} />}
+              {prefs.mode === 'versiculo' ? (
+                <div className="reader-single">
+                  <AnimatePresence mode="popLayout" initial={false} custom={single.direction}>
+                    <motion.div key={visibleVerses[singleIndex][0]} custom={single.direction} className="reader-single-card"
+                      variants={{
+                        enter: (direction: number) => reduced ? { opacity: 0 } : { opacity: 0, x: direction * 60, filter: 'blur(4px)' },
+                        center: { opacity: 1, x: 0, filter: 'blur(0px)' },
+                        exit: (direction: number) => reduced ? { opacity: 0 } : { opacity: 0, x: direction * -60, filter: 'blur(4px)' },
+                      }}
+                      initial="enter" animate="center" exit="exit"
+                      transition={reduced ? { duration: .15 } : { type: 'spring', stiffness: 380, damping: 36 }}
+                      drag={reduced ? false : 'x'} dragConstraints={{ left: 0, right: 0 }} dragElastic={.22}
+                      onDragEnd={(_, info) => {
+                        if (info.offset.x < -56 || info.velocity.x < -420) moveVerse(1)
+                        else if (info.offset.x > 56 || info.velocity.x > 420) moveVerse(-1)
+                      }}>
+                      {verseLine(...visibleVerses[singleIndex])}
+                      <p className="reader-single-ref">{book.nome} {chapter}:{visibleVerses[singleIndex][0]}</p>
+                    </motion.div>
+                  </AnimatePresence>
+                  <div className="reader-single-nav">
+                    <button type="button" aria-label="Versículo anterior" disabled={singleIndex <= 0} onClick={() => moveVerse(-1)} className="reader-icon reader-press"><ChevronIcon size={18} className="rotate-180" /></button>
+                    <span aria-live="polite">{singleIndex + 1} de {visibleVerses.length}</span>
+                    <button type="button" aria-label="Próximo versículo" disabled={singleIndex >= visibleVerses.length - 1} onClick={() => moveVerse(1)} className="reader-icon reader-press"><ChevronIcon size={18} /></button>
+                  </div>
+                </div>
+              ) : visibleVerses.map(([number, verse]) => verseLine(number, verse))}
+            </div>
+          )}
+        </motion.div>
       </div>
 
-      <nav aria-label="Navegação de capítulos" className="shrink-0 border-t border-line px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))]">
-        {guided ? (
-          <button type="button" disabled={!verses} onClick={guided.onAdvance} className="btn min-h-11 py-2 text-sm shadow-[0_2px_7px_rgba(45,34,22,.08)]">
-            {guided.last ? 'Marcar capítulo como lido' : 'Marcar como lido e avançar'}
-          </button>
-        ) : (
-          <div className={`grid gap-1.5 ${showArrows ? (showBack ? 'grid-cols-[1fr_1fr_1.4fr]' : 'grid-cols-2') : 'grid-cols-1'}`}>
-            {showArrows && <>
-              <button type="button" disabled={canBrowse ? chapter <= 1 : passageIndex <= 0} onClick={() => changeChapter(-1)} className={NAV_BUTTON}>Anterior</button>
-              <button type="button" aria-label={multiPassage ? 'Próximo trecho' : undefined} disabled={canBrowse ? chapter >= book.capitulos : passageIndex >= (passage?.chapters.length ?? 0) - 1} onClick={() => changeChapter(1)} className={NAV_BUTTON}>Próximo</button>
-            </>}
-            {showBack && <button type="button" className={`${NAV_BUTTON} !border-gold/30 !text-gold-ink`} onClick={onBackToSearch ?? onClose}>{backLabel}</button>}
+      <div className="reader-dock">
+        {(playback.available || recording.loading) && (
+          <div className="reader-player">
+            <button type="button" aria-label={playLabel} title={playLabel} disabled={recording.loading || !visibleVerses?.length} onClick={playback.toggle} className="reader-play reader-press">
+              {playback.status === 'playing' ? <PauseIcon size={17} /> : <PlayIcon size={18} className="reader-play-icon" />}
+            </button>
+            <div className="min-w-0 flex-1">
+              <p className="reader-player-title">{playback.status === 'idle' ? listenLabel : `Ouvindo · ${book.nome} ${chapter}`}</p>
+              <p className="reader-player-sub">{spokenVerse !== undefined ? `Versículo ${spokenVerse}` : recording.loading ? 'Preparando áudio…' : continuous ? 'Reprodução contínua ativa' : official ? 'Narração da Bíblia' : 'Voz do aparelho'}</p>
+            </div>
+            {playback.status !== 'idle' && <span className="reader-eq" data-playing={playback.status === 'playing'} aria-hidden="true"><i /><i /><i /><i /></span>}
+            {canContinue && <button type="button" aria-label="Reprodução contínua" title="Reprodução contínua" aria-pressed={continuous} className="reader-player-btn reader-press" onClick={() => { cancelAutoNext(); setContinuous(!continuous) }}><RepeatIcon size={18} /></button>}
+            <GlassSelect label="Velocidade da narração" tone="dark" className="reader-speed" value={String(playback.speed)}
+              options={SPEECH_SPEEDS.map((speed) => ({ value: String(speed), label: `${speed.toLocaleString('pt-BR')}×` }))}
+              onChange={(next) => {
+                const speed = Number(next)
+                recording.changeSpeed(speed)
+                speech.changeSpeed(speed)
+              }} />
           </div>
         )}
-      </nav>
-    </>
+        {(playback.error || continuousMessage) && (
+          <div className="reader-alert">
+            {continuousMessage && <p role="status">{continuousMessage}</p>}
+            {playback.error && <>
+              <p role="status">{playback.error}</p>
+              {official && speech.available && <button type="button" className="min-h-8 font-semibold underline" onClick={() => {
+                setFallbackScope(scope)
+                speech.toggle()
+              }}>Usar voz do aparelho</button>}
+            </>}
+          </div>
+        )}
+        <nav aria-label="Navegação de capítulos" className="reader-nav" data-arrows={showArrows || undefined}>
+          {showArrows && <button type="button" aria-label={multiPassage ? 'Trecho anterior' : 'Capítulo anterior'} disabled={canBrowse ? chapter <= 1 : passageIndex <= 0}
+            onClick={() => changeChapter(-1)} className="reader-icon reader-icon-solid reader-press"><ChevronIcon size={19} className="rotate-180" /></button>}
+          {guided ? (
+            <button type="button" disabled={!verses} onClick={guided.onAdvance} className="btn reader-primary reader-press">
+              {guided.last ? 'Marcar capítulo como lido' : 'Marcar como lido e avançar'}
+            </button>
+          ) : canMarkRead ? (
+            <button type="button" aria-label={chapterRead ? 'Desmarcar capítulo lido' : 'Marcar capítulo como lido'} aria-pressed={chapterRead} onClick={toggleChapterRead} className={chapterRead ? 'btn btn-olive reader-primary reader-press' : 'btn reader-primary reader-press'}>
+              <CheckIcon size={15} />{chapterRead ? 'Capítulo lido' : 'Marcar como lido'}
+            </button>
+          ) : <span className="flex-1" />}
+          {showArrows && <button type="button" aria-label={multiPassage ? 'Próximo trecho' : 'Próximo capítulo'} disabled={canBrowse ? chapter >= book.capitulos : passageIndex >= (passage?.chapters.length ?? 0) - 1}
+            onClick={() => changeChapter(1)} className="reader-icon reader-icon-solid reader-press"><ChevronIcon size={19} /></button>}
+        </nav>
+      </div>
+      {open && annotation && <VerseAnnotationSheet {...annotation} onClose={() => setAnnotation(null)}
+        mentions={uniqueMentions(mentionsByVerse.get(annotation.reference.verse) ?? NO_MENTIONS).map((record) => ({
+          id: entityKey(record), name: record.name, kind: mentionKind[record.type] ?? collections[record.type], type: record.type, recordId: record.id,
+          open: () => { setAnnotation(null); onAtlasEntity(entityKey(record)) },
+        }))}
+        original={hasLexicon && (lexicon?.verses[`${chapter}:${annotation.reference.verse}`] || originalWords(annotation.reference))
+          ? { on: prefs.original, toggle: () => prefs.setOriginal(!prefs.original) } : undefined}
+        onListen={playback.available ? () => listenFrom(annotation.reference.verse) : undefined} />}
+      {open && sharing && <Suspense fallback={null}>
+        <ShareSheet open onClose={() => setSharing(false)} reference={excerpt && passage && !multiPassage ? passage.reference : `${book.nome} ${chapter}`} />
+      </Suspense>}
+      {open && selectedWord && (
+        <Sheet open onClose={() => setSelectedWord(null)} label={`Palavra no original: ${selectedWord.translated}`} className="!px-5">
+          <header className="flex items-center justify-between gap-3">
+            <div>
+              <p className="eyebrow">{selectedWord.reference} · {selectedWord.term.language}</p>
+              <h2 className="mt-1 text-[25px]">{selectedWord.translated}</h2>
+            </div>
+            <button type="button" data-autofocus onClick={() => setSelectedWord(null)} aria-label="Fechar original"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper-2"><CloseIcon size={18} /></button>
+          </header>
+          <div className="mt-3 rounded-card border border-line bg-card p-4">
+            <p className="text-xs font-semibold text-ink-3">Forma de dicionário (lema)</p>
+            <p className="mt-2 font-serif text-[34px] leading-none" lang={languageTag[selectedWord.term.language]} dir="auto">{selectedWord.term.lemma}</p>
+            <p className="mt-1 text-sm font-semibold text-gold-ink">{selectedWord.term.reading} · Strong {selectedWord.term.strong}</p>
+            <p className="mt-3 text-sm text-ink-2">{selectedWord.term.meaning}</p>
+          </div>
+          {selectedWord.term.automatic ? (
+            <p className="mt-3 text-xs leading-relaxed text-ink-3">
+              Vínculo automático. Dados adaptados da <a className="underline" href={alignedLexiconSource} target="_blank" rel="noreferrer">Bíblia Interlinear</a>, sob <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
+            </p>
+          ) : (
+            <p className="mt-3 text-xs leading-relaxed text-ink-3">
+              Dados lexicais de <a className="underline" href={bibleLexiconSource} target="_blank" rel="noreferrer">STEPBible.org (Tyndale House, Cambridge)</a>, CC BY 4.0. Glosas em português adaptadas para o app.
+            </p>
+          )}
+        </Sheet>
+      )}
+    </div>
   )
   if (embedded) return content
   return (
-    <Sheet open={open} onClose={onClose} label={`Leitor da Bíblia: ${book.nome}`} className="!flex h-[88%] flex-col !overflow-hidden !p-0">
+    <Sheet open={open} onClose={onClose} label={`Leitor da Bíblia: ${book.nome}`} className="!flex h-[95%] flex-col !overflow-hidden !p-0">
       {content}
     </Sheet>
   )

@@ -175,7 +175,8 @@ as $$
            when e.origem = 'igreja' and not public.church_group_live(e.grupo_id) then 'expirado'
            else e.status
          end,
-         e.starts_at, e.expires_at, e.provider, e.order_id, e.subscription_id, e.grupo_id, e.created_at, e.updated_at
+         e.starts_at, e.expires_at, e.provider, e.order_id, e.subscription_id, e.grupo_id, e.created_at, e.updated_at,
+         e.cobranca_falhou_em
     from public.entitlements e
    where e.user_id = auth.uid() or lower(e.email) = lower(coalesce(auth.jwt() ->> 'email', ''));
 $$;

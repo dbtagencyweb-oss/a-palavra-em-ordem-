@@ -1,9 +1,10 @@
 import { useState, type CSSProperties } from 'react'
-import { readBibleChapters, readingChapters, readingSections } from '../content/readingOrder'
+import { readBibleChapters, readingChapters, readingSections, setBibleChapterRead } from '../content/readingOrder'
 import type { Livro } from '../content/types'
 import { BLOCK_COLORS } from '../media/Bookshelf'
 import { useProgress } from '../store/ProgressContext'
 import { BibleReader } from '../ui/BibleReader'
+import { BibleBookProgress } from './BibleBookProgress'
 
 function bookAccent(book: Livro): CSSProperties {
   return { '--book-color': BLOCK_COLORS[book.bloco] } as CSSProperties
@@ -18,7 +19,7 @@ function BookTag({ book }: { book: Livro }) {
   )
 }
 
-export function ReadingOrder() {
+export function ReadingOrder({ progressOnly = false }: { progressOnly?: boolean }) {
   const { progress, update } = useProgress()
   const [active, setActive] = useState<(typeof readingChapters)[number] | null>(null)
   const [readerOpen, setReaderOpen] = useState(false)
@@ -37,16 +38,14 @@ export function ReadingOrder() {
   function advance() {
     if (!active) return
     if (!read.has(active.id)) {
-      update((current) => current.readChapters.includes(active.id)
-        ? current
-        : { ...current, readChapters: [...current.readChapters, active.id] })
+      update((current) => setBibleChapterRead(current, active.id, true))
     }
     if (afterActive) setActive(afterActive)
     else setReaderOpen(false)
   }
 
   return (
-    <div role="tabpanel" className="px-5 pb-6 pt-4">
+    <div role="tabpanel" aria-label={progressOnly ? 'Meu progresso' : undefined} className="px-5 pb-6 pt-4">
       <div className="rounded-card border border-line bg-card p-4 shadow-card" style={next ? bookAccent(next.book) : undefined}>
         <div className="flex items-center justify-between gap-2">
           <p className="eyebrow">{next ? nextSection?.title : 'Roteiro concluído'}</p>
@@ -62,11 +61,13 @@ export function ReadingOrder() {
           </>
         )}
         <p className="mt-3 text-xs font-semibold text-ink-2">{read.size.toLocaleString('pt-BR')} de {readingChapters.length.toLocaleString('pt-BR')} capítulos lidos</p>
-        <progress className="mt-2 block h-2 w-full accent-amber-700" aria-label="Progresso da leitura da Bíblia" value={read.size} max={readingChapters.length} />
-        <p className="mt-1.5 text-xs text-ink-3">Inclui os capítulos registrados nas lições.</p>
+        <progress className="reading-progress mt-2 block w-full" aria-label="Progresso da leitura da Bíblia" value={read.size} max={readingChapters.length} />
+        {!progressOnly && <p className="mt-1.5 text-xs text-ink-3">Inclui os capítulos registrados nas lições.</p>}
       </div>
 
-      <details className="mt-4 rounded-card border border-line bg-card">
+      <BibleBookProgress read={read} onSelect={openChapter} initiallyOpen={progressOnly || undefined} />
+
+      {!progressOnly && <details className="mt-4 rounded-card border border-line bg-card">
         <summary className="cursor-pointer px-4 py-3 text-[15px] font-semibold">Ver roteiro completo</summary>
         <div className="px-4 pb-4">
           <p className="mb-2 text-sm leading-relaxed text-ink-2">Abra uma etapa para ver os trechos em ordem. As cores das siglas correspondem aos grupos da estante.</p>
@@ -95,7 +96,7 @@ export function ReadingOrder() {
             </details>
           ))}
         </div>
-      </details>
+      </details>}
 
       {active && <BibleReader book={active.book} open={readerOpen} onClose={() => setReaderOpen(false)} guided={{ chapter: active.chapter, last: !afterActive, onAdvance: advance }} />}
     </div>

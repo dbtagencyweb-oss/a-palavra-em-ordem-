@@ -21,7 +21,7 @@ export function MyPlan({ onOffer, onDownloads }: { onOffer(): void; onDownloads?
       </h3>
       <div className={`relative overflow-hidden rounded-card p-4 ${free ? 'border border-line bg-card' : 'bg-ink text-paper shadow-card'}`}>
         {plano.kind === 'vitalicio' && (
-          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(226,197,128,0.35),rgba(226,197,128,0)_70%)]" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(229,180,151,0.35),rgba(229,180,151,0)_70%)]" />
         )}
         <div className="relative flex items-start justify-between gap-3">
           <div>
@@ -38,7 +38,7 @@ export function MyPlan({ onOffer, onDownloads }: { onOffer(): void; onDownloads?
             <span
               className={`flex-none rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${
                 plano.kind === 'vitalicio'
-                  ? 'seal-shine bg-[linear-gradient(120deg,#9C7A43,#E2C580_45%,#BD9B5A)] text-ink shadow-[0_0_14px_rgba(226,197,128,0.5)]'
+                  ? 'seal-shine bg-[linear-gradient(120deg,#986044,#e5b497_45%,#bd8263)] text-ink shadow-[0_0_14px_rgba(229,180,151,0.5)]'
                   : 'bg-gold/20 text-gold-soft'
               }`}
             >

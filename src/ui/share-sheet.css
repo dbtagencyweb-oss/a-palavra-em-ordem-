@@ -1,0 +1,64 @@
+/* Share sheet: a passage or the app invitation, with a QR code on a paper card. */
+.share-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.share-eyebrow { color: #a96845; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.share-title { margin-top: 2px; color: #222231; font-family: var(--font-display); font-size: 28px; line-height: 1.1; }
+.share-lead { margin-top: 6px; color: #5a5d68; font-size: 14px; line-height: 1.45; }
+.share-mode { margin-top: 16px; }
+
+.share-field { margin-top: 14px; }
+.share-field label { display: block; margin-bottom: 6px; color: #4a4f5e; font-size: 12.5px; font-weight: 700; }
+.share-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid #e0cfc2;
+  background: #fffaf6;
+  color: #222231;
+  font-size: 16px;
+}
+.share-field input:focus-visible { outline: 2px solid #a96845; outline-offset: 2px; }
+.share-field p { margin-top: 6px; min-height: 18px; color: #6a6d75; font-size: 12.5px; }
+.share-field p.is-ok { color: #5f7a3f; font-weight: 700; }
+
+.share-qr {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 18px auto 0;
+  padding: 16px 16px 12px;
+  width: min(100%, 260px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffcf8, #f8efe6);
+  border: 1px solid #ead9cb;
+  box-shadow: 0 14px 30px -20px rgb(60 40 25 / .55);
+}
+.share-qr-code { width: 200px; height: 200px; }
+.share-qr-code svg { display: block; width: 100%; height: 100%; }
+.share-qr[data-empty] .share-qr-code {
+  border-radius: 14px;
+  background: repeating-linear-gradient(45deg, #efe3d8 0 6px, #f7eee6 6px 12px);
+}
+.share-qr figcaption { color: #222231; font-family: var(--font-literary); font-size: 17px; font-weight: 700; text-align: center; }
+
+.share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.share-actions button { min-height: 48px; border-radius: 999px; font-size: 15px; font-weight: 750; }
+.share-actions button:disabled { opacity: .45; }
+.share-send { color: #fff6f0; background: linear-gradient(180deg, #b9714c, #8f4f31); box-shadow: 0 10px 22px -12px rgb(143 79 49 / .8); }
+.share-copy { color: #854a31; background: #fffaf6; border: 1px solid #e0cfc2; }
+
+/* Leader's invitation: their church group, or just the app. */
+.share-invite { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.share-invite button {
+  display: grid;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  text-align: left;
+  background: #fffaf6;
+  border: 1px solid #e0cfc2;
+}
+.share-invite strong { color: #222231; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.share-invite small { color: #6a6d75; font-size: 11.5px; line-height: 1.3; }
+.share-invite button[aria-checked='true'] { border-color: #a96845; box-shadow: inset 0 0 0 1.5px #a96845; background: #fbefe6; }

@@ -41,5 +41,17 @@ export function readBibleChapters(progress: Progress): Set<string> {
       }
     }
   }
+  for (const [id, change] of Object.entries(progress.chapterReadChanges ?? {})) {
+    if (!chapterIds.has(id)) continue
+    if (change.read) read.add(id)
+    else read.delete(id)
+  }
   return read
+}
+
+export function setBibleChapterRead(progress: Progress, id: string, read: boolean): Progress {
+  return {
+    ...progress,
+    chapterReadChanges: { ...progress.chapterReadChanges, [id]: { read, updatedAt: new Date().toISOString() } },
+  }
 }

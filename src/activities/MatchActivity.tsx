@@ -240,11 +240,11 @@ export function MatchActivity({ pares, acerto, onSolved, solved = false, threadC
               <path
                 d={drag.side === 'a' ? thread(dragFrom, drag.to) : thread(drag.to, dragFrom)}
                 fill="none"
-                stroke="#1E2230"
+                stroke="#222231"
                 strokeWidth={2}
                 strokeLinecap="round"
               />
-              <circle cx={drag.to.x} cy={drag.to.y} r={5} fill="#1E2230" />
+              <circle cx={drag.to.x} cy={drag.to.y} r={5} fill="#222231" />
             </>
           )}
         </svg>

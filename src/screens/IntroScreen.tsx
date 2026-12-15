@@ -123,7 +123,7 @@ export function IntroScreen({ onDone }: Props) {
       {/* Soft darkening at the top so the logo reads over a bright sky. */}
       <div
         className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ${logo ? 'opacity-100' : 'opacity-0'}`}
-        style={{ background: 'radial-gradient(ellipse 90% 45% at 50% 38%, rgba(30,34,48,0.55), rgba(30,34,48,0) 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 90% 45% at 50% 38%, rgba(34,34,49,0.55), rgba(34,34,49,0) 70%)' }}
       />
 
       <AnimatePresence>

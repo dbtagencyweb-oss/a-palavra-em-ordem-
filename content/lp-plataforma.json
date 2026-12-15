@@ -1,0 +1,25 @@
+{
+  "metricas": [
+    ["7", "eras para enxergar a história inteira"],
+    ["66", "livros organizados em uma biblioteca viva"],
+    ["200+", "personagens com retrato e ficha"],
+    ["14", "mapas bíblicos temáticos"],
+    ["30 dias", "na jornada; 10 lições já publicadas"],
+    ["3D", "para explorar o Templo de Salomão"]
+  ],
+  "pilares": [
+    ["Compreender", "Veja a Bíblia como uma narrativa conectada, não como fragmentos isolados."],
+    ["Explorar", "Navegue por personagens, povos, lugares, acontecimentos, mapas e genealogias."],
+    ["Vivenciar", "Entre nas cenas com áudio, ambientação, imagens e experiências em 3D."],
+    ["Aprofundar", "Consulte contexto, termos originais, referências e estudos guiados."],
+    ["Aplicar", "Transforme leitura em reflexão com diário, marcações e registros pessoais."],
+    ["Perseverar", "Siga trilhas, acompanhe seu progresso e construa constância todos os dias."]
+  ],
+  "recursos": [
+    {"grupo":"Leia e compreenda","itens":["Bíblia completa com navegação por livros e capítulos","Marcações, favoritos e registros de leitura","Organização dos 66 livros por ordem histórica","Linha narrativa em 7 eras bíblicas","Textos em hebraico e grego com apoio ao estudo","Referências cruzadas e contexto para a passagem"]},
+    {"grupo":"Explore o universo bíblico","itens":["Atlas de personagens, povos e civilizações","Cidades, regiões e acontecimentos ilustrados","Genealogias e relações entre personagens","14 mapas temáticos e dezenas de lugares navegáveis","Almanaque bíblico visual","Templo de Salomão em experiência 3D"]},
+    {"grupo":"Siga jornadas guiadas","itens":["Mapa da Bíblia em 7 Dias","Jesus em Ordem — jornada de 30 dias","Bíblia em Ordem","Estudos por livro","Profecias messiânicas conectadas ao seu cumprimento","Trilhas devocionais e atividades interativas"]},
+    {"grupo":"Ouça, registre e continue","itens":["Bíblia narrada e recursos de áudio","Trilhas sonoras e ambientações","Diário espiritual e anotações pessoais","GuiaVerbo para orientar a exploração","Progresso, conquistas e coleção de símbolos","Acesso instalável no celular, tablet e computador"]}
+  ],
+  "roadmap": ["Novas fichas do Atlas e novas ilustrações","Reinos, arqueologia, objetos e artefatos","Construções bíblicas, cultura e costumes","Tribos de Israel, jornadas e rotas","Milagres, parábolas, glossário e comunidade"]
+}

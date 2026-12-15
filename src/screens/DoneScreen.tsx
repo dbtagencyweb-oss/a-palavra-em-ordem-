@@ -14,6 +14,8 @@ import { Backdrop } from '../media/Backdrop'
 import { useCountUp } from '../ui/useCountUp'
 import { OilLamp3D } from '../ui/OilLamp3D'
 import type { Era } from '../ui/eras'
+import { UnlockCountdown } from '../ui/UnlockCountdown'
+import { SPRING } from '../ui/motion'
 
 interface Props {
   dayN: number
@@ -21,6 +23,8 @@ interface Props {
   result: CompletionResult
   onHome(): void
   onContinueJesus?(): void
+  onAdvance?(): void
+  nextUnlockAt?: number
 }
 
 // Sequence (ms): lamp lights and numbers count for 1.2 s, then the choir, then the symbol turns gold.
@@ -30,7 +34,7 @@ const T_GRACE = 600
 /** The narrator speaks once the lamp, the numbers and the symbol have had their moment. */
 const T_NARRATION = 2300
 
-export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus }: Props) {
+export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus, onAdvance, nextUnlockAt }: Props) {
   const { progress } = useProgress()
   const reduced = useReducedMotion()
   const isMain = trail.id === MAPA.id
@@ -96,9 +100,9 @@ export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus
           {`${progress.streak} ${progress.streak === 1 ? 'dia seguido' : 'dias seguidos'}, mais ${result.stepsGained} passos, ${doneCount} de ${TOTAL_DAYS} dias ${trail.ofWhat}.`}
         </p>
         <div className="mb-3.5 grid grid-cols-3 gap-2" aria-hidden="true">
-          <Stat value={String(streak)} label={progress.streak === 1 ? 'dia seguido' : 'dias seguidos'} />
-          <Stat value={`+${steps}`} label="passos" />
-          <Stat value={`${mapDone}/${TOTAL_DAYS}`} label={trail.ofWhat} />
+          <Stat i={0} value={String(streak)} label={progress.streak === 1 ? 'dia seguido' : 'dias seguidos'} />
+          <Stat i={1} value={`+${steps}`} label="passos" />
+          <Stat i={2} value={`${mapDone}/${TOTAL_DAYS}`} label={trail.ofWhat} />
         </div>
 
         {result.graceUsed > 0 && (
@@ -124,7 +128,7 @@ export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus
               title={marco.nome}
               text={marco.texto}
               icon={
-                <span className="grid h-[46px] w-[46px] flex-none place-items-center rounded-xl" style={{ backgroundColor: era.mid, color: era.light }}>
+                <span className="brand-tile grid h-[46px] w-[46px] flex-none place-items-center" style={{ backgroundColor: era.mid, color: era.light }}>
                   <MountainIcon />
                 </span>
               }
@@ -152,14 +156,20 @@ export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus
           </motion.div>
         )}
       </div>
-      <footer className="relative shrink-0 px-5 pt-2 pb-[calc(16px+env(safe-area-inset-bottom))]">
+      <footer className="completion-actions relative shrink-0 px-5 pt-2 pb-[calc(16px+env(safe-area-inset-bottom))]">
         {onContinueJesus && (
           <button type="button" className="btn" onClick={onContinueJesus}>Continuar com Jesus em Ordem</button>
         )}
-        <button type="button" className={onContinueJesus ? 'btn btn-ghost mt-1 !text-paper/80' : 'btn'} onClick={onHome}>
+        {onAdvance && (
+          <button type="button" className="btn" onClick={onAdvance}>Avançar para {trail.id.startsWith('estudo-') ? 'a lição' : 'o dia'} {dayN + 1}</button>
+        )}
+        <button type="button" className={onContinueJesus || onAdvance ? 'btn btn-ghost mt-1 !text-paper/80' : 'btn'} onClick={onHome}>
           Voltar à jornada
         </button>
-        {result.firstTime && !onContinueJesus && (
+        {nextUnlockAt !== undefined && (
+          <p className="mt-2 text-sm text-paper/80">Dia {dayN + 1} · <UnlockCountdown until={nextUnlockAt} /></p>
+        )}
+        {result.firstTime && !onContinueJesus && !onAdvance && nextUnlockAt === undefined && (isLastDay || !isMain) && (
           <p className="mt-2 text-[12.5px] opacity-55">
             {isLastDay
               ? isMain
@@ -173,19 +183,28 @@ export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus
   )
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+/** Arrives with a small spring pop, one after another, as the lamp lights. */
+function useArrive(delay: number) {
+  const reduced = useReducedMotion()
+  return reduced
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+    : { initial: { opacity: 0, y: 14, scale: 0.92 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { ...SPRING, delay } }
+}
+
+function Stat({ i, value, label }: { i: number; value: string; label: string }) {
   return (
-    <div className="rounded-btn bg-white/[0.06] px-1.5 py-2.5">
+    <motion.div {...useArrive(0.35 + i * 0.09)} className="kit-stat-glass">
       <strong className="block font-display text-2xl tabular-nums text-gold-soft">{value}</strong>
-      <span className="text-[11px] font-semibold opacity-60">{label}</span>
-    </div>
+      <span className="text-[11px] font-semibold opacity-65">{label}</span>
+    </motion.div>
   )
 }
 
 function Badge({ eyebrow, title, text, icon, era }: { eyebrow: string; title: string; text: string; icon: React.ReactNode; era: Era }) {
   return (
-    <div
-      className="flex items-center gap-3 rounded-btn border p-3 text-left"
+    <motion.div
+      {...useArrive(T_SYMBOL / 1000 - 0.25)}
+      className="flex items-center gap-3 rounded-[20px] border p-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_16px_34px_-22px_rgba(0,0,0,.8)] backdrop-blur-md"
       style={{ background: `linear-gradient(125deg, ${era.mid}55, ${era.deep}B3)`, borderColor: `${era.mid}88` }}
     >
       {icon}
@@ -194,6 +213,6 @@ function Badge({ eyebrow, title, text, icon, era }: { eyebrow: string; title: st
         <strong className="block font-display text-[17px]">{title}</strong>
         <span className="text-[12.5px] opacity-70">{text}</span>
       </div>
-    </div>
+    </motion.div>
   )
 }

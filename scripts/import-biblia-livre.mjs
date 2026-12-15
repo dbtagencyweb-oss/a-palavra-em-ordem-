@@ -42,7 +42,12 @@ for (const book of catalog) {
 
 const output = 'public/biblia-livre/2018'
 mkdirSync(output, { recursive: true })
+const verseCounts = {}
 for (const book of catalog) {
-  writeFileSync(`${output}/${book.id}.json`, JSON.stringify(chaptersFor(book.id)) + '\n')
+  const chapters = chaptersFor(book.id)
+  writeFileSync(`${output}/${book.id}.json`, JSON.stringify(chapters) + '\n')
+  verseCounts[book.id] = Array.from({ length: book.capitulos }, (_, i) => chapters[i + 1].length)
 }
+writeFileSync('content/bible-verse-counts.json', '{\n' + Object.entries(verseCounts)
+  .map(([id, counts]) => `  ${JSON.stringify(id)}: ${JSON.stringify(counts)}`).join(',\n') + '\n}\n')
 console.log(`Importados ${books.size} livros e ${catalog.reduce((sum, book) => sum + book.capitulos, 0)} capítulos.`)

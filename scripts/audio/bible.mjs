@@ -20,6 +20,7 @@ const { positionals: [book, selection], values } = parseArgs({
     model: { type: 'string', default: 'omnivoice' },
     'replace-verse': { type: 'string' },
     'align-only': { type: 'boolean' },
+    'export-text': { type: 'boolean' },
   },
 })
 
@@ -78,11 +79,12 @@ function decode(path) {
   ], { maxBuffer: 128 * 1024 * 1024 })
 }
 
+const spokenVerses = (verses) => verses.map(([number, text]) => [number, text.replace(/\bSENHOR\b/g, 'Senhor')])
+
 async function main() {
   if (!/^[a-z0-9]+$/.test(book ?? '') || !/^(all|[1-9]\d*(-[1-9]\d*)?)$/.test(selection ?? '')) {
-    throw new Error('Uso: npm run audio:bible -- <livro> <capítulo|início-fim|all> [--voice NOME] [--model ID] [--replace-verse N]')
+    throw new Error('Uso: npm run audio:bible -- <livro> <capítulo|início-fim|all> [--voice NOME] [--model ID] [--replace-verse N | --align-only | --export-text]')
   }
-  if (!ffmpeg || !existsSync(ffmpeg)) throw new Error('O executável do FFmpeg está indisponível.')
   const input = join(root, 'public/biblia-livre/2018', `${book}.json`)
   if (!existsSync(input)) throw new Error(`Livro não encontrado: ${book}`)
   const chapters = JSON.parse(readFileSync(input, 'utf8'))
@@ -96,6 +98,17 @@ async function main() {
   if (replacement !== undefined && (selected.length !== 1 || !/^[1-9]\d*$/.test(replacement))) {
     throw new Error('Use --replace-verse com um único capítulo e o número do versículo.')
   }
+  if (values['export-text']) {
+    if (values['align-only'] || replacement !== undefined) throw new Error('Use --export-text separadamente.')
+    for (const chapter of selected) {
+      const file = `${book}-${String(chapter).padStart(3, '0')}.txt`
+      const text = spokenVerses(chapters[chapter]).map(([, verse]) => verse).join('\n') + '\n'
+      writeAtomic(join(root, 'private/audio/bible-text', file), text)
+      console.log(`private/audio/bible-text/${file}`)
+    }
+    return
+  }
+  if (!ffmpeg || !existsSync(ffmpeg)) throw new Error('O executável do FFmpeg está indisponível.')
 
   const catalogPath = join(root, 'content/bible-audio', `${book}.json`)
   const readCatalog = () => existsSync(catalogPath) ? JSON.parse(readFileSync(catalogPath, 'utf8')) : {}
@@ -129,7 +142,7 @@ async function main() {
 
   for (const chapter of selected) {
     const original = chapters[chapter]
-    const verses = original.map(([number, text]) => [number, text.replace(/\bSENHOR\b/g, 'Senhor')])
+    const verses = spokenVerses(original)
     const fingerprint = (lines) => createHash('sha256').update(JSON.stringify([voice.voice_id, values.model, lines])).digest('hex')
     const source = fingerprint(verses)
     const existing = readCatalog()[chapter]
