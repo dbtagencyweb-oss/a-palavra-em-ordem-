@@ -4,6 +4,10 @@
 // Pure CSS motion; with reduced motion everything is shown still (see lp-v3.css).
 import type { ReactNode } from 'react'
 
+// Brand shapes from the logo (logo-base1.svg: the shield; logo-base2.svg: the open book).
+const SHIELD = 'M0.78 4.19c0.26,-2.07 0.8,-2.95 2.76,-3.34 5.65,-1.13 20.37,-1.13 26.02,0 1.96,0.39 2.5,1.27 2.76,3.34 0.52,3.97 0.78,6.46 0.78,11.27 0,0.56 -0.12,1.05 -0.39,1.54 -3.35,6.02 -14.03,5.61 -15.93,12.2 -0.03,0.09 -0.07,0.34 -0.19,0.34 -0.11,0 -0.15,-0.26 -0.18,-0.34 -2.3,-6.46 -11.22,-6.4 -15.7,-11.74 -0.47,-0.57 -0.71,-1.24 -0.71,-2.01 0,-4.8 0.26,-7.29 0.78,-11.26z'
+const BOOK = 'M32.68 0.38c-0.13,2.11 -0.32,4.12 -0.55,5.96 -0.27,2.07 -0.81,2.95 -2.77,3.34 -5.66,1.14 -20.39,1.14 -26.04,0 -1.97,-0.39 -2.5,-1.27 -2.77,-3.34 -0.24,-1.84 -0.42,-3.85 -0.55,-5.96 -0.01,-0.13 0.05,-0.25 0.15,-0.32 0.1,-0.07 0.22,-0.08 0.33,-0.02 4.97,2.72 14.38,1.07 15.57,8.22 0.08,0.6 0.5,0.62 0.59,0.01 1.19,-7.15 10.58,-5.51 15.55,-8.23 0.11,-0.06 0.23,-0.05 0.34,0.02 0.1,0.07 0.15,0.19 0.15,0.32z'
+
 const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', pathLength: 1 } as const
 
 export const hologramTools: { name: string; chips: [string, string, string]; glyph: ReactNode }[] = [
@@ -54,18 +58,36 @@ export function ToolHologram({ index }: { index: number }) {
   return (
     <div className="holo-stage">
       <div className="holo-halo" aria-hidden="true" />
-      <div className="holo-beam" aria-hidden="true" />
       <div className="holo-dust" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ '--d': i } as React.CSSProperties} />)}</div>
       <div key={index} className="holo-panel">
-        <span className="holo-scan" aria-hidden="true" />
-        <span className="holo-corner" aria-hidden="true" />
+        {/* The brand shield: a masked glass fill (with scan lines) under a glowing copper outline. */}
+        <span className="holo-glass" aria-hidden="true"><span className="holo-scan" /></span>
+        <svg className="holo-outline" viewBox="0 0 33.1 29.54" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            {/* Light rising from the book: bright at the tip, fading towards the top. */}
+            <linearGradient id="holo-rise" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stopColor="#fff2e0" />
+              <stop offset=".42" stopColor="#ffbe8f" stopOpacity=".6" />
+              <stop offset=".85" stopColor="#ffbe8f" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="holo-fill" cx=".5" cy="1" r="1" fx=".5" fy="1">
+              <stop offset="0" stopColor="#ffe6c8" stopOpacity=".9" />
+              <stop offset=".45" stopColor="#ffb98a" stopOpacity=".35" />
+              <stop offset="1" stopColor="#ffb98a" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* Soft filled waves in the shield's own shape grow out of the tip, one after another. */}
+          {[0, 1, 2].map((wave) => <g key={wave} className="holo-wave" style={{ '--w': wave } as React.CSSProperties}><path d={SHIELD} fill="url(#holo-fill)" /></g>)}
+          <path className="holo-edge" d={SHIELD} vectorEffect="non-scaling-stroke" />
+          <path className="holo-edge-lit" d={SHIELD} stroke="url(#holo-rise)" vectorEffect="non-scaling-stroke" />
+        </svg>
         <span className="holo-kicker">Ferramenta {String(index + 1).padStart(2, '0')} / {String(hologramTools.length).padStart(2, '0')}</span>
         <svg className="holo-glyph" viewBox="0 0 48 48" aria-hidden="true">{tool.glyph}</svg>
         <strong>{tool.name}</strong>
         <ul>{tool.chips.map((chip, i) => <li key={chip} style={{ '--c': i } as React.CSSProperties}>{chip}</li>)}</ul>
       </div>
-      <div className="holo-ring" aria-hidden="true"><i /><i /><i /></div>
-      <div className="holo-base" aria-hidden="true"><span /></div>
+      {/* The open book of the logo projects the shield. */}
+      <svg className="holo-book" viewBox="0 0 32.68 10.53" aria-hidden="true"><defs><linearGradient id="holo-book-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6c7a4" /><stop offset=".55" stopColor="#c27f5c" /><stop offset="1" stopColor="#7d4631" /></linearGradient></defs><path d={BOOK} fill="url(#holo-book-fill)" /></svg>
     </div>
   )
 }

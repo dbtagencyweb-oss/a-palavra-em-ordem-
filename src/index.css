@@ -871,6 +871,9 @@
   }
   .nav-tab:hover, .nav-tab.is-active { background: #e5b49719; }
   .nav-search, .nav-jesus-shortcut { position: static; transform: none; }
+  /* Keep the search glass on the button: positioned against the nav it covered the whole sidebar. */
+  .nav-search { position: relative; left: auto; top: auto; }
+  .nav-search .search-glass-button { visibility: hidden; }
   .nav-search .nav-flame, .nav-jesus-shortcut {
     display: flex;
     align-items: center;

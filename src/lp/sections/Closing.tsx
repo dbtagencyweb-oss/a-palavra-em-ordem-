@@ -274,7 +274,9 @@ export function Finale() {
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,#222231_0%,rgba(34,34,49,0.55)_30%,rgba(34,34,49,0.6)_65%,#222231_100%)]" />
       <div className="relative mx-auto max-w-xl text-center">
-        <Logo variant="mark" title={null} className="mx-auto mb-6 h-14 w-auto drop-shadow-[0_0_18px_rgba(241,201,179,0.6)]" />
+        {/* The app's first medal (Dia 1, a Lâmpada), copper as in the app: the gold art in luminosity over the era-1 tone. */}
+        <div className="finale-medal mx-auto" aria-hidden="true"><img src="/media/img/simbolo-lampada.webp" alt="" width={512} height={512} loading="lazy" decoding="async" /></div>
+        <p className="mb-5 mt-3 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-soft">Dia 1 · Sua primeira medalha</p>
         <h2 className="finale-title font-display text-[38px] font-semibold leading-[1.1] tracking-[-0.015em] md:text-6xl" aria-label={c.titulo}>
           {c.titulo.split(' ').map((w, i) => (
             <span key={i} aria-hidden="true" className="inline-block whitespace-nowrap">

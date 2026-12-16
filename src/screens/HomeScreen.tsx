@@ -69,19 +69,24 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
     const screen = screenRef.current
     const map = journeyMapRef.current
     if (!screen || !map) return
-    const updateShortcut = () => {
+    // Measured at most once a frame: reading layout on every scroll event made the glide stutter.
+    let frame = 0
+    const measure = () => {
+      frame = 0
       const bounds = map.getBoundingClientRect()
       const middle = screen.getBoundingClientRect().top + screen.clientHeight / 2
       onBelowMapChange(bounds.height > 0 && bounds.bottom <= middle)
     }
+    const updateShortcut = () => { if (!frame) frame = requestAnimationFrame(measure) }
     const observer = new ResizeObserver(updateShortcut)
     observer.observe(screen)
     observer.observe(map)
     screen.addEventListener('scroll', updateShortcut, { passive: true })
-    updateShortcut()
+    measure()
     return () => {
       screen.removeEventListener('scroll', updateShortcut)
       observer.disconnect()
+      cancelAnimationFrame(frame)
     }
   }, [journeyMapRef, onBelowMapChange, onTrail2, pilgrimage])
   useEffect(() => {

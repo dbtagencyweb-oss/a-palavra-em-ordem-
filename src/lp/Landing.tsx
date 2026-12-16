@@ -11,6 +11,7 @@ import { Hero } from './sections/Hero'
 import { Mechanism } from './sections/Mechanism'
 import { Vsl } from './sections/Vsl'
 import { AtlasMuseum, ConnectedProduct, EmotionalBridge, FounderInterlude, GuidedJourneys, ImpactMetrics, PersonalStudy, TempleExperience } from './sections/PremiumExperience'
+import { PlanCompare } from './sections/PlanCompare'
 import { PremiumOffer } from './sections/PremiumOffer'
 
 export function Landing() {
@@ -23,23 +24,30 @@ export function Landing() {
       <Corner />
       <main>
         <Hero />
+        <PageDivider color="#0e111e" cue />
         <ImpactMetrics />
         <PageDivider color="#eee0cf" />
         <Vsl />
         <PageDivider color="#222231" />
         <EmotionalBridge />
         <Mechanism />
+        <PageDivider color="#f6eee6" />
         <Game />
+        <PageDivider color="#f3e9de" cue />
         <ConnectedProduct />
         <PageDivider color="#171823" />
         <AtlasMuseum />
         <TempleExperience />
+        <PageDivider color="#ede0d1" />
         <GuidedJourneys />
         <PageDivider color="#e9d9c7" />
         <PersonalStudy />
         <PageDivider color="#222231" />
         <FounderInterlude />
+        <PageDivider color="transparent" />
         <PremiumOffer />
+        <PageDivider color="#f6eee6" flip />
+        <PlanCompare />
         <Roadmap />
         <Faq />
         <PageDivider color="#f6eee6" />

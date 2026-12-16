@@ -10,7 +10,6 @@ import { Logo } from '../../ui/Logo'
 import { lpEvent } from '../track'
 import { lpSound } from '../state'
 import { useReveal } from '../useReveal'
-import { ScrollCue } from '../ScrollCue'
 
 const g = landing.jogo
 const GameModal = lazy(() => import('./GameModal'))
@@ -87,7 +86,7 @@ export function Game() {
           <ol ref={stepsRef} data-reveal data-drawn={drawn} className="game-demo-steps grid gap-2.5" aria-label="Como funciona a demonstração">
             {g.passos.map((passo, index) => (
               <li key={passo} style={{ '--step': index } as React.CSSProperties} className="game-demo-step group flex min-h-[76px] items-center gap-4 rounded-[18px] border border-[#A6755E]/20 bg-[#fffaf4]/80 px-3.5 shadow-[0_12px_30px_-24px_rgba(28,34,53,.55)] backdrop-blur-sm">
-                <span className="game-demo-step-icon grid h-[54px] w-[54px] flex-none place-items-center text-[#fff6ee]">
+                <span data-tone={['indigo', 'ember', 'olive'][index]} className="game-demo-step-icon grid h-[54px] w-[54px] flex-none place-items-center text-[#fff6ee]">
                   <StoryIcon word={['Criação', 'Redenção', 'Restauração'][index]} className="h-7 w-7" />
                 </span>
                 <span className="min-w-0 flex-1 text-[14px] font-semibold text-ink/85 md:text-[15px]">{passo}</span>
@@ -97,8 +96,8 @@ export function Game() {
           </ol>
         </header>
 
-        <div data-reveal className="game-demo-panel relative isolate mt-12 overflow-hidden rounded-[28px] border border-white/20 bg-[rgba(28,34,53,.58)] px-4 py-12 text-paper shadow-[0_34px_80px_-38px_rgba(13,16,29,.88),inset_0_1px_0_rgba(255,255,255,.18)] backdrop-blur-[18px] backdrop-saturate-125 md:mt-14 md:px-10 md:py-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,.10),transparent_34%,rgba(214,165,143,.07)_76%,rgba(13,16,29,.10))]" />
+        <div data-reveal className="game-demo-panel relative isolate mt-12 overflow-hidden rounded-[28px] border border-[#d6a58f]/30 bg-[rgba(30,27,40,.9)] px-4 py-12 text-paper shadow-[0_40px_90px_-40px_rgba(13,16,29,.95),0_0_0_1px_rgba(13,16,29,.25),inset_0_1px_0_rgba(255,236,218,.16)] backdrop-blur-[18px] backdrop-saturate-150 md:mt-14 md:px-10 md:py-16">
+          <div aria-hidden="true" className="game-demo-panel-light pointer-events-none absolute inset-0" />
           <div className="relative mx-auto max-w-3xl text-center">
             <span aria-hidden="true" className="mx-auto mb-4 block h-px w-24 bg-gradient-to-r from-transparent via-[#D6A58F] to-transparent" />
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6A58F]">Exercício demonstrativo</p>
@@ -117,7 +116,7 @@ export function Game() {
               <Logo
                 variant="mark"
                 title={null}
-                className={`relative h-full w-full transition-[filter,opacity] duration-700 ${status === 'right' ? 'opacity-100' : 'opacity-50 grayscale'}`}
+                className={`game-demo-lamp relative h-full w-full transition-[filter,opacity] duration-700 ${status === 'right' ? 'opacity-100' : 'opacity-75 saturate-[.35]'}`}
               />
               {status === 'right' && !reduced && <Particles />}
             </div>
@@ -134,7 +133,7 @@ export function Game() {
                   status === 'right' ? 'border-gold bg-gold/20 text-gold-soft'
                   : status === 'wrong' && word ? 'border-ember/70 bg-ember/15 text-paper'
                   : word ? 'border-paper/40 bg-paper/10 text-paper'
-                  : 'border-dashed border-paper/25 text-paper/35'
+                  : 'border-dashed border-[#d6a58f]/40 bg-white/[.03] text-paper/55'
                 return (
                   <li key={i} className={`flex min-h-[54px] items-center gap-2 rounded-[16px] border px-3 text-left backdrop-blur-sm transition-colors duration-300 ${tone}`}>
                     <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-paper/10 text-xs font-bold">{i + 1}</span>
@@ -196,7 +195,6 @@ export function Game() {
       <Suspense fallback={null}>
         <AnimatePresence>{modal && <GameModal key="modal" onClose={() => setModal(false)} />}</AnimatePresence>
       </Suspense>
-      <ScrollCue tone="light" className="absolute bottom-3 left-1/2 z-[2] -translate-x-1/2 md:bottom-5" />
     </section>
   )
 }
@@ -230,7 +228,7 @@ function GameBackdrop() {
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="game-demo-scene absolute inset-0 h-full w-full object-cover"
           style={{
             objectPosition: scene.position,
             WebkitMaskImage: 'linear-gradient(to top, #000 0%, rgba(0,0,0,.92) 42%, rgba(0,0,0,.28) 78%, transparent 100%)',
@@ -241,8 +239,9 @@ function GameBackdrop() {
           transition={{ opacity: { duration: reduced ? 0 : 1.4 }, scale: { duration: 6.5, ease: 'linear' } }}
         />
       ))}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(243,233,222,.48),rgba(243,233,222,.18)_50%,rgba(243,233,222,.46)),linear-gradient(180deg,rgba(243,233,222,.30),rgba(243,233,222,.08))]" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#A6755E]/55 to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(243,233,222,.34),rgba(243,233,222,.06)_50%,rgba(243,233,222,.3)),linear-gradient(180deg,rgba(243,233,222,.22),rgba(243,233,222,0)_45%,rgba(60,38,30,.18))]" />
+      {/* The scenes fade into the section's cream, the colour the divider below carries. */}
+      <div className="absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(180deg,rgba(243,233,222,0),#f3e9de_82%)]" />
     </div>
   )
 }

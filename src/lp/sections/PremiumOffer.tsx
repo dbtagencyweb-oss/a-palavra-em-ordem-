@@ -23,7 +23,12 @@ export function PremiumOffer() {
       <div className="premium-offer-commerce">
         <p className="premium-offer-label">{offer.fechada ? OFERTA.nomeApos : 'ACESSO FUNDADOR'}</p>
         <h3>12 meses de acesso</h3>
-        <div className="premium-offer-price"><span>R$</span><strong>{offer.preco.toLocaleString('pt-BR')}</strong><span>/ano</span></div>
+        <div className="premium-offer-pricebox">
+          {!offer.fechada && <p className="premium-offer-anchor"><s>R$ {OFERTA.precoApos.toLocaleString('pt-BR')}/ano</s><span>preço após as vagas de Fundador</span></p>}
+          <div className="premium-offer-price"><span className="premium-offer-currency">R$</span><strong>{offer.preco.toLocaleString('pt-BR')}</strong><span className="premium-offer-period">/ano</span></div>
+          <p className="premium-offer-permonth">Equivale a R$ {(offer.preco / OFERTA.duracaoMeses).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} por mês</p>
+          {!offer.fechada && <span className="premium-offer-save">Economize R$ {(OFERTA.precoApos - offer.preco).toLocaleString('pt-BR')}</span>}
+        </div>
         <p className="premium-offer-condition">Pagamento único · sem renovação automática</p>
         <ul>{essentials.map(item => <li key={item}><CheckIcon size={17} /><span>{item}</span></li>)}</ul>
         {hasCheckout() ? <a href={checkoutHref()} onClick={event => { event.currentTarget.href = onBuyClick('oferta', checkoutHref()) }}>Garantir meu {offer.fechada ? 'acesso anual' : 'Acesso Fundador'}</a> : <button type="button" disabled>Checkout em preparação</button>}

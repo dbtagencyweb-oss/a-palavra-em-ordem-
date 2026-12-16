@@ -38,6 +38,7 @@ import { RecommendationScreen } from './screens/RecommendationScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 import { useProgress } from './store/ProgressContext'
 import { BottomNav, type Tab } from './ui/BottomNav'
+import { glideIntoView } from './ui/glideIntoView'
 import { LockIcon } from './ui/icons'
 import { BibleLookup } from './ui/BibleLookup'
 import { PASSAGE_PARAM } from './ui/shareLinks'
@@ -663,18 +664,18 @@ export function App() {
             label: belowJourneyMap ? 'Voltar ao mapa' : onTrail2 ? 'Ir para Jesus em Ordem' : 'Mais da jornada',
             direction: belowJourneyMap ? 'up' : 'down',
             onClick: () => {
-              const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+              const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
               if (belowJourneyMap) {
                 const map = journeyMap.current
                 const activePin = !pilgrimage && map?.querySelector<HTMLElement>(`[data-node="${nextDay(progress, MAPA.total) ?? MAPA.total}"] button`)
                 const target = activePin || map
-                target?.scrollIntoView({ block: activePin ? 'center' : 'start', behavior })
+                if (target) glideIntoView(target, activePin ? 'center' : 'start', smooth)
                 map?.focus({ preventScroll: true })
               } else {
                 const heading = journeyHeading.current
                 heading?.focus({ preventScroll: true })
                 const target = onTrail2 ? heading?.closest('section') : heading?.closest('[data-journey-summary]') ?? heading
-                target?.scrollIntoView({ block: 'start', behavior })
+                if (target instanceof HTMLElement) glideIntoView(target, 'start', smooth)
               }
             },
           } : undefined}

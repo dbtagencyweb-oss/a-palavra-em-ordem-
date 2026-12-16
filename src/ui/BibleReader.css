@@ -531,8 +531,12 @@ html[data-reader-reveal]::view-transition-new(root) {
   .btn.reader-primary[aria-pressed='true'] svg { animation: none; }
 }
 
-/* Narrow phones: five header buttons, so the gaps close up and the title chip keeps its room. */
-@media (max-width: 359px) {
+/* The title chip is the one header item that gives way: it shrinks and truncates the book name,
+   so the close button always stays on screen (back + chip + four icons barely fit on a phone). */
+.reader-header .reader-title-chip { min-width: 0; flex: 0 1 auto; }
+.reader-header .reader-trigger-content > .truncate { min-width: 0; }
+/* Phones: the gaps close up and the chip keeps its room. */
+@media (max-width: 420px) {
   .reader-header { gap: 0; padding-inline: 6px; }
-  .reader-header .reader-title-chip { min-width: 0; flex: 0 1 auto; padding-inline: 10px; }
+  .reader-header .reader-title-chip { padding-inline: 10px; }
 }

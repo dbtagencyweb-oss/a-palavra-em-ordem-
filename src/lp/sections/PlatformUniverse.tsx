@@ -18,7 +18,7 @@ export function PlatformUniverse() {
         <h2 id="platform-title" className="mx-auto mt-4 max-w-4xl text-balance text-center font-display text-4xl leading-tight md:text-6xl">Tudo o que você precisa para compreender a Bíblia como um todo.</h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-ink-2">Não é apenas uma Bíblia digital. É um ecossistema de leitura, exploração, estudo e formação espiritual construído para conectar aquilo que antes parecia fragmentado.</p>
         <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-          {platform.metricas.map(([value, label]) => <li key={label} className="rounded-card border border-gold/25 bg-card p-4 shadow-card"><strong className="block font-display text-3xl text-gold-ink">{value}</strong><span className="mt-1 block text-xs leading-snug text-ink-2">{label}</span></li>)}
+          {platform.metricas.map(([value, , label]) => <li key={label} className="rounded-card border border-gold/25 bg-card p-4 shadow-card"><strong className="block font-display text-3xl text-gold-ink">{value}</strong><span className="mt-1 block text-xs leading-snug text-ink-2">{label}</span></li>)}
         </ul>
       </div>
     </section>

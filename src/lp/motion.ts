@@ -51,7 +51,28 @@ export function scrollToEl(el: Element, offset = 0) {
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: reducedMotion() ? 'auto' : 'smooth' })
 }
 
+/**
+ * Pinned sections measure where they start once. Anything above them that changes height later (a
+ * font swapping in, a picture arriving, a section laid out for the screen size) would leave the pin at
+ * the wrong place: the section jumps over the one above it and the scroll seems to stall. So whenever
+ * the page's height changes, measure again (debounced; the pins' own spacers settle after one pass).
+ */
+function keepTriggersInPlace() {
+  let last = document.documentElement.scrollHeight
+  let timer = 0
+  const check = () => {
+    const height = document.documentElement.scrollHeight
+    if (Math.abs(height - last) < 2) return
+    window.clearTimeout(timer)
+    timer = window.setTimeout(() => ScrollTrigger.refresh(), 200)
+  }
+  ScrollTrigger.addEventListener('refresh', () => { last = document.documentElement.scrollHeight })
+  new ResizeObserver(check).observe(document.body)
+  document.fonts?.ready.then(() => ScrollTrigger.refresh())
+}
+
 export function startSmoothScroll() {
+  keepTriggersInPlace()
   if (reducedMotion()) return null
   const lenis = new Lenis({ lerp: 0.11, smoothWheel: true })
   lenisRef = lenis

@@ -1,11 +1,12 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import platform from '../../../content/lp-plataforma.json'
 import { imagePath } from '../../media/paths'
-import { BookOpenAnim, CubeAnim, GroupAnim, IconRun, MapAnim, RoadAnim, TimelineAnim, useIconReplay } from '../../ui/AnimatedIcons'
-import { Logo } from '../../ui/Logo'
+import { BookOpenAnim, CubeAnim, GroupAnim, IconRun, LampAnim, MapAnim, RoadAnim, SparkleAnim, TimelineAnim, useIconReplay } from '../../ui/AnimatedIcons'
 import { ToolHologram, hologramTools } from './ToolHologram'
+import { BridgeRoutes } from './BridgeRoutes'
 import { templeHref } from '../links'
 import { lpEvent } from '../track'
+import { NAV_CURVE } from '../../ui/PageEdge'
 
 type RailProps = { id: string; children: React.ReactNode }
 
@@ -13,17 +14,30 @@ function Arrow({ direction = 'right' }: { direction?: 'left' | 'right' }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" className={direction === 'left' ? 'rotate-180' : ''}><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
-// The metric icons are the app's own Lottie-like icons: they play when the strip scrolls into view
-// and again on hover or focus.
-const metricIcons = [TimelineAnim, BookOpenAnim, GroupAnim, MapAnim, RoadAnim, CubeAnim]
+// Carousel arrows in the brand icon's shape: "back" drawn as an outline, "next" filled. On hover or
+// focus the arrow slides out and a new one slides in, like the app's animated icons.
+const BRAND_SHAPE = 'M2669.02 1333.04c0,-416.98 -28.15,-833.9 -84.36,-1054.27l-0.17 -0.66c-24.72,-107.09 -113.14,-189.85 -223.23,-206.16 -221.21,-47.94 -623.96,-71.95 -1026.75,-71.95 -402.79,0 -805.54,24.01 -1026.75,71.95 -110.09,16.31 -198.51,99.07 -223.23,206.16l-0.17 0.66c-56.21,220.37 -84.36,637.29 -84.36,1054.27 0,416.98 28.15,833.9 84.36,1054.27l0.17 0.66c24.72,107.09 113.14,189.85 223.23,206.16 221.21,47.94 623.96,71.95 1026.75,71.95 402.79,0 805.54,-24.01 1026.75,-71.95 110.09,-16.31 198.51,-99.07 223.23,-206.16l0.17 -0.66c56.21,-220.37 84.36,-637.29 84.36,-1054.27z'
 
-function Metric({ value, label, index }: { value: string; label: string; index: number }) {
+function NavButton({ direction, label, onClick, controls }: { direction: 'left' | 'right'; label: string; onClick: () => void; controls?: string }) {
+  return <button type="button" className="lp-navbtn" data-dir={direction} data-variant={direction === 'left' ? 'outline' : 'filled'} aria-label={label} aria-controls={controls} onClick={onClick}>
+    <svg className="lp-navbtn-shape" viewBox="0 0 2669.02 2666.08" aria-hidden="true" focusable="false"><path d={BRAND_SHAPE} vectorEffect="non-scaling-stroke" /></svg>
+    <span className="lp-navbtn-arrow" aria-hidden="true"><Arrow direction={direction} /></span>
+  </button>
+}
+
+// The metric icons are the app's own Lottie-like icons: they play when the strip scrolls into view
+// and again on hover or focus. Each sits on a brand tile of its own tone and pops slightly out of it.
+const metricIcons = [TimelineAnim, BookOpenAnim, GroupAnim, MapAnim, CubeAnim, RoadAnim]
+const metricTones = ['copper', 'olive', 'ember', 'amber', 'indigo', 'plum']
+
+function Metric({ value, word, description, index }: { value: string; word: string; description: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const { run, replay } = useIconReplay(ref)
   const Icon = metricIcons[index] ?? TimelineAnim
-  return <div ref={ref} className="premium-metric" onPointerEnter={replay}>
+  return <div ref={ref} className="premium-metric" data-tone={metricTones[index % metricTones.length]} onPointerEnter={replay}>
     <span className="premium-metric-icon" aria-hidden="true"><IconRun run={run}><Icon /></IconRun></span>
-    <strong>{value}</strong><span>{label}</span>
+    <p className="premium-metric-figure"><strong>{value}</strong> <span className="premium-metric-word">{word}</span></p>
+    <p className="premium-metric-desc">{description}</p>
   </div>
 }
 
@@ -33,8 +47,8 @@ function Rail({ id, children }: RailProps) {
   return <div className="premium-rail-wrap">
     <div id={id} ref={ref} className="premium-rail">{children}</div>
     <div className="premium-rail-controls">
-      <button type="button" aria-label="Voltar" aria-controls={id} onClick={() => move(-1)}><Arrow direction="left" /></button>
-      <button type="button" aria-label="Avançar" aria-controls={id} onClick={() => move(1)}><Arrow /></button>
+      <NavButton direction="left" label="Voltar" controls={id} onClick={() => move(-1)} />
+      <NavButton direction="right" label="Avançar" controls={id} onClick={() => move(1)} />
     </div>
   </div>
 }
@@ -97,7 +111,7 @@ const collections = [
 
 export function ImpactMetrics() {
   return <section className="premium-metrics" aria-label="Dimensão da plataforma"><div className="premium-metrics-inner">
-    {platform.metricas.map(([value, label], index) => <Metric key={label} value={value} label={label} index={index} />)}
+    {platform.metricas.map(([value, word, description], index) => <Metric key={word} value={value} word={word} description={description} index={index} />)}
   </div></section>
 }
 
@@ -123,14 +137,14 @@ export function EmotionalBridge() {
     return () => window.clearTimeout(timer)
   }, [message, paused, still])
   const words = bridgeMessages[message].split(' ')
-  return <section className="premium-bridge"><div className="premium-bridge-map" aria-hidden="true" /><div className="premium-shell"><div><span className="premium-kicker">O PROBLEMA NUNCA FOI A FALTA DE VONTADE</span><h2>Não é falta de fé.<br /><em>É falta de mapa.</em></h2></div>
+  return <section className="premium-bridge premium-bridge-routed"><div className="premium-bridge-map" aria-hidden="true"><BridgeRoutes /></div><div className="premium-shell"><div className="premium-bridge-main"><span className="premium-kicker">O PROBLEMA NUNCA FOI A FALTA DE VONTADE</span><h2>Não é falta de fé.<br /><em>É falta de mapa.</em></h2>
     <div className="premium-bridge-copy" data-paused={paused || still} style={{ '--bridge-ms': `${BRIDGE_MS}ms` } as React.CSSProperties}
       onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <span className="premium-bridge-count" aria-hidden="true"><b key={message}>{String(message + 1).padStart(2, '0')}</b> / {String(bridgeMessages.length).padStart(2, '0')}</span>
       <p key={message} aria-live="polite">{words.map((word, index) => <Fragment key={index}><span style={{ '--w': index } as React.CSSProperties}>{word}</span>{index < words.length - 1 ? ' ' : ''}</Fragment>)}</p>
       <small>A Bíblia reúne 66 livros e séculos de história. Quando a sequência aparece, os fragmentos formam uma única narrativa.</small>
       <div className="premium-bridge-dots">{bridgeMessages.map((_, index) => <button key={index} type="button" aria-label={`Frase ${index + 1} de ${bridgeMessages.length}`} aria-pressed={index === message} onClick={() => setMessage(index)}><i key={index === message ? `on-${message}` : 'off'} data-active={index === message} /></button>)}</div>
-    </div></div></section>
+    </div></div></div></section>
 }
 
 const connectedFlow = [
@@ -176,9 +190,15 @@ export function ConnectedProduct() {
 
         <div className="premium-story-phone-column">
           <div className="premium-story-phone" aria-live="polite" aria-label={`Tela ${active + 1} de ${connectedFlow.length}: ${connectedFlow[active].title}`}>
-            <span className="premium-device-island" aria-hidden="true" />
             <div className="premium-story-screens">
-              {connectedFlow.map((screen, index) => <img key={screen.image} src={screen.image} alt={active === index ? screen.alt : ''} aria-hidden={active !== index} data-active={active === index} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />)}
+              <div className="premium-story-statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <i className="premium-story-island" />
+                <b><i /><i /><i /><i /></b>
+              </div>
+              <div className="premium-story-stack">
+                {connectedFlow.map((screen, index) => <img key={screen.image} src={screen.image} width={780} height={1688} alt={active === index ? screen.alt : ''} aria-hidden={active !== index} data-active={active === index} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />)}
+              </div>
             </div>
           </div>
           <div className="premium-story-progress" aria-hidden="true">{connectedFlow.map((_, index) => <i key={index} data-active={active === index} />)}</div>
@@ -218,8 +238,8 @@ export function AtlasMuseum() {
           {collections.map((collection, i) => <button key={collection.name} type="button" role="tab" aria-selected={category === i} aria-controls="atlas-scene" onClick={() => setCategory(i)}>{collection.name}</button>)}
         </div>
         <div className="premium-category-arrows">
-          <button type="button" aria-label="Coleção anterior" onClick={() => moveCategory(-1)}><Arrow direction="left" /></button>
-          <button type="button" aria-label="Próxima coleção" onClick={() => moveCategory(1)}><Arrow /></button>
+          <NavButton direction="left" label="Coleção anterior" onClick={() => moveCategory(-1)} />
+          <NavButton direction="right" label="Próxima coleção" onClick={() => moveCategory(1)} />
         </div>
       </div>
       <div id="atlas-scene" className="premium-collection-stage premium-atlas-scene" data-scene={activeCollection.scene} onPointerMove={moveScene} onPointerLeave={resetScene}>
@@ -261,11 +281,11 @@ export function TempleExperience() {
 }
 
 const studies = [
-  ['Mapa da Bíblia', '7 dias', '/media/lp/app-mapa.webp'],
+  ['Mapa da Bíblia', '7 dias', '/media/lp/jornadas/mapa.webp'],
   ['Jesus em Ordem', '10 lições publicadas', '/media/img/capa-jesus-em-ordem.webp'],
-  ['A Bíblia em Ordem', 'Em desenvolvimento', '/media/lp/app-lampada.webp'],
-  ['Estudos por livro', 'Coleção em expansão', '/media/lp/app-licao.webp'],
-  ['Profecias messiânicas', 'Conexões guiadas', '/media/lp/app-atividade.webp'],
+  ['A Bíblia em Ordem', 'Em desenvolvimento', '/media/lp/jornadas/biblioteca.webp'],
+  ['Estudos por livro', 'Coleção em expansão', '/media/lp/jornadas/estudos.webp'],
+  ['Profecias messiânicas', 'Conexões guiadas', '/media/lp/jornadas/atividade.webp'],
 ]
 
 const eras = [
@@ -273,31 +293,106 @@ const eras = [
   ['Reino', 'Davi', 'era-d4'], ['Exílio', 'Profetas', 'era-d5'], ['Messias', 'Jesus', 'era-d6'], ['Igreja', 'Missão', 'era-d7'],
 ]
 
+// Light motes rising from an era when it lights up, like the oil lamp on the app's map.
+const eraSparks = [
+  [18, 0, 5, -10], [32, .5, 3, 6], [47, .2, 6, -4], [60, .8, 4, 9], [74, .35, 5, -7],
+  [26, 1.1, 3, 12], [54, 1.3, 4, -12], [82, 1, 3, 4], [40, 1.6, 4, 8], [66, 1.8, 3, -5],
+]
+
 function EraTimeline() {
   const ref = useRef<HTMLOListElement>(null)
+  const [visible, setVisible] = useState(false)
+  const [auto, setAuto] = useState(0)
+  const [hover, setHover] = useState<number | null>(null)
   useEffect(() => {
     const node = ref.current
     if (!node) return
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && node.setAttribute('data-visible', 'true'), { threshold: .28 })
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) node.setAttribute('data-visible', 'true')
+      setVisible(entry.isIntersecting)
+    }, { threshold: .28 })
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
-  return <ol ref={ref} className="premium-era-timeline" aria-label="As sete eras da história bíblica">
-    {eras.map(([name, figure, image], index) => <li key={name} style={{ '--era-index': index } as React.CSSProperties}>
-      <div className="premium-era-art"><img src={imagePath(image)} alt="" loading="lazy" /></div>
+  // On its own the light walks the timeline, one era at a time, while it is on screen.
+  useEffect(() => {
+    if (!visible || hover !== null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => setAuto((current) => (current + 1) % eras.length), 2600)
+    return () => window.clearTimeout(timer)
+  }, [auto, visible, hover])
+  const lit = hover ?? (visible ? auto : -1)
+  return <ol ref={ref} className="premium-era-timeline" aria-label="As sete eras da história bíblica" onPointerLeave={() => setHover(null)}>
+    {eras.map(([name, figure, image], index) => <li key={name} data-lit={lit === index} style={{ '--era-index': index } as React.CSSProperties} onPointerEnter={() => setHover(index)}>
+      <div className="premium-era-orb">
+        <span className="premium-era-glow" aria-hidden="true" />
+        <div className="premium-era-art"><img src={imagePath(image)} alt="" loading="lazy" /></div>
+        <span className="premium-era-sparks" aria-hidden="true">{eraSparks.map(([x, delay, size, drift], i) => <i key={i} style={{ '--x': `${x}%`, '--d': `${delay}s`, '--s': `${size}px`, '--drift': `${drift}px` } as React.CSSProperties} />)}</span>
+      </div>
       <span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong><small>{figure}</small>
     </li>)}
   </ol>
+}
+
+// The journeys turn by on their own like a slow carousel wheel; it pauses under the pointer or
+// keyboard focus, and the arrows nudge it one card. With reduced motion it only moves on the arrows.
+function StudyCarousel() {
+  const track = useRef<HTMLDivElement>(null)
+  const state = useRef({ offset: 0, paused: false, target: null as number | null })
+  useEffect(() => {
+    const node = track.current
+    if (!node) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last)
+      last = now
+      const s = state.current
+      const setWidth = node.scrollWidth / 3
+      if (s.target !== null) {
+        const step = (s.target - s.offset) * Math.min(1, dt / 140)
+        s.offset += step
+        if (Math.abs(s.target - s.offset) < .5) { s.offset = s.target; s.target = null }
+      } else if (!s.paused && !reduced) {
+        s.offset += dt * .045
+      }
+      if (setWidth > 0) {
+        while (s.offset >= setWidth) { s.offset -= setWidth; if (s.target !== null) s.target -= setWidth }
+        while (s.offset < 0) { s.offset += setWidth; if (s.target !== null) s.target += setWidth }
+      }
+      node.style.transform = `translate3d(${-s.offset}px,0,0)`
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  const nudge = (direction: number) => {
+    const card = track.current?.firstElementChild as HTMLElement | null
+    const gap = 20
+    const s = state.current
+    s.target = (s.target ?? s.offset) + direction * ((card?.offsetWidth ?? 280) + gap)
+  }
+  const pause = (paused: boolean) => { state.current.paused = paused }
+  return <div className="premium-marquee-wrap">
+    <div className="premium-marquee" onPointerEnter={() => pause(true)} onPointerLeave={() => pause(false)} onFocus={() => pause(true)} onBlur={() => pause(false)}>
+      <div ref={track} className="premium-marquee-track">
+        {[0, 1, 2].flatMap((copy) => studies.map(([name, meta, image], index) => <article key={`${copy}-${name}`} aria-hidden={copy > 0 || undefined} className={`premium-study premium-study-${index + 1}`}><img src={image} alt="" loading="lazy" /><div><span>{meta}</span><h3>{name}</h3><span className="premium-study-go" aria-hidden="true"><Arrow /></span></div></article>))}
+      </div>
+    </div>
+    <div className="premium-rail-controls premium-marquee-controls">
+      <NavButton direction="left" label="Voltar" onClick={() => nudge(-1)} />
+      <NavButton direction="right" label="Avançar" onClick={() => nudge(1)} />
+    </div>
+  </div>
 }
 
 export function GuidedJourneys() {
   return <section id="jornadas" className="premium-journeys"><div className="premium-shell">
     <header className="premium-heading-row"><div><span className="premium-kicker">JORNADAS GUIADAS</span><h2>Comece pelo todo. Depois vá tão fundo quanto quiser.</h2></div><p>Trilhas editoriais organizam o próximo passo sem transformar estudo em obrigação.</p></header>
     <EraTimeline />
-    <Rail id="study-rail">{studies.map(([name, meta, image], index) => <article key={name} className={`premium-study premium-study-${index + 1}`}><img src={image} alt="" loading="lazy" /><div><span>{meta}</span><h3>{name}</h3><span className="premium-study-go" aria-hidden="true"><Arrow /></span></div></article>)}</Rail>
+    <StudyCarousel />
   </div></section>
 }
-
 // Each tool is projected as a hologram over a lamp-light projector. The list picks the tool; on its
 // own the projection takes turns while the section is on screen (never with reduced motion).
 export function PersonalStudy() {
@@ -325,6 +420,45 @@ export function PersonalStudy() {
   </div></section>
 }
 
-export function FounderInterlude() {
-  return <section className="premium-founder-interlude"><div className="premium-shell"><span className="premium-founder-lamp" aria-hidden="true"><Logo variant="mark" title={null} /></span><div><span className="premium-kicker">EDIÇÃO DE LANÇAMENTO</span><h2>Faça parte do começo desta história.</h2><p>12 meses para acessar o núcleo da plataforma e acompanhar sua evolução, sem renovação automática.</p></div><a href="#oferta">Conhecer o Acesso Fundador <Arrow /></a></div></section>
+// The family moment before the offer: the same screen that pulls a family apart, turned into a
+// place to meet around the Word. The family rises from the section's bottom edge, lit by lamp light.
+const familyPoints = [
+  { text: 'Desperta a curiosidade dos filhos', tone: 'plum', Icon: SparkleAnim },
+  { text: 'Fortalece a fé dos pais', tone: 'amber', Icon: LampAnim },
+  { text: 'Resgata momentos ao redor da Palavra', tone: 'olive', Icon: BookOpenAnim },
+]
+
+function FamilyPoint({ text, tone, Icon }: (typeof familyPoints)[number]) {
+  const ref = useRef<HTMLLIElement>(null)
+  const { run, replay } = useIconReplay(ref)
+  return <li ref={ref} data-tone={tone} onPointerEnter={replay}>
+    <span className="premium-metric-icon" aria-hidden="true"><IconRun run={run}><Icon /></IconRun></span>{text}
+  </li>
 }
+const familySparks = [[12, 0, 5, -14], [24, 1.2, 3, 10], [38, .6, 4, -6], [52, 2, 3, 12], [63, .3, 5, -10], [74, 1.6, 4, 8], [86, .9, 3, -4], [45, 2.6, 4, 6]]
+
+export function FounderInterlude() {
+  return <section id="familia" className="premium-family" aria-labelledby="family-title">
+    <div className="premium-shell premium-family-grid">
+      <div className="premium-family-copy">
+        <span className="premium-kicker">EM FAMÍLIA</span>
+        <h2 id="family-title">E se a mesma tela que tantas vezes afasta sua família <em><span className="premium-family-line">pudesse aproximá-la</span> <span className="premium-family-line">de Deus?</span></em></h2>
+        <p>Descubram juntos a grande história da Bíblia de forma visual, intuitiva e envolvente. Uma jornada para despertar a curiosidade dos filhos, fortalecer a fé dos pais e resgatar momentos em família ao redor da Palavra.</p>
+        <ul className="premium-family-points">{familyPoints.map((point) => <FamilyPoint key={point.text} {...point} />)}</ul>
+        <a href="#oferta" className="lp-shine premium-family-cta" onClick={() => lpEvent('lp_click', { tipo: 'ver_oferta', origem: 'familia' })}><span>Quero viver essa jornada em família</span></a>
+      </div>
+      <figure className="premium-family-art">
+        <span className="premium-family-halo" aria-hidden="true" />
+        <span className="premium-family-sparks" aria-hidden="true">{familySparks.map(([x, delay, size, drift], i) => <i key={i} style={{ '--x': `${x}%`, '--d': `${delay}s`, '--s': `${size}px`, '--drift': `${drift}px` } as React.CSSProperties} />)}</span>
+        <img src="/lp/familia/familia.webp" srcSet="/lp/familia/familia-small.webp 600w, /lp/familia/familia.webp 1000w" sizes="(max-width: 900px) 100vw, 720px" width={1000} height={1487} alt="Mãe, pai, filho e filha sorrindo juntos; a mãe mostra o app aberto no celular e o pai segura a Bíblia" loading="lazy" decoding="async" />
+        <figcaption className="premium-family-chip premium-family-chip-a" aria-hidden="true"><b>5 min</b> por dia, juntos</figcaption>
+        <figcaption className="premium-family-chip premium-family-chip-b" aria-hidden="true">Pais e filhos <b>na mesma história</b></figcaption>
+      </figure>
+    </div>
+    {/* The divider below is drawn here in two parts: its page shape under the family, and the section
+        below cut to the same curve over the family's base, so the base disappears under the next section. */}
+    <svg className="premium-family-tongue" viewBox="0 0 493.22 89.4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={`${NAV_CURVE}Z`} /></svg>
+    <svg className="premium-family-cut" viewBox="0 0 493.22 89.4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="family-cut-split" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="493.22" y2="0"><stop offset=".5" stopColor="#eee1d2" /><stop offset=".5" stopColor="#191925" /></linearGradient></defs><path d={`${NAV_CURVE}V89.4H0Z`} /></svg>
+  </section>
+}
+

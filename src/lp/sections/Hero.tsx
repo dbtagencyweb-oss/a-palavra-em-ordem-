@@ -100,15 +100,20 @@ export function Hero() {
     <HeroScene onBackgroundError={() => setBackgroundFailed(true)} />
     <div className="live-hero-content">
       <Logo variant="full" className="mb-4 block w-24 text-paper md:mb-7 md:w-36" />
-      <p className="mb-3 text-[11px] font-bold tracking-[0.16em] text-gold-soft md:text-xs">{fixed.eyebrow}</p>
+      <p className="mb-3 text-balance text-[11px] font-bold tracking-[0.16em] text-gold-soft md:text-xs">{fixed.eyebrow}</p>
       <h1 className="is-drawn font-display font-semibold leading-[1.08] tracking-[-0.015em]">
         {fixed.titulo.split(' ').map((word, index) => <Word key={index} w={word} />)}
       </h1>
       <p className="mt-4 max-w-[35rem] text-base font-medium leading-relaxed text-paper/90 md:text-xl">{fixed.subtitulo}</p>
       <p className="mt-2 text-sm font-semibold text-gold-soft">Comece pelo Mapa da Bíblia em 7 dias.</p>
       <HeroCtas />
-      <ul className="mt-1.5 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[11.5px] text-paper/70">
-        {h.confianca.map((text) => <li key={text}>{text}</li>)}
+      <ul className="mt-2 flex list-none flex-col items-center gap-1 p-0 text-[11.5px] text-paper/70 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2.5 lg:justify-start">
+        {h.confianca.map((text, index) => (
+          <li key={text} className="flex items-center gap-2.5">
+            {index > 0 && <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-gold/70 sm:block" />}
+            {text}
+          </li>
+        ))}
       </ul>
     </div>
   </section>
