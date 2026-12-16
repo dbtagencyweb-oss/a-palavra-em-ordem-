@@ -103,7 +103,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Images, videos and sounds (and the study covers) are cached as they are visited.
-            urlPattern: ({ url }) => url.pathname.startsWith('/media/') || url.pathname.startsWith('/audio/') || url.pathname.startsWith('/estudos/'),
+            // Same origin only: the Bible narration on audio.apalavraemordem.com.br streams straight from R2.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && (url.pathname.startsWith('/media/') || url.pathname.startsWith('/audio/') || url.pathname.startsWith('/estudos/')),
             handler: 'CacheFirst',
             options: {
               cacheName: 'pao-media',

@@ -8,7 +8,9 @@ type Catalog = Record<string, Recording>
 type Status = 'idle' | 'playing' | 'paused'
 
 const catalogs = import.meta.glob<Catalog>('../../content/bible-audio/*.json', { import: 'default' })
-const audioBase = (import.meta.env.VITE_BIBLE_AUDIO_BASE || '/audio/bible/2018').replace(/\/+$/, '')
+// Production streams the narration from the R2 bucket; dev serves the local files in public/.
+const audioBase = (import.meta.env.VITE_BIBLE_AUDIO_BASE
+  || (import.meta.env.PROD ? 'https://audio.apalavraemordem.com.br/audio/bible/2018' : '/audio/bible/2018')).replace(/\/+$/, '')
 
 export function useBibleRecording(
   open: boolean,
