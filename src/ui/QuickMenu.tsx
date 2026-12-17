@@ -8,13 +8,13 @@ import { useChurchGroup } from '../access/group'
 import { soundManager } from '../sound/SoundManager'
 import { useNarrationOn } from '../sound/useNarration'
 import { useMuted } from '../sound/useSound'
-import { BookOpenAnim, BookmarkBookAnim, GroupAnim, IconRun, SparkleAnim, StepsAnim } from './AnimatedIcons'
+import { BookOpenAnim, BookmarkBookAnim, GroupAnim, IconRun, NoteAnim, SparkleAnim, StepsAnim } from './AnimatedIcons'
 import { Switch } from './Glass'
 import { BalloonGlass, useBalloon } from './Balloon'
 import { ChevronIcon, DownloadIcon, NavGuideVerbo } from './icons'
 import './QuickMenu.css'
 
-export type MenuDestination = 'profile' | 'guia_verbo' | 'biblia' | 'minha_igreja' | 'estudos' | 'collection' | 'downloads' | 'grupo'
+export type MenuDestination = 'profile' | 'guia_verbo' | 'biblia' | 'minha_igreja' | 'estudos' | 'collection' | 'downloads' | 'grupo' | 'louvores'
 
 const PLAN_LABEL = {
   gratuito: 'Plano gratuito',
@@ -23,6 +23,7 @@ const PLAN_LABEL = {
   anual: 'Acesso anual',
   mensal: 'Plano mensal',
   igreja: 'Licença Igreja',
+  convidado: 'Presente de 30 dias',
 } as const
 
 interface PanelProps {
@@ -64,6 +65,7 @@ function MenuBalloon({ onClose, onNavigate }: PanelProps) {
     { id: 'minha_igreja', label: 'Minha igreja', tone: 'olive', icon: <GroupAnim /> },
     { id: 'estudos', label: 'Estudos por livro', tone: 'plum', icon: <BookmarkBookAnim /> },
     { id: 'collection', label: 'Símbolos', tone: 'wine', icon: <SparkleAnim /> },
+    { id: 'louvores', label: 'Louvores', tone: 'gold', icon: <NoteAnim /> },
     { id: 'downloads', label: 'Downloads', tone: 'ink', icon: <DownloadIcon size={22} /> },
   ]
   if (group.papel === 'lider' && group.ativo) tiles.push({ id: 'grupo', label: 'Painel do grupo', tone: 'gold', icon: <StepsAnim /> })

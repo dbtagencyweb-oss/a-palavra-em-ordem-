@@ -89,26 +89,27 @@ describe('desbloqueio diário (unlock)', () => {
     expect(mapDayUnlockAt(p, 2, TUE)).toBeUndefined()
   })
 
-  it('allows Founder to complete the next map lesson on the same day without skipping or increasing the streak twice', () => {
+  it('allows the next map lesson on the same day without skipping or increasing the streak twice', () => {
     const p = completeDay(createProgress(), day(1), 0, MON).progress
-    expect(isDayUnlocked(p, 3, MON, MAIN_TRAIL, true)).toBe(false)
-    const second = completeDay(p, day(2), 0, MON, MAIN_TRAIL, true)
+    expect(isDayUnlocked(p, 3, MON, MAIN_TRAIL, Infinity)).toBe(false)
+    const second = completeDay(p, day(2), 0, MON, MAIN_TRAIL, Infinity)
     expect(second.progress.completedDays[2]).toBe(MON)
     expect(second.progress.streak).toBe(1)
     expect(second.stepsGained).toBe(50)
-    expect(isDayUnlocked(second.progress, 3, MON, MAIN_TRAIL, true)).toBe(true)
-    const otherTrail = 'jesus-em-ordem'
-    const tracked = completeDay(p, day(1), 0, MON, otherTrail, true).progress
-    expect(isDayUnlocked(tracked, 2, MON, otherTrail, true)).toBe(false)
+    expect(isDayUnlocked(second.progress, 3, MON, MAIN_TRAIL, Infinity)).toBe(true)
   })
 
-  it('lets Founders advance in a study today after completing the previous lesson', () => {
-    const study = 'estudo-romanos'
-    const first = completeDay(createProgress(), day(1), 0, MON, study).progress
-    expect(isDayUnlocked(first, 2, MON, study)).toBe(false)
-    expect(isDayUnlocked(first, 2, MON, study, true)).toBe(true)
-    expect(isDayUnlocked(first, 3, MON, study, true)).toBe(false)
-    expect(completeDay(first, day(2), 0, MON, study, true).progress.trails?.[study]?.[2]).toBe(MON)
+  it('stops at the daily limit of the trail, counted trail by trail, and opens again the next day', () => {
+    const trail = 'jesus-em-ordem'
+    let p = completeDay(createProgress(), day(1), 0, MON).progress // a lesson of the Mapa does not count here
+    p = completeDay(p, day(1), 0, MON, trail, 2).progress
+    expect(isDayUnlocked(p, 2, MON, trail)).toBe(false) // free: one per day
+    expect(isDayUnlocked(p, 2, MON, trail, 2)).toBe(true)
+    expect(isDayUnlocked(p, 3, MON, trail, 2)).toBe(false) // never skips
+    p = completeDay(p, day(2), 0, MON, trail, 2).progress
+    expect(isDayUnlocked(p, 3, MON, trail, 2)).toBe(false) // limit reached
+    expect(completeDay(p, day(3), 0, MON, trail, 2).firstTime).toBe(false)
+    expect(isDayUnlocked(p, 3, TUE, trail, 2)).toBe(true)
   })
 
   it('opens only one new day even after several days away', () => {

@@ -45,6 +45,22 @@ export function AtlasControlIcon({ kind, size = 19 }: { kind: 'list' | 'gallery'
   return <Svg size={size}><path d={paths[kind]} /></Svg>
 }
 
+export const GiftIcon = ({ className, size = 24 }: P) => (
+  <Svg size={size} className={className}>
+    <path d="M5 11.5h14V20H5z" fill="currentColor" fillOpacity={ACCENT} /><path d="M3.5 7.5h17v4h-17zM12 7.5V20" />
+    <path d="M12 7.5C10.5 3.6 6.8 3.3 6.8 5.4c0 1.4 2 2.1 5.2 2.1Zm0 0c1.5-3.9 5.2-4.2 5.2-2.1 0 1.4-2 2.1-5.2 2.1Z" />
+  </Svg>
+)
+export const CopyIcon = ({ className, size = 24 }: P) => (
+  <Svg size={size} className={className}><path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></Svg>
+)
+export const MailIcon = ({ className, size = 24 }: P) => (
+  <Svg size={size} className={className}><path d="M4 5.5h16v13H4z" fill="currentColor" fillOpacity={ACCENT} /><path d="m4.5 6.5 7.5 6 7.5-6" /></Svg>
+)
+export const WhatsAppIcon = ({ className, size = 24 }: P) => (
+  <Svg size={size} className={className}><path d="M4 20l1.3-3.9A8 8 0 1 1 8.3 19z" /><path d="M9.2 8.6c-.5 2.9 3 6.4 6 6l.6-1.5-2-1.1-.9.8c-1-.5-1.7-1.2-2.1-2.1l.8-.9-1-1.9z" fill="currentColor" stroke="none" /></Svg>
+)
+
 export function FlameSearchIcon({ className }: P) {
   const gold = useId()
   const reduced = useReducedMotion()

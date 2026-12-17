@@ -69,7 +69,10 @@ describe('Trilha 1 in the new structure', () => {
     // The only change since the review: the button names the plan by its new name.
     const offer = original.dias.find((d) => d.n === 5).cards.find((c) => c.tipo === 'oferta')
     offer.botao = offer.botao.replace('Acesso Fundador', 'Acesso Semeador')
-    expect(assembleTrail(t)).toEqual(original)
+    // A rule of the app, not text: how many lessons a day (it came after the review).
+    const { maxLicoesPorDia, ...text } = assembleTrail(t)
+    expect(maxLicoesPorDia).toBe(3)
+    expect(text).toEqual(original)
   })
   it('renders the review script', () => {
     const md = reviewMarkdown(t, [1])

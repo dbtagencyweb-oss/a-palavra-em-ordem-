@@ -21,10 +21,12 @@ import { HomeScreen } from './screens/HomeScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { BibleLibraryScreen } from './screens/BibleLibraryScreen'
 import { DownloadsScreen } from './screens/DownloadsScreen'
+import { LouvoresScreen } from './screens/LouvoresScreen'
 import { InviteScreen, PENDING_INVITE } from './screens/InviteScreen'
 import { announceNewEtapas } from './access/etapaNotices'
 import { useAccess } from './access/AccessContext'
 import { studyCheckout } from './access/studies'
+import { canBuyPlan } from './access/rules'
 import { checkoutUrl, useFounder } from './auth/useFounder'
 import { useToast } from './ui/Toast'
 import { isStudy, JESUS, MAPA, trailById } from './content/trails'
@@ -81,6 +83,7 @@ type Route =
   | { name: 'obrigado' }
   | { name: 'biblia'; tab?: 'progresso'; fromGuide?: boolean; fromGuiaVerbo?: boolean }
   | { name: 'downloads' }
+  | { name: 'louvores' }
   | { name: 'estudos'; fromGuide?: boolean; featured?: string }
   | { name: 'grupo' }
   | { name: 'minha_igreja' }
@@ -94,7 +97,7 @@ type Route =
 export function App() {
   const { progress, update, completeDay, today } = useProgress()
   const auth = useAuth()
-  const { podeAcessar, canAdvanceMapToday } = useAccess()
+  const { podeAcessar, licoesPorDia, plano } = useAccess()
   const localAtlasPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get('atlas') === 'preview'
   const atlasAllowed = localAtlasPreview || podeAcessar('guia-atlas')
   const atlasCheckout = studyCheckout('guia-atlas', auth.session?.user.id ?? null)
@@ -151,13 +154,15 @@ export function App() {
   const [atlasLessonOrigin, setAtlasLessonOrigin] = useState<Route | null>(null)
   const [offerOrigin, setOfferOrigin] = useState('home')
   const paidAccess = useFounder()
+  // A guest has the access for 30 days, and can still buy a plan.
+  const canBuy = !paidAccess || canBuyPlan(plano)
   const checkoutUserId = auth.session?.user.id ?? null
   useEffect(() => {
     if (checkoutEnabled()) return startSeats()
   }, [])
   const openOffer = useCallback((origem: string) => {
     const checkout = offerCheckoutBase(getOffer().fechada)
-    if (checkout && !paidAccess) {
+    if (checkout && canBuy) {
       track('offer_click', { origem })
       window.open(checkoutUrl(checkout, checkoutUserId, origem, true), '_blank', 'noopener')
       return
@@ -165,7 +170,7 @@ export function App() {
     soundManager.play('offer_open')
     setOfferOrigin(origem)
     setOfferOpen(true)
-  }, [checkoutUserId, paidAccess])
+  }, [checkoutUserId, canBuy])
   useEffect(() => onOfferRequest(openOffer), [openOffer])
   const screenMotion = useScreenMotion()
   const closeOffer = useCallback(() => setOfferOpen(false), [])
@@ -295,7 +300,7 @@ export function App() {
   }
 
   function openDay(day: number, trail?: string, fromGuide = false) {
-    if ((!trail || trail === MAPA.id) && !isDayUnlocked(progress, day, today, MAPA.id, canAdvanceMapToday)) {
+    if ((!trail || trail === MAPA.id) && !isDayUnlocked(progress, day, today, MAPA.id, licoesPorDia(MAPA))) {
       toastMsg(day === nextDay(progress, MAPA.total) ? 'A próxima lição ainda está bloqueada.' : 'Siga a trilha em ordem.')
       return
     }
@@ -304,7 +309,7 @@ export function App() {
         go({ name: 'estudos', fromGuide, featured: trail })
         return
       }
-      if (!isDayUnlocked(progress, day, today, trail, canAdvanceMapToday)) {
+      if (!isDayUnlocked(progress, day, today, trail, licoesPorDia(trailById(trail)))) {
         toastMsg('Conclua a lição anterior para avançar no estudo.')
         return
       }
@@ -339,7 +344,7 @@ export function App() {
       toastMsg('Você está em dia com as lições disponíveis de Jesus em Ordem.')
       return
     }
-    if (!isDayUnlocked(progress, next.n, today, JESUS.id)) {
+    if (!isDayUnlocked(progress, next.n, today, JESUS.id, licoesPorDia(JESUS))) {
       toastMsg('A próxima lição libera amanhã.')
       return
     }
@@ -436,13 +441,25 @@ export function App() {
       screen = (
         <InviteScreen
           codigo={route.codigo}
-          onStart={() => {
+          started={Object.keys(progress.completedDays).length > 0}
+          onJourney={() => {
             window.history.replaceState(null, '', '/')
             update((p) => ({ ...p, started: true }))
             go({ name: 'home' })
+            const next = nextDay(progress, MAPA.total)
+            if (next !== null && isDayUnlocked(progress, next, today, MAPA.id, licoesPorDia(MAPA))) openDay(next)
           }}
+          onStart={() => {
+            window.history.replaceState(null, '', '/')
+            // Someone new goes through the welcome, like any free visitor.
+            go(progress.started ? { name: 'home' } : { name: 'welcome' })
+          }}
+          onOffer={openOffer}
         />
       )
+      break
+    case 'louvores':
+      screen = <LouvoresScreen onBack={() => go({ name: 'home' })} onOffer={openOffer} />
       break
     case 'downloads':
       screen = (
@@ -642,9 +659,11 @@ export function App() {
       const main = !route.trail || route.trail === MAPA.id
       const trail = trailById(route.trail)
       const next = route.day + 1
-      const hasNext = (main || (isStudy(route.trail) && canAdvanceMapToday)) &&
+      const perDay = licoesPorDia(trail)
+      // Only the Mapa shows when tomorrow's lesson opens; the other trails offer the next one while today allows it.
+      const hasNext = (main || perDay > 1) &&
         trail.visible.some((day) => day.n === next) && !isDayCompleted(progress, next, trail.id)
-      const nextOpen = hasNext && isDayUnlocked(progress, next, today, trail.id, canAdvanceMapToday)
+      const nextOpen = hasNext && isDayUnlocked(progress, next, today, trail.id, perDay)
       const nextUnlockAt = main && hasNext && !nextOpen ? mapDayUnlockAt(progress, next, today) : undefined
       screen = <DoneScreen dayN={route.day} trail={trail} result={route.result} onHome={goHomeAfterLesson}
         nextUnlockAt={nextUnlockAt}
@@ -655,7 +674,7 @@ export function App() {
   }
 
   const lessonView = route.name === 'lesson' || route.name === 'done'
-  const readableView = ['diary', 'guide', 'guia_verbo', 'biblia', 'collection', 'downloads', 'entrar', 'ativar-conta', 'recuperar-senha'].includes(route.name)
+  const readableView = ['diary', 'guide', 'guia_verbo', 'biblia', 'collection', 'downloads', 'louvores', 'entrar', 'ativar-conta', 'recuperar-senha'].includes(route.name)
 
   return (
     <MotionConfig reducedMotion="user">
@@ -708,7 +727,7 @@ export function App() {
       <BibleLookup open={bibleLookupOpen} reference={sharedPassage} onClose={() => { setBibleLookupOpen(false); setSharedPassage(null) }} onToday={() => {
         const at = journeyNext(progress, paidAccess)
         const trailId = at && at.trail.id !== MAPA.id ? at.trail.id : undefined
-        if (at && isDayUnlocked(progress, at.next.n, today, at.trail.id, canAdvanceMapToday)) return openDay(at.next.n, trailId)
+        if (at && isDayUnlocked(progress, at.next.n, today, at.trail.id, licoesPorDia(at.trail))) return openDay(at.next.n, trailId)
         go({ name: 'home' })
         toastMsg(lastCompletedAny(progress) === today ? 'Lâmpada acesa hoje. A próxima lição libera amanhã.' : 'Sua próxima lição libera amanhã.')
       }} />

@@ -22,12 +22,13 @@ export const PRODUCT_CODES = [
   'guia-atlas',
   'igreja',
   'igreja-100',
+  'convidado',
 ] as const
 export type ProductCode = (typeof PRODUCT_CODES)[number]
 
 export const isProductCode = (s: string): s is ProductCode => (PRODUCT_CODES as readonly string[]).includes(s)
 
-export type Origem = 'compra' | 'convite_familia' | 'igreja' | 'cortesia'
+export type Origem = 'compra' | 'convite_familia' | 'igreja' | 'cortesia' | 'convite_semeador'
 export type EntitlementStatus = 'ativo' | 'cancelado' | 'reembolsado' | 'expirado'
 export type Provider = 'hotmart' | 'kiwify' | 'dev'
 
@@ -63,7 +64,10 @@ export const FUNDADOR_DAYS = 365
 export const MENSAL_DAYS = 31
 /** A failed monthly charge keeps access for this many days before blocking (docs/07, Prompt 7). */
 export const TOLERANCIA_DIAS = 3
-/** Products that give the full journey (Founder level). */
+/**
+ * Products that give the full journey (Founder level). The 30-day gift ("convidado") is not here: it
+ * opens the lessons (src/access/rules.ts) but is not a plan someone has.
+ */
 export const FULL_ACCESS: ProductCode[] = ['fundador', 'anual', 'vitalicio', 'mensal', 'igreja', 'igreja-100']
 
 // ---------- Founder seats (content/oferta.json) ----------

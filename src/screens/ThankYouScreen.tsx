@@ -3,6 +3,7 @@
 // sign in with the purchase e-mail, since that is how the purchase reaches the account.
 import { useEffect } from 'react'
 import { useAccess } from '../access/AccessContext'
+import { canBuyPlan } from '../access/rules'
 import { useAuth } from '../auth/AuthContext'
 import { PremiumAccountForm } from '../auth/PremiumAccountForm'
 import { ui } from '../content'
@@ -29,7 +30,7 @@ export function ThankYouScreen({ onEnter, onOpenJesus, onStudies, onDownloads, o
   const auth = useAuth()
   const { plano, extras, refresh, ready, podeAcessar } = useAccess()
   const needsSignIn = auth.enabled && !auth.session
-  const hasMain = plano.kind !== 'gratuito'
+  const hasMain = !canBuyPlan(plano)
   const showAtlas = hasMain && podeAcessar('guia-atlas')
   const showStudies = hasMain && podeAcessar('estudo-romanos') && podeAcessar('estudo-salmos')
   const items = extras.filter(({ product_code }) =>

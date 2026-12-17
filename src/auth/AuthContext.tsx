@@ -41,7 +41,7 @@ export function redirectTo(search = window.location.search, pathname = window.lo
   for (const [k,v] of Object.entries(growthTags(original))) if (k.startsWith('utm_')) keep.set(k,v)
   const q = keep.toString()
   const requested = pathname.replace(/\/$/, '')
-  const returnPath = requested === '/obrigado' || requested === '/admin' ? requested : '/'
+  const returnPath = requested === '/obrigado' || requested === '/admin' || /^\/convite\/[\w-]{1,40}$/.test(requested) ? requested : '/'
   return window.location.origin + returnPath + (q ? `?${q}` : '')
 }
 

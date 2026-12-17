@@ -28,7 +28,7 @@ interface ProgressApi {
   /** Returns the new entry id. */
   addDiaryEntry(tag: string, fields: Record<string, string>): string
   updateDiaryEntry(id: string, fields: Record<string, string>): void
-  devAdvanceDay(): void
+  devAdvanceDay(days?: number): void
   devReset(): Promise<void>
   devDayOffset: number
 }
@@ -43,7 +43,7 @@ export function ProgressProvider({
   store?: ProgressStore
 }) {
   const storeRef = useRef(store)
-  const { canAdvanceMapToday } = useAccess()
+  const { licoesPorDia } = useAccess()
   const [progress, setProgress] = useState<Progress | null>(null)
   const [today, setToday] = useState(clockToday)
   const [pendingGrace, setPendingGrace] = useState(0)
@@ -116,7 +116,7 @@ export function ProgressProvider({
           trail.id === MAPA.id
             ? { n, symbolId: getDay(n).simbolo.id, milestoneId: getDay(n).marco?.id }
             : { n, symbolId: trail.outline.find((d) => d.n === n)?.simbolo?.id }
-        const result = completeDayRule(progressRef.current!, rewards, firstTry, today, trail.id, canAdvanceMapToday)
+        const result = completeDayRule(progressRef.current!, rewards, firstTry, today, trail.id, licoesPorDia(trail))
         commit(result.progress)
         if (result.graceUsed) track('streak_saved_by_grace', { dias: result.graceUsed })
         return result
@@ -136,8 +136,8 @@ export function ProgressProvider({
         const current = progressRef.current!
         commit({ ...current, diary: current.diary.map((e) => (e.id === id ? { ...e, fields } : e)) })
       },
-      devAdvanceDay: () => {
-        const next = devDayOffset + 1
+      devAdvanceDay: (days = 1) => {
+        const next = devDayOffset + days
         setDevDayOffset(next)
         setOffset(next)
         setToday(clockToday())
@@ -152,7 +152,7 @@ export function ProgressProvider({
         refresh(createProgress(), t)
       },
     }
-  }, [progress, today, pendingGrace, devDayOffset, commit, update, refresh, canAdvanceMapToday])
+  }, [progress, today, pendingGrace, devDayOffset, commit, update, refresh, licoesPorDia])
 
   if (!api) return null
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>

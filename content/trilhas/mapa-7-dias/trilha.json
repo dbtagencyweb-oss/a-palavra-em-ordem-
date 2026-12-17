@@ -4,6 +4,7 @@
   "subtitulo": "Uma visão simples da grande história bíblica",
   "gratis": true,
   "duracaoPorDia": "5 a 7 minutos",
+  "maxLicoesPorDia": 3,
   "versaoConteudo": "1.0 (revisado)",
   "linkLeitura": {
     "modelo": "https://www.bible.com/pt/bible/129/{LIVRO}.{CAP}.NVI",

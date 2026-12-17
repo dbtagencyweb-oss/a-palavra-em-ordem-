@@ -13,8 +13,18 @@ export type ContentKey =
   | 'conexoes-biblicas'
   /** Declaring the church you attend ("Minha igreja"). The server checks it again in save_my_church. */
   | 'igreja-cadastro'
+  /** Only for Semeadores: the songs, and new content 7 days before everyone else. */
+  | 'louvores'
+  | 'acesso-antecipado'
   | `guia-${string}`
   | `estudo-${string}`
+
+/** The journey: every plan, and the 30-day gift of a Semeador. */
+const JOURNEY: ProductCode[] = [...FULL_ACCESS, 'convidado']
+/** Included for whoever holds a Founder seat (or lifetime), besides being sold or given apart. */
+const inSowerBundle = (content: ContentKey) =>
+  content === 'louvores' || content === 'acesso-antecipado' || content === 'download-mapa-impresso' || content === 'modo-audio-completo' ||
+  ((content.startsWith('estudo-') || content.startsWith('guia-')) && isProductCode(content))
 
 /** null = free for everyone; otherwise any one of these products (live) unlocks it. */
 export function requiredProducts(content: ContentKey): ProductCode[] | null {
@@ -25,23 +35,25 @@ export function requiredProducts(content: ContentKey): ProductCode[] | null {
     case 'biblia-em-ordem':
     case 'mapa-exploracao':
     case 'conexoes-biblicas':
+      return JOURNEY
     case 'igreja-cadastro':
       return FULL_ACCESS
     case 'download-mapa-impresso':
       return ['mapa-impresso']
     case 'modo-audio-completo':
-      return ['audio']
+      return ['audio', 'convidado']
+    case 'louvores':
+    case 'acesso-antecipado':
+      return []
     default:
-      return isProductCode(content) ? [content] : []
+      return isProductCode(content) ? [content, 'convidado'] : []
   }
 }
 
 export function canAccess(content: ContentKey, entitlements: Entitlement[], now = new Date()): boolean {
   const need = requiredProducts(content)
   if (!need) return true
-  const included = content === 'download-mapa-impresso' || content === 'modo-audio-completo' ||
-    content.startsWith('estudo-') || content.startsWith('guia-')
-  if (included && need.length && entitlements.some((e) =>
+  if (inSowerBundle(content) && entitlements.some((e) =>
     (e.product_code === 'fundador' || e.product_code === 'vitalicio') && isLive(e, now) &&
     (e.origem === 'compra' ? e.product_code === 'vitalicio' || e.preco_fundador !== false : e.origem === 'cortesia' && e.preco_fundador === true),
   )) return true
@@ -50,7 +62,7 @@ export function canAccess(content: ContentKey, entitlements: Entitlement[], now 
 
 /** The plan shown in the Profile: the strongest live access, with its expiry. */
 export interface Plan {
-  kind: 'gratuito' | 'fundador' | 'anual' | 'vitalicio' | 'mensal' | 'igreja'
+  kind: 'gratuito' | 'fundador' | 'anual' | 'vitalicio' | 'mensal' | 'igreja' | 'convidado'
   /** null = no expiry. */
   expiresAt: string | null
   /** Monthly plan canceled: access until expiresAt, no renewal. */
@@ -73,7 +85,22 @@ export function currentPlan(entitlements: Entitlement[], now = new Date()): Plan
   if (igreja.length) return { kind: 'igreja', expiresAt: latest(igreja), canceled: false }
   const mensal = pick('mensal')
   if (mensal.length) return { kind: 'mensal', expiresAt: latest(mensal), canceled: mensal.every((e) => e.status === 'cancelado') }
+  const gift = pick('convidado')
+  if (gift.length) return { kind: 'convidado', expiresAt: latest(gift), canceled: false }
   return { kind: 'gratuito', expiresAt: null, canceled: false }
+}
+
+/** Has no plan of their own: the free plan, or a gift that ends. These people can still buy. */
+export const canBuyPlan = (plan: Plan) => plan.kind === 'gratuito' || plan.kind === 'convidado'
+
+/**
+ * Lessons a person can finish per day in a trail. Free: one. Every plan and the gift: the trail's own
+ * limit (maxLicoesPorDia in its trilha.json). Semeadores keep the Mapa and the studies without a limit.
+ */
+export function lessonsPerDay(kind: Plan['kind'], trail: { id: string; maxPerDay: number }): number {
+  if (kind === 'gratuito') return 1
+  const open = trail.id === 'mapa-7-dias' || trail.id.startsWith('estudo-')
+  return open && (kind === 'fundador' || kind === 'vitalicio') ? Infinity : trail.maxPerDay
 }
 
 const latest = (list: Entitlement[]) =>
@@ -81,7 +108,7 @@ const latest = (list: Entitlement[]) =>
 
 /** Live extras (bumps and studies) to list under the plan. */
 export function extras(entitlements: Entitlement[], now = new Date()): Entitlement[] {
-  const main: ProductCode[] = [...FULL_ACCESS, 'free']
+  const main: ProductCode[] = [...JOURNEY, 'free']
   const seen = new Set<string>()
   return entitlements.filter((e) => {
     if (main.includes(e.product_code) || !isLive(e, now) || seen.has(e.product_code)) return false

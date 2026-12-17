@@ -1,6 +1,7 @@
 // "Meu plano" in the Profile: what the person has, until when, and the Founder seal.
 import { ui } from '../content'
 import { useAccess } from './AccessContext'
+import { canBuyPlan } from './rules'
 
 const t = ui.plano
 
@@ -65,7 +66,7 @@ export function MyPlan({ onOffer, onDownloads }: { onOffer(): void; onDownloads?
           </div>
         )}
 
-        {free && (
+        {canBuyPlan(plano) && (
           <button type="button" onClick={onOffer} className="btn-shine mt-4 min-h-11 w-full rounded-btn px-4 text-sm font-bold">
             {t.verOferta}
           </button>

@@ -10,6 +10,7 @@ import { captureGrowthLanding } from './analytics/growth'
 import { supabaseSink } from './analytics/supabaseSink'
 import { track, tracker } from './analytics/track'
 import { AccessProvider } from './access/AccessContext'
+import { devKey } from './access/devAccount'
 import { AuthProvider, useAuth } from './auth/AuthContext'
 import { getSupabase } from './lib/supabase'
 import { listenForInstallPrompt } from './pwa/install'
@@ -73,7 +74,7 @@ function AccountProgress() {
   if (!ready) return <div className="app-splash" role="status" aria-label="Carregando"><img src="/icons/brand-icon.svg" alt="" /></div>
 
   const userId = session?.user.id
-  const storageKey = userId ? `${PROGRESS_KEY}:account:${userId}` : PROGRESS_KEY
+  const storageKey = userId ? `${PROGRESS_KEY}:account:${userId}` : import.meta.env.DEV ? devKey(PROGRESS_KEY) : PROGRESS_KEY
   return (
     <ProgressProvider key={storageKey} store={new LocalProgressStore(window.localStorage, storageKey)}>
       <ToastProvider>

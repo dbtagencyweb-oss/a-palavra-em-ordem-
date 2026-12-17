@@ -128,17 +128,19 @@ export function isDayCompleted(p: Progress, n: number, trail = MAIN_TRAIL): bool
 }
 
 /**
- * Day 1 is always open. Day n opens at local midnight after day n-1 was completed.
+ * Day 1 is always open. Day n opens at local midnight after day n-1 was completed, or on the same
+ * day while fewer than maxPerDay lessons of this trail were finished today.
  * Completed days stay open for free review.
  */
-export function isDayUnlocked(p: Progress, n: number, today: DateKey, trail = MAIN_TRAIL, canAdvanceToday = false): boolean {
+export function isDayUnlocked(p: Progress, n: number, today: DateKey, trail = MAIN_TRAIL, maxPerDay = 1): boolean {
   // DEV panel → "Liberar tudo": every day open, for testing (always off in production).
   if (devUnlockAll()) return true
   if (isDayCompleted(p, n, trail)) return true
   if (n === 1) return true
-  const prev = completedOf(p, trail)[n - 1]
-  const allowsSameDay = canAdvanceToday && (trail === MAIN_TRAIL || trail.startsWith('estudo-'))
-  return prev !== undefined && (prev < today || (allowsSameDay && prev === today))
+  const completed = completedOf(p, trail)
+  const prev = completed[n - 1]
+  if (prev === undefined) return false
+  return prev < today || Object.values(completed).filter((date) => date === today).length < maxPerDay
 }
 
 export function mapDayUnlockAt(progress: Progress, day: number, today: DateKey, now = new Date()): number | undefined {
@@ -184,13 +186,13 @@ export function completeDay(
   firstTryActivities: number,
   today: DateKey,
   trail = MAIN_TRAIL,
-  canAdvanceMapToday = false,
+  maxPerDay = 1,
 ): CompletionResult {
   const refreshed = refreshForToday(input, today)
   let p = refreshed.progress
   const firstTime = !isDayCompleted(p, day.n, trail)
 
-  if (!firstTime || !isDayUnlocked(p, day.n, today, trail, canAdvanceMapToday)) {
+  if (!firstTime || !isDayUnlocked(p, day.n, today, trail, maxPerDay)) {
     return {
       progress: p,
       firstTime: false,

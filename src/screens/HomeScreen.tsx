@@ -4,6 +4,7 @@ import { FounderBadge } from '../ui/FounderBadge'
 import { Logo } from '../ui/Logo'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { TOTAL_DAYS, trilha, ui } from '../content'
+import { GiftBanner } from '../access/GiftBanner'
 import { isDayCompleted, isDayUnlocked, mapDayUnlockAt, nextDay } from '../game/progress'
 import { useProgress } from '../store/ProgressContext'
 import { ArrowIcon, CheckIcon, LockIcon, PlayIcon } from '../ui/icons'
@@ -20,7 +21,7 @@ import { imageSmallPath } from '../media/paths'
 import { Backdrop } from '../media/Backdrop'
 import { eraOf } from '../ui/eras'
 import { ContinueCard } from './ContinueCard'
-import { JESUS } from '../content/trails'
+import { JESUS, MAPA } from '../content/trails'
 import { Trail2Path } from './Trail2Path'
 import { PlanBanner } from '../access/PlanNotices'
 import { GroupCard } from '../access/GroupCard'
@@ -59,7 +60,7 @@ function greeting(hour: number) {
 export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHeadingRef, journeyMapRef, onBelowMapChange, onOpenDay, onOffer, onContinueJesus, onCollection, onBiblia, onStudies, onGroup, onChurch, onProfile, onCharacter, onMapStudy }: Props) {
   const founder = useFounder()
   // The crowned badge is for the limited Founder seats (paid access without a seat shows no lock either).
-  const { entitlements, canAdvanceMapToday } = useAccess()
+  const { entitlements, licoesPorDia } = useAccess()
   const seat = isFounderSeat(entitlements)
   const { progress, today, pendingGrace, clearPendingGrace } = useProgress()
   const toast = useToast()
@@ -99,7 +100,7 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
 
   const doneCount = Object.keys(progress.completedDays).length
   const next = nextDay(progress, TOTAL_DAYS)
-  const canOpenMapDay = (day: number) => isDayUnlocked(progress, day, today, undefined, canAdvanceMapToday)
+  const canOpenMapDay = (day: number) => isDayUnlocked(progress, day, today, MAPA.id, licoesPorDia(MAPA))
   const nextAvailable = next !== null && canOpenMapDay(next)
   const unlockAt = next !== null && !nextAvailable ? mapDayUnlockAt(progress, next, today) : undefined
   const nextDayData = next !== null ? trilha.dias[next - 1] : null
@@ -135,7 +136,7 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
   const reviewDay = [...trilha.dias].reverse().find(({ n }) => isDayCompleted(progress, n))
 
   function tapTrail2Day(n: number) {
-    if (isDayCompleted(progress, n, JESUS.id) || isDayUnlocked(progress, n, today, JESUS.id)) return onOpenDay(n, JESUS.id)
+    if (isDayCompleted(progress, n, JESUS.id) || isDayUnlocked(progress, n, today, JESUS.id, licoesPorDia(JESUS))) return onOpenDay(n, JESUS.id)
     toast(n === t2Next ? 'Libera amanhã. Volte para manter a lâmpada acesa.' : 'Siga a trilha em ordem, um dia por vez.')
   }
 
@@ -222,6 +223,7 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
         <p className="mt-1 text-sm text-ink-2">Sua caminhada pela Palavra continua aqui.</p>
       </div>
 
+      <GiftBanner onOffer={onOffer} />
       <PlanBanner />
 
 

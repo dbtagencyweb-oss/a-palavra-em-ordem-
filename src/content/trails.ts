@@ -8,6 +8,7 @@ import { fetchPremiumLesson } from '../access/premium'
 import type { ContentKey } from '../access/rules'
 import { eraOf, type Era } from '../ui/eras'
 import { getDay as getMainDay, lessonStatus, livros, trilha as mainTrail } from './index'
+import { released } from './release'
 import type { Dia, LessonStatus, Simbolo } from './types'
 import outlines, { studyMetas } from 'virtual:trail-outlines'
 import jesusMeta from '../../content/trilhas/jesus-em-ordem/trilha.json'
@@ -40,6 +41,8 @@ export interface Trail {
   /** Days users can open: published ones (all of them in development). */
   visible: DayOutline[]
   total: number
+  /** maxLicoesPorDia: lessons per day for whoever has a plan or the gift (access/rules.ts, lessonsPerDay). */
+  maxPerDay: number
   /** "5 a 7 minutos por dia" under the chapter opener's button. */
   duracao: string
   /** "do mapa" / "da trilha", for "3 de 7 do mapa". */
@@ -54,6 +57,11 @@ export interface Trail {
 }
 
 const showAll = import.meta.env.DEV
+/** Fields any trail's JSON can carry. liberacao: date it opens (Semeadores, 7 days earlier). */
+interface ReleaseMeta {
+  liberacao?: string | null
+  maxLicoesPorDia?: number
+}
 
 // ---------- Trilha 1 ----------
 
@@ -67,6 +75,7 @@ export const MAPA: Trail = {
     return this.outline
   },
   total: mainTrail.dias.length,
+  maxPerDay: mainTrail.maxLicoesPorDia ?? 1,
   duracao: mainTrail.duracaoPorDia,
   ofWhat: 'do mapa',
   era: eraOf,
@@ -80,6 +89,7 @@ export const MAPA: Trail = {
 // Only the outline of each day is bundled (built by the trail-outlines plugin in vite.config.ts).
 const jesusRefs = (jesusMeta as { dias: { n: number; arquivo: string }[] }).dias
 const jesusOutline = (outlines['jesus-em-ordem'] ?? []) as DayOutline[]
+const jesusVisible = jesusOutline.filter((d) => showAll || d.status === 'publicado')
 
 async function loadJesusDay(n: number): Promise<Dia | null> {
   const ref = jesusRefs.find((d) => d.n === n)
@@ -108,8 +118,11 @@ export const JESUS: Trail = {
   titulo: jesusMeta.titulo,
   subtitulo: jesusMeta.subtitulo,
   outline: jesusOutline,
-  visible: jesusOutline.filter((d) => showAll || d.status === 'publicado'),
+  get visible() {
+    return released((jesusMeta as ReleaseMeta).liberacao) ? jesusVisible : []
+  },
   total: jesusOutline.length,
+  maxPerDay: (jesusMeta as ReleaseMeta).maxLicoesPorDia ?? 1,
   duracao: mainTrail.duracaoPorDia,
   ofWhat: 'da trilha',
   era: (n) => eraOf(n >= JERUSALEM_FROM ? 5 : 6),
@@ -132,6 +145,8 @@ export interface Etapa {
   livros: string
   publicadaEm: string | null
   previsao: string | null
+  /** Date it opens for everyone (Semeadores, 7 days earlier). Absent: as soon as it is published. */
+  liberacao?: string | null
   /** First global day number of the stage, and its days (outline). */
   offset: number
   dias: DayOutline[]
@@ -146,7 +161,8 @@ let offset = 0
 export const ETAPAS: Etapa[] = (planoBiblia.etapas as Omit<Etapa, 'offset' | 'dias' | 'aberta'>[]).map((e) => {
   const local = (outlines[`biblia-em-ordem/${e.id}`] ?? []) as DayOutline[]
   const dias = local.map((d) => ({ ...d, n: offset + d.n, fase: e.nome }))
-  const etapa: Etapa = { ...e, offset, dias, aberta: dias.length > 0 && (showAll || e.publicadaEm !== null) }
+  const published = dias.length > 0 && (showAll || e.publicadaEm !== null)
+  const etapa: Etapa = { ...e, offset, dias, get aberta() { return published && released(e.liberacao) } }
   offset += local.length
   return etapa
 })
@@ -188,8 +204,11 @@ export const BIBLIA: Trail = {
   titulo: planoBiblia.titulo,
   subtitulo: planoBiblia.subtitulo,
   outline: bibliaOutline,
-  visible: ETAPAS.filter((e) => e.aberta).flatMap((e) => e.dias.filter((d) => showAll || d.status === 'publicado')),
+  get visible() {
+    return ETAPAS.filter((e) => e.aberta).flatMap((e) => e.dias.filter((d) => showAll || d.status === 'publicado'))
+  },
   total: bibliaOutline.length,
+  maxPerDay: (planoBiblia as ReleaseMeta).maxLicoesPorDia ?? 1,
   duracao: 'A leitura do dia e alguns minutos de guia',
   ofWhat: 'do plano',
   era: (n) => eraOf(bibliaPlace(n)?.era ?? 1),
@@ -204,7 +223,7 @@ TRAILS[BIBLIA.id] = BIBLIA
 // Loja de estudos. Only the descriptive trilha.json (title, description, price, cover) and the
 // day outline are bundled; the lessons come from premium_lessons, like the other paid trails.
 
-export interface StudyMeta {
+export interface StudyMeta extends ReleaseMeta {
   id: string
   titulo: string
   subtitulo: string
@@ -240,6 +259,7 @@ function loadStudyDay(id: string) {
 
 function studyTrail(meta: StudyMeta): Trail {
   const outline = (outlines[meta.id] ?? []) as DayOutline[]
+  const visible = outline.filter((d) => showAll || d.status === 'publicado')
   const era = livroEra.get(meta.livro ?? '') ?? 7
   return {
     id: meta.id,
@@ -247,8 +267,11 @@ function studyTrail(meta: StudyMeta): Trail {
     titulo: meta.titulo,
     subtitulo: meta.subtitulo,
     outline,
-    visible: outline.filter((d) => showAll || d.status === 'publicado'),
+    get visible() {
+      return released(meta.liberacao) ? visible : []
+    },
     total: outline.length,
+    maxPerDay: meta.maxLicoesPorDia ?? 1,
     duracao: mainTrail.duracaoPorDia,
     ofWhat: 'do estudo',
     era: () => eraOf(era),

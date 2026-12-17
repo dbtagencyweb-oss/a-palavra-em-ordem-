@@ -73,6 +73,24 @@ export function BookmarkBookAnim() {
   )
 }
 
+/** Songs: the note drops onto the staff and sways once. */
+export function NoteAnim() {
+  const play = useStart()
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...stroke}>
+      <motion.g style={{ originX: '50%', originY: '0%' }}
+        initial={play ? { y: -6, opacity: 0, rotate: 0 } : false}
+        animate={play ? { y: 0, opacity: 1, rotate: [0, -10, 7, 0] } : { y: 0, opacity: 1 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}>
+        <path d="M9 17.5V5.8l10-2v11.7" />
+        <path d="M9 9.3l10-2" />
+        <ellipse cx="6.6" cy="17.6" rx="2.5" ry="2.1" fill="currentColor" />
+        <ellipse cx="16.6" cy="15.6" rx="2.5" ry="2.1" fill="currentColor" />
+      </motion.g>
+    </svg>
+  )
+}
+
 /** Church and community: one person, then a second arrives, and both give a small hop. */
 export function GroupAnim() {
   const play = useStart()

@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { useAccess } from '../access/AccessContext'
+import { devAccount, devFirstName, devSignIn, DEV_EMAIL } from '../access/devAccount'
+import { devResetSowerInvites } from '../access/sowerInvites'
 import { DEV_PAYMENTS, resetDevEntitlements } from '../access/devPayments'
 import { devAcceptInvite, devResetFamily } from '../access/family'
 import { devAddChurchMember, devJoinChurchGroup, devResetGroup, devSwitchToChurchLeader, devToggleChurchMemberView, useDevChurchMemberView } from '../access/group'
@@ -16,6 +19,7 @@ import { useToast } from './Toast'
  */
 export function DevPanel() {
   const { progress, today, devDayOffset, devAdvanceDay, devReset, completeDay } = useProgress()
+  const { licoesPorDia } = useAccess()
   const devMemberView = useDevChurchMemberView()
   const toast = useToast()
   const [open, setOpen] = useState(false)
@@ -31,7 +35,7 @@ export function DevPanel() {
   const mapNext = nextDay(progress, TOTAL_DAYS)
   const trail: Trail = mapNext === null ? JESUS : MAPA
   const next = mapNext ?? JESUS.visible.find((d) => !isDayCompleted(progress, d.n, JESUS.id))?.n ?? null
-  const nextOpen = next !== null && isDayUnlocked(progress, next, today, trail.id)
+  const nextOpen = next !== null && isDayUnlocked(progress, next, today, trail.id, licoesPorDia(trail))
   const where = trail.id === MAPA.id ? '' : `${trail.titulo} · `
 
   const btn = 'min-h-[44px] rounded-lg border border-white/15 bg-white/10 px-3 text-left font-bold text-paper'
@@ -103,6 +107,15 @@ export function DevPanel() {
             </button>
           </div>
           {!cloudEnabled && (
+            <div className="mt-3 grid gap-1.5 border-t border-white/10 pt-2.5">
+              <p className="text-paper/70">Conta simulada: <b className="text-paper">{devFirstName()}</b> · {devAccount()}</p>
+              {[DEV_EMAIL, 'ana@exemplo.dev', 'bia@exemplo.dev'].filter((email) => email !== devAccount()).map((email) => (
+                <button key={email} type="button" className={btn} onClick={() => devSignIn(email, '/')}>Entrar como {devFirstName(email)}</button>
+              ))}
+              <button type="button" className={btn} onClick={() => { devAdvanceDay(30); toast('Avançou 30 dias') }}>Avançar 30 dias</button>
+            </div>
+          )}
+          {!cloudEnabled && (
             <div className="mt-3 border-t border-white/10 pt-2.5">
               <button type="button" className="mb-1.5 flex min-h-[36px] w-full items-center justify-between font-bold uppercase tracking-[0.12em] text-gold" onClick={() => setPay(!pay)} aria-expanded={pay}>
                 Simular pagamento <span aria-hidden="true">{pay ? '−' : '+'}</span>
@@ -141,6 +154,7 @@ export function DevPanel() {
                     onClick={() => {
                       devResetFamily()
                       devResetGroup()
+                      devResetSowerInvites()
                       resetDevEntitlements()
                       toast('Compras simuladas apagadas')
                     }}

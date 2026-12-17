@@ -3,6 +3,8 @@
   "titulo": "A Bíblia em Ordem",
   "subtitulo": "A leitura completa na ordem da história, com novas etapas todo mês",
   "nota": "Uma etapa por pasta (etapa-XX). publicadaEm = data em que a etapa foi liberada (ISO); null = ainda não liberada. previsao = data prevista para as próximas (preencher; null mostra \"em breve\"). Ao preencher publicadaEm de uma etapa nova, os Semeadores recebem o aviso \"Nova etapa liberada\".",
+  "maxLicoesPorDia": 2,
+  "_liberacao": "Campo opcional \"liberacao\" (AAAA-MM-DD) em cada etapa, e no trilha.json de trilhas e estudos novos: todos abrem nessa data; os Semeadores, 7 dias antes.",
   "etapas": [
     {
       "n": 1,

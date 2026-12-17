@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useAccess } from '../access/AccessContext'
 import { LifeTimeline, reachedMilestones } from '../activities/LifeTimeline'
 import { dayCovers, JESUS } from '../content/trails'
 import { completedOf, isDayCompleted, isDayUnlocked } from '../game/progress'
@@ -19,13 +20,14 @@ interface Props {
 
 export function Trail2Path({ next, headingRef, autoScroll = false, onTapDay }: Props) {
   const { progress, today } = useProgress()
+  const perDay = useAccess().licoesPorDia(JESUS)
   const days = JESUS.visible
   const completed = completedOf(progress, JESUS.id)
   const doneCount = Object.keys(completed).length
   const lit = reachedMilestones(JESUS.outline, completed)
   const currentMilestone = JESUS.timeline.find((milestone) => !lit.has(milestone))
   const nextLesson = days.find((day) => day.n === next)
-  const canContinue = !!nextLesson && isDayUnlocked(progress, nextLesson.n, today, JESUS.id)
+  const canContinue = !!nextLesson && isDayUnlocked(progress, nextLesson.n, today, JESUS.id, perDay)
   const [showPast, setShowPast] = useState(false)
   const cursor = nextLesson ? days.indexOf(nextLesson) : days.length - 1
   const from = showPast ? 0 : Math.max(0, cursor - 2)
@@ -116,7 +118,7 @@ export function Trail2Path({ next, headingRef, autoScroll = false, onTapDay }: P
             <ol className="trail2-rail">
               {rows.map((day) => {
                 const done = isDayCompleted(progress, day.n, JESUS.id)
-                const open = isDayUnlocked(progress, day.n, today, JESUS.id)
+                const open = isDayUnlocked(progress, day.n, today, JESUS.id, perDay)
                 const here = day === nextLesson
                 const published = day.status === 'publicado'
                 const state = done ? 'done' : here ? 'here' : open ? 'open' : 'locked'

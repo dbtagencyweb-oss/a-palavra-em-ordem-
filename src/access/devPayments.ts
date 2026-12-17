@@ -11,10 +11,11 @@ import {
   type Entitlement,
   type PlatformMap,
 } from '../../supabase/functions/_shared/logic-access'
+import { now as clockNow } from '../store/clock'
+import { devAccount, devKey } from './devAccount'
 
 const KEY = 'pao:dev-entitlements'
 const LOG_KEY = 'pao:dev-webhook-log'
-export const DEV_EMAIL = 'voce@exemplo.dev'
 
 /** Fake platform ids for the simulator (the real ones live in config/produtos-plataforma.json). */
 export const DEV_MAP: PlatformMap = {
@@ -29,19 +30,23 @@ const listeners = new Set<() => void>()
 let cache: Entitlement[] | null = null
 
 export function readDevEntitlements(): Entitlement[] {
-  if (cache) return cache
-  try {
-    cache = JSON.parse(localStorage.getItem(KEY) ?? '[]') as Entitlement[]
-  } catch {
-    cache = []
-  }
+  cache ??= readDevEntitlementsOf(devAccount())
   return cache
+}
+
+/** The purchases of another account of the simulator. */
+export function readDevEntitlementsOf(email: string): Entitlement[] {
+  try {
+    return JSON.parse(localStorage.getItem(devKey(KEY, email)) ?? '[]') as Entitlement[]
+  } catch {
+    return []
+  }
 }
 
 function write(list: Entitlement[]) {
   cache = list
   try {
-    localStorage.setItem(KEY, JSON.stringify(list))
+    localStorage.setItem(devKey(KEY), JSON.stringify(list))
   } catch {
     /* ignore */
   }
@@ -54,8 +59,8 @@ export function subscribeDevEntitlements(fn: () => void) {
 }
 
 /** An entitlement that doesn't come from a payment (e.g. joining a church group in the simulator). */
-export function addDevEntitlement(e: Pick<Entitlement, 'product_code' | 'origem' | 'grupo_id'>) {
-  const row: Entitlement = { ...e, user_id: null, email: DEV_EMAIL, status: 'ativo', starts_at: new Date().toISOString(), expires_at: null, provider: 'dev', order_id: `dev-${e.origem}-${e.grupo_id}`, subscription_id: null }
+export function addDevEntitlement(e: Pick<Entitlement, 'product_code' | 'origem' | 'grupo_id'> & Partial<Entitlement>) {
+  const row: Entitlement = { user_id: null, email: devAccount(), status: 'ativo', starts_at: clockNow().toISOString(), expires_at: null, provider: 'dev', order_id: `dev-${e.origem}-${e.grupo_id}`, subscription_id: null, ...e }
   write(mergeEntitlements(readDevEntitlements(), [row]))
 }
 
@@ -86,7 +91,7 @@ function log(line: string) {
 }
 
 /** Runs one platform payload through the server logic and stores the result. Returns a short summary. */
-export function deliverDevWebhook(plataforma: 'hotmart' | 'kiwify', body: unknown, now = new Date()): string {
+export function deliverDevWebhook(plataforma: 'hotmart' | 'kiwify', body: unknown, now = clockNow()): string {
   const parsed = plataforma === 'hotmart' ? parseHotmart(body) : parseKiwify(body)
   if (!parsed.ok) {
     log(`ignorado · ${parsed.reason}`)
@@ -110,7 +115,7 @@ let seq = 0
 const tx = (p: string) => `${p}-${Date.now().toString(36)}-${++seq}`
 
 export function hotmartPurchase(productId: string, opts: { event?: string; transaction?: string; offer?: string; subscriber?: string; recurrence?: number; at?: Date } = {}) {
-  const at = (opts.at ?? new Date()).getTime()
+  const at = (opts.at ?? clockNow()).getTime()
   return {
     id: tx('evt'),
     event: opts.event ?? 'PURCHASE_APPROVED',
@@ -118,7 +123,7 @@ export function hotmartPurchase(productId: string, opts: { event?: string; trans
     creation_date: at,
     data: {
       product: { id: productId },
-      buyer: { email: DEV_EMAIL },
+      buyer: { email: devAccount() },
       purchase: {
         transaction: opts.transaction ?? tx('HP'),
         approved_date: at,
@@ -134,9 +139,9 @@ export function kiwifyEvent(type: string, productId: string, opts: { orderId?: s
   return {
     order_id: opts.orderId ?? tx('KW'),
     webhook_event_type: type,
-    approved_date: (opts.at ?? new Date()).toISOString(),
+    approved_date: (opts.at ?? clockNow()).toISOString(),
     Product: { product_id: productId },
-    Customer: { email: DEV_EMAIL },
+    Customer: { email: devAccount() },
     Subscription: opts.subscriptionId ? { id: opts.subscriptionId } : undefined,
   }
 }

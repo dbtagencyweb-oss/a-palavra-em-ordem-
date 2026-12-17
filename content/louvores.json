@@ -1,0 +1,12 @@
+{
+  "_sobre": "Biblioteca de louvores, só para Semeadores. Cada item: id, titulo, autor, duracao (\"3:45\") e arquivo (caminho no bucket privado \"louvores\" do Supabase; em desenvolvimento, private/audio/louvores/). Incluir apenas músicas próprias ou com licença registrada.",
+  "titulo": "Louvores",
+  "texto": "Canções para acompanhar a leitura, a oração e o seu dia.",
+  "bloqueioTitulo": "Exclusiva para Semeadores",
+  "bloqueioTexto": "A biblioteca de louvores faz parte do Acesso Semeador.",
+  "bloqueioBotao": "Conhecer o Acesso Semeador",
+  "vazioTitulo": "Os louvores estão chegando.",
+  "vazioTexto": "Assim que a primeira canção entrar, ela aparece aqui para você.",
+  "erro": "Não foi possível abrir este louvor. Tente de novo em instantes.",
+  "itens": []
+}

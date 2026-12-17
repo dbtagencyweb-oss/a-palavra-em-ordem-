@@ -163,6 +163,8 @@ export interface Trilha {
   subtitulo: string
   gratis: boolean
   duracaoPorDia: string
+  /** Lessons per day for whoever has a plan or the 30-day gift (free: one). */
+  maxLicoesPorDia?: number
   linkLeitura: { modelo: string; nota: string }
   dias: Dia[]
 }
@@ -213,6 +215,20 @@ interface NextStep {
 
 export interface InterfaceText {
   avisosPlano: Record<'atraso' | 'atrasoBotao' | 'renovacao' | 'renovacaoHoje' | 'renovacaoBotao' | 'trocaTitulo' | 'trocaTexto' | 'trocaBotao' | 'agoraNao', string>
+  convites: Record<
+      | 'rotulo' | 'titulo' | 'texto' | 'textoUm' | 'textoEnviados' | 'textoZero' | 'convite' | 'convidar' | 'copiar' | 'copiado' | 'whatsapp' | 'email' | 'emailRotulo'
+      | 'emailEnviar' | 'emailEnviado' | 'emailErro' | 'nota' | 'brotaram' | 'brotaramNota' | 'lampadaAcesa' | 'lampadaApagada' | 'semNome'
+      | 'fimDoConvidado' | 'fimDoConvidadoBotao',
+      string
+    > & {
+    status: Record<'disponivel' | 'enviado' | 'enviadoEmail' | 'aceito' | 'aceitoSemNome' | 'expirado', string>
+    tela: Record<
+      | 'titulo' | 'tituloSemNome' | 'texto' | 'privacidade' | 'botao' | 'semCusto' | 'entrar' | 'abrindo' | 'aceitoTitulo' | 'aceitoTexto'
+      | 'comecarDia1' | 'continuar' | 'gratis' | 'conhecer' | 'tentarDeNovo' | 'falha',
+      string
+    > & { recusas: Record<'inexistente' | 'expirado' | 'usado' | 'proprio' | 'inativo' | 'ja_teve', { titulo: string; texto: string }> }
+    presente: Record<'ativo' | 'ultimoDia' | 'ativoSemNome' | 'ultimoDiaSemNome' | 'acabando' | 'terminou' | 'verAcesso' | 'gratis', string>
+  }
   familia: Record<
     | 'titulo' | 'textoDono' | 'textoMembro' | 'vaga' | 'vagaLivre' | 'convidar' | 'convitePendente' | 'enviarDeNovo' | 'copiar' | 'copiado'
     | 'cancelar' | 'remover' | 'confirmarRemover' | 'trocas' | 'lampadasTitulo' | 'compartilhar' | 'compartilharDica'
@@ -221,7 +237,7 @@ export interface InterfaceText {
   >
   plano: {
     titulo: string
-    nomes: Record<'gratuito' | 'fundador' | 'anual' | 'vitalicio' | 'mensal' | 'igreja', string>
+    nomes: Record<'gratuito' | 'fundador' | 'anual' | 'vitalicio' | 'mensal' | 'igreja' | 'convidado', string>
     selos: Record<'fundador' | 'vitalicio', string>
     gratuitoTexto: string
     vence: string

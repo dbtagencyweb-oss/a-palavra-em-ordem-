@@ -12,6 +12,7 @@ import { BackIcon } from '../ui/icons'
 import { AdminCommercial } from './AdminCommercial'
 import { AdminAudience } from './AdminAudience'
 import { AdminGrowth } from './AdminGrowth'
+import { AdminInvites } from './AdminInvites'
 
 const PRODUCT_NAMES: Record<string, string> = {
   fundador: 'Acesso Semeador',
@@ -296,6 +297,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
             ))}
             <li className="text-[12px] text-ink-3">Base: compradores do Acesso Semeador no período ({num(m.fundadores)}).</li>
           </ul>
+          <AdminInvites from={from} to={to} />
         </>
       )}
     </Shell>

@@ -10,6 +10,7 @@
   ],
   "formato": "trilha",
   "totalDias": 30,
+  "maxLicoesPorDia": 2,
   "linhaDoTempo": [
     "Nascimento",
     "Batismo",

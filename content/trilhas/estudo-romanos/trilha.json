@@ -11,6 +11,7 @@
   ],
   "formato": "trilha",
   "totalDias": 8,
+  "maxLicoesPorDia": 2,
   "conclusao": {
     "selo": "Selo da graça",
     "titulo": "Nenhuma condenação",

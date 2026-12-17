@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { MyPlan } from '../access/MyPlan'
 import { AnnualSwitchOffer } from '../access/PlanNotices'
 import { FamilySection } from '../access/FamilySection'
+import { SowerInvitesSection } from '../access/SowerInvitesSection'
 import { useAuth } from '../auth/AuthContext'
 import { AccountSettings } from '../auth/AccountSettings'
 import { SignInForm } from '../auth/SignInForm'
@@ -182,6 +183,7 @@ export function ProfileScreen({ onBack, reminder, onReminderChange, onShowIosGui
       <div id="perfil-conta" role="tabpanel" hidden={section !== 'conta'} className="kit-reveal">
       {installAvailable && <InstallAppCard onOpen={onInstall} />}
       <MyPlan onOffer={() => onOffer('perfil')} onDownloads={onDownloads} />
+      <SowerInvitesSection />
       <AnnualSwitchOffer />
       <FamilySection />
 

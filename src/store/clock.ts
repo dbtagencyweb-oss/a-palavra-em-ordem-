@@ -20,6 +20,19 @@ export function setDevDayOffset(offset: number): void {
   } catch {
     /* ignore */
   }
+  listeners.forEach((fn) => fn())
+}
+
+const listeners = new Set<() => void>()
+/** Tells when the dev day offset changes (never in production). */
+export function subscribeDevClock(fn: () => void) {
+  listeners.add(fn)
+  return () => { listeners.delete(fn) }
+}
+
+/** The current moment, with the dev day offset: access that ends in N days can be tested in seconds. */
+export function now(): Date {
+  return new Date(Date.now() + getDevDayOffset() * 86_400_000)
 }
 
 export function today(): DateKey {

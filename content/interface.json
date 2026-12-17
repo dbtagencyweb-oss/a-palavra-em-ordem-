@@ -151,7 +151,8 @@
       "anual": "Acesso anual",
       "vitalicio": "Semeador Vitalício",
       "mensal": "Plano Mensal",
-      "igreja": "Licença Igreja"
+      "igreja": "Licença Igreja",
+      "convidado": "Presente de 30 dias"
     },
     "selos": {
       "fundador": "Semeador",
@@ -258,5 +259,69 @@
     "trocaTexto": "No plano mensal, um ano sai por R$ 118,80. No Acesso Semeador anual, R$ 47, com o mesmo acesso.",
     "trocaBotao": "Trocar pelo anual",
     "agoraNao": "Agora não"
+  },
+  "convites": {
+    "_regra": "Aqui semente é a Palavra (Lucas 8:11) e semear é levá-la a alguém. Nunca junto de preço, valor, oferta ou pagamento: os avisos com plano ficam em blocos próprios (presente.*, fimDoConvidado*).",
+    "rotulo": "Seus convites",
+    "titulo": "Leve a Palavra adiante.",
+    "texto": "Você tem {n} convites. Cada um libera 30 dias da jornada completa para alguém que você ama.",
+    "textoUm": "Você tem 1 convite. Ele libera 30 dias da jornada completa para alguém que você ama.",
+    "textoEnviados": "Seus convites já foram enviados. Enquanto não forem aceitos, você pode enviar o link de novo.",
+    "textoZero": "Seus 3 convites já foram usados. Obrigado por levar a Palavra adiante.",
+    "convite": "Convite {n}",
+    "convidar": "Convidar",
+    "copiar": "Copiar link",
+    "copiado": "Link copiado",
+    "whatsapp": "WhatsApp",
+    "email": "Enviar por e-mail",
+    "emailRotulo": "E-mail de quem vai receber",
+    "emailEnviar": "Enviar",
+    "emailEnviado": "Convite a caminho de {email}",
+    "emailErro": "Confira o e-mail e tente de novo.",
+    "status": { "disponivel": "Disponível até {data}", "enviado": "Enviado · vale até {data}", "enviadoEmail": "Enviado para {email} · vale até {data}", "aceito": "Aceito por {nome}", "aceitoSemNome": "Aceito", "expirado": "Expirado em {data}" },
+    "nota": "Cada convite vale para uma pessoa nova no app. Os que não forem aceitos em 60 dias expiram e não voltam.",
+    "brotaram": "Sementes que brotaram",
+    "brotaramNota": "Você vê só o primeiro nome e se a lâmpada está acesa hoje. A jornada de cada pessoa é só dela.",
+    "lampadaAcesa": "lâmpada acesa hoje",
+    "lampadaApagada": "lâmpada ainda não acesa hoje",
+    "semNome": "Seu convidado",
+    "fimDoConvidado": "Os 30 dias de {nome} terminaram. Quer deixar esse acesso completo pelo ano todo?",
+    "fimDoConvidadoBotao": "Conhecer o Acesso Família",
+    "tela": {
+      "titulo": "{nome} te deu um presente: 30 dias da jornada completa.",
+      "tituloSemNome": "Você ganhou um presente: 30 dias da jornada completa.",
+      "texto": "A Bíblia inteira em ordem, 5 minutos por dia: trilhas, mapas, estudos e narrações abertos para você.",
+      "privacidade": "Quem convidou verá apenas seu primeiro nome e se a sua lâmpada está acesa hoje. Seu progresso e seu diário são só seus.",
+      "botao": "Aceitar meu presente",
+      "semCusto": "Sem cartão e sem cobrança. Ao fim dos 30 dias, você continua no plano gratuito, se quiser.",
+      "entrar": "Para onde enviamos o seu link de acesso?",
+      "abrindo": "Abrindo seu presente…",
+      "aceitoTitulo": "Seu presente está aberto.",
+      "aceitoTexto": "A jornada completa está aberta para você até {data}.",
+      "comecarDia1": "Começar o Dia 1",
+      "continuar": "Continuar minha jornada",
+      "gratis": "Começar grátis",
+      "conhecer": "Conhecer o Acesso Semeador",
+      "tentarDeNovo": "Tentar de novo",
+      "falha": "Não conseguimos abrir o convite agora. Confira a internet e tente de novo.",
+      "recusas": {
+        "inexistente": { "titulo": "Não encontramos este convite.", "texto": "Confira se o link veio completo. Enquanto isso, o Mapa da Bíblia em 7 dias está aberto para você." },
+        "expirado": { "titulo": "Este convite já passou do prazo.", "texto": "Você ainda pode começar hoje: o Mapa da Bíblia em 7 dias é gratuito." },
+        "usado": { "titulo": "Este convite já foi aceito.", "texto": "Cada convite vale para uma pessoa. O Mapa da Bíblia em 7 dias é gratuito e está aberto para você." },
+        "inativo": { "titulo": "Este convite não está ativo agora.", "texto": "Você pode começar pelo Mapa da Bíblia em 7 dias, que é gratuito." },
+        "proprio": { "titulo": "Este convite é para outra pessoa.", "texto": "Você já tem a jornada completa. Envie o link para alguém que você ama." },
+        "ja_teve": { "titulo": "Que bom ver você por aqui.", "texto": "Este e-mail já recebeu um convite. Você pode continuar pelo plano gratuito ou conhecer o Acesso Semeador." }
+      }
+    },
+    "presente": {
+      "ativo": "Presente de {nome}: faltam {x} dias da jornada completa.",
+      "ultimoDia": "Presente de {nome}: hoje é o último dia da jornada completa.",
+      "ativoSemNome": "Seu presente: faltam {x} dias da jornada completa.",
+      "ultimoDiaSemNome": "Seu presente: hoje é o último dia da jornada completa.",
+      "acabando": "Para seguir com tudo aberto, seu progresso continua de onde está.",
+      "terminou": "Seu presente terminou. Seu progresso continua salvo.",
+      "verAcesso": "Ver como continuar",
+      "gratis": "Continuar no plano gratuito"
+    }
   }
 }

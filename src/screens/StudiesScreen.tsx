@@ -148,7 +148,7 @@ interface StudyProps {
 
 export function StudyScreen({ id, onBack, onOpenDay, onMapLesson, onCharacter }: StudyProps) {
   const study = STUDIES.find((s) => s.meta.id === id)
-  const { podeAcessar, canAdvanceMapToday } = useAccess()
+  const { podeAcessar, licoesPorDia } = useAccess()
   const { progress, today } = useProgress()
   const toast = useToast()
   const finished = Boolean(study && study.trail.outline.length > 0 && study.trail.outline.every((d) => completedOf(progress, study.trail.id)[d.n]))
@@ -174,7 +174,7 @@ export function StudyScreen({ id, onBack, onOpenDay, onMapLesson, onCharacter }:
 
   function tap(n: number) {
     if (!access) return onBack()
-    if (isDayUnlocked(progress, n, today, trail.id, canAdvanceMapToday)) return onOpenDay(n)
+    if (isDayUnlocked(progress, n, today, trail.id, licoesPorDia(trail))) return onOpenDay(n)
     toast(n === next?.n ? 'Libera amanhã. Uma lição por dia.' : 'Siga o estudo em ordem, uma lição por vez.')
   }
 
@@ -243,7 +243,7 @@ export function StudyScreen({ id, onBack, onOpenDay, onMapLesson, onCharacter }:
           <ol className="mx-5 mt-2 divide-y divide-line overflow-hidden rounded-card bg-card shadow-card">
             {trail.visible.map((d) => {
               const isDone = Boolean(completed[d.n])
-              const open = access && !isDone && isDayUnlocked(progress, d.n, today, trail.id, canAdvanceMapToday)
+              const open = access && !isDone && isDayUnlocked(progress, d.n, today, trail.id, licoesPorDia(trail))
               return (
                 <li key={d.n}>
                   <button

@@ -11,6 +11,7 @@
   ],
   "formato": "trilha",
   "totalDias": 10,
+  "maxLicoesPorDia": 2,
   "conclusao": {
     "selo": "Selo do cântico",
     "titulo": "O Senhor é o seu pastor",

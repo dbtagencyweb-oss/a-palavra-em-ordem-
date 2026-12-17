@@ -72,15 +72,20 @@ if (r.errors.length) {
 // whole plan: Etapa 2 starts after the last day of Etapa 1.
 const [planId, stageId] = id.split('/')
 let offset = 0
+// Release date (Semeadores read it 7 days earlier). Sent only when the JSON has the field: null clears it.
+let release = 'liberacao' in t.trilha ? { liberacao: t.trilha.liberacao } : {}
 if (stageId) {
   const plano = JSON.parse(readFileSync(`content/trilhas/${planId}/plano.json`, 'utf8'))
   for (const e of plano.etapas) {
-    if (e.id === stageId) break
+    if (e.id === stageId) {
+      if ('liberacao' in e) release = { liberacao: e.liberacao }
+      break
+    }
     if (trailIds().includes(`${planId}/${e.id}`)) offset += loadTrail(`${planId}/${e.id}`).dias.length
   }
 }
 const content = stageId ? planId : id.startsWith('estudo-') ? id : `trilha-${id}`
-const rows = published.map((d) => ({ trilha: content, dia: offset + d.ref.n, data: d.dia, updated_at: new Date().toISOString() }))
+const rows = published.map((d) => ({ trilha: content, dia: offset + d.ref.n, data: d.dia, ...release, updated_at: new Date().toISOString() }))
 if (!rows.length) {
   console.log('Nenhum dia publicado para enviar.')
   process.exit(0)

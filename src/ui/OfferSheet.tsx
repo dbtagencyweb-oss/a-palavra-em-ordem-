@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { track } from '../analytics/track'
 import { useAuth } from '../auth/AuthContext'
-import { checkoutUrl, useFounder } from '../auth/useFounder'
+import { checkoutUrl } from '../auth/useFounder'
+import { useAccess } from '../access/AccessContext'
+import { canBuyPlan } from '../access/rules'
 import { ui } from '../content'
 import { OFERTA, offerCheckoutBase, startSeats, useOffer } from '../lp/oferta'
 import { TrackCover } from '../media/TrackCover'
@@ -19,7 +21,9 @@ interface Props {
 /** Founder Access sheet: opens the Hotmart checkout; the webhook grants access. */
 export function OfferSheet({ open, origem, onClose }: Props) {
   const { session } = useAuth()
-  const founder = useFounder()
+  const { plano } = useAccess()
+  // A guest of a 30-day gift can buy; anyone with a plan of their own already has the trails.
+  const founder = !canBuyPlan(plano)
   const offer = useOffer()
   const checkout = offerCheckoutBase(offer.fechada)
   const display = offer.fechada ? OFERTA.blocoFechado : OFERTA.bloco

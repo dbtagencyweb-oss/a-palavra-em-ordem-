@@ -21,7 +21,8 @@ interface Props {
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' })
 
 export function BibliaScreen({ onBack, onOpenDay, onOffer, embedded = false }: Props) {
-  const { podeAcessar } = useAccess()
+  const { podeAcessar, licoesPorDia } = useAccess()
+  const perDay = licoesPorDia(BIBLIA)
   const { progress, today } = useProgress()
   const toast = useToast()
   const access = podeAcessar('biblia-em-ordem')
@@ -32,7 +33,7 @@ export function BibliaScreen({ onBack, onOpenDay, onOffer, embedded = false }: P
 
   function tap(n: number) {
     if (!access) return onOffer('biblia_em_ordem')
-    if (isDayCompleted(progress, n, BIBLIA.id) || isDayUnlocked(progress, n, today, BIBLIA.id)) return onOpenDay(n)
+    if (isDayCompleted(progress, n, BIBLIA.id) || isDayUnlocked(progress, n, today, BIBLIA.id, perDay)) return onOpenDay(n)
     toast(n === next?.n ? 'Libera amanhã. Volte para manter a lâmpada acesa.' : 'Siga o plano em ordem, um dia por vez.')
   }
 
@@ -108,7 +109,7 @@ export function BibliaScreen({ onBack, onOpenDay, onOffer, embedded = false }: P
               .filter((d) => BIBLIA.visible.some((v) => v.n === d.n))
               .map((d) => {
                 const done = Boolean(completed[d.n])
-                const open = access && !done && isDayUnlocked(progress, d.n, today, BIBLIA.id)
+                const open = access && !done && isDayUnlocked(progress, d.n, today, BIBLIA.id, perDay)
                 return (
                   <li key={d.n}>
                     <button

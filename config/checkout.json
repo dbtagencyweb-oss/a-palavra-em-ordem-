@@ -5,6 +5,8 @@
   "renovacaoAnual": "",
   "trocaParaAnual": "",
   "atualizarPagamento": "https://consumer.hotmart.com/purchase",
+  "_familia": "Link do Acesso Família vendido à parte. Vazio = o Semeador não recebe a sugestão quando o presente de um convidado termina.",
+  "familia": { "checkout": "" },
   "guias": { "guia-atlas": { "checkout": "" } },
   "estudos": {
     "estudo-romanos": {
