@@ -75,6 +75,10 @@ npx supabase functions deploy renovacao-emails
 ```
 
 ```powershell
+npx supabase functions deploy convites-emails
+```
+
+```powershell
 npx supabase functions deploy lembretes
 ```
 
@@ -147,6 +151,37 @@ Invoke-RestMethod -Method Post -Uri 'https://SEU-PROJECT-REF.supabase.co/functio
 ```
 
 Deve responder `enviados: 1` e o e-mail chega. Chamar de novo responde `enviados: 0` (cada aviso sai uma vez, registrado em `renovacao_avisos`).
+
+### E-mails dos convites de Semeador (a cada 5 minutos)
+
+Antes, aplique `20261217000000_sower_invites.sql` e `20261217010000_sower_invite_emails.sql` e publique `convites-emails`. Ao aplicar a primeira, quem já é Semeador recebe 3 convites, com 60 dias contados desse momento.
+
+```sql
+select cron.schedule('convites-emails', '*/5 * * * *', $$
+  select net.http_post(
+    url := 'https://SEU-PROJECT-REF.supabase.co/functions/v1/convites-emails',
+    headers := jsonb_build_object('Authorization', 'Bearer ' || 'SUA_SERVICE_ROLE_KEY'));
+$$);
+```
+
+Usa os mesmos segredos da renovação (`RESEND_API_KEY`, `EMAIL_FROM`). Opcionais: `ANUAL_V1_CHECKOUT_URL` (checkout do Premium de R$ 167, usado quando as vagas de Semeador acabam; sem ele, o botão abre o app) e `APP_URL` (padrão `https://app.apalavraemordem.com.br`).
+
+| E-mail | Para quem | Quando |
+| --- | --- | --- |
+| `convite` | endereço digitado pelo Semeador | logo depois do envio |
+| `boas_vindas` | convidado | logo depois do aceite |
+| `dia25` | convidado sem plano próprio | faltando 5 dias |
+| `dia30` | convidado sem plano próprio | no fim do presente |
+| `semeador_fim` | Semeador sem Acesso Família | no fim do presente, só com `familia.checkout` preenchido em `config/checkout.json` |
+
+Para ver os avisos de um convite de teste sem esperar, mude a data e chame a função na mão:
+
+```sql
+update public.convites set acesso_ate = now() + interval '5 days' where codigo = 'CODIGO';  -- dia25
+update public.convites set acesso_ate = now() where codigo = 'CODIGO';                       -- dia30
+select * from public.sower_emails_due(true);                                                  -- o que sairia agora
+select * from public.convite_avisos order by sent_at desc;                                    -- o que já saiu, e as recusas
+```
 
 ## 9. Conta dos compradores
 
