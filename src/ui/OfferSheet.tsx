@@ -44,7 +44,7 @@ export function OfferSheet({ open, origem, onClose }: Props) {
       <div className="mb-1.5 flex items-baseline gap-2">
         <strong className="font-display text-[34px]">{display.preco}</strong>
       </div>
-      <p className="text-sm text-ink-3">{display.texto}</p>
+      <p className="text-sm text-ink-3">{offer.fechada ? display.texto : OFERTA.bloco.textoAcesso}</p>
       <p className="mt-1 text-sm text-ink-3">{display.precoDia}</p>
       {!offer.fechada && <p className="mt-1 text-sm text-ink-3">
         Condição para os primeiros {offer.limite} Semeadores. Preço regular planejado: {OFERTA.blocoFechado.preco}.

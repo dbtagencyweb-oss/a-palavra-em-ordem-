@@ -24,6 +24,8 @@ const founderFeatures: Feature[] = [
   { text: 'Exploração regional e mapas imersivos' },
   { text: 'Atlas Bíblico, estudos por livro e guias digitais' },
   { text: 'Mapa para imprimir e Modo Áudio, conforme publicados' },
+  { text: '3 convites para presentear: 30 dias da jornada completa' },
+  { text: 'Biblioteca de louvores e acesso antecipado de 7 dias' },
   { text: 'Selo e medalha de Semeador no perfil' },
 ]
 const annualFeatures: Feature[] = [
@@ -31,6 +33,7 @@ const annualFeatures: Feature[] = [
   { text: 'Jesus em Ordem e A Bíblia em Ordem' },
   { text: 'Exploração regional e mapas imersivos' },
   { text: 'Atlas, estudos, guias e Modo Áudio à parte', off: true },
+  { text: 'Convites, louvores e acesso antecipado', off: true },
 ]
 
 function Features({ items }: { items: Feature[] }) {
@@ -70,7 +73,7 @@ export function PlanCompare() {
           <p className="plan-sub">Equivale a R$ {brl(founder / months, 2)} por mês · pagamento único</p>
           <p className="plan-save">Economize R$ {brl(after - founder)} em relação ao Premium anual</p>
           {!offer.fechada && hasCheckout()
-            ? <a className="lp-shine plan-btn" href={checkoutHref()} onClick={buy('planos')}><span>Quero ser Semeador</span></a>
+            ? <a className="lp-shine plan-btn" href={checkoutHref()} onClick={buy('planos')}><span>Quero ser um Semeador</span></a>
             : <button type="button" className="plan-btn plan-btn-outline" disabled>{offer.fechada ? 'Vagas de Semeador preenchidas' : 'Checkout em preparação'}</button>}
           <Features items={founderFeatures} />
         </article>

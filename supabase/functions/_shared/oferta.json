@@ -8,7 +8,7 @@
   "moeda": "BRL",
   "duracaoMeses": 12,
   "renovacaoAutomatica": false,
-  "exibirContador": false,
+  "exibirContador": true,
   "checkoutV1Liberado": true,
   "checkoutFundadorV1Url": "https://pay.hotmart.com/N108765351Q?off=cq4a97qp",
   "garantiaDias": 30,
@@ -23,9 +23,11 @@
     ]
   },
   "bloco": {
-    "selo": "ACESSO SEMEADOR · VAGAS LIMITADAS",
-    "titulo": "Acesso Semeador",
-    "texto": "Uma Bíblia. Uma grande história. Um universo para explorar.",
+    "selo": "ACESSO SEMEADOR · 500 VAGAS",
+    "titulo": "Seja um dos 500 Semeadores.",
+    "_texto": "Duas partes de propósito: \"semente\" fala da Palavra e nunca aparece junto de preço, valor, oferta ou pagamento. Onde o preço está por perto, use só textoAcesso.",
+    "texto": "A semente é a Palavra (Lucas 8:11). O Semeador é quem leva a Palavra adiante.",
+    "textoAcesso": "Os 500 primeiros entram com o acesso completo, incluindo o que depois será vendido à parte, renovam pelo preço de lançamento enquanto mantiverem o acesso ativo e recebem convites para presentear quem amam com a jornada completa.",
     "contador": "{vendidos} de {limite} vagas de Semeador preenchidas",
     "recebeTitulo": "O que o acesso inclui",
     "recebe": [
@@ -34,6 +36,12 @@
       "Aprofunde: Bíblia completa em texto, capítulos narrados disponíveis, marcações, Diário e GuiaVerbo."
     ],
     "recebeFundador": "Estude: Atlas Bíblico, conexões entre personagens e estudos por livro publicados.",
+    "exclusivosTitulo": "Só para Semeadores",
+    "exclusivos": [
+      "3 convites para presentear: 30 dias da jornada completa para quem você ama",
+      "Biblioteca de louvores em áudio, exclusiva para Semeadores",
+      "Acesso antecipado: novas lições e estudos 7 dias antes de todos"
+    ],
     "bonusTitulo": "Bônus exclusivos de Semeador",
     "bonus": [
       { "texto": "Selo e medalha de Semeador no seu perfil", "produto": null }
@@ -42,7 +50,7 @@
     "_bonus": "Preço individual só nos itens com produto definido em docs/06-produtos-e-esteira.md (o valor vem de precosReferencia, abaixo).",
     "precosReferencia": { "mapa-impresso": "R$ 14,90" },
     "precoNota": "Pagamento único por 1 ano. Sem cobrança automática: avisamos antes de vencer e você decide se quer renovar.",
-    "botao": "Garantir meu Acesso Semeador"
+    "botao": "Quero ser um Semeador · {preco}/ano"
   },
   "blocoFechado": {
     "selo": "ACESSO ANUAL",

@@ -2,7 +2,7 @@ import landing from '../../../content/landing.json'
 import { CheckIcon } from '../../ui/icons'
 import { SowerMedal } from '../../ui/SowerMedal'
 import { checkoutHref, hasCheckout } from '../links'
-import { OFERTA, useOffer } from '../oferta'
+import { fill, OFERTA, useOffer } from '../oferta'
 import { onBuyClick } from '../track'
 
 export function PremiumOffer() {
@@ -16,9 +16,20 @@ export function PremiumOffer() {
       <div className="premium-offer-story">
         <span className="premium-kicker">{commercial.selo}</span>
         <div className="premium-offer-medal"><SowerMedal className="w-full" label="Medalha exclusiva Semeador" /></div>
-        <h2>{offer.fechada ? 'Continue a sua jornada.' : 'Você fará parte do começo desta história.'}</h2>
-        <p>{offer.fechada ? commercial.texto : 'Os primeiros Semeadores entram com uma condição especial, uma identidade exclusiva no perfil e acesso à evolução do núcleo da plataforma durante a vigência.'}</p>
-        {!offer.fechada && <p className="premium-offer-note">Uma edição criada para quem quer explorar agora e acompanhar o universo crescer.</p>}
+        <h2>{offer.fechada ? 'Continue a sua jornada.' : commercial.titulo}</h2>
+        <p>{commercial.texto}</p>
+        {!offer.fechada && <p>{OFERTA.bloco.textoAcesso}</p>}
+        {!offer.fechada && <div className="premium-offer-exclusive">
+          <h4>{OFERTA.bloco.exclusivosTitulo}</h4>
+          <ul>{OFERTA.bloco.exclusivos.map(item => <li key={item}><CheckIcon size={17} /><span>{item}</span></li>)}</ul>
+        </div>}
+        {/* The real counter: only when the number came from the database. */}
+        {!offer.fechada && offer.vendidos !== null && <div className="premium-offer-seats" data-testid="contador-semeador">
+          <div role="progressbar" aria-valuemin={0} aria-valuemax={offer.limite} aria-valuenow={offer.vendidos} aria-label="Vagas de Semeador preenchidas">
+            <i style={{ width: `${Math.min(100, (offer.vendidos / offer.limite) * 100)}%` }} />
+          </div>
+          <p>{fill(OFERTA.bloco.contador, offer)}</p>
+        </div>}
       </div>
 
       <div className="premium-offer-commerce">
@@ -32,7 +43,7 @@ export function PremiumOffer() {
         </div>
         <p className="premium-offer-condition">Pagamento único · sem renovação automática</p>
         <ul>{essentials.map(item => <li key={item}><CheckIcon size={17} /><span>{item}</span></li>)}</ul>
-        {hasCheckout() ? <a href={checkoutHref()} onClick={event => { event.currentTarget.href = onBuyClick('oferta', checkoutHref()) }}>Garantir meu {offer.fechada ? 'acesso anual' : 'Acesso Semeador'}</a> : <button type="button" disabled>Checkout em preparação</button>}
+        {hasCheckout() ? <a href={checkoutHref()} onClick={event => { event.currentTarget.href = onBuyClick('oferta', checkoutHref()) }}>{commercial.botao}</a> : <button type="button" disabled>Checkout em preparação</button>}
         <div className="premium-offer-security"><span>Pagamento seguro pela Hotmart</span><span>Garantia de {OFERTA.garantiaDias} dias</span></div>
         <p className="premium-offer-fineprint">Após a confirmação, entre com o mesmo e-mail usado no pagamento. O acesso pago termina ao vencer e você decide se quer renovar.</p>
       </div>

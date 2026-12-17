@@ -22,7 +22,8 @@ export const OFERTA = {
   bloco: {
     ...oferta.bloco,
     ...displayPrice(oferta.fundadorPreco),
-    recebe: [...oferta.bloco.recebe, oferta.bloco.recebeFundador],
+    botao: oferta.bloco.botao.replace('{preco}', brl(oferta.fundadorPreco)),
+    recebe: [...oferta.bloco.recebe, oferta.bloco.recebeFundador, ...oferta.bloco.exclusivos],
     rodape: oferta.garantiaConfirmada
       ? `Garantia de ${oferta.garantiaDias} dias. Pagamento pela Hotmart.`
       : `Garantia prevista de ${oferta.garantiaDias} dias, sujeita à confirmação na Hotmart.`,
