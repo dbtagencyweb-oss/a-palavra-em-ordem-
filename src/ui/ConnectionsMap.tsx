@@ -243,7 +243,7 @@ export function ConnectionsMap({ open, onClose, initialBook }: {
               </ul>
               <div>
                 <strong>+{plural(partners.length - FREE_CROSS_REFS, 'livro', 'livros')} ligados a {selectedBook.book.nome}</strong>
-                <span>O mapa completo, com os capítulos de cada ligação, faz parte do Acesso Fundador.</span>
+                <span>O mapa completo, com os capítulos de cada ligação, faz parte do Acesso Semeador.</span>
                 <button type="button" onClick={() => requestOffer('mapa_conexoes')}>Ver o mapa completo</button>
               </div>
             </div>

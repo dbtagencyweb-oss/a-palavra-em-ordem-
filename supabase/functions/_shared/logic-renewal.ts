@@ -64,7 +64,7 @@ export function renewalEmail(d: RenewalDue, link: string, price: number) {
   const lines = [
     `Seu acesso anual termina ${quando}, em ${fmt(d.expiresAt)}.`,
     'Não existe cobrança automática: nada será cobrado se você não fizer nada. Se quiser continuar a jornada, é só renovar.',
-    d.founderSeat ? `Como Fundador, você renova por ${precoTxt}, o mesmo preço de quando entrou.` : `A renovação é de ${precoTxt} por mais 12 meses.`,
+    d.founderSeat ? `Como Semeador, você renova por ${precoTxt}, o mesmo preço de quando entrou.` : `A renovação é de ${precoTxt} por mais 12 meses.`,
   ]
   const text = `${lines.join('\n\n')}\n\nRenovar: ${link}\n\nA Palavra em Ordem`
   const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#F6EEE6;font-family:Georgia,serif;color:#222231">

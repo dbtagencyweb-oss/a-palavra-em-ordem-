@@ -24,7 +24,7 @@ const founderFeatures: Feature[] = [
   { text: 'Exploração regional e mapas imersivos' },
   { text: 'Atlas Bíblico, estudos por livro e guias digitais' },
   { text: 'Mapa para imprimir e Modo Áudio, conforme publicados' },
-  { text: 'Selo e medalha de Fundador no perfil' },
+  { text: 'Selo e medalha de Semeador no perfil' },
 ]
 const annualFeatures: Feature[] = [
   { text: 'Tudo do plano Gratuito' },
@@ -51,7 +51,7 @@ export function PlanCompare() {
       <header className="plan-compare-head">
         <span className="premium-kicker">COMPARE OS ACESSOS</span>
         <h2 id="plans-title">Comece grátis. <em>Vá além quando quiser.</em></h2>
-        <p>A jornada de 7 dias é gratuita para sempre. O Acesso Fundador libera o restante da plataforma com a condição de lançamento.</p>
+        <p>A jornada de 7 dias é gratuita para sempre. O Acesso Semeador libera o restante da plataforma com a condição de lançamento.</p>
       </header>
 
       <div className="plan-grid">
@@ -65,20 +65,20 @@ export function PlanCompare() {
 
         <article className="plan-card plan-card-featured" data-closed={offer.fechada || undefined}>
           <span className="plan-badge">{offer.fechada ? 'Vagas preenchidas' : `Vagas limitadas · ${OFERTA.fundadorLimite}`}</span>
-          <header><h3>Acesso Fundador</h3><p>Para quem quer entrar agora</p></header>
+          <header><h3>Acesso Semeador</h3><p>Para quem quer entrar agora</p></header>
           <div className="plan-price"><span className="plan-currency">R$</span><strong>{brl(founder)}</strong><span className="plan-period">/ano</span></div>
           <p className="plan-sub">Equivale a R$ {brl(founder / months, 2)} por mês · pagamento único</p>
           <p className="plan-save">Economize R$ {brl(after - founder)} em relação ao Premium anual</p>
           {!offer.fechada && hasCheckout()
-            ? <a className="lp-shine plan-btn" href={checkoutHref()} onClick={buy('planos')}><span>Quero ser Fundador</span></a>
-            : <button type="button" className="plan-btn plan-btn-outline" disabled>{offer.fechada ? 'Vagas de Fundador preenchidas' : 'Checkout em preparação'}</button>}
+            ? <a className="lp-shine plan-btn" href={checkoutHref()} onClick={buy('planos')}><span>Quero ser Semeador</span></a>
+            : <button type="button" className="plan-btn plan-btn-outline" disabled>{offer.fechada ? 'Vagas de Semeador preenchidas' : 'Checkout em preparação'}</button>}
           <Features items={founderFeatures} />
         </article>
 
         <article className="plan-card">
-          <header><h3>Premium anual</h3><p>Depois das vagas de Fundador</p></header>
+          <header><h3>Premium anual</h3><p>Depois das vagas de Semeador</p></header>
           <div className="plan-price"><span className="plan-currency">R$</span><strong>{brl(after)}</strong><span className="plan-period">/ano</span></div>
-          <p className="plan-sub">Preço planejado após o lote de Fundadores</p>
+          <p className="plan-sub">Preço planejado após o lote de Semeadores</p>
           {offer.fechada && hasCheckout()
             ? <a className="lp-shine plan-btn" href={checkoutHref()} onClick={buy('planos')}><span>Garantir meu acesso anual</span></a>
             : <button type="button" className="plan-btn plan-btn-outline" disabled>Disponível após as vagas</button>}

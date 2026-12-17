@@ -1,7 +1,7 @@
 {
-  "nota": "Links de renovação e dos produtos avulsos. Os estudos e guias estão incluídos no Fundador. Sem checkout configurado, o produto avulso é exibido como em breve.",
+  "nota": "Links de renovação e dos produtos avulsos. Os estudos e guias estão incluídos no Semeador. Sem checkout configurado, o produto avulso é exibido como em breve.",
   "renovacaoFundador": "",
-  "_renovacao": "renovacaoFundador: link ou cupom de renovação a R$ 47 para quem tem vaga de Fundador (preco_fundador). renovacaoAnual: renovação de quem comprou depois das vagas (R$ 97); vazio = VITE_HOTMART_CHECKOUT_ANUAL_URL.",
+  "_renovacao": "renovacaoFundador: link ou cupom de renovação a R$ 47 para quem tem vaga de Semeador (preco_fundador). renovacaoAnual: renovação de quem comprou depois das vagas (R$ 97); vazio = VITE_HOTMART_CHECKOUT_ANUAL_URL.",
   "renovacaoAnual": "",
   "trocaParaAnual": "",
   "atualizarPagamento": "https://consumer.hotmart.com/purchase",

@@ -14,7 +14,7 @@ import { AdminAudience } from './AdminAudience'
 import { AdminGrowth } from './AdminGrowth'
 
 const PRODUCT_NAMES: Record<string, string> = {
-  fundador: 'Acesso Fundador',
+  fundador: 'Acesso Semeador',
   'mapa-impresso': 'Mapa para imprimir',
   familia: 'Acesso Família',
   vitalicio: 'Vitalício',
@@ -223,7 +223,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
           {/* Headline numbers. */}
           <div className="admin-desktop-grid mx-5 mt-4 grid grid-cols-2 gap-2.5">
             <Stat label="Receita (preço de referência)" value={brl(revenue(m))} dark />
-            <Stat label="Acessos Fundador vendidos" value={num(m.fundadores)} />
+            <Stat label="Acessos Semeador vendidos" value={num(m.fundadores)} />
             <Stat label="Reembolsos" value={`${num(m.reembolsos)} · ${pctTxt(refundRate(m))}`} />
             <Stat label="Renovações" value={num(m.renovacoes)} />
           </div>
@@ -294,7 +294,7 @@ export function AdminScreen({ onBack }: { onBack(): void }) {
                 </div>
               </li>
             ))}
-            <li className="text-[12px] text-ink-3">Base: compradores do Acesso Fundador no período ({num(m.fundadores)}).</li>
+            <li className="text-[12px] text-ink-3">Base: compradores do Acesso Semeador no período ({num(m.fundadores)}).</li>
           </ul>
         </>
       )}

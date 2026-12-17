@@ -305,7 +305,7 @@ function HeroCtas() {
   return (
     <div className="lp-hero-ctas lp-reveal mt-4 flex flex-col gap-1.5 md:mt-6 md:flex-row md:flex-wrap md:items-start md:gap-x-6 md:gap-y-1">
       <div className="flex flex-col items-stretch gap-1 md:items-start">
-        <a href="#oferta" onClick={() => lpEvent('lp_click', { tipo: 'ver_oferta', origem: 'hero' })} className={big}>{offerText('Quero ser um dos 500 Fundadores')}</a>
+        <a href="#oferta" onClick={() => lpEvent('lp_click', { tipo: 'ver_oferta', origem: 'hero' })} className={big}>{offerText('Quero ser um dos 500 Semeadores')}</a>
         <span className="text-center text-[11.5px] text-paper/60 md:text-left">12 meses de acesso. Sem renovação automática.</span>
       </div>
       <a href={freeHref()} onClick={() => onFreeClick('hero')} className={`${link} md:min-h-[52px]`}>

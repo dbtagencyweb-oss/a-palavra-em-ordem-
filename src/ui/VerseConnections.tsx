@@ -102,7 +102,7 @@ export function VerseConnections({ reference, onOpen, onCount }: {
           </ul>
           <div className="verse-links-gate">
             <strong>+{locked.length} {locked.length === 1 ? 'conexão' : 'conexões'} neste versículo</strong>
-            <span>A lista completa faz parte do Acesso Fundador.</span>
+            <span>A lista completa faz parte do Acesso Semeador.</span>
             <button type="button" onClick={() => requestOffer('conexoes_biblicas')}>Ver todas as conexões</button>
           </div>
         </div>

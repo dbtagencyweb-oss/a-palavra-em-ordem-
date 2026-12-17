@@ -18,8 +18,8 @@ export type MenuDestination = 'profile' | 'guia_verbo' | 'biblia' | 'minha_igrej
 
 const PLAN_LABEL = {
   gratuito: 'Plano gratuito',
-  fundador: 'Acesso Fundador',
-  vitalicio: 'Fundador Vitalício',
+  fundador: 'Acesso Semeador',
+  vitalicio: 'Semeador Vitalício',
   anual: 'Acesso anual',
   mensal: 'Plano mensal',
   igreja: 'Licença Igreja',

@@ -12,7 +12,7 @@ export interface AdminMetrics {
   dia2: number
   dia7: number
   vendas: { produto: string; qtd: number; receita: number }[]
-  /** Buyers of the main offer (Acesso Fundador) in the period: the base of the acceptance rates. */
+  /** Buyers of the main offer (Acesso Semeador) in the period: the base of the acceptance rates. */
   fundadores: number
   /** Buyers of each bump and of the upsell in the period. */
   aceite: Record<'mapa-impresso' | 'familia' | 'audio' | 'vitalicio', number>
@@ -49,7 +49,7 @@ export function funnel(m: AdminMetrics): FunnelStep[] {
   }))
 }
 
-/** Acceptance of each bump and of the upsell: buyers of it / buyers of the Acesso Fundador. */
+/** Acceptance of each bump and of the upsell: buyers of it / buyers of the Acesso Semeador. */
 export function acceptance(m: AdminMetrics): { id: keyof AdminMetrics['aceite']; label: string; n: number; taxa: number }[] {
   const labels: Record<keyof AdminMetrics['aceite'], string> = {
     'mapa-impresso': 'Bump · Mapa para imprimir',

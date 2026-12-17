@@ -34,15 +34,15 @@ const ERA_ORDER = ['Origens', 'Patriarcas', 'Êxodo e deserto', 'Terra, juízes 
 const intro: Record<AtlasScene, { lead: string; status: string; gate: string; foot: string }> = {
   people: {
     lead: 'Retratos, época e a primeira passagem de cada personagem. No app, cada ficha abre as conexões e o texto bíblico.',
-    status: 'Atlas completo no Acesso Fundador',
-    gate: 'Família, discípulos, lugares e passagens de cada personagem. O Atlas completo faz parte do Acesso Fundador.',
+    status: 'Atlas completo no Acesso Semeador',
+    gate: 'Família, discípulos, lugares e passagens de cada personagem. O Atlas completo faz parte do Acesso Semeador.',
     foot: '',
   },
   peoples: { lead: 'Os povos e impérios que cercaram Israel, cada um no seu tempo e com a passagem onde aparece.', status: 'Coleção liberada em etapas', gate: '', foot: '' },
   places: { lead: 'Cidades, regiões e rotas da narrativa, para saber onde cada história acontece.', status: 'Coleção liberada em etapas', gate: '', foot: '' },
   events: { lead: 'Os grandes acontecimentos em sequência, cada um com o seu cenário e a sua referência.', status: 'Coleção liberada em etapas', gate: '', foot: '' },
 }
-const UPCOMING_GATE = 'Coleção em preparação. Os Fundadores recebem cada nova coleção do Atlas assim que ela é publicada, sem pagar a mais.'
+const UPCOMING_GATE = 'Coleção em preparação. Os Semeadores recebem cada nova coleção do Atlas assim que ela é publicada, sem pagar a mais.'
 const UPCOMING_FOOT = 'Comece grátis pelo Mapa da Bíblia em 7 dias e conheça o app por dentro.'
 
 /** A few open records, one per era in turn, so the preview shows the range; the rest stay locked. */
@@ -144,7 +144,7 @@ export default function AtlasCollectionModal({ collection, onClose }: { collecti
                 <img src="/icons/brand-icon.svg" alt="" aria-hidden="true" width={44} height={44} />
                 <strong>+{rest.length} {collection.name.toLocaleLowerCase('pt-BR')} no Atlas completo</strong>
                 <p>{gateText}</p>
-                <a href="#oferta" onClick={goOffer} className="lp-shine atlas-modal-primary"><span>Garantir Acesso Fundador</span></a>
+                <a href="#oferta" onClick={goOffer} className="lp-shine atlas-modal-primary"><span>Garantir Acesso Semeador</span></a>
               </motion.div>
             </div>
           )}
@@ -153,7 +153,7 @@ export default function AtlasCollectionModal({ collection, onClose }: { collecti
         <footer className="atlas-modal-foot">
           <p>{footText}</p>
           <div>
-            <a href="#oferta" onClick={goOffer} className="lp-shine atlas-modal-secondary"><span>Ver Acesso Fundador</span></a>
+            <a href="#oferta" onClick={goOffer} className="lp-shine atlas-modal-secondary"><span>Ver Acesso Semeador</span></a>
             <a href={freeHref()} onClick={() => onFreeClick(`atlas-${collection.scene}`)} className="lp-shine atlas-modal-primary"><span>Começar grátis</span></a>
           </div>
         </footer>

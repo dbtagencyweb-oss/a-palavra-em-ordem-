@@ -66,6 +66,9 @@ describe('Trilha 1 in the new structure', () => {
   })
   it('has exactly the reviewed text of the original file', () => {
     const original = JSON.parse(readFileSync('reference/trilha-mapa-7-dias.original-v1.json', 'utf8'))
+    // The only change since the review: the button names the plan by its new name.
+    const offer = original.dias.find((d) => d.n === 5).cards.find((c) => c.tipo === 'oferta')
+    offer.botao = offer.botao.replace('Acesso Fundador', 'Acesso Semeador')
     expect(assembleTrail(t)).toEqual(original)
   })
   it('renders the review script', () => {

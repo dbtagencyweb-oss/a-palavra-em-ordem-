@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { GROWTH_FIELDS, growthTags } from '../analytics/growthTags'
 import { costHeader, csvCell, parseGrowthCost, previewGrowthCosts, ratio, summarizeGrowth, type Cost, type GrowthReport } from '../analytics/growthReport'
 import { getSupabase } from '../lib/supabase'
@@ -151,7 +151,7 @@ export function AdminGrowth() {
         </dl>
         <div className={card}>
           <h3 className="font-semibold">Etapas comerciais no período</h3>
-          <p className="mt-1 text-sm">Visitas {stats.visits} · Cadastros {stats.signups} · Cliques no checkout {stats.checkout} · Vendas {stats.approved} · Fundador liberado {stats.founderAccess}</p>
+          <p className="mt-1 text-sm">Visitas {stats.visits} · Cadastros {stats.signups} · Cliques no checkout {stats.checkout} · Vendas {stats.approved} · Semeador liberado {stats.founderAccess}</p>
           <p className="mt-2 text-sm">Vendas com cadastro anterior identificado {stats.signupSales} · Com origem e sem cadastro anterior identificado {stats.directSales} · Sem origem identificada {stats.unattributed}</p>
           <p className="mt-2 text-xs text-ink-3">As etapas são contagens por data do evento. A conversão da landing considera visitantes com cadastro vinculado no período.</p>
         </div>

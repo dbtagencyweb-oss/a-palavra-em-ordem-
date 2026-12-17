@@ -485,13 +485,13 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
         {onUpgrade && !offer.fechada && !canAdvanceMapToday && (
           <>
             <p className="mb-4 mt-4 text-sm leading-relaxed text-paper/85">
-              Com o Acesso Fundador, avance sem esperar a virada do dia e explore o Atlas, os estudos e as narrações disponíveis.
+              Com o Acesso Semeador, avance sem esperar a virada do dia e explore o Atlas, os estudos e as narrações disponíveis.
             </p>
             <p className="mb-2 text-xs font-bold text-gold-soft">
-              {offer.quaseEsgotada ? 'Vagas quase esgotadas' : 'Vagas limitadas para Fundadores'}
+              {offer.quaseEsgotada ? 'Vagas quase esgotadas' : 'Vagas limitadas para Semeadores'}
             </p>
             <button type="button" className="btn btn-ember md:mx-auto md:max-w-[290px]" onClick={() => { setShowUnlock(false); onUpgrade() }}>
-              Conhecer o Acesso Fundador
+              Conhecer o Acesso Semeador
             </button>
           </>
         )}

@@ -25,7 +25,7 @@ for (const { mode, width, height } of [
       const hero = page.locator('#hero')
       await expect(hero.getByRole('heading', { name: /Descubra como toda a Bíblia se conecta/ })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'Começar minha jornada grátis' })).toHaveAttribute('href', /start=1/)
-      await expect(hero.getByRole('link', { name: 'Conhecer o Acesso Fundador' })).toHaveAttribute('href', '#oferta')
+      await expect(hero.getByRole('link', { name: 'Conhecer o Acesso Semeador' })).toHaveAttribute('href', '#oferta')
       const scene = hero.locator('.hero-scene')
       await expect(scene).toHaveAttribute('data-view', mode)
       await expect.poll(() => scene.locator('img').evaluateAll((images) =>

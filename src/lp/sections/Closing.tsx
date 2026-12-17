@@ -80,7 +80,7 @@ export function Offer() {
         {/* The real counter: only when the number came from the database. */}
         {!offer.fechada && offer.vendidos !== null && (
           <div data-reveal className="mx-auto mt-6 max-w-[440px]" data-testid="contador-fundador">
-            <div className="h-2.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={offer.limite} aria-valuenow={offer.vendidos} aria-label="Vagas de Fundador preenchidas">
+            <div className="h-2.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={offer.limite} aria-valuenow={offer.vendidos} aria-label="Vagas de Semeador preenchidas">
               <div className="h-full rounded-full bg-[linear-gradient(90deg,#a96845,#e5b497)] transition-[width] duration-700" style={{ width: `${pct}%` }} />
             </div>
             <p className="mt-2 text-center text-[13.5px] font-semibold text-gold-soft">{fill(b.contador, offer)}</p>
@@ -125,7 +125,7 @@ export function Offer() {
               <p id="offer-checkout-status" className="mt-2 text-center text-sm text-paper/75" role="status">O checkout desta oferta ainda não está disponível.</p>
             </>}
             {!offer.fechada && <p className="mt-3 text-center text-sm text-paper/75">
-              Condição para os primeiros {offer.limite} fundadores. Preço regular planejado: {closed.preco}.
+              Condição para os primeiros {offer.limite} Semeadores. Preço regular planejado: {closed.preco}.
             </p>}
             <p className="mt-1 text-center text-[12px] text-paper/45">{o.rodape}</p>
           </div>

@@ -318,7 +318,7 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
                   <CheckIcon size={15} />
                 </span>
               )}
-              <span className="min-w-0 flex-1">{founder ? (next === null ? 'Abrir Jesus em Ordem' : 'Continuar o Mapa em 7 dias') : 'Disponível no Acesso Fundador'}</span>
+              <span className="min-w-0 flex-1">{founder ? (next === null ? 'Abrir Jesus em Ordem' : 'Continuar o Mapa em 7 dias') : 'Disponível no Acesso Semeador'}</span>
             </button>
             {next !== null && <small className="text-[10px] font-semibold text-gold-soft">Conclua os 7 dias do Mapa para abrir esta trilha.</small>}
             {!founder && next === null && <small className="text-center text-[10px] font-semibold text-gold-soft">Garanta agora · acesso limitado</small>}

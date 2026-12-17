@@ -128,7 +128,7 @@ function Chooser({ available, signedIn, onSignIn, canDeclare, onInvite, onDeclar
           <button type="button" className="btn-shine church-cta mt-3" onClick={onDeclare}>Cadastrar minha igreja</button>
         ) : (
           <div className="mt-3 grid gap-2">
-            <p className="church-premium">Faz parte do Premium e do Acesso Fundador.</p>
+            <p className="church-premium">Faz parte do Premium e do Acesso Semeador.</p>
             <button type="button" className="church-cta church-cta-ghost" onClick={() => requestOffer('igreja_cadastro')}>Ver os planos</button>
           </div>
         )}

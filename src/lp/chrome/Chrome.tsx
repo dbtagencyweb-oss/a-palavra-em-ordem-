@@ -142,7 +142,7 @@ export function MobileBuyBar() {
             <div className="min-w-0 flex-1 leading-tight">
               {/* On phones the Founder strip lives here: the real seats left, when known. */}
               <small className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-soft/80">
-                {offer.fechada ? OFERTA.nomeApos : offer.restantes !== null ? fill('{restantes} vagas de Fundador', offer) : b.detalhe}
+                {offer.fechada ? OFERTA.nomeApos : offer.restantes !== null ? fill('{restantes} vagas de Semeador', offer) : b.detalhe}
               </small>
               <strong className="lp-num text-lg">{offerText(b.preco)}</strong>
             </div>

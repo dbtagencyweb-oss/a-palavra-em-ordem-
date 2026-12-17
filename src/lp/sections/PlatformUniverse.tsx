@@ -1,5 +1,6 @@
 import platform from '../../../content/lp-plataforma.json'
 import { CheckIcon } from '../../ui/icons'
+import { SowerMedal } from '../../ui/SowerMedal'
 
 const featureCards = [
   { eyebrow: 'BIBLIOTECA VIVA', title: 'Leia, marque e conecte os 66 livros.', text: 'Uma leitura limpa com favoritos, marcações, áudio, anotações e uma organização que mostra onde cada livro se encaixa na grande história.', image: '/media/lp/app-licao.webp' },
@@ -41,7 +42,7 @@ export function PlatformUniverse() {
 
     <section className="bg-ink px-5 py-20 text-paper md:py-28" aria-labelledby="resources-title">
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-gold-soft">O que o Fundador recebe</p>
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-gold-soft">O que o Semeador recebe</p>
         <h2 id="resources-title" className="mt-3 max-w-3xl text-balance font-display text-4xl leading-tight md:text-5xl">Um ambiente completo para ler, entender, explorar e viver as Escrituras.</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {platform.recursos.map((group, index) => <article key={group.grupo} className="rounded-[22px] border border-white/10 bg-white/[.045] p-5 md:p-7">
@@ -57,14 +58,14 @@ export function PlatformUniverse() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[.8fr_1.2fr]">
         <div className="relative mx-auto w-full max-w-[330px]">
           <div className="absolute inset-8 rounded-full bg-gold/25 blur-3xl" />
-          <img src="/lp/medalha-fundador.png" alt="Medalha Acesso Fundador" loading="lazy" className="relative w-full drop-shadow-[0_28px_32px_rgba(70,38,25,.3)]" />
+          <SowerMedal className="relative w-full drop-shadow-[0_28px_32px_rgba(70,38,25,.3)]" label="Medalha Semeador" />
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-gold-ink">Edição de lançamento</p>
           <h2 className="mt-3 text-balance font-display text-4xl leading-tight md:text-5xl">Você não está comprando apenas acesso. Está entrando no começo desta história.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink-2">Os primeiros 500 Fundadores recebem 12 meses de acesso à plataforma e acompanham a expansão das coleções durante o período, sem cobrança automática.</p>
+          <p className="mt-5 text-lg leading-relaxed text-ink-2">Os primeiros 500 Semeadores recebem 12 meses de acesso à plataforma e acompanham a expansão das coleções durante o período, sem cobrança automática.</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">{platform.pilares.map(([title, text]) => <div key={title} className="border-l-2 border-gold pl-4"><h3 className="font-display text-xl">{title}</h3><p className="mt-1 text-sm leading-relaxed text-ink-2">{text}</p></div>)}</div>
-          <a href="#oferta" className="lp-shine mt-8 grid min-h-[56px] max-w-md place-items-center rounded-btn bg-ember-button px-6 text-center font-bold text-white shadow-card">Quero ser um dos 500 Fundadores</a>
+          <a href="#oferta" className="lp-shine mt-8 grid min-h-[56px] max-w-md place-items-center rounded-btn bg-ember-button px-6 text-center font-bold text-white shadow-card">Quero ser um dos 500 Semeadores</a>
         </div>
       </div>
     </section>

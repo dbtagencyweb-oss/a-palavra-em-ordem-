@@ -46,7 +46,7 @@ function withParams(base: string, extra: Record<string, string> = {}): string {
 }
 
 /**
- * Checkout for the Acesso Fundador. Without VITE_HOTMART_CHECKOUT_URL it points at the offer.
+ * Checkout for the Acesso Semeador. Without VITE_HOTMART_CHECKOUT_URL it points at the offer.
  * The platforms only send back `src` (not utm_*), so src carries the campaign source: that's how
  * /admin shows sales by UTM.
  */

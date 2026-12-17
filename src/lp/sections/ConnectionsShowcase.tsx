@@ -179,10 +179,10 @@ export function ConnectionsShowcase() {
           <li><strong>Um toque e você lê</strong><span>Abra a passagem ligada sem perder o lugar onde estava.</span></li>
         </ul>
         <div className="premium-links-actions">
-          <a href="#oferta" onClick={goOffer} className="lp-shine premium-links-primary"><span>Ver Acesso Fundador</span></a>
+          <a href="#oferta" onClick={goOffer} className="lp-shine premium-links-primary"><span>Ver Acesso Semeador</span></a>
           <a href={freeHref()} onClick={() => onFreeClick('conexoes')} className="premium-links-secondary">Começar grátis</a>
         </div>
-        <p className="premium-links-note">As 3 principais conexões de cada versículo são grátis. A lista completa e o mapa detalhado fazem parte do Acesso Fundador.</p>
+        <p className="premium-links-note">As 3 principais conexões de cada versículo são grátis. A lista completa e o mapa detalhado fazem parte do Acesso Semeador.</p>
       </div>
 
       <figure className="premium-links-card">

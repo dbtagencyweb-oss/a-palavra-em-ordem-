@@ -48,7 +48,7 @@ for (const { name, width, height } of [
       const hero = page.locator('#hero')
       await expect(hero.getByRole('heading', { name: /A Bíblia não é um labirinto/ })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'Experimentar a jornada inicial' })).toHaveAttribute('href', /start=1/)
-      await expect(hero.getByRole('link', { name: /Quero ser um dos 500 Fundadores/ })).toHaveAttribute('href', '#oferta')
+      await expect(hero.getByRole('link', { name: /Quero ser um dos 500 Semeadores/ })).toHaveAttribute('href', '#oferta')
       await expect(hero).not.toContainText('R$')
       await expect(page.locator('.pl-mark')).toHaveCount(0)
       await page.screenshot({ path: info.outputPath(`lp-${name}-inicio.png`), animations: 'disabled' })
@@ -58,7 +58,7 @@ for (const { name, width, height } of [
       }))
       console.log(`${name} ${JSON.stringify(vitals)}`)
 
-      await hero.getByRole('link', { name: /Quero ser um dos 500 Fundadores/ }).click()
+      await hero.getByRole('link', { name: /Quero ser um dos 500 Semeadores/ }).click()
       await expect(page).toHaveURL(/#oferta$/)
       const offer = page.locator('#oferta')
       await expect(offer.getByRole('heading', { name: '12 meses de acesso' })).toBeVisible()

@@ -47,7 +47,7 @@ export function OfferSheet({ open, origem, onClose }: Props) {
       <p className="text-sm text-ink-3">{display.texto}</p>
       <p className="mt-1 text-sm text-ink-3">{display.precoDia}</p>
       {!offer.fechada && <p className="mt-1 text-sm text-ink-3">
-        Condição para os primeiros {offer.limite} fundadores. Preço regular planejado: {OFERTA.blocoFechado.preco}.
+        Condição para os primeiros {offer.limite} Semeadores. Preço regular planejado: {OFERTA.blocoFechado.preco}.
       </p>}
       <ul className="mb-[18px] mt-3.5">
         {display.recebe.map((item) => (

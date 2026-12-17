@@ -51,7 +51,7 @@ describe('renewal e-mails (15 and 3 days before)', () => {
     expect(mail.text).toContain('R$ 67')
     expect(mail.text).toContain('Não existe cobrança automática')
     const founder = renewalEmail(renewalsDue([row()], new Set(), NOW)[0], 'https://pay.exemplo/fundador', 47)
-    expect(founder.text).toContain('Como Fundador, você renova por R$ 47')
+    expect(founder.text).toContain('Como Semeador, você renova por R$ 47')
     expect(founder.html).toContain('#C0552D')
   })
 })

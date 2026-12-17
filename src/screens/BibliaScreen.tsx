@@ -143,9 +143,9 @@ export function BibliaScreen({ onBack, onOpenDay, onOffer, embedded = false }: P
 
       {!access && (
         <div className="mx-5 mt-5 rounded-card bg-ink p-4 text-paper">
-          <p className="text-[14px] text-paper/85">A Bíblia em Ordem faz parte do Acesso Fundador.</p>
+          <p className="text-[14px] text-paper/85">A Bíblia em Ordem faz parte do Acesso Semeador.</p>
           <button type="button" onClick={() => onOffer('biblia_em_ordem')} className="btn-shine mt-3 min-h-11 w-full rounded-btn px-4 text-sm font-bold">
-            Conhecer o Acesso Fundador
+            Conhecer o Acesso Semeador
           </button>
         </div>
       )}

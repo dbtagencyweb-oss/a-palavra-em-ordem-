@@ -728,7 +728,7 @@ export function App() {
           <span className="atlas-unlock-kicker">
             {offer.fechada ? 'VER ACESSO ANUAL' : 'DESBLOQUEAR'} <LockIcon size={15} />
           </span>
-          <strong>{offer.fechada ? atlasAccessOffer.preco : `Acesso Fundador · ${atlasAccessOffer.preco}`}</strong>
+          <strong>{offer.fechada ? atlasAccessOffer.preco : `Acesso Semeador · ${atlasAccessOffer.preco}`}</strong>
         </button>
         {atlasCheckout ? (
           <a href={atlasCheckout} target="_blank" rel="noreferrer"

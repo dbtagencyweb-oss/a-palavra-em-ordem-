@@ -115,11 +115,11 @@ export function StudiesScreen({ onBack, onOpenStudy, onOffer, featured }: StoreP
                       {!checkout && (
                         <>
                           <p className="mt-2 text-center text-xs font-semibold text-olive">
-                            {published ? 'Disponível para quem tem Acesso Fundador' : 'Em preparação para o Acesso Fundador'}
+                            {published ? 'Disponível para quem tem Acesso Semeador' : 'Em preparação para o Acesso Semeador'}
                           </p>
                           <button type="button" onClick={() => onOffer(`loja_${meta.id}`)}
                             className="btn btn-ember mt-2 !min-h-11 !py-2 text-sm">
-                            Conhecer o Acesso Fundador
+                            Conhecer o Acesso Semeador
                           </button>
                         </>
                       )}

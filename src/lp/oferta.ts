@@ -131,12 +131,12 @@ export function useOffer(): OfferState {
 }
 
 /**
- * The page's copy once the Founder seats are gone: "Acesso Fundador" becomes the annual access and
+ * The page's copy once the Founder seats are gone: "Acesso Semeador" becomes the annual access and
  * the Founder price the new one. While the offer is open, the copy is unchanged.
  */
 export function offerText(s: string, o: OfferState = snapshot): string {
   const copy = s.replaceAll('{preco}', brl(o.preco)).replaceAll('{garantia}', String(oferta.garantiaDias))
-  return o.fechada ? copy.replace(/Acesso Fundador/g, oferta.nomeApos) : copy
+  return o.fechada ? copy.replace(/Acesso Semeador/g, oferta.nomeApos) : copy
 }
 
 /** "{vendidos} de {limite}" style templates (singular when one seat is left). */

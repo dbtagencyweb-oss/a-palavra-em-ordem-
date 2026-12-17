@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import oferta from '../content/oferta.json' with { type: 'json' }
 
-test('apresenta a oferta Fundador no celular sem abrir checkout indisponível', async ({ page }) => {
+test('apresenta a oferta Semeador no celular sem abrir checkout indisponível', async ({ page }) => {
   await page.goto('/lp/?vendidos=0&checkoutPreview=0#oferta')
   const offer = page.locator('#oferta')
   await expect(offer).toHaveAttribute('data-oferta', 'fundador')
@@ -10,10 +10,10 @@ test('apresenta a oferta Fundador no celular sem abrir checkout indisponível', 
   await expect(offer.getByText(/Preço regular planejado.*R\$ 147\/ano/)).toBeVisible()
   await expect(offer.getByText('O checkout desta oferta ainda não está disponível.')).toBeVisible()
   await expect(offer.locator('a[href*="hotmart"]')).toHaveCount(0)
-  await expect(offer.getByText(/vagas de Fundador preenchidas/)).toHaveCount(0)
+  await expect(offer.getByText(/vagas de Semeador preenchidas/)).toHaveCount(0)
 })
 
-test('a prévia aponta para a oferta Fundador validada e preserva a campanha', async ({ page }) => {
+test('a prévia aponta para a oferta Semeador validada e preserva a campanha', async ({ page }) => {
   await page.context().route('https://pay.hotmart.com/**', (route) => route.fulfill({ body: 'Checkout de teste' }))
   await page.context().route('**/*.supabase.co/**', (route) => route.abort())
   await page.goto('/lp/?vendidos=0&utm_source=lancamento&utm_medium=paid_social&utm_campaign=teste&utm_content=criativo01&utm_term=video&fbclid=ads-id&xcod=unknown#oferta')
@@ -52,7 +52,7 @@ test('o botão do app abre a mesma oferta e identifica a origem na Jornada', asy
   await page.goto('/?vendidos=0&checkoutPreview=1&utm_source=instagram&utm_campaign=lancamento')
   await expect(page.getByTestId('splash')).toBeHidden()
   const opened = context.waitForEvent('page')
-  await page.getByRole('button', { name: 'Disponível no Acesso Fundador' }).click()
+  await page.getByRole('button', { name: 'Disponível no Acesso Semeador' }).click()
   const checkout = await opened
   await expect(checkout).toHaveURL(/^https:\/\/pay\.hotmart\.com\//)
 
@@ -72,7 +72,7 @@ test('depois do limite, a oferta anual apresenta os benefícios do plano regular
   await expect(offer).toHaveAttribute('data-oferta', 'anual')
   await expect(offer.getByText('R$ 147/ano', { exact: true })).toBeVisible()
   await expect(offer.getByText('Mapas imersivos e exploração regional', { exact: true })).toBeVisible()
-  await expect(offer.getByText('Biblioteca do Fundador', { exact: true })).toHaveCount(0)
+  await expect(offer.getByText('Biblioteca do Semeador', { exact: true })).toHaveCount(0)
   await expect(offer.locator('a[href*="hotmart"]')).toHaveCount(0)
 })
 

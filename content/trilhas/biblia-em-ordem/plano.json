@@ -2,7 +2,7 @@
   "id": "biblia-em-ordem",
   "titulo": "A Bíblia em Ordem",
   "subtitulo": "A leitura completa na ordem da história, com novas etapas todo mês",
-  "nota": "Uma etapa por pasta (etapa-XX). publicadaEm = data em que a etapa foi liberada (ISO); null = ainda não liberada. previsao = data prevista para as próximas (preencher; null mostra \"em breve\"). Ao preencher publicadaEm de uma etapa nova, os Fundadores recebem o aviso \"Nova etapa liberada\".",
+  "nota": "Uma etapa por pasta (etapa-XX). publicadaEm = data em que a etapa foi liberada (ISO); null = ainda não liberada. previsao = data prevista para as próximas (preencher; null mostra \"em breve\"). Ao preencher publicadaEm de uma etapa nova, os Semeadores recebem o aviso \"Nova etapa liberada\".",
   "etapas": [
     {
       "n": 1,

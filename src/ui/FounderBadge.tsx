@@ -1,4 +1,4 @@
-// "Fundador" seal: olive green with gold letters, a gold crown and a light sweeping across it
+// "Semeador" seal: olive green with gold letters, a gold crown and a light sweeping across it
 // now and then (the .seal-shine effect, static with reduced motion).
 export function FounderBadge({ className = '' }: { className?: string }) {
   return (
@@ -6,13 +6,13 @@ export function FounderBadge({ className = '' }: { className?: string }) {
       className={`seal-shine inline-flex items-center gap-1.5 rounded-full border border-[#e5b497]/55 bg-[linear-gradient(180deg,#6E7D45_0%,#56632F_100%)] py-1 pl-2 pr-2.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#f2c6ab] shadow-[0_4px_12px_-4px_rgba(30,34,20,0.6),inset_0_1px_0_rgba(255,255,255,0.18)] [text-shadow:0_1px_0_rgba(30,34,20,0.45)] ${className}`}
     >
       <CrownIcon />
-      Fundador
+      Semeador
     </span>
   )
 }
 
-/** A small gold crown: the founders' mark. */
-export function CrownIcon() {
+/** A small gold crown: the mark of the first 500. */
+function CrownIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 flex-none drop-shadow-[0_0_4px_rgba(241,213,143,0.6)]" aria-hidden="true">
       <defs>

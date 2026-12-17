@@ -94,15 +94,15 @@ function FounderPromise() {
   if (offer.fechada) return null
   return <aside data-reveal className="lp-road-founder" aria-labelledby="road-founder-title">
     <div className="lp-road-founder-copy">
-      <span className="lp-road-founder-kicker">Exclusivo dos {OFERTA.fundadorLimite} Fundadores</span>
+      <span className="lp-road-founder-kicker">Exclusivo dos {OFERTA.fundadorLimite} Semeadores</span>
       <h3 id="road-founder-title" className="font-display">Tudo o que vier pela frente, incluso para quem chegou primeiro.</h3>
-      <p>Os recursos premium e as expansões que depois serão vendidos à parte entram no seu Acesso Fundador, e você renova pelo mesmo preço de Fundador enquanto mantiver o acesso ativo.</p>
+      <p>Os recursos premium e as expansões que depois serão vendidos à parte entram no seu Acesso Semeador, e você renova pelo preço de lançamento enquanto mantiver o acesso ativo.</p>
       <ul className="lp-road-founder-perks">{founderPerks.map((perk) => <li key={perk}><CheckIcon size={14} />{perk}</li>)}</ul>
     </div>
     <div className="lp-road-founder-price">
       <span className="lp-road-founder-label">Premium previsto</span>
       <p className="lp-road-founder-was"><s>R$ {brl(OFERTA.precoApos)}/ano</s> <span>ou R$ {brl(OFERTA.premiumMensalPrevisto)}/mês</span></p>
-      <span className="lp-road-founder-label">Fundador</span>
+      <span className="lp-road-founder-label">Semeador</span>
       <p className="lp-road-founder-now"><strong className="lp-num">R$ {brl(OFERTA.fundadorPreco)}</strong><span>/ano</span></p>
       <a href="#oferta" className="lp-shine premium-family-cta lp-road-founder-cta" onClick={() => lpEvent('lp_click', { tipo: 'ver_oferta', origem: 'roadmap' })}><span>Garantir minha vaga</span></a>
     </div>

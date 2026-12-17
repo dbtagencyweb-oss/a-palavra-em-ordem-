@@ -1,14 +1,14 @@
 {
   "nota": "Textos da landing page de vendas (docs/04-landing-page.md). Revisar junto com o conteúdo do app. Campos entre colchetes precisam de valor real antes de publicar.",
   "meta": {
-    "titulo": "A Palavra em Ordem · Acesso Fundador",
+    "titulo": "A Palavra em Ordem · Acesso Semeador",
     "descricao": "Uma plataforma para compreender, explorar e aprofundar as Escrituras."
   },
   "preco": {
-    "botaoCompra": "Quero o Acesso Fundador · {preco}/ano",
+    "botaoCompra": "Quero o Acesso Semeador · {preco}/ano",
     "barraFixa": {
       "preco": "{preco}/ano",
-      "detalhe": "Condição Fundador",
+      "detalhe": "Condição Semeador",
       "botao": "Ver a oferta"
     }
   },
@@ -19,10 +19,10 @@
   },
   "hero": {
     "_publicos": "Eyebrow, título e subtítulo do hero ficam em content/lp-publicos.json (versões de público).",
-    "botaoPrincipal": "Quero o Acesso Fundador · {preco}/ano",
+    "botaoPrincipal": "Quero o Acesso Semeador · {preco}/ano",
     "botaoSecundario": "Prefiro começar pelos 7 dias grátis",
     "_origem": "Hero: sem parâmetro (tráfego frio), o botão principal é o início grátis (campo cta do público em lp-publicos.json) e o link secundário é botaoCompraSecundario. Com ?origem=rt (retargeting), o principal é botaoPrincipal e o secundário é o cta grátis.",
-    "botaoCompraSecundario": "Ou garanta o Acesso Fundador · {preco}/ano",
+    "botaoCompraSecundario": "Ou garanta o Acesso Semeador · {preco}/ano",
     "confianca": [
       "Acesso sem senha, pelo seu e-mail",
       "Funciona no celular, sem baixar nada"
@@ -339,7 +339,7 @@
       "fimTitulo": "Você acendeu outra lâmpada.",
       "fimTexto": "Agora você sabe onde Abraão, Moisés, Davi e Daniel entram na história. Continue a jornada para descobrir como essas épocas se conectam.",
       "botaoGratis": "Começar minha jornada grátis",
-      "linkOferta": "Ver a oferta de Fundador",
+      "linkOferta": "Ver a oferta de Semeador",
       "linkOfertaAnual": "Ver a oferta"
     }
   },
@@ -429,7 +429,7 @@
       {
         "titulo": "Jesus em Ordem",
         "texto": "Os quatro Evangelhos na sequência dos acontecimentos. A etapa inicial tem 10 lições publicadas.",
-        "selo": "Acesso Fundador",
+        "selo": "Acesso Semeador",
         "imagens": [
           "capa-jesus-em-ordem"
         ]
@@ -463,15 +463,15 @@
     "nao": "O app apoia o estudo das Escrituras. A Bíblia, a oração, a igreja e a orientação pastoral continuam centrais."
   },
   "oferta": {
-    "eyebrow": "ACESSO FUNDADOR",
-    "titulo": "Acesso Fundador",
+    "eyebrow": "ACESSO SEMEADOR",
+    "titulo": "Acesso Semeador",
     "subtitulo": "Faça parte do início desta história.",
     "grupos": [
       { "titulo": "Compreenda", "itens": ["Jornada Bíblica, leitor cronológico e lições guiadas", "Jesus em Ordem: lições publicadas"] },
       { "titulo": "Expanda", "itens": ["Bíblia em texto e capítulos com narração própria", "Hebraico, marcações, Diário, GuiaVerbo e coleção de símbolos"] },
       { "titulo": "Explore", "itens": ["Mapas imersivos e exploração regional"] },
-      { "titulo": "Biblioteca do Fundador", "fundador": true, "itens": ["Atlas Bíblico com mais de 200 personagens, conexões e genealogias", "Estudos por livro já publicados"] },
-      { "titulo": "Faça parte", "fundador": true, "itens": ["Selo de Fundador e atualizações do núcleo durante o acesso", "Recursos premium e expansões futuras inclusos, com renovação pelo mesmo preço de Fundador enquanto o acesso estiver ativo"] }
+      { "titulo": "Biblioteca do Semeador", "fundador": true, "itens": ["Atlas Bíblico com mais de 200 personagens, conexões e genealogias", "Estudos por livro já publicados"] },
+      { "titulo": "Faça parte", "fundador": true, "itens": ["Selo de Semeador e atualizações do núcleo durante o acesso", "Recursos premium e expansões futuras inclusos, com renovação pelo preço de lançamento enquanto o acesso estiver ativo"] }
     ],
     "itens": [
       "Mapa da Bíblia em 7 dias",
@@ -484,11 +484,11 @@
     "preco": "{preco}",
     "periodo": "por ano",
     "precoDia": "Pagamento anual",
-    "porQueTitulo": "Por que \"Fundador\"",
-    "porQue": "Os primeiros fundadores entram com uma condição especial de acesso e ajudam a orientar a evolução da plataforma.",
+    "porQueTitulo": "Por que \"Semeador\"",
+    "porQue": "Os primeiros Semeadores entram com uma condição especial de acesso e ajudam a orientar a evolução da plataforma.",
     "urgencia": null,
-    "urgenciaModelo": "O preço de Fundador vale até [DATA REAL]. Depois disso, o valor passa a ser [VALOR REAL].",
-    "botao": "Garantir meu Acesso Fundador",
+    "urgenciaModelo": "O preço de lançamento vale até [DATA REAL]. Depois disso, o valor passa a ser [VALOR REAL].",
+    "botao": "Garantir meu Acesso Semeador",
     "garantiaTitulo": "Garantia de {garantia} dias.",
     "garantia": "Condição prevista para o lançamento, sujeita à confirmação na Hotmart.",
     "rodape": "Pagamento pela Hotmart · Acesso após confirmação"
@@ -528,14 +528,14 @@
         "p": "Posso começar de graça?",
         "r": "Sim. O Mapa da Bíblia em 7 Dias é gratuito e não exige cartão."
       },
-      { "p": "O que está incluído no Acesso Fundador?", "r": "A Bíblia inteira com todos os modos de leitura e a narração, as jornadas e lições publicadas, os mapas, o Atlas de personagens, o Diário, o GuiaVerbo, os estudos por livro e as expansões que forem lançadas." },
+      { "p": "O que está incluído no Acesso Semeador?", "r": "A Bíblia inteira com todos os modos de leitura e a narração, as jornadas e lições publicadas, os mapas, o Atlas de personagens, o Diário, o GuiaVerbo, os estudos por livro e as expansões que forem lançadas." },
       { "p": "Os 30 dias de Jesus em Ordem estão disponíveis?", "r": "A etapa inicial tem 10 lições publicadas. As demais entram na jornada quando estiverem prontas." },
       { "p": "Posso ouvir a Bíblia completa?", "r": "A Bíblia está completa em texto e já são 765 capítulos narrados, com reprodução contínua. A narração segue sendo ampliada até cobrir a Bíblia inteira." },
       { "p": "Preciso ter conhecimento de hebraico?", "r": "Você pode ler em português. A consulta ao original e as referências Strong aparecem onde há cobertura." },
-      { "p": "Como funcionam as atualizações?", "r": "Atualizações do núcleo entram durante a vigência do acesso. Para os Fundadores, os recursos premium e as expansões que serão vendidos à parte também estão inclusos." },
+      { "p": "Como funcionam as atualizações?", "r": "Atualizações do núcleo entram durante a vigência do acesso. Para os Semeadores, os recursos premium e as expansões que serão vendidos à parte também estão inclusos." },
       { "p": "O que acontece após os 12 meses?", "r": "O acesso pago termina ao vencer. A renovação é manual e a experiência gratuita continua disponível." },
-      { "p": "Como funciona a proteção do preço Fundador?", "r": "Quem entra entre os 500 Fundadores renova pelo mesmo preço de Fundador, enquanto mantiver o acesso ativo, e continua com os recursos premium e as expansões inclusos." },
-      { "p": "Os estudos especializados estão incluídos?", "r": "Para os Fundadores, sim: Romanos, Salmos, Apocalipse e os próximos estudos entram no Acesso Fundador. Nos demais planos, são produtos avulsos." },
+      { "p": "Como funciona a proteção do preço de lançamento?", "r": "Quem entra entre os 500 Semeadores renova pelo preço de lançamento, enquanto mantiver o acesso ativo, e continua com os recursos premium e as expansões inclusos." },
+      { "p": "Os estudos especializados estão incluídos?", "r": "Para os Semeadores, sim: Romanos, Salmos, Apocalipse e os próximos estudos entram no Acesso Semeador. Nos demais planos, são produtos avulsos." },
       { "p": "Como recebo meu acesso após a compra?", "r": "Após a confirmação da Hotmart, entre no app com o e-mail usado no pagamento. O acesso aparecerá na sua conta." }
     ],
     "notaRevisao": "Itens com resposta null não aparecem na página até serem definidos."
@@ -544,7 +544,7 @@
     "titulo": "Hoje pode ser o seu Dia 1.",
     "citacao": "Lâmpada para os meus pés é a tua palavra.",
     "referencia": "Salmo 119:105",
-    "botaoPrincipal": "Quero o Acesso Fundador · {preco}/ano",
+    "botaoPrincipal": "Quero o Acesso Semeador · {preco}/ano",
     "botaoSecundario": "Começar os 7 dias grátis"
   },
   "saida": {

@@ -16,17 +16,17 @@
   "atualizarACadaSegundos": 60,
   "nomeApos": "Acesso anual",
   "bumps": {
-    "_sobre": "Adicionais do lançamento (o mapa para imprimir já vem incluso para o Fundador). Cadastre o adicional na plataforma de pagamento e mapeie seus IDs antes de abrir o checkout.",
+    "_sobre": "Adicionais do lançamento (o mapa para imprimir já vem incluso para o Semeador). Cadastre o adicional na plataforma de pagamento e mapeie seus IDs antes de abrir o checkout.",
     "ativos": false,
     "itens": [
       { "produto": "familia", "titulo": "Acesso Família", "preco": "R$ 27", "descricao": "Dois convites para outras pessoas caminharem com você." }
     ]
   },
   "bloco": {
-    "selo": "ACESSO FUNDADOR · VAGAS LIMITADAS",
-    "titulo": "Acesso Fundador",
+    "selo": "ACESSO SEMEADOR · VAGAS LIMITADAS",
+    "titulo": "Acesso Semeador",
     "texto": "Uma Bíblia. Uma grande história. Um universo para explorar.",
-    "contador": "{vendidos} de {limite} vagas de Fundador preenchidas",
+    "contador": "{vendidos} de {limite} vagas de Semeador preenchidas",
     "recebeTitulo": "O que o acesso inclui",
     "recebe": [
       "Compreenda: Jornada Bíblica, leitor cronológico e lições guiadas.",
@@ -34,22 +34,22 @@
       "Aprofunde: Bíblia completa em texto, capítulos narrados disponíveis, marcações, Diário e GuiaVerbo."
     ],
     "recebeFundador": "Estude: Atlas Bíblico, conexões entre personagens e estudos por livro publicados.",
-    "bonusTitulo": "Bônus exclusivos de Fundador",
+    "bonusTitulo": "Bônus exclusivos de Semeador",
     "bonus": [
-      { "texto": "Selo e medalha de Fundador no seu perfil", "produto": null }
+      { "texto": "Selo e medalha de Semeador no seu perfil", "produto": null }
     ],
-    "bonusSemPreco": "exclusivo de Fundador",
+    "bonusSemPreco": "exclusivo de Semeador",
     "_bonus": "Preço individual só nos itens com produto definido em docs/06-produtos-e-esteira.md (o valor vem de precosReferencia, abaixo).",
     "precosReferencia": { "mapa-impresso": "R$ 14,90" },
     "precoNota": "Pagamento único por 1 ano. Sem cobrança automática: avisamos antes de vencer e você decide se quer renovar.",
-    "botao": "Garantir meu Acesso Fundador"
+    "botao": "Garantir meu Acesso Semeador"
   },
   "blocoFechado": {
     "selo": "ACESSO ANUAL",
     "titulo": "Acesso anual",
-    "texto": "As vagas de Fundador foram preenchidas. Explore os recursos e as trilhas incluídos no acesso anual.",
+    "texto": "As vagas de Semeador foram preenchidas. Explore os recursos e as trilhas incluídos no acesso anual.",
     "botao": "Garantir meu acesso anual"
   },
-  "faixa": "Vagas de Fundador: {restantes} restantes · {preco}/ano",
+  "faixa": "Vagas de Semeador: {restantes} restantes · {preco}/ano",
   "faixaLink": "Ver a oferta"
 }

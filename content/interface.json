@@ -57,21 +57,21 @@
     "rotulo": "Próxima trilha",
     "titulo": "Jesus em Ordem",
     "texto": "Os quatro Evangelhos lidos na sequência dos acontecimentos, em 30 dias. Do nascimento à ressurreição, sem se perder entre Mateus, Marcos, Lucas e João.",
-    "botao": "Conhecer o Acesso Fundador",
+    "botao": "Conhecer o Acesso Semeador",
     "resumo": "Os quatro Evangelhos na ordem dos acontecimentos, em 30 dias"
   },
   "oferta": {
-    "rotulo": "Acesso Fundador",
+    "rotulo": "Acesso Semeador",
     "titulo": "Toda a jornada, liberada aos poucos.",
     "preco": "R$ 47",
-    "precoNota": "por ano · preço de fundador",
+    "precoNota": "por ano · preço de lançamento",
     "itens": [
       "Jesus em Ordem: os 4 Evangelhos em 30 dias",
       "A Bíblia em Ordem: plano cronológico, novas etapas a cada mês",
       "Áudio de cada lição e Diário completo",
       "GuiaVerbo assim que for lançado"
     ],
-    "botao": "Quero ser Fundador",
+    "botao": "Quero ser Semeador",
     "botaoSecundario": "Agora não",
     "aviso": "Protótipo: preço e oferta ainda a validar."
   },
@@ -147,17 +147,17 @@
     "titulo": "Meu plano",
     "nomes": {
       "gratuito": "Gratuito",
-      "fundador": "Acesso Fundador",
+      "fundador": "Acesso Semeador",
       "anual": "Acesso anual",
-      "vitalicio": "Fundador Vitalício",
+      "vitalicio": "Semeador Vitalício",
       "mensal": "Plano Mensal",
       "igreja": "Licença Igreja"
     },
     "selos": {
-      "fundador": "Fundador",
-      "vitalicio": "Fundador Vitalício"
+      "fundador": "Semeador",
+      "vitalicio": "Semeador Vitalício"
     },
-    "gratuitoTexto": "Você tem o Mapa da Bíblia em 7 dias. As próximas trilhas fazem parte do Acesso Fundador.",
+    "gratuitoTexto": "Você tem o Mapa da Bíblia em 7 dias. As próximas trilhas fazem parte do Acesso Semeador.",
     "vence": "Vence em",
     "semVencimento": "Sem vencimento",
     "cancelado": "Cancelado. Acesso até",
@@ -171,7 +171,7 @@
       "estudo-apocalipse": "Estudo: Apocalipse",
       "guia-atlas": "Atlas de Personagens da Bíblia"
     },
-    "verOferta": "Conhecer o Acesso Fundador"
+    "verOferta": "Conhecer o Acesso Semeador"
   },
   "obrigado": {
     "titulo": "Obrigado. Sua jornada continua.",
@@ -251,11 +251,11 @@
   "avisosPlano": {
     "atraso": "Não conseguimos renovar seu plano mensal. Atualize o pagamento até {data} para manter o acesso.",
     "atrasoBotao": "Atualizar pagamento",
-    "renovacao": "Seu Acesso Fundador vence em {data}.",
-    "renovacaoHoje": "Seu Acesso Fundador vence hoje.",
+    "renovacao": "Seu Acesso Semeador vence em {data}.",
+    "renovacaoHoje": "Seu Acesso Semeador vence hoje.",
     "renovacaoBotao": "Renovar",
     "trocaTitulo": "Pague R$ 47 pelo ano e economize",
-    "trocaTexto": "No plano mensal, um ano sai por R$ 118,80. No Acesso Fundador anual, R$ 47, com o mesmo acesso.",
+    "trocaTexto": "No plano mensal, um ano sai por R$ 118,80. No Acesso Semeador anual, R$ 47, com o mesmo acesso.",
     "trocaBotao": "Trocar pelo anual",
     "agoraNao": "Agora não"
   }
