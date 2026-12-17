@@ -132,7 +132,7 @@ export function App() {
   }, [])
   // A lesson has its own audio: hold the Bible narration and soundtrack (the mini player can resume them).
   const inLesson = route.name === 'lesson' || route.name === 'done'
-  useEffect(() => { if (inLesson) readerAudio.pauseAll() }, [inLesson])
+  useEffect(() => readerAudio.setInLesson(inLesson), [inLesson])
   const [atlas, setAtlas] = useState<{ entry: AtlasEntry; open: boolean } | null>(null)
   const [atlasOffer, setAtlasOffer] = useState<AtlasEntry | null>(null)
   const offer = useOffer()

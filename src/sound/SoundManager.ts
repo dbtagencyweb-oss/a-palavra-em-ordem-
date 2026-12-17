@@ -45,6 +45,8 @@ export class SoundManager {
   private ambient: AmbientId | null = null
   private listeners = new Set<() => void>()
   private narrationTicket = 0
+  private takeover = new Set<() => void>()
+  private held = false
 
   constructor(private readonly storage: Storage | null = safeStorage()) {
     this.prefs = this.readPrefs()
@@ -54,6 +56,22 @@ export class SoundManager {
     this.backend = backend
     backend.setVolume(this.prefs.volume)
     if (this.unlocked) backend.unlock()
+  }
+
+  /** Runs just before a scene's voice or ambience starts, so whatever else is playing can pause. */
+  onTakeover(fn: () => void) {
+    this.takeover.add(fn)
+    return () => {
+      this.takeover.delete(fn)
+    }
+  }
+
+  /** While the whole lesson is being listened to, scenes keep their voice and ambience quiet (subtitles still run). */
+  setHeld(held: boolean) {
+    this.held = held
+    if (!held) return
+    this.stopNarration()
+    this.stopAmbient()
   }
 
   /** Call from the first pointer/key event. */
@@ -93,8 +111,9 @@ export class SoundManager {
   narrate(id: string, text: string, handlers: NarrationHandlers, opts: { explicit?: boolean } = {}): number {
     // explicit: the person pressed a play button for this voice (landing page "Ouvir"), so it plays
     // even with the effects switched off. Never before the first touch.
-    if (!this.unlocked || !this.backend) return 0
+    if (!this.unlocked || !this.backend || this.held) return 0
     if (!opts.explicit && (this.prefs.muted || !this.prefs.narration)) return 0
+    this.takeover.forEach((fn) => fn())
     this.backend!.narrate(id, text, handlers)
     return ++this.narrationTicket
   }
@@ -129,8 +148,11 @@ export class SoundManager {
   }
 
   startAmbient(id: AmbientId) {
+    if (this.held) return
     this.ambient = id
-    if (this.canPlay()) this.backend!.startAmbient(id)
+    if (!this.canPlay()) return
+    this.takeover.forEach((fn) => fn())
+    this.backend!.startAmbient(id)
   }
 
   stopAmbient() {

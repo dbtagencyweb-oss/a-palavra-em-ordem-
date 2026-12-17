@@ -21,6 +21,9 @@ function SearchBalloon({ children }: { children: ReactNode }) {
   )
 }
 
+/** On touch screens focusing a field raises the keyboard, which would cover the balloon's leap: there it waits for a tap. */
+const typesRightAway = () => !window.matchMedia('(pointer: coarse)').matches
+
 /** References people look up most; tapping one opens it straight away. */
 const QUICK = ['Gênesis 1', 'Salmos 23', 'João 3', 'Romanos 8']
 
@@ -42,7 +45,7 @@ export function BibleLookup({ open, reference, onClose, onToday }: Props) {
   const inputId = useId()
 
   useEffect(() => {
-    if (open && !result) input.current?.focus()
+    if (open && !result && typesRightAway()) input.current?.focus()
   }, [open, result])
 
   useEffect(() => {
@@ -99,7 +102,7 @@ export function BibleLookup({ open, reference, onClose, onToday }: Props) {
               <input
                 ref={input}
                 id={inputId}
-                data-autofocus
+                data-autofocus={typesRightAway() || undefined}
                 list={`${inputId}-books`}
                 enterKeyHint="search"
                 autoComplete="off"

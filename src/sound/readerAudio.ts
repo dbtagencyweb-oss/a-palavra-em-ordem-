@@ -3,6 +3,7 @@
 // so closing the reader, changing chapters or moving between screens does not cut them off.
 // While no reader is open, NowPlaying shows what is still playing.
 import { useSyncExternalStore } from 'react'
+import { soundManager } from './SoundManager'
 
 export type Cue = [verse: number, seconds: number, wordStarts?: number[]]
 export type NarrationRange = { cues: Cue[]; first: number; start: number; end: number }
@@ -20,12 +21,15 @@ type Narration = NarrationRange & {
 
 export type ReaderAudioState = {
   readersOpen: number
+  /** The open reader is reading aloud, with the recording or the device voice. */
+  speaking: boolean
   narration: { bookId: string; chapter: number; attached: boolean; playing: boolean; verse?: number } | null
   soundtrack: { track: SoundtrackTrack | null; playing: boolean; engaged: boolean; volume: number; continuous: boolean; error: boolean }
 }
 
 let state: ReaderAudioState = {
   readersOpen: 0,
+  speaking: false,
   narration: null,
   soundtrack: { track: null, playing: false, engaged: false, volume: 25, continuous: false, error: false },
 }
@@ -33,7 +37,7 @@ const listeners = new Set<() => void>()
 let narration: Narration | null = null
 let music: HTMLAudioElement | null = null
 let queue: SoundtrackTrack[] = []
-let readerDuck = false
+let inLesson = false
 
 let notifying = false
 function emit(next: Partial<ReaderAudioState>) {
@@ -60,7 +64,7 @@ function publishNarration() {
 
 function applyVolume() {
   if (!music) return
-  const voice = readerDuck || !!narration?.playing
+  const voice = state.speaking || !!narration?.playing
   music.volume = state.soundtrack.volume / 100 * (voice ? 0.3 : 1)
 }
 
@@ -140,15 +144,14 @@ export const readerAudio = {
   readerOpened() {
     emit({ readersOpen: state.readersOpen + 1 })
     return () => {
-      readerDuck = false
-      emit({ readersOpen: Math.max(0, state.readersOpen - 1) })
+      emit({ speaking: false, readersOpen: Math.max(0, state.readersOpen - 1) })
+      // Lessons have no mini player to stop it with, so nothing plays on after the reader closes.
+      if (inLesson && !state.readersOpen) readerAudio.pauseAll()
     }
   },
   /** The reader's device voice also talks over the music. */
   setReaderDuck(on: boolean) {
-    if (readerDuck === on) return
-    readerDuck = on
-    applyVolume()
+    if (state.speaking !== on) emit({ speaking: on })
   },
 
   soundtrack: {
@@ -227,7 +230,12 @@ export const readerAudio = {
     stop: stopNarration,
   },
 
-  /** Lessons have their own audio: hold the reader's sounds without forgetting them. */
+  /** Lessons have their own audio: entering one holds the reader's sounds. */
+  setInLesson(on: boolean) {
+    inLesson = on
+    if (on) readerAudio.pauseAll()
+  },
+  /** Holds the reader's sounds without forgetting them. */
   pauseAll() {
     narration?.media.pause()
     music?.pause()
@@ -239,6 +247,9 @@ export const readerAudio = {
     setMusic({ playing: false, engaged: false })
   },
 }
+
+// One voice at a time: a scene that starts speaking (or its ambience) pauses the chapter and the music.
+soundManager.onTakeover(() => readerAudio.pauseAll())
 
 export function useReaderAudio() {
   return useSyncExternalStore(readerAudio.subscribe, readerAudio.getState)

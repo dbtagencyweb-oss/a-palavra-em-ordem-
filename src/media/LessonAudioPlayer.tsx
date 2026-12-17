@@ -5,6 +5,7 @@
 // browser needs a real media element to stream it and to show it on the lock screen.
 import { useEffect, useRef, useState } from 'react'
 import { lessonAudioUrl } from '../access/lessonAudio'
+import { readerAudio, useReaderAudio } from '../sound/readerAudio'
 import { soundManager } from '../sound/SoundManager'
 
 const SPEEDS = [1, 1.25, 1.5]
@@ -64,10 +65,19 @@ export function LessonAudioPlayer({ trailId, trailTitle, dayN, dayTitle, tone, o
     if (audio.current) audio.current.playbackRate = speed
   }, [speed])
 
-  // The scene ambience would fight the voice: quiet it while the lesson plays.
+  // One voice at a time: scenes and the Bible reader stay quiet while the lesson plays...
   useEffect(() => {
-    if (playing) soundManager.stopAmbient()
+    if (!playing) return
+    readerAudio.pauseAll()
+    soundManager.setHeld(true)
+    return () => soundManager.setHeld(false)
   }, [playing])
+  // ...and starting a chapter in the reader pauses the lesson.
+  const reader = useReaderAudio()
+  const readerSpeaking = reader.speaking || !!reader.narration?.playing
+  useEffect(() => {
+    if (readerSpeaking) audio.current?.pause()
+  }, [readerSpeaking])
 
   const dark = tone === 'dark'
   if (!open)

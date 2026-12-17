@@ -124,6 +124,36 @@ describe('SoundManager', () => {
       expect(be.stopNarration).toHaveBeenCalled()
     })
 
+    it('pauses other audio before a voice or ambience, but not when nothing will play', () => {
+      const sm = new SoundManager(localStorage)
+      sm.setBackend(fakeBackend())
+      const pause = vi.fn()
+      sm.onTakeover(pause)
+      sm.narrate('narr-d6-tumulo', 'x', h)
+      expect(pause).not.toHaveBeenCalled()
+      sm.unlock()
+      sm.narrate('narr-d6-tumulo', 'x', h)
+      sm.startAmbient('amb_fire_soft')
+      expect(pause).toHaveBeenCalledTimes(2)
+      sm.setMuted(true)
+      sm.narrate('narr-d6-tumulo', 'x', h)
+      expect(pause).toHaveBeenCalledTimes(2)
+    })
+
+    it('scenes stay quiet while the lesson audio holds the sound', () => {
+      const sm = new SoundManager(localStorage)
+      const be = fakeBackend()
+      sm.setBackend(be)
+      sm.unlock()
+      sm.setHeld(true)
+      expect(be.stopNarration).toHaveBeenCalled()
+      expect(sm.narrate('narr-d6-tumulo', 'x', h)).toBe(0)
+      sm.startAmbient('amb_fire_soft')
+      expect(be.startAmbient).not.toHaveBeenCalled()
+      sm.setHeld(false)
+      expect(sm.narrate('narr-d6-tumulo', 'x', h)).toBeGreaterThan(0)
+    })
+
     it('a stale ticket does not stop a newer narration', () => {
       const sm = new SoundManager(localStorage)
       const be = fakeBackend()
