@@ -3,7 +3,8 @@ import { Fragment, lazy, memo, Suspense, useCallback, useEffect, useId, useMemo,
 import { livros, trilha } from '../content'
 import { downloadBibleText, loadBibleText, offlineBookCount, type BibleText } from '../content/bibleText'
 import { alignedLexiconSource, bibleLexiconSource, loadBookLexicon, originalWord, originalWords, type BookLexicon, type OriginalTerm } from '../content/bibleLexicon'
-import { buildReadingLink, type PassageChapter } from '../content/readingLink'
+import { buildReadingLink, parseBibleLookup, type PassageChapter } from '../content/readingLink'
+import { crossRefPassage, type CrossRef } from '../content/crossRefs'
 import { readBibleChapters, setBibleChapterRead } from '../content/readingOrder'
 import type { Livro } from '../content/types'
 import { useBibleSpeech } from '../sound/useBibleSpeech'
@@ -70,7 +71,17 @@ function verseText(text: string, wordIndex: number | undefined, lookup: LookupWo
   })}</>
 }
 
-const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, lexicon, showOriginal, current, wordIndex, onWord, onAnnotation, mentions, onEntity }: {
+const TIP_KEY = 'pao:dica-conexoes'
+function readTipSeen() {
+  try { return localStorage.getItem(TIP_KEY) === '1' } catch { return true }
+}
+function markTipSeen() {
+  try { localStorage.setItem(TIP_KEY, '1') } catch { /* private mode: the tip just shows again */ }
+}
+
+const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, lexicon, showOriginal, current, wordIndex, onWord, onAnnotation, mentions, onEntity, hint = false }: {
+  /** Pulses the verse number: the first-time tip that it opens the verse's tools and connections. */
+  hint?: boolean
   book: Livro
   chapter: number
   number: number
@@ -100,7 +111,7 @@ const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, 
   return <p aria-current={current || undefined} data-current-verse={current || undefined}
     data-verse-color={color || undefined} className="reader-verse"
     style={color ? { '--hl': verseHighlightPalette[color].fill } as CSSProperties : undefined}>
-    <sup className="reader-num">
+    <sup className="reader-num" data-hint={hint || undefined}>
       <button type="button" aria-label={`Destacar versículo ${number}`} aria-haspopup="dialog"
         onClick={() => onAnnotation({ reference, label, text })}>{number}</button>
     </sup>
@@ -117,12 +128,14 @@ interface Props {
   closeLabel?: string
   passageBackLabel?: string
   onBackToSearch?(): void
+  /** The back button of a passage reader, when it differs from closing (e.g. back to the verse a connection came from). */
+  onBackToPassage?(): void
   guided?: { chapter: number; last: boolean; onAdvance(): void }
   passage?: { reference: string; chapters: PassageChapter[] }
   atlas?: AtlasReaderNavigation
 }
 
-export function BibleReader({ book: initialBook, open, onClose, embedded = false, initialChapter = 1, closeLabel = 'Fechar leitor', passageBackLabel = 'Voltar à lição', onBackToSearch, guided, passage, atlas }: Props) {
+export function BibleReader({ book: initialBook, open, onClose, embedded = false, initialChapter = 1, closeLabel = 'Fechar leitor', passageBackLabel = 'Voltar à lição', onBackToSearch, onBackToPassage, guided, passage, atlas }: Props) {
   const present = useIsPresent()
   const reduced = !!useReducedMotion()
   const prefs = useReaderPrefs()
@@ -136,6 +149,11 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
   const [continuedVerse, setContinuedVerse] = useState<number>()
   const [selectedWord, setSelectedWord] = useState<SelectedWord | null>(null)
   const [annotation, setAnnotation] = useState<SelectedVerse | null>(null)
+  // First-time tip for the verse connections: shown until the person opens a verse or closes it.
+  const [connectionsTip, setConnectionsTip] = useState(() => !onBackToPassage && !readTipSeen())
+  const dismissConnectionsTip = useCallback(() => { setConnectionsTip(false); markTipSeen() }, [])
+  useEffect(() => { if (annotation && connectionsTip) dismissConnectionsTip() }, [annotation, connectionsTip, dismissConnectionsTip])
+  const [connection, setConnection] = useState<{ ref: CrossRef; passage: NonNullable<ReturnType<typeof parseBibleLookup>>; from: SelectedVerse } | null>(null)
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null)
   const [passageIndex, setPassageIndex] = useState(0)
   const [panel, setPanel] = useState<'settings' | 'chapters' | null>(null)
@@ -400,14 +418,15 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
     <VerseLine key={number} book={book} chapter={chapter} number={number} text={verse}
       color={progress.verseMarks[verseKey({ bookId: book.id, chapter, verse: number })]?.color?.value}
       lexicon={lexicon} showOriginal={prefs.original} current={spokenVerse === number} wordIndex={spokenVerse === number ? spokenWord : undefined}
-      onWord={setSelectedWord} onAnnotation={setAnnotation} mentions={(atlasLinks && mentionsByVerse.get(number)) || NO_MENTIONS} onEntity={onAtlasEntity} />
+      onWord={setSelectedWord} onAnnotation={setAnnotation} mentions={(atlasLinks && mentionsByVerse.get(number)) || NO_MENTIONS} onEntity={onAtlasEntity}
+      hint={connectionsTip && number === visibleVerses?.[0]?.[0]} />
   )
 
   const content = (
     <div className="reader" data-theme={prefs.resolvedTheme} data-mode={prefs.mode}
       style={{ '--reader-size': `${prefs.fontSize}px`, '--reader-leading': prefs.leadingValue } as CSSProperties}>
       <header className="reader-header" data-hidden={(headerHidden && !panel) || undefined}>
-        {showBack && <button type="button" aria-label={backLabel} title={backLabel} onClick={onBackToSearch ?? onClose} className="reader-icon reader-press">
+        {showBack && <button type="button" aria-label={backLabel} title={backLabel} onClick={onBackToSearch ?? onBackToPassage ?? onClose} className="reader-icon reader-press">
           <ChevronIcon size={20} className="rotate-180" />
         </button>}
         {canBrowse ? (
@@ -545,6 +564,17 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
       </div>
 
       <div className="reader-dock">
+        <AnimatePresence>
+          {connectionsTip && !!visibleVerses?.length && (
+            <motion.div key="xref-tip" className="reader-tip" role="status"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+              transition={{ duration: .3, ease: [.22, 1, .36, 1] }}>
+              <span className="reader-tip-badge" aria-hidden="true">Novo</span>
+              <p><strong>Conexões na Bíblia.</strong> Toque no número de um versículo para ver onde a Bíblia volta a falar disso.</p>
+              <button type="button" aria-label="Fechar dica" onClick={dismissConnectionsTip} className="reader-tip-close"><CloseIcon size={15} /></button>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {(playback.available || recording.loading) && (
           <div className="reader-player">
             <button type="button" aria-label={playLabel} title={playLabel} disabled={recording.loading || !visibleVerses?.length} onClick={playback.toggle} className="reader-play reader-press">
@@ -600,7 +630,20 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
         }))}
         original={hasLexicon && (lexicon?.verses[`${chapter}:${annotation.reference.verse}`] || originalWords(annotation.reference))
           ? { on: prefs.original, toggle: () => prefs.setOriginal(!prefs.original) } : undefined}
-        onListen={playback.available ? () => listenFrom(annotation.reference.verse) : undefined} />}
+        onListen={playback.available ? () => listenFrom(annotation.reference.verse) : undefined}
+        onOpenConnection={(ref) => {
+          const linkedPassage = parseBibleLookup(crossRefPassage(ref))
+          if (!linkedPassage) return
+          setConnection({ ref, passage: linkedPassage, from: annotation })
+          setAnnotation(null)
+        }} />}
+      {open && connection && (
+        <Sheet open onClose={() => setConnection(null)} label={`Conexão: ${connection.ref.label}`} className="!flex h-[95%] flex-col !overflow-hidden !p-0">
+          <BibleReader book={connection.ref.book} open onClose={() => setConnection(null)} embedded passage={connection.passage}
+            passageBackLabel={`Voltar a ${connection.from.label}`} closeLabel="Fechar conexão"
+            onBackToPassage={() => { setAnnotation(connection.from); setConnection(null) }} />
+        </Sheet>
+      )}
       {open && sharing && <Suspense fallback={null}>
         <ShareSheet open onClose={() => setSharing(false)} reference={excerpt && passage && !multiPassage ? passage.reference : `${book.nome} ${chapter}`} />
       </Suspense>}

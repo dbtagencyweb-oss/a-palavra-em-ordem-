@@ -46,7 +46,7 @@ interface Props {
   onBiblia(): void
   onStudies(): void
   onGroup(): void
-  onGroupInvite(code: string): void
+  onChurch(): void
   onProfile(): void
   onCharacter(id: string): void
   onMapStudy(id: string): void
@@ -56,7 +56,7 @@ function greeting(hour: number) {
   return hour < 12 ? 'Bom dia.' : hour < 18 ? 'Boa tarde.' : 'Boa noite.'
 }
 
-export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHeadingRef, journeyMapRef, onBelowMapChange, onOpenDay, onOffer, onContinueJesus, onCollection, onBiblia, onStudies, onGroup, onGroupInvite, onProfile, onCharacter, onMapStudy }: Props) {
+export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHeadingRef, journeyMapRef, onBelowMapChange, onOpenDay, onOffer, onContinueJesus, onCollection, onBiblia, onStudies, onGroup, onChurch, onProfile, onCharacter, onMapStudy }: Props) {
   const founder = useFounder()
   // The crowned badge is for the limited Founder seats (paid access without a seat shows no lock either).
   const { entitlements, canAdvanceMapToday } = useAccess()
@@ -326,7 +326,7 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
         </div>
       </div>
       )}
-      <GroupCard onOpenPanel={onGroup} onInvite={onGroupInvite} />
+      <GroupCard onOpenPanel={onGroup} onOpenChurch={onChurch} />
       </div>
       {shareOpen && <Suspense fallback={null}><ShareSheet open onClose={() => setShareOpen(false)} /></Suspense>}
     </section>

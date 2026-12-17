@@ -19,7 +19,7 @@ interface Props {
   portalHost?: HTMLElement | null
   animateLayout?: boolean
   expandFromCenter?: boolean
-  /** The panel stays put and its children animate themselves (a shared-layout morph from the button that opened it). */
+  /** The panel stays put and its children animate themselves (a balloon that leaps out of the button that opened it). */
   morph?: boolean
   children: ReactNode
 }
@@ -93,8 +93,8 @@ export function Sheet({ open, onClose, labelledBy, label, tone = 'light', classN
           className={`absolute inset-0 z-20 flex ${fullscreen || centered ? 'items-center justify-center' : 'items-end'} ${backdropClassName} ${overlayClassName}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={expandFromCenter ? { duration: .18, ease: 'easeOut' } : undefined}
+          exit={morph ? { opacity: 0, transition: { duration: .12, delay: .2 } } : { opacity: 0 }}
+          transition={morph ? { duration: .12 } : expandFromCenter ? { duration: .18, ease: 'easeOut' } : undefined}
           onClick={(e) => e.target === e.currentTarget && onClose()}
         >
           <motion.div
@@ -116,7 +116,7 @@ export function Sheet({ open, onClose, labelledBy, label, tone = 'light', classN
             onDragEnd={(_, info) => { if (info.offset.y > 110 || info.velocity.y > 650) onClose() }}
             initial={closedPose}
             animate={openPose}
-            exit={morph ? { opacity: 0, transition: { duration: .16, delay: .04 } } : closedPose}
+            exit={morph ? { opacity: 0, transition: { duration: .1, delay: .22 } } : closedPose}
             transition={morph ? { duration: 0 } : zoom ? { type: 'spring', stiffness: 410, damping: 36, mass: .85 }
               : drawer && !reducedMotion ? SHEET_SPRING : { duration: 0.3, ease: [0.3, 0.8, 0.3, 1] }}
           >

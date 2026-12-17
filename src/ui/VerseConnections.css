@@ -1,0 +1,63 @@
+/* "Conexões na Bíblia" inside the dark verse sheet. */
+.verse-links { margin-top: 4px; }
+.verse-links-kicker { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.verse-links-kicker span { color: rgb(255 255 255 / .45); font-size: 11px; letter-spacing: .02em; text-transform: none; font-weight: 500; }
+.verse-links-loading { margin: 4px 0 0; color: rgb(255 255 255 / .5); font-size: 13px; }
+
+.verse-links-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.verse-links-list button {
+  position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px;
+  padding: 11px 12px 11px 14px; border-radius: 16px; text-align: left; color: #f6ece4;
+  background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(214 165 143 / .28);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.verse-links-list button:hover { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px rgb(214 165 143 / .45); }
+.verse-links-list button:focus-visible { outline: 2px solid #d6a58f; outline-offset: 2px; }
+/* A short copper thread: the link from this verse to the other passage. */
+.verse-links-thread {
+  align-self: stretch; flex: none; width: 3px; border-radius: 3px;
+  background: linear-gradient(180deg, #e0b49c, #a97a64);
+  opacity: .85;
+}
+.verse-links-copy { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.verse-links-copy strong { color: #e8bca5; font-size: 14.5px; font-weight: 650; }
+.verse-links-copy small {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 2.7em; color: rgb(255 255 255 / .68); font-size: 13px; line-height: 1.35;
+}
+.verse-links-chevron { flex: none; color: rgb(214 165 143 / .75); }
+
+.verse-links-locked { position: relative; margin-top: 8px; }
+.verse-links-locked ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; filter: blur(5px); opacity: .55; user-select: none; pointer-events: none; }
+.verse-links-locked li { display: grid; gap: 3px; padding: 12px 14px; border-radius: 16px; background: rgb(255 255 255 / .06); }
+.verse-links-locked li strong { color: #e8bca5; font-size: 14.5px; }
+.verse-links-locked li small { color: rgb(255 255 255 / .6); font-size: 13px; }
+.verse-links-gate {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px;
+  padding: 10px 16px; text-align: center;
+}
+.verse-links-gate strong { color: #fff3ea; font-size: 15px; }
+.verse-links-gate span { color: rgb(255 255 255 / .72); font-size: 12.5px; }
+.verse-links-gate button {
+  margin-top: 6px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #fff;
+  font-size: 14px; font-weight: 650; background: linear-gradient(180deg, #c99a83, #a87260);
+  box-shadow: 0 6px 16px rgb(0 0 0 / .22);
+}
+.verse-links-gate button:focus-visible { outline: 2px solid #f1d3c3; outline-offset: 2px; }
+
+.verse-links-credit { margin: 12px 2px 4px; color: rgb(255 255 255 / .38); font-size: 10.5px; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) { .verse-links-list button { transition: none; } }
+
+/* Shortcut to the connections map, with this book lit. */
+.verse-links-map {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 12px; padding: 10px 12px 10px 14px;
+  border-radius: 16px; text-align: left; color: #f1c8b2;
+  background: radial-gradient(120% 140% at 0% 0%, rgb(214 165 143 / .16), rgb(255 255 255 / .04) 70%);
+  box-shadow: inset 0 0 0 1px rgb(214 165 143 / .32);
+}
+.verse-links-map:focus-visible { outline: 2px solid #d6a58f; outline-offset: 2px; }
+.verse-links-map > svg { flex: none; }
+.verse-links-map > span { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.verse-links-map strong { color: #f6ece4; font-size: 14.5px; font-weight: 650; }
+.verse-links-map small { color: rgb(255 255 255 / .6); font-size: 12.5px; }

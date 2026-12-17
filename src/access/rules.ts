@@ -9,6 +9,10 @@ export type ContentKey =
   | 'download-mapa-impresso'
   | 'modo-audio-completo'
   | 'mapa-exploracao'
+  /** The full list of cross-references per verse (the first few are free). Client-only: the data is open (CC BY). */
+  | 'conexoes-biblicas'
+  /** Declaring the church you attend ("Minha igreja"). The server checks it again in save_my_church. */
+  | 'igreja-cadastro'
   | `guia-${string}`
   | `estudo-${string}`
 
@@ -20,6 +24,8 @@ export function requiredProducts(content: ContentKey): ProductCode[] | null {
     case 'trilha-jesus-em-ordem':
     case 'biblia-em-ordem':
     case 'mapa-exploracao':
+    case 'conexoes-biblicas':
+    case 'igreja-cadastro':
       return FULL_ACCESS
     case 'download-mapa-impresso':
       return ['mapa-impresso']

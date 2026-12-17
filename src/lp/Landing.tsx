@@ -10,6 +10,7 @@ import { Game } from './sections/Game'
 import { Hero } from './sections/Hero'
 import { Mechanism } from './sections/Mechanism'
 import { Vsl } from './sections/Vsl'
+import { ConnectionsShowcase } from './sections/ConnectionsShowcase'
 import { AtlasMuseum, ConnectedProduct, EmotionalBridge, FounderInterlude, GuidedJourneys, ImpactMetrics, PersonalStudy, TempleExperience } from './sections/PremiumExperience'
 import { PlanCompare } from './sections/PlanCompare'
 import { PremiumOffer } from './sections/PremiumOffer'
@@ -37,6 +38,7 @@ export function Landing() {
         <ConnectedProduct />
         <PageDivider color="#171823" />
         <AtlasMuseum />
+        <ConnectionsShowcase />
         <TempleExperience />
         <PageDivider color="#ede0d1" />
         <GuidedJourneys />

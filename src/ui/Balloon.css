@@ -1,0 +1,7 @@
+/* The balloon's glass (Balloon.tsx). It reaches 16px past the panel: room for the spring. */
+.balloon-glass {
+  position: absolute; inset: -16px; pointer-events: none;
+  background: linear-gradient(180deg, rgb(44 48 70 / .72), rgb(24 27 41 / .8));
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+}
+.balloon-glass > svg { position: absolute; inset: 0; width: 100%; height: 100%; }

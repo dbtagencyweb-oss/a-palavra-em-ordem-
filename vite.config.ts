@@ -114,6 +114,16 @@ export default defineConfig({
             },
           },
           {
+            // Cross-references, one file per book. The path carries the data version, so cache-first is safe.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/xref/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pao-xref',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 70, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+          {
             urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com',
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'pao-font-css' },

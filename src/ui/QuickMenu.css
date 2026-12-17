@@ -1,0 +1,57 @@
+/* The quick menu (QuickMenu.tsx): a glass balloon that stands on the Menu tab. The body and its tail
+   are one drawn path (balloonShape.ts); the tail's 34px are kept free below (or beside) the content. */
+.quick-menu-backdrop { position: absolute; inset: 0; z-index: 14; background: rgb(20 18 24 / .34); }
+.quick-menu {
+  --balloon-side: bottom; --balloon-tail: 34;
+  position: absolute; z-index: 17; right: 8px; left: 8px; bottom: calc(58px + env(safe-area-inset-bottom));
+  display: flex; max-height: calc(100% - 100px - env(safe-area-inset-bottom)); pointer-events: none; color: #f6ebdf;
+}
+.quick-menu-clip { position: relative; display: flex; width: 100%; min-height: 0; padding-bottom: 34px; }
+.quick-menu-content { width: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 18px 20px; pointer-events: auto; }
+.quick-menu-profile {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 10px; border-radius: 18px;
+  text-align: left; color: inherit; background: rgb(255 255 255 / .06);
+}
+.quick-menu-profile strong { display: block; font-family: var(--font-literary); font-size: 18px; font-weight: 650; line-height: 1.15; }
+.quick-menu-profile small { display: block; overflow: hidden; color: rgb(246 235 223 / .66); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.quick-menu-profile > svg:last-child { flex: none; color: #e5b497; }
+.quick-menu-avatar {
+  display: grid; width: 44px; height: 44px; flex: none; place-items: center; color: #2a2233;
+  background: linear-gradient(160deg, #f1c8b2, #c08a70);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat; mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+}
+.quick-menu-title { margin: 16px 4px 8px; color: #e5b497; font-family: var(--font-interface); font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.quick-menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.quick-menu-tile {
+  display: grid; justify-items: center; align-content: center; gap: 7px; width: 100%; min-height: 88px; padding: 10px 4px;
+  border-radius: 18px; color: #f6ebdf; font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center;
+  background: rgb(255 255 255 / .05);
+}
+.quick-menu-tile:active { background: rgb(255 255 255 / .1); }
+.quick-menu-icon { display: grid; width: 42px; height: 42px; place-items: center; }
+.quick-menu-icon .kit-shape {
+  display: grid; width: 42px; height: 42px; place-items: center; color: #fff4ea; background: var(--tile, #8a5a44);
+  -webkit-mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat; mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
+}
+.quick-menu-icon svg { width: 22px; height: 22px; }
+.quick-menu-tile[data-tone='ember'] { --tile: #b4552a; }
+.quick-menu-tile[data-tone='sky'] { --tile: #3d6f9e; }
+.quick-menu-tile[data-tone='olive'] { --tile: #5f7a3c; }
+.quick-menu-tile[data-tone='plum'] { --tile: #75609c; }
+.quick-menu-tile[data-tone='wine'] { --tile: #8c3a3f; }
+.quick-menu-tile[data-tone='ink'] { --tile: #4a4f66; }
+.quick-menu-tile[data-tone='gold'] { --tile: #9a7a36; }
+.quick-menu-settings { display: grid; gap: 2px; padding: 4px 6px; border-radius: 18px; background: rgb(255 255 255 / .05); }
+.quick-menu-setting { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 6px; font-size: 14.5px; font-weight: 650; }
+.quick-menu-setting + .quick-menu-setting { border-top: 1px solid rgb(255 255 255 / .07); }
+.quick-menu-more {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px; border-top: 1px solid rgb(255 255 255 / .07);
+  color: #e5b497; font-size: 13.5px; font-weight: 750;
+}
+.quick-menu-profile:focus-visible, .quick-menu-tile:focus-visible, .quick-menu-more:focus-visible { outline: 2px solid #f1c8b2; outline-offset: 2px; }
+
+/* In the sidebar the Menu is at the left: the tail points sideways. */
+@container (min-width: 900px) {
+  .quick-menu { --balloon-side: left; top: 24px; right: auto; bottom: auto; left: 200px; width: 424px; max-height: calc(100% - 48px); }
+  .quick-menu-clip { padding: 0 0 0 34px; }
+}

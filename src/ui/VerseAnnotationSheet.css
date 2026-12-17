@@ -85,3 +85,12 @@
 @media (prefers-reduced-motion: reduce) {
   .verse-action-tile { transition: none; }
 }
+
+/* Shortcut to the verse's connections, with their count. */
+.verse-action-icon { position: relative; display: grid; }
+.verse-action-badge {
+  position: absolute; top: -5px; right: -9px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #2a2233;
+  background: #f1c8b2; box-shadow: 0 0 0 2px #24232f;
+}
+.verse-sheet-links-anchor { scroll-margin-top: 16px; }

@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type R
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import biblioteca from '../../content/biblioteca.json'
 import { BookSheet } from '../cards/BookCard'
+import { ConnectionsMapCard } from '../ui/ConnectionsMapCard'
 import { livros } from '../content'
 import { parseBibleLookup } from '../content/readingLink'
 import type { Livro } from '../content/types'
@@ -181,6 +182,7 @@ export function BibleLibraryScreen({ initialTab = 'ordem', onBack, onOpenDay, on
 
       <div className="library-resume px-5">
         <ReadingBookmarks />
+        <ConnectionsMapCard />
       </div>
 
       <div className="library-tabs mx-5" role="tablist" aria-label="Seções da Biblioteca da Bíblia">

@@ -1,0 +1,151 @@
+/* "Mapa de conexões": dark study sheet with the arc canvas. */
+.cmap-sheet { color: #f3e6da; }
+.cmap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 4px 20px 0; }
+.cmap-eyebrow { margin: 0; color: #d6a58f; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.cmap-head h2 { margin: 4px 0 0; color: #fff3ea; font-family: var(--font-literary); font-size: 28px; line-height: 1.1; }
+.cmap-close {
+  display: grid; flex: none; width: 44px; height: 44px; place-items: center; border-radius: 999px;
+  color: #f3e6da; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+}
+.cmap-close:focus-visible { outline: 2px solid #d6a58f; outline-offset: 2px; }
+.cmap-lead { margin: 10px 20px 0; color: rgb(243 230 218 / .72); font-size: 14px; line-height: 1.5; }
+
+.cmap-figure { position: relative; margin: 18px 0 0; min-height: 200px; touch-action: pan-y; cursor: crosshair; user-select: none; }
+.cmap-figure canvas { display: block; }
+.cmap-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: rgb(243 230 218 / .6); font-size: 13px; }
+.cmap-floating {
+  position: absolute; top: 4px; left: 50%; margin: 0; padding: 6px 12px; border-radius: 999px; transform: translateX(-50%);
+  white-space: nowrap; color: #fff3ea; font-size: 13px; font-weight: 700;
+  background: rgb(24 23 33 / .82); box-shadow: inset 0 0 0 1px var(--group);
+}
+
+.cmap-strip { display: flex; gap: 1px; height: 14px; margin-top: 2px; touch-action: pan-y; cursor: pointer; }
+.cmap-strip i { display: block; min-width: 0; border-radius: 2px; transition: opacity .25s ease; }
+.cmap-strip i[data-dim] { opacity: .28; }
+
+.cmap-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 12px 20px 0; padding: 0; list-style: none; font-size: 11.5px; color: rgb(243 230 218 / .7); }
+.cmap-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.cmap-legend li::before { width: 9px; height: 9px; border-radius: 3px; background: var(--group); content: ''; }
+
+.cmap-controls { display: flex; align-items: center; gap: 10px; margin: 16px 20px 0; }
+.cmap-select { flex: 1; min-width: 0; }
+.cmap-reset { min-height: 44px; padding: 0 14px; border-radius: 999px; color: #f1c8b2; font-size: 13.5px; font-weight: 700; }
+
+.cmap-panel { margin: 18px 20px 0; }
+.cmap-kicker { margin: 0; color: #d6a58f; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.cmap-summary { margin: 4px 0 10px; color: rgb(243 230 218 / .62); font-size: 12.5px; }
+.cmap-partners { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cmap-partners > li > button {
+  display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 46px;
+  padding: 8px 12px; border-radius: 14px; text-align: left; color: #f3e6da;
+  background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07);
+}
+.cmap-partners > li > button[aria-pressed='true'] { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px var(--group); }
+.cmap-partners > li > button:focus-visible { outline: 2px solid #d6a58f; outline-offset: 2px; }
+.cmap-partner-name { overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.cmap-partner-bar { position: relative; height: 6px; border-radius: 999px; background: rgb(255 255 255 / .06); }
+.cmap-partner-bar::after { position: absolute; inset: 0 auto 0 0; width: var(--share); border-radius: inherit; background: var(--group); content: ''; }
+.cmap-partner-count { color: rgb(243 230 218 / .7); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+.cmap-pairs { display: grid; gap: 4px; margin: 6px 0 8px; padding: 0 0 0 10px; list-style: none; }
+.cmap-pairs li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 13px; color: rgb(243 230 218 / .55); }
+.cmap-pairs button { min-height: 36px; padding: 0 4px; color: #f1c8b2; font-weight: 650; text-decoration: underline; text-decoration-color: rgb(241 200 178 / .35); text-underline-offset: 3px; }
+.cmap-pairs small { margin-left: auto; font-size: 11.5px; }
+
+.cmap-gate { position: relative; margin-top: 8px; }
+.cmap-gate ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; filter: blur(5px); opacity: .5; pointer-events: none; }
+.cmap-gate li { padding: 13px 12px; border-radius: 14px; background: rgb(255 255 255 / .06); font-size: 14px; }
+.cmap-gate > div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 8px 14px; text-align: center; }
+.cmap-gate strong { color: #fff3ea; font-size: 14.5px; }
+.cmap-gate span { color: rgb(243 230 218 / .72); font-size: 12.5px; }
+.cmap-gate button {
+  margin-top: 6px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 650;
+  background: linear-gradient(180deg, #c99a83, #a87260); box-shadow: 0 6px 16px rgb(0 0 0 / .22);
+}
+
+.cmap-credit { margin: 20px 20px 6px; color: rgb(255 255 255 / .38); font-size: 10.5px; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) { .cmap-strip i { transition: none; } }
+
+/* Entry card in the Bible library. */
+.cmap-card {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 10px; width: 100%;
+  margin-top: 14px; padding: 14px 16px 16px; overflow: hidden; border-radius: 22px; text-align: left; color: #f3e6da;
+  background: radial-gradient(120% 90% at 50% 0%, #34324a 0%, #1f2233 70%); box-shadow: 0 10px 26px rgb(31 34 51 / .22);
+}
+.cmap-card:focus-visible { outline: 2px solid #d6a58f; outline-offset: 3px; }
+.cmap-card-art { grid-column: 1 / -1; width: 100%; height: 74px; }
+.cmap-card-strip { grid-column: 1 / -1; display: flex; gap: 2px; height: 5px; margin: -2px 0 10px; }
+.cmap-card-strip i { display: block; border-radius: 2px; }
+.cmap-card-copy { display: grid; gap: 3px; }
+.cmap-card-badge { justify-self: start; padding: 3px 8px; border-radius: 999px; color: #2a2233; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(160deg, #e2b49d, #c08a70); }
+.cmap-card-copy strong { margin-top: 4px; color: #fff3ea; font-family: var(--font-literary); font-size: 21px; font-weight: 600; }
+.cmap-card-copy small { color: rgb(243 230 218 / .72); font-size: 13px; line-height: 1.4; }
+.cmap-card-chevron { margin-bottom: 4px; color: #d6a58f; }
+/* Lesson conclusion: a quiet line to the map. */
+.cmap-link {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 12px; padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; text-align: left; color: rgb(255 248 238 / .92);
+  font-size: 14px; font-weight: 650; line-height: 1.25; background: rgb(0 0 0 / .22);
+}
+.cmap-link:focus-visible { outline: 2px solid #f1c8b2; outline-offset: 2px; }
+.cmap-link > span { display: grid; flex: 1; gap: 1px; }
+.cmap-link small { color: #f1c8b2; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.cmap-link-icon { flex: none; color: #f1c8b2; }
+.cmap-link-chevron { flex: none; opacity: .7; }
+
+/* Guia highlight: a slim band of the real arcs that unfolds. */
+.cmap-band {
+  overflow: hidden; border-radius: 20px; color: #f3e6da;
+  background: radial-gradient(130% 120% at 50% 100%, #2d2b42 0%, #1d2031 70%); box-shadow: 0 10px 24px rgb(31 34 51 / .22);
+}
+.cmap-band-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 0 8px; width: 100%;
+  padding: 12px 10px 12px 16px; text-align: left; color: inherit;
+}
+.cmap-band-head:focus-visible { outline: 2px solid #f1c8b2; outline-offset: -3px; border-radius: 20px; }
+.cmap-band-title { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 8px; }
+.cmap-band-badge {
+  padding: 2px 7px; border-radius: 999px; color: #2a2233; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; background: linear-gradient(160deg, #e2b49d, #c08a70);
+}
+.cmap-band-title strong { color: #fff3ea; font-family: var(--font-literary); font-size: 19px; font-weight: 650; line-height: 1.15; }
+.cmap-band-title small { grid-column: 1 / -1; color: rgb(243 230 218 / .68); font-size: 12.5px; }
+.cmap-band-toggle {
+  display: grid; width: 36px; height: 36px; place-items: center; justify-self: end; border-radius: 50%;
+  color: #f1c8b2; background: rgb(255 255 255 / .07); transform: rotate(90deg); transition: transform .25s ease;
+}
+.cmap-band[data-expanded] .cmap-band-toggle { transform: rotate(-90deg); }
+.cmap-band-figure { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 10px 6px 0 0; }
+.cmap-band-canvas { display: block; width: 100%; min-width: 0; max-width: 100%; height: 92px; }
+.cmap-band-strip { display: flex; gap: 1px; height: 4px; margin: 0 6px; }
+.cmap-band-strip i { display: block; min-width: 1px; border-radius: 1px; transition: opacity .2s ease; }
+.cmap-band-axis {
+  display: flex; justify-content: space-between; margin: 5px 6px 0; color: rgb(243 230 218 / .5);
+  font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+.cmap-band-body { overflow: hidden; }
+.cmap-band-inner { display: grid; gap: 12px; padding: 2px 16px 16px; border-top: 1px solid rgb(255 255 255 / .08); }
+.cmap-band-hint { margin-top: 12px; color: rgb(243 230 218 / .78); font-size: 13px; line-height: 1.4; }
+.cmap-band-groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmap-band-groups button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px; border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 999px; color: rgb(243 230 218 / .85); font-size: 12.5px; font-weight: 650; background: rgb(255 255 255 / .04);
+}
+.cmap-band-groups button::before { content: ''; position: absolute; inset: -4px 0; }
+.cmap-band-groups button { position: relative; }
+.cmap-band-groups button[aria-pressed='true'] { border-color: #f1c8b2; color: #2a2233; background: #f1c8b2; }
+.cmap-band-groups i { width: 8px; height: 8px; border-radius: 50%; }
+.cmap-band-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cmap-band-facts li {
+  position: relative; padding-left: 14px; color: rgb(243 230 218 / .72); font-size: 12.5px; line-height: 1.4;
+}
+.cmap-band-facts li::before { content: ''; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: #d6a58f; }
+.cmap-band-cta {
+  justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  color: #2a2233; font-size: 14px; font-weight: 800; background: linear-gradient(160deg, #e2b49d, #c08a70);
+}
+.cmap-band-cta:focus-visible, .cmap-band-groups button:focus-visible { outline: 2px solid #f1c8b2; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .cmap-band-toggle, .cmap-band-strip i { transition: none; }
+}

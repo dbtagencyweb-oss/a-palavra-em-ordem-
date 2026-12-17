@@ -1,4 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import type { AtlasScene } from './AtlasCollectionModal'
 import platform from '../../../content/lp-plataforma.json'
 import { imagePath } from '../../media/paths'
 import { BookOpenAnim, CubeAnim, GroupAnim, IconRun, LampAnim, MapAnim, RoadAnim, SparkleAnim, TimelineAnim, useIconReplay } from '../../ui/AnimatedIcons'
@@ -41,11 +43,50 @@ function Metric({ value, word, description, index }: { value: string; word: stri
   </div>
 }
 
+const RAIL_MS = 3800
+
+// A horizontal rail that moves one card at a time on its own while it is on screen; it wraps around
+// at the end, and it waits while the visitor hovers, touches or focuses it.
 function Rail({ id, children }: RailProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const move = (amount: number) => ref.current?.scrollBy({ left: amount * ref.current.clientWidth * .72, behavior: 'smooth' })
+  const [hovered, setHovered] = useState(false)
+  const [touchedAt, setTouchedAt] = useState(0)
+  const [inView, setInView] = useState(false)
+  const [tick, setTick] = useState(0)
+  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const step = (rail: HTMLDivElement) => {
+    const card = rail.firstElementChild as HTMLElement | null
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0
+    return card ? card.offsetWidth + gap : rail.clientWidth * .72
+  }
+  const scroll = (direction: number) => {
+    const rail = ref.current
+    if (!rail) return
+    const max = rail.scrollWidth - rail.clientWidth
+    if (direction > 0 && rail.scrollLeft >= max - 4) rail.scrollTo({ left: 0, behavior: 'smooth' })
+    else if (direction < 0 && rail.scrollLeft <= 4) rail.scrollTo({ left: max, behavior: 'smooth' })
+    else rail.scrollBy({ left: direction * step(rail), behavior: 'smooth' })
+  }
+  const move = (direction: number) => { scroll(direction); setTick((value) => value + 1) }
+  useEffect(() => {
+    const rail = ref.current
+    if (!rail) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .4 })
+    observer.observe(rail)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (still || hovered || !inView) return
+    const resumeIn = Math.max(0, touchedAt + 8000 - Date.now())
+    let timer = 0
+    const start = window.setTimeout(() => { timer = window.setInterval(() => scroll(1), RAIL_MS) }, resumeIn)
+    return () => { window.clearTimeout(start); window.clearInterval(timer) }
+  }, [still, hovered, inView, touchedAt, tick]) // eslint-disable-line react-hooks/exhaustive-deps
   return <div className="premium-rail-wrap">
-    <div id={id} ref={ref} className="premium-rail">{children}</div>
+    <div id={id} ref={ref} className="premium-rail"
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)} onPointerLeave={() => setHovered(false)}
+      onPointerDown={(event) => event.pointerType !== 'mouse' && setTouchedAt(Date.now())}
+      onFocus={() => setHovered(true)} onBlur={() => setHovered(false)}>{children}</div>
     <div className="premium-rail-controls">
       <NavButton direction="left" label="Voltar" controls={id} onClick={() => move(-1)} />
       <NavButton direction="right" label="Avançar" controls={id} onClick={() => move(1)} />
@@ -208,12 +249,62 @@ export function ConnectedProduct() {
   </section>
 }
 
+const ATLAS_MS = 7000
+const loadAtlasModal = () => import('./AtlasCollectionModal')
+const AtlasCollectionModal = lazy(loadAtlasModal)
+
 export function AtlasMuseum() {
   const [category, setCategory] = useState(0)
+  const [direction, setDirection] = useState(1)
   const [person, setPerson] = useState<string | null>(null)
   const [map, setMap] = useState<string | null>(null)
+  const [openScene, setOpenScene] = useState<number | null>(null)
+  const [hovered, setHovered] = useState(false)
+  const [inView, setInView] = useState(false)
+  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const stage = useRef<HTMLDivElement>(null)
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null)
   const activeCollection = collections[category]
-  const moveCategory = (direction: number) => setCategory((current) => (current + direction + collections.length) % collections.length)
+  const goTo = (next: number, dir = next > category ? 1 : -1) => {
+    if (next === category) return
+    setDirection(dir)
+    setCategory(next)
+  }
+  const moveCategory = (step: number) => goTo((category + step + collections.length) % collections.length, step)
+  const autoplay = !still && inView && !hovered && openScene === null
+
+  // The scenes take turns while the section is on screen; the active dot fills up meanwhile.
+  useEffect(() => {
+    const element = stage.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .45 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!autoplay) return
+    const timer = window.setTimeout(() => moveCategory(1), ATLAS_MS)
+    return () => window.clearTimeout(timer)
+  }, [autoplay, category]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Swipe sideways (finger or mouse drag) to change scene; vertical moves keep scrolling the page.
+  const startSwipe = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return
+    swipe.current = { x: event.clientX, y: event.clientY, id: event.pointerId }
+  }
+  const endSwipe = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = swipe.current
+    swipe.current = null
+    if (!start || start.id !== event.pointerId) return
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) moveCategory(dx < 0 ? 1 : -1)
+  }
+  const openCollection = () => {
+    lpEvent('lp_click', { tipo: 'atlas_colecao', origem: activeCollection.scene })
+    setOpenScene(category)
+  }
+
   const moveScene = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'touch') return
     const bounds = event.currentTarget.getBoundingClientRect()
@@ -235,14 +326,20 @@ export function AtlasMuseum() {
       <header className="premium-heading-row"><div><span className="premium-kicker">ATLAS BÍBLICO</span><h2>O mundo por trás de cada página.</h2></div><p>Um acervo visual para explorar pessoas, culturas, lugares e acontecimentos — com contexto e referências.</p></header>
       <div className="premium-category-bar">
         <div className="premium-category-tabs" role="tablist" aria-label="Coleções do Atlas">
-          {collections.map((collection, i) => <button key={collection.name} type="button" role="tab" aria-selected={category === i} aria-controls="atlas-scene" onClick={() => setCategory(i)}>{collection.name}</button>)}
+          {collections.map((collection, i) => <button key={collection.name} type="button" role="tab" aria-selected={category === i} aria-controls="atlas-scene" onClick={() => goTo(i)}>{collection.name}</button>)}
         </div>
         <div className="premium-category-arrows">
           <NavButton direction="left" label="Coleção anterior" onClick={() => moveCategory(-1)} />
           <NavButton direction="right" label="Próxima coleção" onClick={() => moveCategory(1)} />
         </div>
       </div>
-      <div id="atlas-scene" className="premium-collection-stage premium-atlas-scene" data-scene={activeCollection.scene} onPointerMove={moveScene} onPointerLeave={resetScene}>
+      <div id="atlas-scene" ref={stage} className="premium-collection-stage premium-atlas-scene" data-scene={activeCollection.scene}
+        style={{ '--atlas-dir': direction } as React.CSSProperties}
+        aria-roledescription="carrossel" aria-label={`Coleção ${category + 1} de ${collections.length}: ${activeCollection.name}`}
+        onPointerMove={moveScene} onPointerEnter={(event) => event.pointerType !== 'touch' && setHovered(true)}
+        onPointerLeave={(event) => { resetScene(event); setHovered(false) }}
+        onPointerDown={startSwipe} onPointerUp={endSwipe} onPointerCancel={() => { swipe.current = null }}
+        onFocus={() => setHovered(true)} onBlur={() => setHovered(false)}>
         <div key={`${activeCollection.scene}-art`} className="premium-atlas-scene-art">
           <img className="premium-atlas-scene-bg" src={activeCollection.background} alt="" loading={category === 0 ? 'eager' : 'lazy'} decoding="async" />
           <span className="premium-atlas-scene-haze" aria-hidden="true" />
@@ -253,10 +350,19 @@ export function AtlasMuseum() {
           <h3>{activeCollection.name}</h3>
           <strong>{activeCollection.title}</strong>
           <p>{activeCollection.description}</p>
-          <button type="button">Explorar {activeCollection.name.toLocaleLowerCase('pt-BR')} <Arrow /></button>
+          <button type="button" aria-haspopup="dialog" onClick={openCollection} onPointerEnter={() => void loadAtlasModal()} onFocus={() => void loadAtlasModal()}>Explorar {activeCollection.name.toLocaleLowerCase('pt-BR')} <Arrow /></button>
         </div>
       </div>
-      <div className="premium-atlas-scene-dots" aria-hidden="true">{collections.map((collection, index) => <i key={collection.name} data-active={index === category} />)}</div>
+      <div className="premium-atlas-scene-dots" data-running={autoplay} style={{ '--atlas-ms': `${ATLAS_MS}ms` } as React.CSSProperties}>
+        {collections.map((collection, index) => <button key={collection.name} type="button" aria-label={`Ver ${collection.name}`} aria-pressed={index === category} onClick={() => goTo(index)}><i key={index === category ? `on-${category}-${autoplay}` : 'off'} data-active={index === category} /></button>)}
+      </div>
+      <p className="premium-atlas-swipe-hint" aria-hidden="true">Deslize para trocar de coleção</p>
+      <Suspense fallback={null}>
+        <AnimatePresence>
+          {openScene !== null && <AtlasCollectionModal key="atlas-modal" onClose={() => setOpenScene(null)}
+            collection={{ scene: collections[openScene].scene as AtlasScene, name: collections[openScene].name, index: openScene, title: collections[openScene].title, background: collections[openScene].background }} />}
+        </AnimatePresence>
+      </Suspense>
       <div className="premium-subhead"><h3>Personagens em seus tempos</h3><p>Deslize para explorar</p></div>
       <Rail id="people-rail">{people.map((item) => <button type="button" key={item.name} className="premium-person" aria-expanded={person === item.name} onClick={() => setPerson(person === item.name ? null : item.name)}><img src={item.image} alt={`Retrato ilustrado de ${item.name}`} loading="eager" decoding="async" /><div className="premium-card-title"><span>{item.era}</span><h4>{item.name}</h4><small>Toque para conhecer</small></div><div className="premium-card-reveal"><span>FICHA DO PERSONAGEM</span><h4>{item.name}</h4><p>{item.role}</p><strong>{item.reference}</strong></div></button>)}</Rail>
       <div className="premium-subhead premium-maps-head"><h3>Mapas para enxergar a história</h3><p>14 temas no catálogo</p></div>

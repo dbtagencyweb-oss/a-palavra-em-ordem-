@@ -540,3 +540,31 @@ html[data-reader-reveal]::view-transition-new(root) {
   .reader-header { gap: 0; padding-inline: 6px; }
   .reader-header .reader-title-chip { padding-inline: 10px; }
 }
+
+/* ---- First-time tip: verse numbers open the connections ---- */
+.reader-tip {
+  display: flex; align-items: center; gap: 10px; padding: 10px 6px 10px 12px;
+  border: 1px solid rgb(214 165 143 / .28); border-radius: 18px; color: #f3e6da;
+  background: linear-gradient(140deg, #2d2c3a, #20212c 70%); box-shadow: 0 8px 22px rgb(0 0 0 / .18);
+}
+.reader-tip p { flex: 1; margin: 0; text-align: left; font-size: 12.5px; line-height: 1.4; color: rgb(243 230 218 / .82); }
+.reader-tip strong { color: #f1c8b2; font-weight: 700; }
+.reader-tip-badge {
+  flex: none; padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: #2a2233; background: linear-gradient(160deg, #e2b49d, #c08a70);
+}
+.reader-tip-close { display: grid; flex: none; width: 44px; height: 44px; place-items: center; border-radius: 999px; color: rgb(243 230 218 / .7); }
+.reader-tip-close:focus-visible { outline: 2px solid #d6a58f; outline-offset: -4px; }
+
+.reader-num[data-hint] button::before {
+  position: absolute; inset: -7px -6px; border-radius: 999px; content: '';
+  box-shadow: 0 0 0 1.5px var(--rd-accent); opacity: 0;
+  animation: reader-num-hint 2.2s ease-out infinite;
+}
+@keyframes reader-num-hint {
+  0% { opacity: .9; transform: scale(.7); }
+  70%, 100% { opacity: 0; transform: scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-num[data-hint] button::before { animation: none; opacity: .8; transform: none; }
+}

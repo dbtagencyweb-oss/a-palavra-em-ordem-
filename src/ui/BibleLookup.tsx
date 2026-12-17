@@ -1,15 +1,25 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { livros } from '../content'
 import { findBibleBook, parseBibleLookup } from '../content/readingLink'
 import type { Livro } from '../content/types'
 import { BibleReader } from './BibleReader'
-import { ChevronIcon, CloseIcon } from './icons'
-import { SPRING } from './motion'
+import { BalloonGlass, useBalloon } from './Balloon'
+import { ChevronIcon, CloseIcon, FlameSearchIcon } from './icons'
 import { Sheet } from './Sheet'
 
-/** Shared by the search button's glass (BottomNav) and this panel's background. */
-export const SEARCH_GLASS = 'search-glass'
+/** The bottom bar's little shield swells into the search panel; the flame fades as it opens. */
+function SearchBalloon({ children }: { children: ReactNode }) {
+  const reduced = Boolean(useReducedMotion())
+  const { panel, glass, content, seed } = useBalloon({ anchor: () => document.querySelector('.nav-search'), reduced, shield: true })
+  return (
+    <div ref={panel} className="bible-lookup-balloon">
+      <BalloonGlass glass={glass} />
+      <div ref={seed} className="bible-lookup-flame" aria-hidden="true"><FlameSearchIcon className="h-full w-full" /></div>
+      <div ref={content} className="bible-lookup-content">{children}</div>
+    </div>
+  )
+}
 
 /** References people look up most; tapping one opens it straight away. */
 const QUICK = ['Gênesis 1', 'Salmos 23', 'João 3', 'Romanos 8']
@@ -30,7 +40,6 @@ export function BibleLookup({ open, reference, onClose, onToday }: Props) {
   const [invalid, setInvalid] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const inputId = useId()
-  const reduced = useReducedMotion()
 
   useEffect(() => {
     if (open && !result) input.current?.focus()
@@ -60,23 +69,15 @@ export function BibleLookup({ open, reference, onClose, onToday }: Props) {
       animateLayout
       morph={!result}
       overlayClassName={result ? undefined : 'bible-lookup-overlay'}
-      backdropClassName={result ? undefined : 'bg-[linear-gradient(to_top,rgba(12,11,10,.98)_calc(60px+env(safe-area-inset-bottom)),rgba(16,14,13,.84)_calc(104px+env(safe-area-inset-bottom)),transparent_calc(12rem+env(safe-area-inset-bottom)))]'}
+      backdropClassName={result ? undefined : 'bg-[rgb(20_18_24/.34)]'}
       className={result
         ? '!flex h-[95%] flex-col !overflow-hidden !p-0'
-        : 'bible-lookup-panel mx-auto !w-[calc(100%-24px)] mb-[calc(28px+env(safe-area-inset-bottom))] rounded-[26px] !px-4 !pb-3 !pt-4 text-paper'}
+        : 'bible-lookup-panel !p-0 text-paper'}
     >
       {result ? (
         <BibleReader book={result.book} open={open} onClose={close} passage={result.passage} embedded onBackToSearch={() => setResult(null)} />
       ) : (
-        <>
-          {/* The search button's glass grows into this panel and shrinks back into the button on close, like the reader's Aa panel. */}
-          <motion.span layoutId={reduced ? undefined : SEARCH_GLASS} className="search-glass search-glass-panel" style={{ borderRadius: 26 }} aria-hidden="true"
-            initial={reduced ? { opacity: 0 } : undefined} animate={reduced ? { opacity: 1 } : undefined} transition={reduced ? { duration: .15 } : SPRING} />
-          <motion.div className="relative"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .94, filter: 'blur(7px)' }}
-            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .96, filter: 'blur(5px)', transition: { duration: .14 } }}
-            transition={reduced ? { duration: .15 } : { delay: .05, duration: .3, ease: [0.22, 1, 0.36, 1] }}>
+        <SearchBalloon>
           <div className="bible-lookup-head">
             <span className="bible-lookup-mark kit-shape" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 4.5 4.5" /></svg>
@@ -146,8 +147,7 @@ export function BibleLookup({ open, reference, onClose, onToday }: Props) {
             <span className="flex-1 text-left">Abrir a lição de hoje</span>
             <ChevronIcon size={14} />
           </button>
-          </motion.div>
-        </>
+        </SearchBalloon>
       )}
     </Sheet>
   )

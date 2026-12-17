@@ -1,0 +1,87 @@
+/* "Minha igreja" (ChurchScreen.tsx). Flat surfaces, the brand's ink and copper. */
+.church-card {
+  margin: 0; padding: 16px; border-radius: 18px; background: var(--color-card, #fffaf4);
+  box-shadow: 0 6px 18px rgb(64 49 36 / .1);
+}
+.church-screen > .church-card { margin-inline: 20px; }
+.church-card-title { font-family: var(--font-literary); font-size: 19px; font-weight: 650; line-height: 1.2; }
+.church-card-text { margin-top: 6px; color: #5b5560; font-size: 14px; line-height: 1.45; }
+.church-note { margin: 0 20px; color: #6d6672; font-size: 13px; line-height: 1.45; }
+.church-card .church-note, .grid > .church-note { margin: 0; }
+.church-premium { color: #854a31; font-size: 13px; font-weight: 700; }
+.church-input {
+  display: block; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #e3d6c8; border-radius: 12px;
+  background: #fffdf9; color: #29243a; font-size: 16px;
+}
+.church-input:focus-visible { outline: 2px solid #c08a70; outline-offset: 1px; }
+.church-cta {
+  display: inline-grid; place-items: center; width: 100%; min-height: 46px; padding: 0 16px; border-radius: 14px;
+  font-size: 15px; font-weight: 800;
+}
+.church-cta:disabled { opacity: .6; }
+.church-cta-ghost { border: 1.5px solid #e3d6c8; color: #29243a; background: transparent; }
+.church-link { min-height: 44px; color: #854a31; font-size: 14px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.church-link.is-muted { color: #6d6672; }
+.church-option-plain {
+  display: grid; gap: 3px; min-height: 64px; padding: 14px 16px; border: 1px dashed #d9c9b8; border-radius: 18px; text-align: left;
+}
+.church-option-plain strong { color: #29243a; font-size: 15px; }
+.church-option-plain span { color: #6d6672; font-size: 13px; line-height: 1.4; }
+
+/* Hero: the church's name over a dim city picture (a map comes with Google Places later). */
+.church-hero {
+  position: relative; display: grid; gap: 4px; min-height: 176px; align-content: end; padding: 18px; overflow: hidden;
+  border-radius: 20px; color: #fff7ee; isolation: isolate;
+  background: linear-gradient(180deg, rgb(24 26 40 / .15) 0%, rgb(24 26 40 / .92) 72%), url('/media/img/d7-cidade-540.webp') center 55% / cover, #1f2233;
+}
+.church-hero-eyebrow { display: inline-flex; align-items: center; gap: 5px; color: #f1c27a; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.church-hero-name { font-family: var(--font-literary); font-size: 25px; font-weight: 650; line-height: 1.12; }
+.church-hero-address { color: rgb(255 247 238 / .78); font-size: 13px; line-height: 1.35; }
+.church-tie {
+  justify-self: start; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+  color: #fff7ee; font-size: 12px; font-weight: 750; background: rgb(255 255 255 / .14);
+}
+.church-tie.is-official { color: #23301f; background: #cfe3b8; }
+
+/* Contact actions: round buttons that scroll sideways. */
+.church-actions { display: flex; gap: 8px; margin: 2px -20px 0; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
+.church-actions::-webkit-scrollbar { display: none; }
+.church-action { display: grid; flex: none; justify-items: center; gap: 5px; width: 62px; color: #5b5560; font-size: 11.5px; font-weight: 650; text-align: center; }
+.church-action-icon { display: grid; width: 50px; height: 50px; place-items: center; border-radius: 50%; color: #29243a; background: #fffaf4; box-shadow: 0 4px 12px rgb(64 49 36 / .12); }
+.church-action-icon.is-primary { color: #fff7ee; background: linear-gradient(160deg, #cf6a35, #a8461f); }
+.church-action:focus-visible { outline: none; }
+.church-action:focus-visible .church-action-icon { outline: 2px solid #c08a70; outline-offset: 2px; }
+
+.church-next { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.church-next-dot { width: 12px; height: 12px; flex: none; border-radius: 50%; background: #e0a43a; box-shadow: 0 0 0 5px rgb(224 164 58 / .2); }
+.church-next small { display: block; color: #6d6672; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.church-next strong { display: block; color: #29243a; font-size: 15px; }
+
+.church-section-title { margin-bottom: 8px; font-family: var(--font-interface); color: #854a31; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.church-events { display: grid; margin: 0; padding: 0; list-style: none; }
+.church-events li { display: flex; align-items: center; gap: 14px; min-height: 56px; border-top: 1px solid #efe4d8; }
+.church-events li:first-child { border-top: 0; }
+.church-event-date { display: grid; width: 38px; flex: none; justify-items: center; line-height: 1.05; }
+.church-event-date strong { color: #29243a; font-size: 19px; }
+.church-event-date small { color: #b06a2e; font-size: 10.5px; font-weight: 800; text-transform: uppercase; }
+.church-events li > span:last-child strong { display: block; color: #29243a; font-size: 15px; }
+.church-events li > span:last-child small { color: #6d6672; font-size: 12.5px; }
+
+.church-hours { display: grid; gap: 10px; margin: 0; }
+.church-hours-day { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
+.church-hours dt { color: #29243a; font-size: 14px; font-weight: 750; }
+.church-hours dd { display: grid; gap: 4px; margin: 0; color: #4b4552; font-size: 14px; }
+.church-hours dd b { display: inline-block; width: 46px; color: #854a31; font-variant-numeric: tabular-nums; }
+
+/* Editor */
+.church-editor { display: grid; gap: 16px; }
+.church-editor fieldset { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.church-editor legend { margin-bottom: 4px; color: #854a31; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.church-field { display: grid; gap: 4px; }
+.church-field > span { color: #29243a; font-size: 13px; font-weight: 700; }
+.church-row { display: grid; grid-template-columns: minmax(0, 1fr) 128px 44px; gap: 6px; }
+.church-row-wide { grid-column: 1 / 3; }
+.church-row-remove { grid-row: 1 / 3; grid-column: 3; display: grid; width: 44px; place-items: center; border-radius: 12px; color: #6d6672; }
+.church-row + .church-row { padding-top: 10px; border-top: 1px solid #efe4d8; }
+.church-add { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; color: #854a31; font-size: 14px; font-weight: 750; }
+.church-row input[type='time'] { padding: 0 8px; }

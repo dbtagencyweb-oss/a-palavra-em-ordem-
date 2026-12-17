@@ -603,24 +603,22 @@
   }
 }
 
-/* Bible search: a midnight glass card with copper accents. */
-.bible-lookup-panel { isolation: isolate; background: none !important; overflow: visible !important; }
-/* The glass the search button and the search panel share; it morphs between them. */
-.search-glass { position: absolute; inset: 0; display: block; pointer-events: none; }
-.search-glass-button {
-  background: radial-gradient(circle at 50% 60%, rgb(58 63 85 / .55), rgb(18 20 29 / .72));
-  border: 1px solid rgb(229 180 151 / .24);
+/* Bible search: a glass balloon that swells out of the bottom bar's shield (BibleLookup.tsx). It
+   is the same shield, larger, and its point rests where the small one's was. */
+.bible-lookup-panel.sheet-panel.drawer-panel {
+  width: calc(100% - 16px); max-height: none; margin: 0 auto calc(107px - 18.13cqi + env(safe-area-inset-bottom));
+  overflow: visible; background: none;
 }
-.search-glass-panel {
-  z-index: -1;
-  background:
-    radial-gradient(120% 70% at 0% 0%, rgb(214 165 143 / .14), transparent 60%),
-    linear-gradient(180deg, rgb(38 43 62 / .9), rgb(24 28 42 / .94)) !important;
-  border: 1px solid rgb(214 165 143 / .26);
-  box-shadow: 0 24px 48px -20px rgb(6 8 14 / .8), inset 0 1px 0 rgb(255 236 222 / .1);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
-  backdrop-filter: blur(24px) saturate(1.4);
+.bible-lookup-balloon { --balloon-side: bottom; --balloon-tail: 94; position: relative; }
+.bible-lookup-content { position: relative; padding: 18px 18px 80px; }
+.bible-lookup-balloon .bible-lookup-today { padding-inline: 8px; }
+/* The map's lesson card sits right behind the balloons and its edge would read as a second outline. */
+@container (max-width: 899px) {
+  .pilgrimage-hud { transition: opacity .2s ease; }
+  .device:has(.bible-lookup-balloon, .quick-menu) .pilgrimage-hud { opacity: 0; }
 }
+@container (max-width: 359px) { .bible-lookup-row .bible-lookup-label { font-size: 9px; letter-spacing: .02em; } }
+.bible-lookup-flame { position: absolute; left: 50%; bottom: 10px; width: 34px; height: 34px; margin-left: -17px; color: #f2c6ab; }
 .bible-lookup-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .bible-lookup-head h2 { font-size: 21px; line-height: 1.1; }
 .bible-lookup-head p { margin-top: 2px; font-size: 12px; color: rgb(243 230 218 / .6); }
@@ -763,17 +761,6 @@
 .nav-tab.is-active svg {
   filter: drop-shadow(0 0 7px rgba(229,180,151, 0.55));
 }
-.nav-indicator {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 26px;
-  height: 3px;
-  margin-left: -13px;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(90deg, rgba(229,180,151, 0.45), #f2c6ab, rgba(229,180,151, 0.45));
-  box-shadow: 0 0 10px rgb(var(--bronze-rgb) / .8);
-}
 .nav-jesus-shortcut {
   position: absolute;
   z-index: 3;
@@ -835,8 +822,12 @@
   .offer-drawer-cover { height: 144px; }
   .study-store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .study-detail-cover { aspect-ratio: 21 / 8; max-height: 350px; margin: 16px 20px 0; border-radius: 16px; overflow: hidden; }
-  .bible-lookup-panel.mx-auto { max-width: max(340px, 30%); margin-inline: auto; }
-  .bible-lookup-overlay { background: none; }
+  /* In the sidebar the search button is at the left: the tail points sideways. */
+  .bible-lookup-overlay { align-items: flex-start; }
+  .bible-lookup-panel.sheet-panel.drawer-panel { width: 440px; margin: min(140px, 14dvh) 0 0 200px; }
+  .bible-lookup-balloon { --balloon-side: left; --balloon-tail: 34; }
+  .bible-lookup-content { padding: 18px 18px 16px 52px; }
+  .bible-lookup-flame { display: none; }
   [data-testid="barra-inferior"] {
     inset: 0 auto 0 0;
     width: 208px;
@@ -857,7 +848,7 @@
     mask: none;
     backdrop-filter: none;
   }
-  .nav-bar > svg, .nav-gap, .nav-indicator { display: none; }
+  .nav-bar > svg, .nav-gap, .nav-mark { display: none; }
   .nav-links, .nav-links > div:not(.nav-gap) { display: flex; flex-direction: column; gap: 4px; height: auto; padding: 0; }
   .nav-tab {
     flex-direction: row;
@@ -871,9 +862,7 @@
   }
   .nav-tab:hover, .nav-tab.is-active { background: #e5b49719; }
   .nav-search, .nav-jesus-shortcut { position: static; transform: none; }
-  /* Keep the search glass on the button: positioned against the nav it covered the whole sidebar. */
   .nav-search { position: relative; left: auto; top: auto; }
-  .nav-search .search-glass-button { visibility: hidden; }
   .nav-search .nav-flame, .nav-jesus-shortcut {
     display: flex;
     align-items: center;
@@ -1277,13 +1266,12 @@
      just above the fold. */
   .nav-search[data-shape='page'] { top: calc(18.13cqi - 56px); }
   .nav-search[data-shape='page']::before,
-  .nav-search[data-shape='page'] .nav-flame,
-  .nav-search[data-shape='page'] .search-glass-button {
+  .nav-search[data-shape='page'] .nav-flame {
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.16 6.44' preserveAspectRatio='none'%3E%3Cpath d='M0.17 0.91c0.06,-0.45 0.17,-0.64 0.6,-0.72 1.22,-0.25 4.4,-0.25 5.63,0 0.42,0.08 0.54,0.27 0.6,0.72 0.11,0.87 0.16,1.41 0.16,2.46 0,0.13 -0.02,0.23 -0.08,0.34 -0.73,1.31 -3.04,1.22 -3.45,2.66 0,0.02 -0.01,0.07 -0.04,0.07 -0.02,0 -0.03,-0.05 -0.04,-0.07 -0.5,-1.41 -2.43,-1.4 -3.4,-2.56 -0.1,-0.13 -0.15,-0.27 -0.15,-0.44 0,-1.05 0.06,-1.59 0.17,-2.46z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.16 6.44' preserveAspectRatio='none'%3E%3Cpath d='M0.17 0.91c0.06,-0.45 0.17,-0.64 0.6,-0.72 1.22,-0.25 4.4,-0.25 5.63,0 0.42,0.08 0.54,0.27 0.6,0.72 0.11,0.87 0.16,1.41 0.16,2.46 0,0.13 -0.02,0.23 -0.08,0.34 -0.73,1.31 -3.04,1.22 -3.45,2.66 0,0.02 -0.01,0.07 -0.04,0.07 -0.02,0 -0.03,-0.05 -0.04,-0.07 -0.5,-1.41 -2.43,-1.4 -3.4,-2.56 -0.1,-0.13 -0.15,-0.27 -0.15,-0.44 0,-1.05 0.06,-1.59 0.17,-2.46z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
+  .nav-search[data-open]::before, .nav-search[data-open] .nav-flame { visibility: hidden; }
   /* Same frosted ink as the bar, so the plate reads as part of it. */
-  .nav-search[data-shape='page'] .search-glass-button { width: 56px; height: 50px; background: none; border: 0; }
   .nav-search[data-shape='page'] .nav-flame {
     width: 56px; height: 50px; padding-bottom: 5px; border: 0; border-radius: 0; box-shadow: none;
     background:
@@ -1334,3 +1322,30 @@
   mask: url('/media/ui/mascara-icone.svg') center / 100% 100% no-repeat;
   border-radius: 0;
 }
+
+/* The active tab (BottomNav.tsx): a soft glow and a one-time, Lottie-like move in the icon, and a
+   copper bar that slides and stretches under the label. The sidebar lights the row instead. */
+.nav-mark { position: absolute; bottom: 1px; left: 50%; width: 22px; height: 3px; margin-left: -11px; pointer-events: none; }
+.nav-mark-bar { display: block; width: 100%; height: 100%; border-radius: 3px; background: #f2c6ab; box-shadow: 0 0 9px rgb(229 180 151 / .75); }
+.nav-tab-icon::before {
+  content: ''; position: absolute; inset: -12px; z-index: -1; border-radius: 50%; opacity: 0; transform: scale(.4);
+  background: radial-gradient(closest-side, rgb(242 198 171 / .34), transparent);
+  transition: opacity .3s ease, transform .45s cubic-bezier(.2, 1.4, .4, 1);
+}
+.nav-tab.is-active .nav-tab-icon::before { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nav-tab-icon::before { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-tab.is-active svg > * { transform-box: fill-box; }
+  .nav-tab.is-active[data-tab='home'] path:first-child { stroke-dasharray: 30; animation: nav-draw .55s ease-out both; }
+  .nav-tab.is-active[data-tab='home'] path:last-child { transform-origin: 0 100%; animation: nav-pop .5s .3s cubic-bezier(.3, 1.7, .5, 1) both; }
+  .nav-tab.is-active[data-tab='diary'] path:last-child { transform-origin: 50% 0; animation: nav-unroll .5s .08s cubic-bezier(.3, 1.8, .5, 1) both; }
+  .nav-tab.is-active[data-tab='guide'] path:first-child { transform-origin: 50% 50%; animation: nav-open .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .nav-tab.is-active[data-tab='menu'] rect { transform-origin: 50% 50%; animation: nav-pop .42s cubic-bezier(.3, 1.8, .5, 1) both; }
+  .nav-tab.is-active[data-tab='menu'] rect:nth-child(2) { animation-delay: .06s; }
+  .nav-tab.is-active[data-tab='menu'] rect:nth-child(4) { animation-delay: .12s; }
+  .nav-tab.is-active[data-tab='menu'] rect:nth-child(3) { animation-delay: .18s; }
+}
+@keyframes nav-draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+@keyframes nav-pop { from { transform: scale(0); } to { transform: none; } }
+@keyframes nav-unroll { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes nav-open { from { transform: scaleX(.15); } to { transform: none; } }

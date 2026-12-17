@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { getDay, ui } from '../content'
+import { getDay, livros, ui } from '../content'
+import { leadingBibleBook } from '../content/readingLink'
+import { ConnectionsMapLink } from '../ui/ConnectionsMapCard'
 import { MAPA, type Trail } from '../content/trails'
 import { completedOf, type CompletionResult } from '../game/progress'
 import { LifeTimeline, reachedMilestones } from '../activities/LifeTimeline'
@@ -48,6 +50,13 @@ export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus
   const isLastDay = dayN === TOTAL_DAYS
   const era = trail.era(dayN)
   const freshMilestone = result.firstTime ? (outline?.marcoLinhaDoTempo ?? null) : null
+  // The day's book, lit on the connections map: its chapters, else the first book its passages name.
+  const dayBook = (() => {
+    const id = outline?.capitulos?.[0]?.livro
+    if (id) return livros.find((book) => book.id === id)
+    const text = isMain ? getDay(dayN).base : outline?.passagens
+    return text ? leadingBibleBook(text) : undefined
+  })()
   const [symbolGold, setSymbolGold] = useState(false)
   // Trilha 1 only: Salmo 119:105 on days 1 to 6, the closing words on day 7.
   const muted = useMuted()
@@ -143,6 +152,8 @@ export function DoneScreen({ dayN, trail = MAPA, result, onHome, onContinueJesus
             <LifeTimeline milestones={trail.timeline} lit={reachedMilestones(trail.outline, completed)} fresh={freshMilestone} />
           </div>
         )}
+
+        <ConnectionsMapLink bookId={dayBook?.id} bookName={dayBook?.nome} />
 
         {result.stepsGained > 0 && !reduced && (
           <motion.div

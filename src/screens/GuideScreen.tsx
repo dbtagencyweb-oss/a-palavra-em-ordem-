@@ -10,6 +10,7 @@ import { MuseumShowcase } from '../museum/MuseumShowcase'
 import { BookmarkBookAnim, ColumnsAnim, IconRun, MapAnim, PersonAnim, PinAnim, RoadAnim, ScrollAnim, useIconReplay, WavesAnim } from '../ui/AnimatedIcons'
 import { StudyShortcuts } from '../ui/StudyShortcuts'
 import { ScreenHeader } from '../ui/Glass'
+import { ConnectionsMapBanner } from '../ui/ConnectionsMapBanner'
 import { StudyBookshelf } from './StudyBookshelf'
 import './studies.css'
 
@@ -108,6 +109,12 @@ export function GuideScreen({ openTemple = false, onAtlas, onCollection, onBibli
             </div>
             <button type="button" className="study-carousel-arrow" aria-label="Próximos mapas" onClick={() => moveMaps(1)}>›</button>
           </div>
+        </section>
+        <section className="study-guide-section study-visual" aria-labelledby="study-visual-title">
+          <div className="study-section-heading">
+            <h2 id="study-visual-title">Estudos visuais</h2>
+          </div>
+          <ConnectionsMapBanner />
         </section>
         <section className="study-guide-section study-devotionals" aria-labelledby="study-devotionals-title">
           <div className="study-section-heading">

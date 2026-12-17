@@ -2,11 +2,9 @@
 // ends, running to the bottom of the screen), gold icons, and a raised round button in a notch at
 // the center for quick Scripture lookup.
 import { motion, useReducedMotion } from 'framer-motion'
-import { FlameSearchIcon, NavDiary, NavGuideVerbo, NavJourney, NavStudies } from './icons'
+import { FlameSearchIcon, NavDiary, NavJourney, NavStudies } from './icons'
 import { Logo } from './Logo'
-import { SPRING } from './motion'
 
-const SEARCH_GLASS = 'search-glass'
 /** Trial: the bar's top edge follows the logo's open page (as the landing page's dividers do).
  *  'notch' brings back the round notch around the flame. */
 const NAV_SHAPE: 'page' | 'notch' = 'page'
@@ -16,40 +14,72 @@ const PAGE_EDGE = 'M0 0C15.83 59.34 173.8 40.98 228.58 70.31C238.05 75.38 243.5 
 
 export type Tab = 'home' | 'diary' | 'guide' | 'guia_verbo'
 
-const TABS: { id: Tab; label: string; icon: (active: boolean) => React.ReactNode }[] = [
+type NavItem = { id: Tab | 'menu'; label: string; icon: (active: boolean) => React.ReactNode }
+const TABS: NavItem[] = [
   { id: 'home', label: 'Jornada', icon: (a) => <NavJourney active={a} /> },
   { id: 'diary', label: 'Diário', icon: (a) => <NavDiary active={a} /> },
   { id: 'guide', label: 'Estudos', icon: (a) => <NavStudies active={a} /> },
-  { id: 'guia_verbo', label: 'GuiaVerbo', icon: (a) => <NavGuideVerbo active={a} /> },
+  { id: 'menu', label: 'Menu', icon: (a) => <NavMenu active={a} /> },
 ]
 
+/** Four rounded tiles: everything else in the app. */
+function NavMenu({ active }: { active: boolean }) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      {[[3, 3], [13.5, 3], [3, 13.5], [13.5, 13.5]].map(([x, y], index) => (
+        <rect key={index} x={x} y={y} width="7.5" height="7.5" rx="2.6" fill={active && index === 0 ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" />
+      ))}
+    </svg>
+  )
+}
 interface Props {
   current?: Tab
   onChange(tab: Tab): void
   onSearch(): void
-  /** While the search is open its panel owns the button's glass (shared-layout morph). */
+  /** While the search is open the button's shield is the tail of its balloon (BibleLookup). */
   searchOpen?: boolean
   journeyShortcut?: { label: string; direction: 'up' | 'down'; onClick(): void }
+  /** The Menu tab: opens the quick menu; lit while it is open or on a screen it leads to. */
+  onMenu(): void
+  menuOpen?: boolean
+  menuActive?: boolean
 }
 
-export function BottomNav({ current, onChange, onSearch, searchOpen = false, journeyShortcut }: Props) {
+export function BottomNav({ current, onChange, onSearch, searchOpen = false, journeyShortcut, onMenu, menuOpen = false, menuActive = false }: Props) {
   const reduced = useReducedMotion()
 
-  const tab = (t: (typeof TABS)[number]) => {
-    const active = t.id === current
+  // The lit tab: the Menu while its panel is open (or on a screen it leads to), else the route's tab.
+  const lit: NavItem['id'] | undefined = menuOpen || (menuActive && !isNavTab(current)) ? 'menu' : current
+
+  const tab = (t: NavItem) => {
+    const active = t.id === lit
+    const menu = t.id === 'menu'
     return (
       <button
         key={t.id}
         type="button"
-        onClick={() => !active && onChange(t.id)}
-        aria-current={active ? 'page' : undefined}
+        data-tab={t.id}
+        onClick={() => (menu ? onMenu() : !active || menuOpen ? onChange(t.id as Tab) : undefined)}
+        aria-current={active && !menu ? 'page' : undefined}
+        aria-expanded={menu ? menuOpen : undefined}
+        aria-controls={menu && menuOpen ? 'menu-rapido' : undefined}
+        aria-haspopup={menu ? 'dialog' : undefined}
         className={`nav-tab relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-[3px] text-[10.5px] font-bold tracking-[0.02em] ${active ? 'is-active' : ''}`}
       >
-        <motion.span whileTap={reduced ? undefined : { scale: 0.8 }} transition={{ type: 'spring', stiffness: 620, damping: 24 }} className="grid place-items-center">
+        {/* The bar under the label slides to the tab you tap, stretching on the way. The icon's
+            glow and its short animation are in index.css. */}
+        {active && (
+          <motion.span layoutId="nav-mark" className="nav-mark" aria-hidden="true" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}>
+            <motion.span key={t.id} className="nav-mark-bar"
+              initial={reduced ? false : { scaleX: 2.1, scaleY: .5 }}
+              animate={{ scaleX: 1, scaleY: 1 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 14, mass: .7 }} />
+          </motion.span>
+        )}
+        <motion.span whileTap={reduced ? undefined : { scale: 0.8 }} transition={{ type: 'spring', stiffness: 620, damping: 24 }} className="nav-tab-icon relative z-[1] grid place-items-center">
           {t.icon(active)}
         </motion.span>
-        {t.label}
-        {active && <motion.span layoutId="nav-indicator" className="nav-indicator" transition={{ type: 'spring', stiffness: 430, damping: 38 }} />}
+        <span className="relative z-[1]">{t.label}</span>
       </button>
     )
   }
@@ -78,8 +108,7 @@ export function BottomNav({ current, onChange, onSearch, searchOpen = false, jou
         </div>
       </div>
 
-      <div className="nav-search absolute left-1/2 top-[-26px] z-[3] -translate-x-1/2" data-shape={NAV_SHAPE}>
-        {!searchOpen && !reduced && <motion.span layoutId={SEARCH_GLASS} className="search-glass search-glass-button" style={{ borderRadius: 999 }} transition={SPRING} aria-hidden="true" />}
+      <div className="nav-search absolute left-1/2 top-[-26px] z-[3] -translate-x-1/2" data-shape={NAV_SHAPE} data-open={searchOpen || undefined}>
         <motion.button
           type="button"
           onClick={onSearch}
@@ -105,3 +134,5 @@ export function BottomNav({ current, onChange, onSearch, searchOpen = false, jou
     </nav>
   )
 }
+
+const isNavTab = (tab: Tab | undefined) => tab === 'home' || tab === 'diary' || tab === 'guide'

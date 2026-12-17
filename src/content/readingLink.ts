@@ -33,6 +33,12 @@ export function findBibleBook(name: string): Livro | undefined {
   return bookAliases.find(({ alias }) => alias === normalized)?.book
 }
 
+/** The book a free-form description starts with ("Êxodo a Deuteronômio", "Lucas 1:5-56"), if any. */
+export function leadingBibleBook(text: string): Livro | undefined {
+  const normalized = normalizeReference(text)
+  return bookAliases.find(({ alias }) => normalized.startsWith(alias) && !/[a-z]/.test(normalized.charAt(alias.length)))?.book
+}
+
 export interface PassageChapter {
   book: Livro
   chapter: number

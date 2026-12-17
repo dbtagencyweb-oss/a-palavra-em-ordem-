@@ -30,6 +30,8 @@ import { useToast } from './ui/Toast'
 import { isStudy, JESUS, MAPA, trailById } from './content/trails'
 import { StudiesScreen, StudyScreen } from './screens/StudiesScreen'
 import { GroupScreen } from './screens/GroupScreen'
+import { ChurchScreen } from './screens/ChurchScreen'
+import { QuickMenu } from './ui/QuickMenu'
 import { AdminScreen } from './screens/AdminScreen'
 import { GroupJoinScreen, PENDING_GROUP } from './screens/GroupJoinScreen'
 import { IntroScreen } from './screens/IntroScreen'
@@ -39,6 +41,7 @@ import { WelcomeScreen } from './screens/WelcomeScreen'
 import { useProgress } from './store/ProgressContext'
 import { BottomNav, type Tab } from './ui/BottomNav'
 import { glideIntoView } from './ui/glideIntoView'
+import { onOfferRequest } from './access/requestOffer'
 import { LockIcon } from './ui/icons'
 import { BibleLookup } from './ui/BibleLookup'
 import { PASSAGE_PARAM } from './ui/shareLinks'
@@ -80,6 +83,7 @@ type Route =
   | { name: 'downloads' }
   | { name: 'estudos'; fromGuide?: boolean; featured?: string }
   | { name: 'grupo' }
+  | { name: 'minha_igreja' }
   | { name: 'admin' }
   | { name: 'igreja'; codigo: string }
   | { name: 'estudo'; id: string; fromGuide?: boolean }
@@ -106,12 +110,14 @@ export function App() {
     // The landing page's "Templo de Salomão" button: the Guide with the 3D temple already open.
     window.location.pathname.replace(/\/$/, '') === '/imersivo/templo' && progress.started ? { name: 'guide', openTemple: true } :
     window.location.pathname.replace(/\/$/, '') === '/grupo' ? { name: 'grupo' } :
+    window.location.pathname.replace(/\/$/, '') === '/minha-igreja' && progress.started ? { name: 'minha_igreja' } :
     window.location.pathname.replace(/\/$/, '') === '/admin' ? { name: 'admin' } :
     /^\/igreja\/[\w-]+/.test(window.location.pathname) ? { name: 'igreja', codigo: window.location.pathname.split('/')[2] } :
     /^\/convite\/[\w-]+/.test(window.location.pathname) ? { name: 'convite', codigo: window.location.pathname.split('/')[2] } : progress.started ? { name: 'home' } : { name: 'welcome' },
   )
   const [offerOpen, setOfferOpen] = useState(false)
   const [bibleLookupOpen, setBibleLookupOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   // A shared passage link (?trecho=João 3:16, from the share sheet) opens the reader on it.
   const [sharedPassage, setSharedPassage] = useState(() => new URLSearchParams(window.location.search).get(PASSAGE_PARAM))
   useEffect(() => {
@@ -160,6 +166,7 @@ export function App() {
     setOfferOrigin(origem)
     setOfferOpen(true)
   }, [checkoutUserId, paidAccess])
+  useEffect(() => onOfferRequest(openOffer), [openOffer])
   const screenMotion = useScreenMotion()
   const closeOffer = useCallback(() => setOfferOpen(false), [])
   const [reminder, setReminder] = useState<ReminderPrefs>(loadReminder)
@@ -414,7 +421,7 @@ export function App() {
           onBiblia={() => go({ name: 'biblia' })}
           onStudies={() => go({ name: 'estudos' })}
           onGroup={() => go({ name: 'grupo' })}
-          onGroupInvite={(codigo) => go({ name: 'igreja', codigo })}
+          onChurch={() => go({ name: 'minha_igreja' })}
           onProfile={() => go({ name: 'profile' })}
           onCharacter={(characterId) => showAtlas({ characterId })}
           onMapStudy={(id) => {
@@ -468,6 +475,18 @@ export function App() {
             if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
             go(progress.started ? { name: 'home' } : { name: 'welcome' })
           }}
+        />
+      )
+      break
+    case 'minha_igreja':
+      screen = (
+        <ChurchScreen
+          onBack={() => {
+            if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
+            go({ name: 'home' })
+          }}
+          onInvite={(codigo) => go({ name: 'igreja', codigo })}
+          onSignIn={() => go({ name: 'entrar' })}
         />
       )
       break
@@ -657,8 +676,11 @@ export function App() {
       {(isTab(route.name) || route.name === 'profile' || route.name === 'biblia') && (
         <BottomNav
           current={isTab(route.name) ? route.name : undefined}
-          onChange={(tab) => go({ name: tab })}
-          onSearch={() => setBibleLookupOpen(true)}
+          onChange={(tab) => { setMenuOpen(false); go({ name: tab }) }}
+          onSearch={() => { setMenuOpen(false); setBibleLookupOpen(true) }}
+          onMenu={() => setMenuOpen((open) => !open)}
+          menuOpen={menuOpen}
+          menuActive={route.name === 'guia_verbo' || route.name === 'profile'}
           searchOpen={bibleLookupOpen}
           journeyShortcut={route.name === 'home' ? {
             label: belowJourneyMap ? 'Voltar ao mapa' : onTrail2 ? 'Ir para Jesus em Ordem' : 'Mais da jornada',
@@ -681,6 +703,7 @@ export function App() {
           } : undefined}
         />
       )}
+      <QuickMenu open={menuOpen} onClose={() => setMenuOpen(false)} onNavigate={(destination) => go({ name: destination })} />
       {!lessonView && <NowPlaying aboveNav={isTab(route.name) || route.name === 'profile' || route.name === 'biblia'} belowHeader={route.name === 'home'} />}
       <BibleLookup open={bibleLookupOpen} reference={sharedPassage} onClose={() => { setBibleLookupOpen(false); setSharedPassage(null) }} onToday={() => {
         const at = journeyNext(progress, paidAccess)
