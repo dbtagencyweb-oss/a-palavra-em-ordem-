@@ -385,6 +385,7 @@ $$;
 -- ---------- Songs: a private bucket, only for Semeadores ----------
 insert into storage.buckets (id, name, public) values ('louvores', 'louvores', false)
 on conflict (id) do update set public = false;
+drop policy if exists "louvores: semeadores" on storage.objects;
 create policy "louvores: semeadores" on storage.objects
   for select to authenticated using (bucket_id = 'louvores' and public.can_access('louvores'));
 
