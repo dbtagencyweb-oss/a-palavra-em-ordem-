@@ -114,3 +114,5 @@
 @media (prefers-reduced-motion: reduce) {
   .reading-resume-caret { transition: none; }
 }
+
+.saved-card-part { font-family: var(--font-interface); font-size: 11.5px; font-weight: 600; color: #6d6a74; }

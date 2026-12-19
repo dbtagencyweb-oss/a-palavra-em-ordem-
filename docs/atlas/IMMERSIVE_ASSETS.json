@@ -9,9 +9,11 @@
     "exportSha256": "0CF100B910AAFAF525F7698DA067406F1DD2E1B8A1C93EE73729A385A8774984",
     "exportBytes": 9379796,
     "embeddedTextures": 21,
-    "author": null,
+    "author": "Diego (edição própria no Cinema 4D, a partir de bases prontas)",
     "sourceUrl": null,
     "license": null,
+    "licenseNote": "Falta registrar o link e a licença de cada base usada.",
+    "publicUrl": "https://audio.apalavraemordem.com.br/museu/3d/templo-de-salomao.glb",
     "status": "awaiting-visual-review"
   }
 }

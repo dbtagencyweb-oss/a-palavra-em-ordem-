@@ -37,4 +37,8 @@ export function isAmbientId(id: string | undefined): id is AmbientId {
   return !!id && (AMBIENT_IDS as readonly string[]).includes(id)
 }
 
-export const soundUrls = (id: string) => [`/audio/sfx/${id}.webm`, `/audio/sfx/${id}.mp3`]
+/** Files in public/audio/sfx, listed by vite.config when the app is built: missing ones are never requested. */
+const SOUND_FILES: readonly string[] = __SFX_FILES__
+
+export const soundUrls = (id: string) =>
+  [`${id}.webm`, `${id}.mp3`].filter((file) => SOUND_FILES.includes(file)).map((file) => `/audio/sfx/${file}`)

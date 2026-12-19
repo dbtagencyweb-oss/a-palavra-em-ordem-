@@ -51,6 +51,16 @@ export const hologramTools: { name: string; chips: [string, string, string]; gly
     chips: ['Um símbolo por lição', 'Coleção no perfil', 'Conquistas da jornada'],
     glyph: <><path d="M24 7l4.5 11.5L40 20l-9 7.5L34 40l-10-6.5L14 40l3-12.5L8 20l11.5-1.5z" {...line} /><circle cx="24" cy="24" r="4" {...line} /></>,
   },
+  {
+    name: 'Devocionais e estudos',
+    chips: ['Estudos por livro', 'Profecias messiânicas', 'Reflexão e oração'],
+    glyph: <><path d="M24 16c-4-4-9-5-16-5v26c7 0 12 1 16 5 4-4 9-5 16-5V11c-7 0-12 1-16 5z" {...line} /><path d="M24 16v26" {...line} /></>,
+  },
+  {
+    name: 'Célula e igreja',
+    chips: ['Convite por link', 'Lâmpada coletiva', 'Minha igreja'],
+    glyph: <><path d="M24 5v10M20 9h8" {...line} /><path d="M12 42V25l12-10 12 10v17z" {...line} /><path d="M20 42v-9a4 4 0 0 1 8 0v9M6 42h36" {...line} /></>,
+  },
 ]
 
 export function ToolHologram({ index }: { index: number }) {

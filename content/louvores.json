@@ -1,12 +1,37 @@
 {
-  "_sobre": "Biblioteca de louvores, só para Semeadores. Cada item: id, titulo, autor, duracao (\"3:45\") e arquivo (caminho no bucket privado \"louvores\" do Supabase; em desenvolvimento, private/audio/louvores/). Incluir apenas músicas próprias ou com licença registrada.",
+  "_sobre": "Biblioteca musical autoral. Só metadados públicos ficam aqui; áudio e letra ficam no bucket privado \"louvores\" do Supabase (em desenvolvimento, private/audio/louvores/), em pastas por nível: livre/, semeador/ e rascunho/ (que ninguém lê pelo app). Faixa: id, slug, titulo, album (id), genero (id), capa (nome do arquivo em public/louvores/capas, sem extensão; null = capa do álbum), audio e letra (caminhos no bucket), duracao (segundos, medida pelo script npm run louvores:preparar), referencias (como \"Lucas 24:13-35\"), devocional, ordem no álbum, status (rascunho, em_revisao, publicado) e acesso (livre ou semeador). Só entram músicas próprias ou com licença registrada; letras sem citação literal de traduções protegidas.",
   "titulo": "Louvores",
-  "texto": "Canções para acompanhar a leitura, a oração e o seu dia.",
+  "texto": "Canções autorais para acompanhar a leitura, a oração e o seu dia.",
   "bloqueioTitulo": "Exclusiva para Semeadores",
   "bloqueioTexto": "A biblioteca de louvores faz parte do Acesso Semeador.",
   "bloqueioBotao": "Conhecer o Acesso Semeador",
   "vazioTitulo": "Os louvores estão chegando.",
   "vazioTexto": "Assim que a primeira canção entrar, ela aparece aqui para você.",
   "erro": "Não foi possível abrir este louvor. Tente de novo em instantes.",
-  "itens": []
+  "semLetra": "A letra desta canção chega em breve.",
+  "generos": [
+    { "id": "adoracao", "nome": "Adoração" },
+    { "id": "acustico", "nome": "Acústico" },
+    { "id": "pop-cristao", "nome": "Pop cristão" },
+    { "id": "folk", "nome": "Folk" },
+    { "id": "coral", "nome": "Coral" },
+    { "id": "instrumental", "nome": "Instrumental" }
+  ],
+  "albuns": [
+    { "id": "coracoes-ardentes", "titulo": "Corações ardentes", "descricao": null, "capa": "coracoes-ardentes", "destaque": true, "ordem": 1 },
+    { "id": "fe-em-movimento", "titulo": "Fé em movimento", "descricao": null, "capa": "fe-em-movimento", "destaque": true, "ordem": 2 },
+    { "id": "alem-do-tempo", "titulo": "Além do tempo", "descricao": null, "capa": "alem-do-tempo", "destaque": true, "ordem": 3 },
+    { "id": "na-presenca", "titulo": "Na presença", "descricao": null, "capa": "na-presenca", "destaque": false, "ordem": 4 },
+    { "id": "vozes-da-eternidade", "titulo": "Vozes da eternidade", "descricao": null, "capa": "vozes-da-eternidade", "destaque": false, "ordem": 5 },
+    { "id": "salmos-da-alma", "titulo": "Salmos da alma", "descricao": null, "capa": "salmos-da-alma", "destaque": false, "ordem": 6 }
+  ],
+  "faixas": [
+    { "id": "a-seu-tempo", "slug": "a-seu-tempo", "titulo": "A seu tempo", "album": null, "genero": null, "capa": "a-seu-tempo", "audio": "semeador/a-seu-tempo.m4a", "letra": "semeador/a-seu-tempo.letra.json", "duracao": null, "referencias": ["Eclesiastes 3:1-11"], "devocional": null, "ordem": 1, "status": "rascunho", "acesso": "semeador" },
+    { "id": "ardia-o-nosso-coracao", "slug": "ardia-o-nosso-coracao", "titulo": "Ardia o nosso coração", "album": null, "genero": null, "capa": "ardia-o-nosso-coracao", "audio": "semeador/ardia-o-nosso-coracao.m4a", "letra": "semeador/ardia-o-nosso-coracao.letra.json", "duracao": null, "referencias": ["Lucas 24:13-35"], "devocional": null, "ordem": 1, "status": "rascunho", "acesso": "semeador" },
+    { "id": "o-poco-nao-era-o-fim", "slug": "o-poco-nao-era-o-fim", "titulo": "O poço não era o fim", "album": "fe-em-movimento", "genero": null, "capa": null, "audio": "semeador/o-poco-nao-era-o-fim.m4a", "letra": "semeador/o-poco-nao-era-o-fim.letra.json", "duracao": 318, "referencias": ["Gênesis 37:18-28", "Gênesis 50:20"], "devocional": null, "ordem": 1, "status": "publicado", "acesso": "semeador" },
+    { "id": "na-voz-do-silencio", "slug": "na-voz-do-silencio", "titulo": "Na voz do silêncio", "album": null, "genero": null, "capa": "na-voz-do-silencio", "audio": "semeador/na-voz-do-silencio.m4a", "letra": "semeador/na-voz-do-silencio.letra.json", "duracao": null, "referencias": ["1 Reis 19:9-13"], "devocional": null, "ordem": 1, "status": "rascunho", "acesso": "semeador" },
+    { "id": "alem-das-ondas", "slug": "alem-das-ondas", "titulo": "Além das ondas", "album": "alem-do-tempo", "genero": null, "capa": null, "audio": "semeador/alem-das-ondas.m4a", "letra": "semeador/alem-das-ondas.letra.json", "duracao": 314.4, "referencias": ["Mateus 14:22-33"], "devocional": null, "ordem": 1, "status": "publicado", "acesso": "semeador" },
+    { "id": "meu-pastor-meu-caminho", "slug": "meu-pastor-meu-caminho", "titulo": "Meu Pastor, meu caminho", "album": "salmos-da-alma", "genero": null, "capa": null, "audio": "semeador/meu-pastor-meu-caminho.m4a", "letra": "semeador/meu-pastor-meu-caminho.letra.json", "duracao": 363.2, "referencias": ["Salmos 23"], "devocional": null, "ordem": 1, "status": "publicado", "acesso": "semeador" },
+    { "id": "enquanto-ha-tempo", "slug": "enquanto-ha-tempo", "titulo": "Enquanto há tempo", "album": "alem-do-tempo", "genero": null, "capa": null, "audio": "semeador/enquanto-ha-tempo.m4a", "letra": "semeador/enquanto-ha-tempo.letra.json", "duracao": 334.6, "referencias": ["Isaías 55:6"], "devocional": null, "ordem": 2, "status": "publicado", "acesso": "semeador" }
+  ]
 }

@@ -63,7 +63,7 @@
   "oferta": {
     "rotulo": "Acesso Semeador",
     "titulo": "Toda a jornada, liberada aos poucos.",
-    "preco": "R$ 47",
+    "preco": "R$ 97",
     "precoNota": "por ano · preço de lançamento",
     "itens": [
       "Jesus em Ordem: os 4 Evangelhos em 30 dias",
@@ -255,8 +255,8 @@
     "renovacao": "Seu Acesso Semeador vence em {data}.",
     "renovacaoHoje": "Seu Acesso Semeador vence hoje.",
     "renovacaoBotao": "Renovar",
-    "trocaTitulo": "Pague R$ 47 pelo ano e economize",
-    "trocaTexto": "No plano mensal, um ano sai por R$ 118,80. No Acesso Semeador anual, R$ 47, com o mesmo acesso.",
+    "trocaTitulo": "Pague R$ 97 pelo ano e economize",
+    "trocaTexto": "No plano mensal, um ano sai por R$ 118,80. No Acesso Semeador anual, R$ 97, com o mesmo acesso.",
     "trocaBotao": "Trocar pelo anual",
     "agoraNao": "Agora não"
   },

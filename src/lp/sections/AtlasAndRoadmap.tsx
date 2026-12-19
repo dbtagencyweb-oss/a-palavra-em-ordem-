@@ -41,16 +41,16 @@ export function AtlasOverview() {
 const roadStops = [
   {
     id: 'agora', stage: 'Agora · disponível', title: 'Já está no app', icon: <CheckIcon size={24} />,
-    text: 'Mapa da Bíblia em 7 Dias, Biblioteca, Atlas de personagens e a etapa inicial de Jesus em Ordem. Bíblia em texto e capítulos narrados.',
+    text: 'Mapa da Bíblia em 7 Dias, Jesus em Ordem, Biblioteca, Atlas, Museu Bíblico e estudos por livro. Bíblia em texto e capítulos narrados.',
     stats: [['765', 'capítulos narrados'], ['200+', 'personagens no Atlas'], ['7', 'dias de Mapa da Bíblia']],
   },
   {
     id: 'seguida', stage: 'Em seguida', title: 'Expansão das bibliotecas', icon: <NavStudies />,
-    text: 'Novos personagens e coleções de povos, cidades e acontecimentos, conforme as fichas sejam publicadas.',
+    text: 'Novas etapas de A Bíblia em Ordem, mais capítulos narrados, novas fichas no Atlas e novas salas no museu.',
   },
   {
     id: 'horizonte', stage: 'No horizonte', title: 'Novos mundos para explorar', icon: <StarIcon size={24} />,
-    text: 'Reinos, arqueologia, artefatos, cultura, costumes, rotas, milagres, parábolas e Igreja e Comunidade.',
+    text: 'Reinos, arqueologia, cultura, costumes, rotas, milagres e parábolas.',
   },
 ] as const
 

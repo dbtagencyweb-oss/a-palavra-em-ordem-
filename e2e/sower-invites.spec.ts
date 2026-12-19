@@ -97,7 +97,7 @@ test('compra, 3 convites, aceite, 30 dias e volta ao gratuito com o progresso sa
   await expect(page.getByTestId('sementes')).not.toContainText(/exemplo\.dev|Dia \d|\d de 7/)
   await page.locator('[data-tab="menu"]').click()
   await page.getByRole('button', { name: 'Louvores' }).click()
-  await expect(page.getByTestId('louvores-vazio')).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Faixas' })).toBeVisible()
 
   // 27 days later: the notice with a way to continue. 30 days: free plan, progress kept.
   await page.evaluate(() => localStorage.setItem('pao:dev-day-offset', '27'))

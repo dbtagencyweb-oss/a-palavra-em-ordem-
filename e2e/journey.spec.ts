@@ -123,10 +123,6 @@ test('Trilha 1 inteira, do Dia 1 ao Dia 7', async ({ page }) => {
     mkdirSync(`${AUDIT_DIR}/cards`, { recursive: true })
     await page.locator('.device').screenshot({ path: `${AUDIT_DIR}/cards/conclusao-d${day.n}.png` })
     await page.getByRole('button', { name: 'Voltar à jornada' }).click()
-    if (day.n === 1) {
-      // iPhone browser: the "add to home screen" guide shows once after Day 1.
-      await page.getByRole('button', { name: 'Entendi' }).click()
-    }
     await expect(page.getByText(`${day.n} de 7`, { exact: true })).toBeVisible()
   }
 

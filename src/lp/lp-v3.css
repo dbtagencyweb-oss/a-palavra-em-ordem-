@@ -883,3 +883,29 @@ button.lp-navbtn.lp-navbtn[data-variant='filled']:hover,button.lp-navbtn.lp-navb
   .premium-links-secondary { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .premium-links-strip i, .premium-links-chip { transition: none; } }
+
+/* ---------- Museu Bíblico (sections/Museum.tsx) ---------- */
+.lp-museum .premium-heading-row { margin-bottom: clamp(96px, 10vw, 132px); color: #262532; }
+.lp-museum .premium-heading-row > p { color: #5f5860; }
+.lp-museum .premium-temple-copy h3 { margin-top: 14px; font-family: var(--font-literary); font-size: clamp(2.1rem, 3.6vw, 3.4rem); font-weight: 600; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; color: #fff; }
+.lp-museum-tabs { margin-top: 64px; }
+.lp-museum-tabs button { min-height: 44px; white-space: nowrap; }
+.lp-museum-tabs small { margin-left: 3px; font-size: .72em; opacity: .7; }
+.lp-museum-intro { margin: 22px 0 14px; color: #5f5860; }
+#museum-rail { grid-auto-columns: calc((100% - 60px) / 4); padding-bottom: 46px; }
+.lp-museum-piece { position: relative; height: 320px; overflow: hidden; border-radius: 22px; background: #252433; color: #fff; isolation: isolate; box-shadow: 0 25px 38px -22px rgba(54, 35, 28, .38); }
+.lp-museum-piece img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.lp-museum-piece::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 38%, rgba(22, 21, 30, .94) 100%); }
+.lp-museum-piece:hover img { transform: scale(1.045); }
+.lp-museum-piece > div { position: absolute; inset: auto 20px 20px; }
+.lp-museum-piece h4 { font-family: var(--font-literary); font-size: 1.5rem; line-height: 1.08; text-wrap: balance; }
+.lp-museum-piece p { margin-top: 6px; font-size: .8rem; color: #ead8ce; }
+.lp-museum-tag { position: absolute; top: 16px; right: 16px; padding: 5px 11px; border-radius: 99px; background: #a6604a; font-size: .74rem; font-weight: 700; }
+@media (max-width: 900px) { #museum-rail { grid-auto-columns: calc((100% - 20px) / 2); } .lp-museum.premium-temple { padding-top: 84px; } }
+@media (max-width: 600px) {
+  #museum-rail { grid-auto-columns: 72%; gap: 14px; }
+  .lp-museum .premium-heading-row { margin-bottom: 76px; }
+  .lp-museum-tabs { margin-top: 44px; gap: 20px; }
+  .lp-museum-piece { height: 290px; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-museum-piece img { transition: none; } }

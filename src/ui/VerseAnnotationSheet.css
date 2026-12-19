@@ -94,3 +94,16 @@
   background: #f1c8b2; box-shadow: 0 0 0 2px #24232f;
 }
 .verse-sheet-links-anchor { scroll-margin-top: 16px; }
+
+/* The whole verse or only some words: the words become buttons. */
+.verse-sheet-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 14px; padding: 3px; border-radius: 14px; background: rgb(255 255 255 / .07); }
+.verse-sheet-scope button { min-height: 44px; border-radius: 11px; font-size: 13px; font-weight: 700; color: rgb(243 230 218 / .78); }
+.verse-sheet-scope button[aria-pressed='true'] { background: #d6a58f; color: #222231; }
+.verse-sheet-quote.verse-sheet-words { display: block; overflow: visible; font-size: 19px; line-height: 2; }
+.verse-sheet-words button { padding: 5px 2px; border-radius: 7px; font: inherit; line-height: 1.2; }
+.verse-sheet-words button[data-painted] { background: color-mix(in srgb, var(--paint, transparent) 30%, transparent); }
+.verse-sheet-words button[aria-pressed='true'] { background: #f2c6ab; color: #222231; }
+.verse-sheet-tip { margin-top: 9px; font-size: 12.5px; line-height: 1.45; color: rgb(243 230 218 / .8); }
+.verse-sheet-spans { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.verse-sheet-spans button { max-width: 100%; min-height: 44px; overflow: hidden; padding: 0 12px; border-radius: 12px; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; color: #222231; background: var(--paint, #f3e6da); }
+.verse-purpose:disabled { opacity: .4; }

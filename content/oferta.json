@@ -4,7 +4,7 @@
   "fundadorPreco": 97,
   "precoApos": 167,
   "premiumMensalPrevisto": 19.9,
-  "legado": { "fundadorPreco": 47, "anualPreco": 97 },
+  "legado": { "fundadorPreco": 97, "anualPreco": 97 },
   "moeda": "BRL",
   "duracaoMeses": 12,
   "renovacaoAutomatica": false,

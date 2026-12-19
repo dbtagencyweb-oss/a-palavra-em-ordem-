@@ -42,6 +42,8 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { 
       const device = element.closest('.device')!.getBoundingClientRect()
       const hud = element.querySelector('.pilgrimage-hud')!.getBoundingClientRect()
       const search = element.closest('.device')!.querySelector('.nav-flame')!.getBoundingClientRect()
+      // On wide screens the navigation stands on the left side and the map fills the rest.
+      if (search.right < hud.left) return area.width > 0 && search.right <= area.left
       return area.top === device.top && area.bottom === device.bottom &&
         area.left === device.left && area.right === device.right && hud.bottom < search.top
     })).toBe(true)
@@ -127,7 +129,7 @@ test('o cabeçalho abre o Perfil e Estudos leva à Biblioteca, com a busca rápi
   await page.getByRole('button', { name: 'Abrir biblioteca completa' }).click()
   await expect(page.getByTestId('biblioteca-da-biblia')).toBeVisible()
   await nav(page).getByRole('button', { name: 'Buscar na Bíblia' }).click()
-  await expect(page.getByLabel('Livro', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Livro ou palavra', { exact: true })).toBeVisible()
 })
 
 test('a Home oferece entrada opcional com convite de igreja ou comunidade', async ({ page }) => {

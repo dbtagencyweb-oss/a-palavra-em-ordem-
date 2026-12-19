@@ -6,7 +6,6 @@ import { imagePath } from '../../media/paths'
 import { BookOpenAnim, CubeAnim, GroupAnim, IconRun, LampAnim, MapAnim, RoadAnim, SparkleAnim, TimelineAnim, useIconReplay } from '../../ui/AnimatedIcons'
 import { ToolHologram, hologramTools } from './ToolHologram'
 import { BridgeRoutes } from './BridgeRoutes'
-import { templeHref } from '../links'
 import { lpEvent } from '../track'
 import { NAV_CURVE } from '../../ui/PageEdge'
 
@@ -47,7 +46,7 @@ const RAIL_MS = 3800
 
 // A horizontal rail that moves one card at a time on its own while it is on screen; it wraps around
 // at the end, and it waits while the visitor hovers, touches or focuses it.
-function Rail({ id, children }: RailProps) {
+export function Rail({ id, children }: RailProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
   const [touchedAt, setTouchedAt] = useState(0)
@@ -371,27 +370,12 @@ export function AtlasMuseum() {
   </section>
 }
 
-// The temple rises out of the card: the full scene is clipped by the card, while the cut-out temple
-// shares the same frame unclipped, so its towers cross the top edge. Both layers come from the same
-// render (media-bruta/lp-templo), so they line up pixel for pixel.
-export function TempleExperience() {
-  return <section id="templo-3d" className="premium-temple"><div className="premium-shell">
-    <div className="premium-temple-card">
-      <div className="premium-temple-stage" aria-hidden="true">
-        <div className="premium-temple-bg"><div className="premium-temple-frame"><img src="/media/lp/templo/lp-templo-cena.webp" alt="" loading="lazy" decoding="async" /></div></div>
-        <div className="premium-temple-frame premium-temple-rise"><img src="/media/lp/templo/lp-templo-recorte.webp" alt="" loading="lazy" decoding="async" /></div>
-      </div>
-      <div className="premium-temple-copy"><span className="premium-kicker">EXPERIÊNCIA IMERSIVA</span><h2>Entre no Templo de Salomão.</h2><p>Explore espaços, proporções e símbolos em uma reconstrução que transforma descrição em compreensão.</p><a href={templeHref()} onClick={() => lpEvent('lp_click', { tipo: 'imersivo', origem: 'templo-3d' })}>Explorar o Templo em 3D <Arrow /></a></div>
-    </div>
-  </div></section>
-}
-
 const studies = [
   ['Mapa da Bíblia', '7 dias', '/media/lp/jornadas/mapa.webp'],
-  ['Jesus em Ordem', '10 lições publicadas', '/media/img/capa-jesus-em-ordem.webp'],
-  ['A Bíblia em Ordem', 'Em desenvolvimento', '/media/lp/jornadas/biblioteca.webp'],
-  ['Estudos por livro', 'Coleção em expansão', '/media/lp/jornadas/estudos.webp'],
-  ['Profecias messiânicas', 'Conexões guiadas', '/media/lp/jornadas/atividade.webp'],
+  ['Jesus em Ordem', '30 dias pelos 4 Evangelhos', '/media/img/capa-jesus-em-ordem.webp'],
+  ['A Bíblia em Ordem', 'Plano cronológico em etapas', '/media/lp/jornadas/biblioteca.webp'],
+  ['Estudos por livro', 'Romanos, Salmos e Apocalipse', '/media/lp/jornadas/estudos.webp'],
+  ['Profecias messiânicas', 'Do Antigo ao Novo Testamento', '/media/lp/jornadas/atividade.webp'],
 ]
 
 const eras = [

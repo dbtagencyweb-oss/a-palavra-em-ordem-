@@ -5,9 +5,9 @@ import './portrait.css'
 
 const available: Record<string, number[]> = portraits
 const failed = new Set<string>()
-// Project rule 5: Jesus's face never appears. His portrait stays the symbolic tile until an approved
-// image that respects the rule (from behind, hands, silhouette, distance) replaces the current one.
-const symbolOnly = new Set(['jesus'])
+// Project rule 5: Jesus's face never appears. His portrait (jesus-*.webp) is the approved one, seen from behind.
+// Any id listed here falls back to the symbolic tile.
+const symbolOnly = new Set<string>()
 
 export function Portrait({ character, sizes, className = '', priority = false, descriptive = false, variant = 'default' }: {
   character: Pick<Character, 'id' | 'nome'>

@@ -38,6 +38,8 @@ let narration: Narration | null = null
 let music: HTMLAudioElement | null = null
 let queue: SoundtrackTrack[] = []
 let inLesson = false
+const holdListeners = new Set<() => void>()
+let mediaSessionGuest = false
 
 let notifying = false
 function emit(next: Partial<ReaderAudioState>) {
@@ -240,6 +242,17 @@ export const readerAudio = {
     narration?.media.pause()
     music?.pause()
     setMusic({ playing: false })
+    holdListeners.forEach((listener) => listener())
+  },
+  /** Other players (the song library) hold too whenever the reader's sounds are held. */
+  onHold(listener: () => void) {
+    holdListeners.add(listener)
+    return () => { holdListeners.delete(listener) }
+  },
+  /** While another player owns the lock screen, an idle reader session leaves it alone. */
+  setMediaSessionGuest(on: boolean) {
+    mediaSessionGuest = on
+    if (!on) updateMediaSession()
   },
   stopAll() {
     stopNarration()
@@ -263,6 +276,10 @@ function updateMediaSession() {
   const voice = state.narration
   const track = state.soundtrack.engaged ? state.soundtrack.track : null
   const key = voice ? `n:${voice.bookId}:${voice.chapter}` : track ? `m:${track.id}` : ''
+  if (!key && mediaSessionGuest) {
+    sessionKey = ''
+    return
+  }
   session.playbackState = voice ? (voice.playing ? 'playing' : 'paused') : track ? (state.soundtrack.playing ? 'playing' : 'paused') : 'none'
   if (key === sessionKey) return
   sessionKey = key

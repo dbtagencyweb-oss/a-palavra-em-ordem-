@@ -53,7 +53,7 @@ Google (Authentication → Providers → Google):
 
 ## 3. Hotmart
 
-1. Crie o produto **Acesso Fundador** (R$ 47, acesso de 1 ano). Anote o **ID do produto**.
+1. Crie o produto **Acesso Fundador** (R$ 97, acesso de 1 ano). Anote o **ID do produto**.
 2. Copie o link de checkout para `VITE_HOTMART_CHECKOUT_URL` no `.env.local`.
 3. Ferramentas → Webhook (API e notificações) → copie o **hottok**.
 4. Publique a função:

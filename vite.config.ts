@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import type { Plugin } from 'vite'
 import { trailOutlines } from './scripts/vite-trail-outlines.mjs'
-import { createReadStream, statSync } from 'node:fs'
+import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 /** Serves the museum's private 3D models (private/immersive/<id>/<id>.glb) to the local dev server only. */
@@ -46,6 +46,63 @@ function localTemple(): Plugin {
   }
 }
 
+/**
+ * Serves the private songs (private/audio/louvores/<nivel>/<slug>.m4a and <slug>.letra.json) to the local
+ * dev server only, with byte ranges so the player can seek. Production signs links from the private bucket.
+ */
+function localLouvores(): Plugin {
+  const types: Record<string, string> = { m4a: 'audio/mp4', mp3: 'audio/mpeg', json: 'application/json' }
+  return {
+    name: 'local-louvores',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__louvores/', (req, res) => {
+        const loopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress ?? '')
+        const localHost = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '')
+        if (!loopback || !localHost || req.headers['sec-fetch-site'] === 'cross-site' || req.method !== 'GET') {
+          res.writeHead(403).end()
+          return
+        }
+        const match = /^\/(livre|semeador|rascunho)\/([a-z0-9]+(?:-[a-z0-9]+)*)(\.letra\.json|\.m4a|\.mp3)$/.exec((req.url ?? '').split('?')[0])
+        if (!match) {
+          res.writeHead(404).end()
+          return
+        }
+        const path = fileURLToPath(new URL(`./private/audio/louvores/${match[1]}/${match[2]}${match[3]}`, import.meta.url))
+        const file = statSync(path, { throwIfNoEntry: false })
+        if (!file?.isFile()) {
+          res.writeHead(404).end()
+          return
+        }
+        const type = types[match[3].split('.').at(-1)!]
+        const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '')
+        let start = 0
+        let end = file.size - 1
+        if (range) {
+          start = range[1] ? Number(range[1]) : Math.max(0, file.size - Number(range[2]))
+          end = range[1] && range[2] ? Math.min(Number(range[2]), file.size - 1) : file.size - 1
+          if (start > end) {
+            res.writeHead(416, { 'Content-Range': `bytes */${file.size}` }).end()
+            return
+          }
+        }
+        res.writeHead(range ? 206 : 200, {
+          'Content-Type': type,
+          'Content-Length': end - start + 1,
+          'Accept-Ranges': 'bytes',
+          ...(range ? { 'Content-Range': `bytes ${start}-${end}/${file.size}` } : {}),
+          'Cache-Control': 'no-store',
+          'Cross-Origin-Resource-Policy': 'same-origin',
+        })
+        const stream = createReadStream(path, { start, end })
+        stream.on('error', () => res.destroy())
+        res.on('close', () => stream.destroy())
+        stream.pipe(res)
+      })
+    },
+  }
+}
+
 /** The app only needs id/tipo/dia/ambiente from content/midia.json; generation prompts stay out of the bundle. */
 function slimMediaCatalog(): Plugin {
   return {
@@ -60,9 +117,14 @@ function slimMediaCatalog(): Plugin {
   }
 }
 
+const sfxFolder = fileURLToPath(new URL('./public/audio/sfx', import.meta.url))
+
 export default defineConfig({
+  // Restart the dev server after adding a sound file.
+  define: { __SFX_FILES__: JSON.stringify(existsSync(sfxFolder) ? readdirSync(sfxFolder) : []) },
   plugins: [
     localTemple(),
+    localLouvores(),
     slimMediaCatalog(),
     trailOutlines(),
     react(),
@@ -101,6 +163,12 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/lp(\/|$)/],
         importScripts: ['/reminder-sw.js'],
         runtimeCaching: [
+          {
+            // Pieces of the Bible world map: many small files, kept apart so they do not push other pictures out.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/media/atlas/mundo/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'pao-mundo', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 60 } },
+          },
           {
             // Images, videos and sounds (and the study covers) are cached as they are visited.
             // Same origin only: the Bible narration on audio.apalavraemordem.com.br streams straight from R2.

@@ -263,7 +263,10 @@ export function startSynthAmbient(ctx: Ctx, out: AudioNode, id: AmbientId): () =
   })
 
   const timer = r.event
-    ? window.setInterval(() => r.event!.play(ctx, out), r.event.every * 1000 * (0.7 + Math.random() * 0.6))
+    ? window.setInterval(() => {
+      // A suspended clock would pile these up and release them all at once.
+      if (ctx.state === 'running') r.event!.play(ctx, out)
+    }, r.event.every * 1000 * (0.7 + Math.random() * 0.6))
     : undefined
 
   return () => {

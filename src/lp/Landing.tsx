@@ -11,7 +11,9 @@ import { Hero } from './sections/Hero'
 import { Mechanism } from './sections/Mechanism'
 import { Vsl } from './sections/Vsl'
 import { ConnectionsShowcase } from './sections/ConnectionsShowcase'
-import { AtlasMuseum, ConnectedProduct, EmotionalBridge, FounderInterlude, GuidedJourneys, ImpactMetrics, PersonalStudy, TempleExperience } from './sections/PremiumExperience'
+import { AtlasMuseum, ConnectedProduct, EmotionalBridge, FounderInterlude, GuidedJourneys, ImpactMetrics, PersonalStudy } from './sections/PremiumExperience'
+import { MuseumExperience } from './sections/Museum'
+import { LouvoresShowcase } from './sections/LouvoresShowcase'
 import { PlanCompare } from './sections/PlanCompare'
 import { PremiumOffer } from './sections/PremiumOffer'
 
@@ -39,8 +41,10 @@ export function Landing() {
         <PageDivider color="#171823" />
         <AtlasMuseum />
         <ConnectionsShowcase />
-        <TempleExperience />
+        <MuseumExperience />
         <PageDivider color="#ede0d1" />
+        <LouvoresShowcase />
+        <PageDivider color="#12141f" />
         <GuidedJourneys />
         <PageDivider color="#e9d9c7" />
         <PersonalStudy />

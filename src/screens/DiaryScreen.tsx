@@ -3,6 +3,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { track } from '../analytics/track'
 import { livros, ui } from '../content'
 import type { DiaryEntry } from '../game/progress'
+import { verseSpans, type VerseMark } from '../game/verseMarks'
 import { useProgress } from '../store/ProgressContext'
 import { useToast } from '../ui/Toast'
 import { SavedBibleReadings } from '../ui/SavedBibleReadings'
@@ -29,6 +30,8 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')
 }
 
+const lastMarked = (mark: VerseMark) => [mark.color?.updatedAt ?? mark.note?.updatedAt ?? '', ...verseSpans(mark.spans).map(({ updatedAt }) => updatedAt)].sort().at(-1)!
+
 export function DiaryScreen() {
   const { progress, addDiaryEntry } = useProgress()
   const toast = useToast()
@@ -37,8 +40,8 @@ export function DiaryScreen() {
   const panelMotion = usePanelMotion()
   const filled = t.campos.filter((c) => draft[c.id]?.trim()).length
   const recentVerses = useMemo(() => Object.values(progress.verseMarks)
-    .filter((mark) => mark.color?.value || mark.note?.value)
-    .sort((a, b) => (b.color?.updatedAt ?? b.note?.updatedAt ?? '').localeCompare(a.color?.updatedAt ?? a.note?.updatedAt ?? ''))
+    .filter((mark) => mark.color?.value || mark.note?.value || verseSpans(mark.spans).length)
+    .sort((a, b) => lastMarked(b).localeCompare(lastMarked(a)))
     .flatMap((mark) => {
       const book = livros.find(({ id }) => id === mark.bookId)
       return book ? [`${book.nome} ${mark.chapter}:${mark.verse}`] : []

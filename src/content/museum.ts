@@ -23,7 +23,7 @@ export interface MuseumPiece {
   resumo?: string
   imagem: string
   poster?: string
-  /** Model id: served from /__immersive/<modelo>.glb while the models stay local. */
+  /** Model id: the file is <models base>/<modelo>.glb (see modelsBase). */
   modelo?: string
   status: 'disponivel' | 'em-breve'
   nota?: string
@@ -39,12 +39,13 @@ export const museum = data as {
   pecas: MuseumPiece[]
 }
 
-/** 3D models are served by the dev server only until they get a public home. */
-export const modelsAvailable = import.meta.env.DEV
+/** Where the 3D models live: the dev server locally, VITE_MUSEUM_MODELS_URL in production (rooms stay closed without it). */
+const modelsBase = import.meta.env.DEV ? '/__immersive' : ((import.meta.env.VITE_MUSEUM_MODELS_URL as string | undefined) ?? '').replace(/\/$/, '')
+export const modelsAvailable = modelsBase !== ''
 
 export const isOpen = (piece: MuseumPiece) => piece.status === 'disponivel' && Boolean(piece.modelo) && modelsAvailable
 
-export const modelUrl = (piece: MuseumPiece) => `/__immersive/${piece.modelo}.glb`
+export const modelUrl = (piece: MuseumPiece) => `${modelsBase}/${piece.modelo}.glb`
 
 export const piecesOf = (collection: MuseumCollectionId) => museum.pecas.filter((piece) => piece.colecao === collection)
 

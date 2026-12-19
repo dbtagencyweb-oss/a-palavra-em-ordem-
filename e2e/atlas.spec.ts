@@ -46,7 +46,8 @@ test('opens the Temple 3D room from the Temple on the map', async ({ page }) => 
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Estudos' }).click()
   await page.getByRole('region', { name: 'Mapas bíblicos' }).getByRole('button', { name: 'Ver mais' }).click()
   const atlas = page.getByRole('dialog', { name: 'Mapa de lugares bíblicos' })
-  await expect(atlas.locator('.atlas-map-frame')).toHaveAttribute('data-theme', 'overview')
+  // The first visit on a cold server compiles the whole Atlas.
+  await expect(atlas.locator('.atlas-map-frame')).toHaveAttribute('data-theme', 'overview', { timeout: 30_000 })
   await atlas.getByRole('button', { name: 'Abrir Templo de Salomão no mapa' }).click()
   await expect(atlas.getByRole('complementary', { name: 'Prévia de Templo de Salomão' })).toBeVisible()
   await atlas.getByRole('button', { name: 'Explorar Templo de Salomão em 3D' }).click()
@@ -58,7 +59,7 @@ test('opens the Temple 3D room from the Temple on the map', async ({ page }) => 
 test('opens the illustrated map from Acts, zooms and visits a city view', async ({ page }) => {
   await start(page, 0)
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).click()
-  await page.getByLabel('Livro', { exact: true }).fill('Atos 16:12')
+  await page.getByLabel('Livro ou palavra', { exact: true }).fill('Atos 16:12')
   await page.getByRole('button', { name: 'Buscar', exact: true }).click()
   await page.getByRole('button', { name: 'Viagens de Paulo', exact: true }).click()
   const frame = page.locator('.atlas-map-frame')
@@ -93,7 +94,7 @@ test('opens the illustrated map from Acts, zooms and visits a city view', async 
 test('opens the two Naor profiles from their respective verses in Genesis 11', async ({ page }) => {
   await start(page, 0)
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).click()
-  await page.getByLabel('Livro', { exact: true }).fill('Gênesis 11:24-26')
+  await page.getByLabel('Livro ou palavra', { exact: true }).fill('Gênesis 11:24-26')
   await page.getByRole('button', { name: 'Buscar', exact: true }).click()
   const text = page.getByRole('region', { name: 'Texto do capítulo' })
   const naor = text.getByRole('button', { name: /^Abrir Naor no Atlas/ })
@@ -107,7 +108,7 @@ test('opens the two Naor profiles from their respective verses in Genesis 11', a
 test('opens linked characters, peoples and places from the reading text', async ({ page }) => {
   await start(page, 0)
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).click()
-  await page.getByLabel('Livro', { exact: true }).fill('Gênesis 12:5-6')
+  await page.getByLabel('Livro ou palavra', { exact: true }).fill('Gênesis 12:5-6')
   await page.getByRole('button', { name: 'Buscar', exact: true }).click()
   const text = page.getByRole('region', { name: 'Texto do capítulo' })
   await expect(text.getByRole('button', { name: /^Abrir cananeus no Atlas/ })).toBeVisible()
@@ -185,15 +186,15 @@ test('busca entre coleções, lista os relacionados e preserva filtros ao voltar
   await central.getByRole('button', { name: 'Acontecimentos', exact: true }).click()
   const events = page.getByRole('dialog', { name: 'Acontecimentos', exact: true })
   await events.getByRole('button', { name: 'Linha do tempo' }).click()
-  await expect(events.locator('.atlas-entity-timeline button')).toHaveCount(6)
+  await expect(events.locator('.atlas-entity-timeline button')).toHaveCount(14)
   await events.getByRole('button', { name: 'Galeria' }).click()
-  await expect(events.locator('.atlas-entity-gallery .atlas-entity-image')).toHaveCount(6)
+  await expect(events.locator('.atlas-entity-gallery .atlas-entity-image')).toHaveCount(14)
 })
 
 test('o contexto de Gênesis 12:5 fecha de volta no mesmo leitor', async ({ page }) => {
   await start(page, 7)
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).click()
-  await page.getByLabel('Livro', { exact: true }).fill('Gênesis 12:5')
+  await page.getByLabel('Livro ou palavra', { exact: true }).fill('Gênesis 12:5')
   await page.getByRole('button', { name: 'Buscar', exact: true }).click()
   const reader = page.getByRole('dialog', { name: 'Leitor da Bíblia: Gênesis 12:5' })
   const text = reader.getByRole('region', { name: 'Texto do capítulo' }).locator('sup')

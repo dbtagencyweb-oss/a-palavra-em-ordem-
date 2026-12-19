@@ -5,3 +5,6 @@ declare module 'virtual:trail-outlines' {
   /** Studies (estudo-*): only the fields the store shows, never editorial notes. */
   export const studyMetas: Record<string, unknown>
 }
+
+/** File names in public/audio/sfx (vite.config.ts). */
+declare const __SFX_FILES__: string[]

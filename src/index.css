@@ -273,6 +273,11 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .17 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* On phones, blending the grain re-composites the whole screen every frame; plain, it looks the same. */
+@media (pointer: coarse) {
+  .device::after { mix-blend-mode: normal; opacity: .05; }
+}
+
 /* Drop cap for the first paragraph of an opening card. */
 .drop-cap > p:first-child::first-letter {
   float: left;
@@ -553,6 +558,8 @@
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
   animation: cont-spin 6s linear infinite;
+  /* A layer of its own: turning the light must not repaint the page behind it. */
+  will-change: transform;
 }
 /* The same light, blurred: the glow around it. */
 .continue-glow::after {
@@ -666,6 +673,11 @@
 }
 .bible-lookup-hint { margin: 9px 2px 0; font-size: 12px; line-height: 1.45; color: rgb(243 230 218 / .6); }
 .bible-lookup-hint[data-invalid] { color: #f2b49a; }
+.bible-lookup-words {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin-top: 10px; padding: 0 14px;
+  border-radius: 14px; background: rgb(214 165 143 / .2); color: #fbe3d5; font-size: 14px; font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgb(214 165 143 / .4);
+}
 .bible-lookup-quick {
   display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0;
 }

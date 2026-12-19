@@ -37,7 +37,7 @@ test.beforeEach(async ({ page }) => {
 
 test('no celular a busca abre sem o teclado e só foca o campo ao toque', async ({ page }) => {
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).tap()
-  const field = page.getByLabel('Livro', { exact: true })
+  const field = page.getByLabel('Livro ou palavra', { exact: true })
   await expect(field).toBeVisible()
   await page.waitForTimeout(800)
   expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('INPUT')
@@ -47,7 +47,7 @@ test('no celular a busca abre sem o teclado e só foca o campo ao toque', async 
 
 test('o capítulo pausa quando a cena fala e ao fechar o leitor dentro da lição', async ({ page }) => {
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).tap()
-  await page.getByLabel('Livro', { exact: true }).fill('Gênesis 1')
+  await page.getByLabel('Livro ou palavra', { exact: true }).fill('Gênesis 1')
   await page.getByRole('button', { name: 'Buscar', exact: true }).tap()
   await page.getByRole('button', { name: 'Ouvir capítulo' }).tap()
   await expect.poll(() => chaptersPlaying(page)).toBe(1)

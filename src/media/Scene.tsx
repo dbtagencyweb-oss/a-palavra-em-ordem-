@@ -36,6 +36,7 @@ export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narra
   const [videoMissing, setVideoMissing] = useState(false)
   const [videoEnded, setVideoEnded] = useState(false)
   const advanced = useRef(false)
+  const video = useRef<HTMLVideoElement>(null)
   const voice = useNarration(narracao, { delayMs: SCENE_NARRATION_DELAY_MS })
   const zoomOut = id.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0) % 2 === 0
 
@@ -71,6 +72,16 @@ export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narra
     }
   }, [poster])
 
+  // Phones pause the video when the app goes to the background and do not start it again.
+  useEffect(() => {
+    const resume = () => {
+      const el = video.current
+      if (document.visibilityState === 'visible' && el?.paused && !el.ended) void el.play().catch(() => { /* the poster stays */ })
+    }
+    document.addEventListener('visibilitychange', resume)
+    return () => document.removeEventListener('visibilitychange', resume)
+  }, [])
+
   const sources = videoSources(id)
 
   return (
@@ -90,6 +101,7 @@ export function Scene({ id, legenda, referencia, onNext, tint = '#14161f', narra
         {posterOk && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
         {!stillScene && !reduced && !videoMissing && (
           <motion.video
+            ref={video}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${videoOk ? 'opacity-100' : 'opacity-0'}`}
             animate={{ scale: videoEnded && narracao ? (zoomOut ? 1.015 : 1.13) : zoomOut ? 1.13 : 1 }}
             transition={videoEnded && narracao ? { duration: 4.5, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' } : { duration: 0 }}

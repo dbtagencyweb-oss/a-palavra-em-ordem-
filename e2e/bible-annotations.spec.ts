@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 async function openReference(page: Page, reference: string) {
   await page.getByTestId('barra-inferior').getByRole('button', { name: 'Buscar na Bíblia' }).click()
-  await page.getByLabel('Livro', { exact: true }).fill(reference)
+  await page.getByLabel('Livro ou palavra', { exact: true }).fill(reference)
   await page.getByRole('button', { name: 'Buscar', exact: true }).click()
   return page.getByRole('region', { name: 'Texto do capítulo' })
 }

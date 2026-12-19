@@ -49,6 +49,7 @@ import { BibleLookup } from './ui/BibleLookup'
 import { PASSAGE_PARAM } from './ui/shareLinks'
 import { parseBibleLookup } from './content/readingLink'
 import { NowPlaying } from './ui/NowPlaying'
+import { SongPlayer } from './louvores/SongPlayer'
 import { readerAudio } from './sound/readerAudio'
 import { InstallApp } from './ui/InstallApp'
 import { AppUpdateNotice } from './ui/AppUpdateNotice'
@@ -83,7 +84,7 @@ type Route =
   | { name: 'obrigado' }
   | { name: 'biblia'; tab?: 'progresso'; fromGuide?: boolean; fromGuiaVerbo?: boolean }
   | { name: 'downloads' }
-  | { name: 'louvores' }
+  | { name: 'louvores'; track?: string }
   | { name: 'estudos'; fromGuide?: boolean; featured?: string }
   | { name: 'grupo' }
   | { name: 'minha_igreja' }
@@ -459,7 +460,7 @@ export function App() {
       )
       break
     case 'louvores':
-      screen = <LouvoresScreen onBack={() => go({ name: 'home' })} onOffer={openOffer} />
+      screen = <LouvoresScreen key={route.track ?? 'louvores'} initialTrack={route.track} onBack={() => go({ name: 'home' })} onOffer={openOffer} />
       break
     case 'downloads':
       screen = (
@@ -724,6 +725,7 @@ export function App() {
       )}
       <QuickMenu open={menuOpen} onClose={() => setMenuOpen(false)} onNavigate={(destination) => go({ name: destination })} />
       {!lessonView && <NowPlaying aboveNav={isTab(route.name) || route.name === 'profile' || route.name === 'biblia'} belowHeader={route.name === 'home'} />}
+      <SongPlayer hidden={lessonView} aboveNav={isTab(route.name) || route.name === 'profile' || route.name === 'biblia'} />
       <BibleLookup open={bibleLookupOpen} reference={sharedPassage} onClose={() => { setBibleLookupOpen(false); setSharedPassage(null) }} onToday={() => {
         const at = journeyNext(progress, paidAccess)
         const trailId = at && at.trail.id !== MAPA.id ? at.trail.id : undefined

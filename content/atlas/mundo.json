@@ -1,0 +1,41 @@
+{
+  "oeste": 6.0,
+  "leste": 52.4,
+  "norte": 52.3,
+  "sul": 26.2,
+  "peca": 512,
+  "base": 2048,
+  "niveis": [
+    [
+      0,
+      0,
+      4,
+      3
+    ],
+    [
+      0,
+      0,
+      8,
+      5
+    ],
+    [
+      8,
+      4,
+      14,
+      8
+    ],
+    [
+      16,
+      12,
+      24,
+      18
+    ],
+    [
+      38,
+      22,
+      44,
+      28
+    ]
+  ],
+  "creditoRelevo": "Relevo: AWS Terrain Tiles (SRTM, GMTED2010, ETOPO1)"
+}

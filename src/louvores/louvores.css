@@ -1,0 +1,165 @@
+/* Louvores: the music library in the reader's midnight palette (deep blue, a discreet lilac, desaturated copper). */
+.lv-screen, .sheet-panel.lv-full, .sheet-panel.lv-sheet {
+  --lv-bg: #0d101d;
+  --lv-bg-2: #1c2235;
+  --lv-surface: rgba(255, 255, 255, .045);
+  --lv-surface-2: rgba(255, 255, 255, .08);
+  --lv-line: rgba(255, 255, 255, .08);
+  --lv-lilac: #8e88a3;
+  --lv-lilac-deep: #555164;
+  --lv-copper: #d6a58f;
+  --lv-copper-deep: #a6755e;
+  --lv-text: #f6efe6;
+  --lv-muted: #b9b3c6;
+  color: var(--lv-text);
+  font-family: var(--font-interface);
+}
+.lv-screen {
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(85, 81, 100, .55), transparent 60%),
+    radial-gradient(90% 50% at -10% 10%, rgba(166, 117, 94, .16), transparent 60%),
+    linear-gradient(180deg, var(--lv-bg-2), var(--lv-bg) 420px);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.lv-screen[data-player] { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
+.lv-wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.lv-screen button:focus-visible, .lv-screen input:focus-visible, .lv-full button:focus-visible, .lv-full input:focus-visible, .lv-sheet button:focus-visible {
+  outline: 2px solid var(--lv-copper); outline-offset: 2px;
+}
+
+.lv-top { display: flex; align-items: center; gap: 8px; min-height: 56px; margin: 0 -8px; padding-top: env(safe-area-inset-top); }
+.lv-top-eyebrow { margin-left: auto; padding: 4px 10px; border: 1px solid rgba(214, 165, 143, .35); border-radius: 999px; color: var(--lv-copper); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.lv-icon-btn { position: relative; display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--lv-text); }
+.lv-icon-btn:hover { background: var(--lv-surface-2); }
+.lv-icon-btn[aria-pressed='true'] { color: var(--lv-copper); }
+.lv-hero { padding: 6px 0 14px; }
+.lv-title { font-family: var(--font-display, inherit); font-size: 30px; line-height: 1.08; letter-spacing: -.01em; }
+.lv-muted { color: var(--lv-muted); font-size: 14px; line-height: 1.45; }
+.lv-kicker { color: var(--lv-copper); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lv-meta { margin-top: 6px; color: var(--lv-muted); font-size: 13px; }
+.lv-h3 { margin-bottom: 10px; font-size: 17px; font-weight: 700; }
+.lv-section { margin-top: 22px; }
+.lv-pad { padding: 14px 4px; }
+.lv-link { color: var(--lv-copper); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(214, 165, 143, .4); text-underline-offset: 3px; min-height: 32px; }
+.lv-danger { color: #f0a89a; }
+.lv-inline-actions { display: flex; gap: 16px; margin-top: 8px; font-size: 13.5px; }
+.lv-row-copy .lv-draft { margin: 0 6px 0 0; vertical-align: 0; }
+.lv-draft { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: rgba(142, 136, 163, .22); color: #d7d1e6; font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .03em; vertical-align: 2px; }
+
+/* Search and tabs */
+.lv-search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px 0 14px; border: 1px solid var(--lv-line); border-radius: 16px; background: var(--lv-surface); color: var(--lv-muted); }
+.lv-search:focus-within { border-color: rgba(214, 165, 143, .55); }
+.lv-search input { flex: 1; min-width: 0; height: 46px; background: transparent; color: var(--lv-text); font-size: 15px; outline: none; }
+.lv-search input::placeholder { color: #8d879c; }
+.lv-search input::-webkit-search-cancel-button { display: none; }
+.lv-tabs { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+.lv-tabs::-webkit-scrollbar { display: none; }
+.lv-tab { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--lv-line); border-radius: 999px; background: var(--lv-surface); color: var(--lv-muted); font-size: 14px; font-weight: 600; }
+.lv-tab[aria-selected='true'] { border-color: transparent; background: linear-gradient(140deg, #f1dace, #c78e72); color: #1c2235; }
+.lv-tabs-small .lv-tab { min-height: 36px; padding: 0 13px; font-size: 13px; }
+
+/* Covers */
+.lv-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 1; border-radius: 14px; background: linear-gradient(150deg, #34394d, #1c2235); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .8); }
+.lv-cover img { width: 100%; height: 100%; object-fit: cover; }
+.lv-cover-missing { display: grid; place-items: center; border: 1px dashed rgba(214, 165, 143, .35); background: linear-gradient(150deg, #2a2b3d, #161a2a); }
+.lv-cover-missing span { padding: 6px; color: #a8a2b8; font: 600 10.5px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; word-break: break-word; }
+.lv-genre-art { display: grid; place-items: center; background: linear-gradient(150deg, #555164, #1c2235 75%); color: var(--lv-copper); }
+
+/* Featured albums carousel and grids */
+.lv-featured { display: grid; grid-auto-columns: min(72%, 260px); grid-auto-flow: column; gap: 14px; margin: 0 -20px; padding: 2px 20px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+.lv-featured::-webkit-scrollbar { display: none; }
+.lv-feature, .lv-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left; scroll-snap-align: start; }
+.lv-feature .lv-cover { border-radius: 20px; }
+.lv-feature strong, .lv-tile strong { margin-top: 6px; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.lv-feature small, .lv-tile small { color: var(--lv-muted); font-size: 12.5px; }
+.lv-feature:hover .lv-cover, .lv-tile:hover .lv-cover { transform: translateY(-2px); }
+.lv-cover { transition: transform .2s ease; }
+.lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; }
+.lv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-chip { min-height: 40px; padding: 0 15px; border: 1px solid var(--lv-line); border-radius: 12px; background: linear-gradient(140deg, rgba(85, 81, 100, .45), rgba(255, 255, 255, .03)); color: var(--lv-text); font-size: 14px; font-weight: 600; }
+.lv-chip:hover { border-color: rgba(214, 165, 143, .45); }
+.lv-chip-ref { border-color: rgba(214, 165, 143, .35); background: rgba(166, 117, 94, .14); color: #f3d6c6; }
+
+/* Track rows */
+.lv-tracks, .lv-lists, .lv-queue { display: flex; flex-direction: column; gap: 2px; }
+.lv-track { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 4px 0 4px 4px; border-radius: 14px; }
+.lv-track:hover { background: var(--lv-surface); }
+.lv-track[data-current] .lv-row-copy strong { color: var(--lv-copper); }
+.lv-track-play { position: relative; flex: none; width: 52px; height: 52px; border-radius: 10px; }
+.lv-row-cover { width: 52px; height: 52px; border-radius: 10px; }
+.lv-track-state { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; background: rgba(13, 16, 29, .38); color: #fff8ec; opacity: 0; transition: opacity .15s; }
+.lv-track-state b { font-size: 14px; }
+.lv-track-play:hover .lv-track-state, .lv-track-play:focus-visible .lv-track-state, .lv-track-play[aria-pressed='true'] .lv-track-state, .lv-track-play[data-locked] .lv-track-state { opacity: 1; }
+.lv-track-play[aria-pressed='true'] .lv-track-state { background: rgba(13, 16, 29, .55); }
+.lv-track-state .now-playing-eq { color: var(--lv-copper); }
+.lv-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 6px 4px; border-radius: 14px; text-align: left; }
+.lv-row:hover { background: var(--lv-surface); }
+.lv-row-copy { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; min-height: 52px; padding: 0 8px; text-align: left; }
+.lv-row-copy strong { overflow: hidden; font-size: 15px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.lv-row-copy small { overflow: hidden; color: var(--lv-muted); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+.lv-duration { flex: none; color: var(--lv-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* Play buttons */
+.lv-playbar { display: flex; align-items: center; gap: 10px; margin: 16px 0 6px; }
+.lv-play-big { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: linear-gradient(140deg, #f1dace, #c78e72); color: #1c2235; font-size: 15px; font-weight: 750; box-shadow: 0 10px 22px -12px rgba(199, 142, 114, .9); }
+.lv-pill-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--lv-line); border-radius: 999px; background: var(--lv-surface); color: var(--lv-text); font-size: 14px; font-weight: 600; }
+.lv-round-btn { display: inline-grid; flex: none; place-items: center; width: 46px; height: 46px; border: 1px solid var(--lv-line); border-radius: 999px; background: var(--lv-surface); color: var(--lv-text); }
+.lv-round-btn[aria-pressed='true'] { border-color: rgba(214, 165, 143, .5); color: var(--lv-copper); }
+.lv-round-btn:disabled { opacity: .45; }
+
+/* Album, genre, playlist and song pages */
+.lv-collection-head, .lv-song-head { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; }
+.lv-collection-head > .lv-cover { width: min(62vw, 240px); align-self: center; border-radius: 20px; }
+.lv-song-cover { width: min(74vw, 300px); align-self: center; border-radius: 22px; }
+.lv-collection-copy { min-width: 0; }
+.lv-devotional { padding: 14px 16px; border-left: 3px solid var(--lv-copper-deep); border-radius: 4px 14px 14px 4px; background: var(--lv-surface); color: #e9e2ef; font-size: 15px; line-height: 1.55; }
+.lv-lyrics-static { color: #e9e2ef; font-size: 16px; line-height: 1.7; }
+.lv-locked-line { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px dashed rgba(214, 165, 143, .4); border-radius: 14px; color: #f3d6c6; font-size: 14px; text-align: left; }
+.lv-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 18px; border: 1px dashed var(--lv-line); border-radius: 20px; text-align: center; }
+.lv-empty h3 { font-size: 18px; }
+.lv-empty-icon { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 999px; background: rgba(166, 117, 94, .18); color: var(--lv-copper); }
+.lv-locked { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; padding: 18px; border: 1px solid rgba(214, 165, 143, .3); border-radius: 20px; background: linear-gradient(140deg, rgba(85, 81, 100, .45), rgba(166, 117, 94, .12)); }
+.lv-locked h3 { font-size: 18px; }
+.lv-new { display: flex; gap: 8px; }
+.lv-new input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 1px solid var(--lv-line); border-radius: 14px; background: var(--lv-surface); color: var(--lv-text); font-size: 15px; outline: none; }
+.lv-new input:focus { border-color: rgba(214, 165, 143, .55); }
+
+/* Sheets */
+.sheet-panel.lv-sheet { background: linear-gradient(180deg, #232839, #151a2a); }
+.lv-menu { display: flex; flex-direction: column; gap: 2px; }
+.lv-menu-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--lv-line); }
+.lv-menu-head strong, .lv-menu-title { font-size: 16px; }
+.lv-menu-title { margin-bottom: 10px; }
+.lv-menu > button { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 6px; border-radius: 12px; color: var(--lv-text); font-size: 15px; text-align: left; }
+.lv-menu > button:hover { background: var(--lv-surface-2); }
+.lv-menu > button:disabled { opacity: .55; }
+.lv-menu > button small { margin-left: auto; color: var(--lv-muted); font-size: 12.5px; }
+.lv-menu > button svg { color: var(--lv-copper); }
+.lv-menu .lv-new { margin-bottom: 8px; }
+
+/* Mini player (shares the reader's .now-playing frame) */
+.lv-mini { z-index: 17; overflow: hidden; }
+.lv-mini-open { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; border-radius: 16px; text-align: left; }
+.lv-mini-open:hover { background: rgba(255, 255, 255, .05); }
+.lv-mini-cover { width: 44px; height: 44px; flex: none; border-radius: 10px; box-shadow: none; }
+.lv-mini-cover.lv-cover-missing span { font-size: 7px; }
+
+/* Desktop */
+@container (min-width: 900px) {
+  .lv-title { font-size: 40px; }
+  .lv-wrap { padding: 0 36px; }
+  .lv-featured { grid-auto-columns: 240px; margin: 0; padding: 2px 0 8px; }
+  .lv-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .lv-collection-head, .lv-song-head { flex-direction: row; align-items: flex-end; gap: 28px; }
+  .lv-collection-head > .lv-cover { width: 240px; align-self: auto; }
+  .lv-song-cover { width: 280px; align-self: auto; }
+  .lv-screen[data-player] { padding-bottom: 120px; }
+}
+
+/* Bible reader: songs that draw on this chapter (follows the reader's own light or dark theme). */
+.reader-songs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.reader-song-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid rgba(166, 117, 94, .45); border-radius: 999px; background: rgba(166, 117, 94, .1); color: inherit; font-size: 13.5px; text-align: left; }
+.reader-song-chip svg { flex: none; color: #b97f63; }
+.reader-song-chip strong { font-weight: 700; }
+.reader-song-chip[aria-pressed='true'] { background: rgba(166, 117, 94, .2); }
+.reader-song-chip:focus-visible { outline: 2px solid #c78e72; outline-offset: 2px; }

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useContext, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { motion } from 'framer-motion'
-import { AtlasPlacesMap, hasAtlasPoint } from './AtlasPlacesMap'
+import { AtlasPlacesMap, hasAtlasPoint, type PausedTour } from './AtlasPlacesMap'
 import type { AtlasMapId } from '../content/atlasMaps'
 import {
   characterEras, findCharacters, getCharacter, testaments,
@@ -40,7 +40,7 @@ type Page =
   | { type: 'world'; world: AtlasWorld }
   | { type: 'context'; scope: AtlasScope }
   | { type: 'map'; place: CharacterPlace; day: number; region?: boolean }
-  | { type: 'places-map'; selected?: string; mapId?: AtlasMapId }
+  | { type: 'places-map'; selected?: string; mapId?: AtlasMapId; /** Guided tour left to read something. */ tour?: PausedTour }
   | { type: 'scripture'; reference: string; chapters: PassageChapter[] }
 
 function pageKey(page: Page) {
@@ -236,9 +236,10 @@ function AtlasContent({ entry, open, onClose, onLesson }: AtlasProps) {
           ) : (
             <div className="atlas-scroll" ref={scroll}>
               {page.type === 'places-map' && <AtlasPlacesMap index={index} selected={page.selected} mapId={page.mapId}
+                tour={page.tour} onTourPause={(tour) => setPages((stack) => [...stack.slice(0, -1), { ...page, tour }])}
                 titleRef={title} onOpen={showEntity} onRead={showScripture} onMapChange={(mapId) => {
                   if (mapId === page.mapId) return
-                  const changed = { ...page, mapId }
+                  const changed = { ...page, mapId, tour: undefined }
                   positions.current.set(changed, scroll.current?.scrollTop ?? 0)
                   setPages((stack) => [...stack.slice(0, -1), changed])
                 }} />}

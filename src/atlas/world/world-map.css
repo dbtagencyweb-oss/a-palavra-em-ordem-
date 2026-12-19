@@ -1,0 +1,130 @@
+/* The single Bible world map. */
+.world-map { position: absolute; inset: 0; overflow: hidden; contain: layout paint; background: #16283a; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; outline-offset: -4px; }
+.world-map[data-dragging] { cursor: grabbing; }
+.world-canvas, .world-canvas canvas, .world-routes, .world-pins { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world-canvas { opacity: 0; transition: opacity .5s ease; }
+.world-map[data-ready='true'] .world-canvas { opacity: 1; }
+.world-map:not([data-ready='true']) :is(.world-routes, .world-pins) { visibility: hidden; }
+.world-routes, .world-pins { pointer-events: none; }
+/* A soft dark rim, so names near the border stay readable. */
+.world-map::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 46px rgb(12 18 30 / .42); }
+.world-loading { position: absolute; inset: auto 0 45%; text-align: center; font-size: .85rem; font-weight: 700; color: #f3d6c6; }
+
+.world-route, .world-route-shadow { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 9; }
+.world-route-shadow { stroke: rgb(28 22 30 / .72); stroke-width: 7; }
+.world-route { stroke: #fff2d2; stroke-width: 4; }
+.world-walker { fill: #fff6e0; stroke: var(--route); stroke-width: 4; }
+
+.world-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.world-pin[data-state='off'] { visibility: hidden; }
+.world-pin button { position: absolute; left: -22px; top: -22px; display: flex; min-width: 44px; height: 44px; align-items: center; pointer-events: auto; }
+.world-pin[data-side='left'] button { left: auto; right: -22px; flex-direction: row-reverse; }
+.world-pin i { flex: none; width: 13px; height: 13px; margin-inline: 15.5px 5px; border: 2px solid #fff4e6; border-radius: 50%; background: var(--atlas-map-accent); box-shadow: 0 0 0 1.5px rgb(30 26 38 / .62), 0 2px 5px rgb(0 0 0 / .45); transition: scale .2s ease; }
+.world-pin[data-side='left'] i { margin-inline: 5px 15.5px; }
+.world-pin-name { padding: 2px 6px; border-radius: 7px; font-size: 11.5px; font-weight: 750; line-height: 1.3; white-space: nowrap; color: #fff7ea; background: rgb(27 25 36 / .64); }
+.world-pin[data-state='dot'] .world-pin-name { display: none; }
+.world-pin[data-region] .world-pin-name { font-family: var(--font-literary); font-size: 13px; font-style: italic; font-weight: 600; }
+.world-pin button:hover i { scale: 1.25; }
+.world-pin button:focus-visible { outline: none; }
+.world-pin button:focus-visible .world-pin-name, .world-pin[data-active='true'] .world-pin-name { color: #26222f; background: #fbe6d4; }
+.world-pin button:focus-visible i, .world-pin[data-active='true'] i { scale: 1.3; box-shadow: 0 0 0 4px color-mix(in srgb, var(--atlas-map-accent) 70%, transparent), 0 2px 5px rgb(0 0 0 / .45); }
+.world-pin-icon { display: grid; flex: none; width: 30px; height: 30px; margin-inline: 7px 3px; place-items: center; border: 1.5px solid #ffe1ac; border-radius: 10px; color: #ffe3b5; background: #7a4a35; }
+.world-pin[data-side='left'] .world-pin-icon { margin-inline: 3px 7px; }
+/* Stops of a journey: small diamonds. */
+.world-stop i { width: 10px; height: 10px; margin-inline: 17px 7px; rotate: 45deg; border-width: 1.5px; border-radius: 2px; background: #fff2d2; border-color: var(--atlas-map-accent); }
+.world-stop[data-side='left'] i { margin-inline: 7px 17px; }
+
+/* Balloons: the picture of a place, pinned to its ground. */
+.world-balloon { position: absolute; left: 22px; bottom: 30px; width: 52px; height: 52px; translate: -50% 0; border: 2.5px solid #fff4e6; border-radius: 50%; background: var(--atlas-map-accent); box-shadow: 0 6px 14px -4px rgb(0 0 0 / .6); transform-origin: 50% calc(100% + 8px); }
+.world-pin[data-side='left'] .world-balloon { left: auto; right: 22px; translate: 50% 0; }
+.world-balloon::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 10px; height: 7px; translate: -50% 0; background: #fff4e6; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.world-balloon img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.world-balloon b { position: absolute; right: -7px; top: -5px; display: grid; min-width: 22px; height: 22px; place-items: center; border: 2px solid #fff4e6; border-radius: 11px; font-size: .68rem; color: #fff; background: var(--atlas-map-accent); }
+.world-pin[data-active='true'] .world-balloon { width: 66px; height: 66px; }
+.world-pin:not([data-balloon='true']) .world-balloon { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .world-pin:not([data-state='off'])[data-balloon='true'] .world-balloon { animation: world-balloon-in .5s cubic-bezier(.2, .9, .3, 1.35) both; }
+  @keyframes world-balloon-in { from { opacity: 0; transform: scale(.2); } }
+}
+
+/* The frame around it: taller than the old panorama, and able to take the whole screen. */
+.atlas-map-frame[data-world] { aspect-ratio: auto; height: min(64dvh, 560px); max-height: none; background: #16283a; }
+.atlas-map-frame[data-world][data-theme] .atlas-map-tools { top: .55rem; right: .55rem; bottom: auto; flex-direction: column; translate: none; }
+.atlas-map-frame[data-world][data-theme] .atlas-map-tools button { width: 44px; min-height: 44px; }
+.atlas-map-frame[data-world] .atlas-map-tools button[aria-expanded='true'] { background: #f2c6ab; color: #222231; }
+.atlas-map-frame[data-world][data-theme] .atlas-map-popup { left: .45rem; width: min(calc(100% - 4.4rem), 17rem); z-index: 5; }
+.atlas-map-frame[data-expanded] { position: fixed; z-index: 60; inset: 0; width: 100%; height: 100dvh; margin: 0; border-radius: 0; box-shadow: none; }
+.atlas-map-frame[data-expanded][data-theme] .atlas-map-popup { top: calc(env(safe-area-inset-top) + 10px); left: 10px; width: min(calc(100% - 76px), 20rem); }
+.atlas-map-frame[data-expanded][data-theme] .atlas-map-tools { top: calc(env(safe-area-inset-top) + 66px); right: 10px; }
+.atlas-map-frame[data-touring][data-theme] .atlas-map-tools { top: calc(env(safe-area-inset-top) + 10px); }
+.world-close { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top) + 10px); right: 10px; display: grid; width: 48px; height: 48px; place-items: center; border-radius: 16px; color: #f6d9c8; background: rgb(28 26 36 / .78); }
+.world-dock { position: absolute; z-index: 4; inset: auto 0 10px; display: grid; gap: 10px; pointer-events: none; }
+.world-dock > * { pointer-events: auto; }
+.atlas-map-frame[data-expanded] .world-dock { bottom: calc(env(safe-area-inset-bottom) + 12px); }
+.world-chips { display: flex; gap: 8px; padding-inline: 12px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.world-chips::-webkit-scrollbar { display: none; }
+.world-chips button { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 15px; font-size: .84rem; font-weight: 750; white-space: nowrap; color: #f6e2d4; background: rgb(28 26 36 / .8); }
+.world-chips button:first-child { padding-inline: 14px; }
+.world-chips b { display: grid; width: 28px; height: 28px; place-items: center; border: 1.5px solid #fff4e6; border-radius: 50%; font-size: .76rem; color: #fff; background: var(--atlas-map-accent); }
+.world-chips button[aria-pressed='true'] { color: #222231; background: #f2c6ab; }
+.world-start { display: inline-flex; align-items: center; justify-self: start; gap: 9px; min-height: 48px; margin-left: 12px; padding: 0 18px 0 14px; border-radius: 16px; font-size: .92rem; font-weight: 800; color: #26222f; background: #f2c6ab; box-shadow: 0 10px 22px -12px #000c; }
+.world-start small { font-size: .74rem; font-weight: 650; opacity: .78; }
+.world-layers { position: absolute; z-index: 6; top: .55rem; right: calc(.55rem + 58px); display: grid; width: min(15.5rem, calc(100% - 5rem)); padding: 6px; border-radius: 18px; color: #f6e2d4; background: rgb(28 26 36 / .92); box-shadow: 0 18px 34px -16px #000c; }
+.atlas-map-frame[data-expanded] .world-layers { top: calc(env(safe-area-inset-top) + 66px); right: 68px; }
+.atlas-map-frame[data-touring] .world-layers { top: calc(env(safe-area-inset-top) + 10px); }
+.world-layers button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 12px; font-size: .86rem; font-weight: 650; text-align: left; }
+.world-layers button:hover { background: rgb(255 255 255 / .07); }
+.world-layers i { position: relative; flex: none; width: 40px; height: 24px; border-radius: 12px; background: #5b5563; transition: background-color .2s ease; }
+.world-layers i::after { content: ''; position: absolute; inset: 3px auto 3px 3px; width: 18px; border-radius: 50%; background: #fff8ef; transition: translate .2s ease; }
+.world-layers button[aria-checked='true'] i { background: #c98767; }
+.world-layers button[aria-checked='true'] i::after { translate: 16px 0; }
+
+/* Guided tour: a card at the bottom on phones, at the left on wide screens. */
+.world-tour { position: absolute; z-index: 5; inset: auto 8px calc(env(safe-area-inset-bottom) + 8px); display: flex; flex-direction: column; max-height: 54%; overflow: hidden; border-radius: 24px; color: #33282a; background: #fffaf4; box-shadow: 0 -14px 40px -18px #000a; outline: none; }
+.world-tour-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 14px; }
+.world-tour-body > :not(.world-tour-art) { margin-inline: 18px; }
+.world-tour-art { position: relative; display: grid; height: 136px; place-items: center; overflow: hidden; color: #a6755e; background: #efe0d2; }
+.world-tour-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.world-tour-heading { margin-top: 14px; }
+.world-tour-heading > span { font-size: .78rem; font-weight: 750; color: #8a5238; }
+.world-tour h2 { margin-top: 1px; font: 650 1.5rem/1.12 var(--font-literary); color: #26222f; }
+.world-tour-body > p { margin-top: 8px; font-size: .95rem; line-height: 1.5; }
+.world-tour blockquote { margin-top: 14px; padding: 12px 14px 4px; border-radius: 16px; background: #f5e8db; }
+.world-tour blockquote p { font: 500 1.05rem/1.45 var(--font-literary); }
+.world-tour blockquote button { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; width: 100%; min-height: 44px; font-size: .82rem; text-align: left; }
+.world-tour cite { font-style: normal; font-weight: 800; color: #6e3f2a; }
+.world-tour blockquote small { color: #7a6256; }
+.world-tour blockquote span { margin-left: auto; font-weight: 750; color: #854a31; }
+.world-tour aside { margin-top: 14px; font-size: .9rem; line-height: 1.45; }
+.world-tour aside strong { color: #8a5238; }
+.world-tour-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.world-tour-more button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 6px; border-radius: 22px; font-size: .84rem; font-weight: 700; color: #4b342b; background: #f1e3d7; }
+.world-tour-more img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.world-tour-close { position: absolute; top: 8px; right: 8px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: #fff4e6; background: rgb(28 26 36 / .72); }
+.world-tour-steps { display: grid; flex: none; grid-template-columns: auto 1fr; gap: 10px; padding: 12px 14px 14px; position: relative; border-top: 1px solid #eadaca; }
+.world-tour-steps progress { position: absolute; inset: -2px 0 auto; width: 100%; height: 3px; appearance: none; border: 0; background: transparent; }
+.world-tour-steps progress::-webkit-progress-bar { background: transparent; }
+.world-tour-steps progress::-webkit-progress-value { background: #b8663f; transition: width .4s ease; }
+.world-tour-steps progress::-moz-progress-bar { background: #b8663f; }
+.world-tour-steps button { min-height: 48px; padding: 0 18px; border-radius: 16px; font-size: .92rem; font-weight: 800; color: #5b3a2b; background: #f1e3d7; }
+.world-tour-steps button:disabled { opacity: .45; }
+.world-tour-steps button:last-child { color: #fff4e6; background: #222231; }
+.world-tour button:focus-visible, .world-start:focus-visible, .world-layers button:focus-visible { outline: 2px solid #b8663f; outline-offset: 2px; }
+@media (max-height: 680px) and (max-width: 759px) {
+  .world-tour { max-height: 62%; }
+  .world-tour-art { height: 88px; }
+  .world-tour-steps { padding-block: 8px 10px; }
+}
+@media (min-width: 760px) {
+  .world-tour { inset: 16px auto 16px 16px; width: 384px; max-height: none; }
+  .world-tour-art { height: 216px; }
+  .world-tour-body { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world-tour { animation: world-tour-in .45s cubic-bezier(.2, .8, .3, 1) both; }
+  .world-tour-art img { animation: world-tour-art .5s ease both; }
+  @keyframes world-tour-in { from { opacity: 0; transform: translateY(30px); } }
+  @keyframes world-tour-art { from { opacity: 0; } }
+}
+.world-chips button:focus-visible, .world-close:focus-visible { outline: 2px solid #fff2d2; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .world-canvas, .world-pin i, .world-layers i, .world-layers i::after { transition: none; } }

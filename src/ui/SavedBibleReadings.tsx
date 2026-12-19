@@ -2,7 +2,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { livros } from '../content'
 import { loadBibleText, type BibleText } from '../content/bibleText'
-import { highlightColors, verseKey, type HighlightColor, type VerseMark } from '../game/verseMarks'
+import { highlightColors, verseKey, verseSpans, type HighlightColor, type VerseMark, type WordRange } from '../game/verseMarks'
+import { bibleWords } from '../sound/bibleWords'
 import { useProgress } from '../store/ProgressContext'
 import { BibleReader } from './BibleReader'
 import { ReadingBookmarks } from './ReadingBookmarks'
@@ -10,12 +11,19 @@ import { CheckIcon } from './icons'
 import { VerseAnnotationSheet, verseHighlightPalette } from './VerseAnnotationSheet'
 import './SavedReadings.css'
 
+/** A saved card: a whole verse, or a stretch of one. */
+type Saved = VerseMark & { range?: WordRange }
+
 export function SavedBibleReadings({ backLabel }: { backLabel: string }) {
   const { progress } = useProgress()
   const reduced = useReducedMotion()
   const [color, setColor] = useState<HighlightColor | 'all'>('all')
-  const [selected, setSelected] = useState<{ mark: VerseMark; action: 'read' | 'edit' } | null>(null)
+  const [selected, setSelected] = useState<{ mark: Saved; action: 'read' | 'edit' } | null>(null)
   const all = useMemo(() => Object.values(progress.verseMarks)
+    .flatMap((mark): Saved[] => [mark, ...verseSpans(mark.spans).map(({ start, end, color, note, updatedAt }) => ({
+      bookId: mark.bookId, chapter: mark.chapter, verse: mark.verse, range: { start, end },
+      color: { value: color, updatedAt }, note: { value: note, updatedAt },
+    }))])
     .filter((mark) => mark.color?.value || mark.note?.value)
     .sort((a, b) => lastEdit(b).localeCompare(lastEdit(a))), [progress.verseMarks])
   const marks = all.filter((mark) => color === 'all' || mark.color?.value === color)
@@ -24,6 +32,12 @@ export function SavedBibleReadings({ backLabel }: { backLabel: string }) {
   const bookIds = [...new Set(all.map((mark) => mark.bookId))].join(',')
   const texts = useBookTexts(bookIds)
   const verseOf = (mark: VerseMark) => texts[mark.bookId]?.[mark.chapter]?.find(([number]) => number === mark.verse)?.[1]
+  const excerptOf = (mark: Saved) => {
+    const verse = verseOf(mark)
+    if (!verse || !mark.range) return verse
+    const words = bibleWords(verse)
+    return verse.slice(words[mark.range.start]?.start, words[mark.range.end - 1]?.end)
+  }
   const selectedMark = selected?.mark
   const selectedBook = selectedMark && livros.find((book) => book.id === selectedMark.bookId)
 
@@ -31,7 +45,7 @@ export function SavedBibleReadings({ backLabel }: { backLabel: string }) {
     <div className="pb-6">
       <ReadingBookmarks />
       {all.length > 0 && <p className="saved-summary">
-        <strong>{all.length}</strong> {all.length === 1 ? 'versículo guardado' : 'versículos guardados'}
+        <strong>{all.length}</strong> {all.length === 1 ? 'destaque guardado' : 'destaques guardados'}
         {notes > 0 && <> · <strong>{notes}</strong> {notes === 1 ? 'nota' : 'notas'}</>}
       </p>}
       <div className="saved-filter" role="group" aria-label="Filtrar por cor">
@@ -55,7 +69,7 @@ export function SavedBibleReadings({ backLabel }: { backLabel: string }) {
         <div className="saved-empty">
           <img src="/media/ui/logo-cobre-160.png" alt="" width={52} height={51} loading="lazy" />
           <strong>{color === 'all' ? 'Seus destaques aparecem aqui' : `Nada marcado para ${verseHighlightPalette[color].purpose.toLowerCase()}`}</strong>
-          <p>{color === 'all' ? 'Toque no número de um versículo no leitor para marcá-lo ou escrever uma nota.' : 'Nenhum versículo marcado com esta cor.'}</p>
+          <p>{color === 'all' ? 'No leitor, segure e arraste sobre as palavras, ou toque no número do versículo, para marcar ou escrever uma nota.' : 'Nenhum versículo marcado com esta cor.'}</p>
         </div>
       ) : (
         <ul className="saved-list">
@@ -65,15 +79,15 @@ export function SavedBibleReadings({ backLabel }: { backLabel: string }) {
             if (!book) return null
             const paint = mark.color?.value && verseHighlightPalette[mark.color.value]
             const date = paint ? mark.color?.updatedAt : mark.note?.updatedAt
-            const verse = verseOf(mark)
-            return <motion.li key={verseKey(mark)} layout={!reduced} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+            const verse = excerptOf(mark)
+            return <motion.li key={`${verseKey(mark)}${mark.range ? `:${mark.range.start}-${mark.range.end}` : ''}`} layout={!reduced} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <article className="saved-card" data-painted={paint ? true : undefined}
                 style={paint ? { '--paint': paint.fill, '--paint-ring': paint.border } as CSSProperties : undefined}>
                 <header>
-                  <h3>{book.nome} {mark.chapter}:{mark.verse}</h3>
+                  <h3>{book.nome} {mark.chapter}:{mark.verse}{mark.range && <small className="saved-card-part"> · trecho</small>}</h3>
                   {paint && <span className="saved-card-purpose">{paint.purpose}</span>}
                 </header>
-                {verse && <p className="saved-card-verse"><span>{verse}</span></p>}
+                {verse && <p className="saved-card-verse"><span>{mark.range ? `“${verse}”` : verse}</span></p>}
                 {mark.note?.value && <p className="saved-card-note">{mark.note.value}</p>}
                 {date && <p className="saved-card-date">{paint ? 'Marcado em' : 'Anotado em'} <time dateTime={date}>{new Date(date).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '')}</time></p>}
                 <footer>
@@ -87,7 +101,7 @@ export function SavedBibleReadings({ backLabel }: { backLabel: string }) {
         </ul>
       )}
       {selected && selectedBook && selectedMark && (selected.action === 'edit' ? (
-        <VerseAnnotationSheet reference={selectedMark} startWithNote label={`${selectedBook.nome} ${selectedMark.chapter}:${selectedMark.verse}`}
+        <VerseAnnotationSheet reference={selectedMark} initialRange={selectedMark.range} startWithNote label={`${selectedBook.nome} ${selectedMark.chapter}:${selectedMark.verse}`}
           text={verseOf(selectedMark)} onClose={() => setSelected(null)} />
       ) : (
         <BibleReader book={selectedBook} open onClose={() => setSelected(null)} passageBackLabel={backLabel}

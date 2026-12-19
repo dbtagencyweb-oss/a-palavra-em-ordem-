@@ -45,6 +45,10 @@ export function AtlasControlIcon({ kind, size = 19 }: { kind: 'list' | 'gallery'
   return <Svg size={size}><path d={paths[kind]} /></Svg>
 }
 
+export const LayersIcon = ({ className, size = 24 }: P) => (
+  <Svg size={size} className={className}><path d="m12 3 9 5-9 5-9-5Z" fill="currentColor" fillOpacity={ACCENT} /><path d="m3.5 12.3 8.5 4.7 8.5-4.7M3.5 16.3 12 21l8.5-4.7" /></Svg>
+)
+
 export const GiftIcon = ({ className, size = 24 }: P) => (
   <Svg size={size} className={className}>
     <path d="M5 11.5h14V20H5z" fill="currentColor" fillOpacity={ACCENT} /><path d="M3.5 7.5h17v4h-17zM12 7.5V20" />
@@ -335,3 +339,35 @@ export function WelcomeArt() {
     </svg>
   )
 }
+
+// ---- Song player ----
+export const HeartIcon = ({ size = 20, className, filled }: P & { filled?: boolean }) => (
+  <Svg size={size} className={className}>
+    <path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z" fill="currentColor" fillOpacity={filled ? 1 : ACCENT} />
+  </Svg>
+)
+export const ShuffleIcon = ({ size = 20, className }: P) => (
+  <Svg size={size} className={className}><path d="M4 7h3.5c4.5 0 4.5 10 9 10H20m0 0-2.5-2.5M20 17l-2.5 2.5M4 17h3.5c1.3 0 2.2-.8 2.9-1.9M20 7h-3.5c-1.3 0-2.2.8-2.9 1.9M20 7l-2.5-2.5M20 7l-2.5 2.5" /></Svg>
+)
+export const SearchIcon = ({ size = 20, className }: P) => (
+  <Svg size={size} className={className}><path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z" fill="currentColor" fillOpacity={ACCENT} /><path d="m15.5 15.5 5 5" /></Svg>
+)
+export const SkipIcon = ({ size = 20, className, back }: P & { back?: boolean }) => (
+  <Svg size={size} className={className}>
+    <g transform={back ? 'translate(24 0) scale(-1 1)' : undefined}>
+      <path d="M5.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.4-6.2a.8.8 0 0 0 0-1.4L6.7 5.1a.8.8 0 0 0-1.2.7Z" fill="currentColor" /><path d="M18.5 5v14" strokeWidth={2.2} />
+    </g>
+  </Svg>
+)
+export const QueueIcon = ({ size = 20, className }: P) => (
+  <Svg size={size} className={className}><path d="M4 6h12M4 11h12M4 16h7" /><path d="M15 14.5v5.7l4.5-2.85Z" fill="currentColor" /></Svg>
+)
+export const TrashIcon = ({ size = 18, className }: P) => (
+  <Svg size={size} className={className}><path d="M6.5 7.5h11l-.9 12a1 1 0 0 1-1 .9H8.4a1 1 0 0 1-1-.9Z" fill="currentColor" fillOpacity={ACCENT} /><path d="M4.5 7.5h15M9.5 7.5V5h5v2.5M10 11v5.5m4-5.5v5.5" /></Svg>
+)
+export const MoreIcon = ({ size = 20, className }: P) => (
+  <Svg size={size} className={className} stroke={2.6}><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" /></Svg>
+)
+export const LyricsIcon = ({ size = 20, className }: P) => (
+  <Svg size={size} className={className}><path d="M4 6h10M4 10.5h10M4 15h6" /><path d="M17.5 18.5a2 2 0 1 1-2-2 2 2 0 0 1 2 2Zm0 0V8l3-1" /></Svg>
+)

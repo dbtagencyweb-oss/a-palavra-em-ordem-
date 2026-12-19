@@ -11,7 +11,8 @@ import { useBibleSpeech } from '../sound/useBibleSpeech'
 import { useBibleRecording } from '../sound/useBibleRecording'
 import { readerAudio } from '../sound/readerAudio'
 import { bibleWords } from '../sound/bibleWords'
-import { verseKey, type HighlightColor, type VerseReference } from '../game/verseMarks'
+import { editVerseSpan, highlightColors, removeVerseSpan, spanAt, verseKey, verseSpans, type HighlightColor, type VerseMark, type VerseReference, type VerseSpan, type WordRange } from '../game/verseMarks'
+import { selectedVerseWords, type VerseSelection } from './verseSelection'
 import { useProgress } from '../store/ProgressContext'
 import { BookmarkIcon, CheckIcon, ChevronIcon, CloseIcon, PauseIcon, PlayIcon, RepeatIcon, ShareIcon } from './icons'
 import { Sheet } from './Sheet'
@@ -22,6 +23,7 @@ import { ReadingSoundtrack } from './ReadingSoundtrack'
 import { AaIcon, GlassPanel, GlassTrigger, ReaderSettings, revealChange, useReaderPrefs } from './ReaderChrome'
 import './BibleReader.css'
 import { GlassSelect } from './Glass'
+import { ChapterSongs } from '../louvores/ChapterSongs'
 
 const ShareSheet = lazy(() => import('./ShareSheet').then((module) => ({ default: module.ShareSheet })))
 
@@ -34,41 +36,65 @@ function uniqueMentions(mentions: ReturnType<AtlasIndex['mentions']>) {
 }
 const SETTLE = [0.22, 1, 0.36, 1] as const
 
+const NO_SELECTION: VerseSelection[] = []
 type SelectedWord = { translated: string; reference: string; term: OriginalTerm }
-type SelectedVerse = { reference: VerseReference; label: string; text: string }
+type SelectedVerse = { reference: VerseReference; label: string; text: string; range?: WordRange }
 type LookupWord = (word: string, index: number) => OriginalTerm | null
 const languageTag = { hebraico: 'he', aramaico: 'arc', grego: 'grc' }
 
 function verseText(text: string, wordIndex: number | undefined, lookup: LookupWord | undefined, onWord: (word: string, term: OriginalTerm) => void,
-  mentions: ReturnType<AtlasIndex['mentions']>, onEntity: (key: AtlasKey) => void) {
-  if (!mentions.length && !lookup && (wordIndex === undefined || wordIndex < 0)) return text
+  mentions: ReturnType<AtlasIndex['mentions']>, onEntity: (key: AtlasKey) => void, spans: VerseSpan[], onSpan: (span: VerseSpan) => void) {
+  if (!spans.length && !mentions.length && !lookup && (wordIndex === undefined || wordIndex < 0)) return text
   const words = bibleWords(text)
   if (!words.length) return text
   const highlighted = words[wordIndex ?? -1]
-  return <>{words.map(({ word, start, end }, index) => {
+  // A name of several words is one button: marking part of it paints the whole name.
+  const spanOf = (index: number) => {
+    const name = mentions.find((item) => words[index].start >= item.start && words[index].start < item.end)
+    return spans.find((span) => name
+      ? words[span.start]?.start < name.end && words[Math.min(span.end, words.length) - 1].end > name.start
+      : index >= span.start && index < span.end)
+  }
+  const pieces = words.map(({ word, start }, index) => {
     const mention = mentions.find((item) => start >= item.start && start < item.end)
     if (mention) {
       if (start !== mention.start) return null
       const name = text.slice(start, mention.end)
       const spoken = highlighted && highlighted.start >= start && highlighted.end <= mention.end
       return <Fragment key={start}>
-        {text.slice(words[index - 1]?.end ?? 0, start)}
         <button type="button" aria-label={`Abrir ${name} no Atlas · ${collections[mention.record.type]}`} aria-haspopup="dialog"
           className="reader-mention" onClick={() => onEntity(entityKey(mention.record))}>
           {spoken ? <>{text.slice(start, highlighted.start)}<mark data-current-word className="reader-mark">{highlighted.word}</mark>{text.slice(highlighted.end, mention.end)}</> : name}
         </button>
-        {mention.end >= words.at(-1)!.end && text.slice(mention.end)}
       </Fragment>
     }
     const term = lookup?.(word, index)
     const spoken = wordIndex === index ? <mark data-current-word className="reader-mark">{word}</mark> : word
     return <Fragment key={start}>
-      {text.slice(words[index - 1]?.end ?? 0, start)}
       {term ? <button type="button" onClick={() => onWord(word, term)} aria-haspopup="dialog"
         aria-label={`Ver ${word} no original`} className="reader-original">{spoken}</button> : spoken}
-      {index === words.length - 1 && text.slice(end)}
     </Fragment>
-  })}</>
+  })
+  // Neighbouring words of one marked stretch share a single element, so the color runs under the spaces too.
+  const out: JSX.Element[] = []
+  // A name of several words is one piece, drawn on its first word: the gaps inside it are already there.
+  const covered = (index: number) => mentions.some((mention) => words[index].start > mention.start && words[index].start < mention.end)
+  const gap = (index: number) => covered(index) ? '' : text.slice(words[index - 1]?.end ?? 0, words[index].start)
+  for (let index = 0; index < words.length;) {
+    const span = spanOf(index)
+    let next = index + 1
+    if (span) while (next < words.length && spanOf(next) === span) next++
+    const run = Array.from({ length: next - index }, (_, offset) => index + offset).map((at) => <Fragment key={at}>
+      {at > index && gap(at)}{pieces[at]}
+    </Fragment>)
+    out.push(<Fragment key={index}>{gap(index)}{span ? <mark className="reader-span" data-note={span.note ? true : undefined} data-color={span.color ?? undefined}
+      style={span.color ? { '--hl': verseHighlightPalette[span.color].fill } as CSSProperties : undefined} onClick={(event) => {
+        // A tap opens the marking; names and original words inside it keep their own tap, and so does selecting.
+        if (!(event.target as Element).closest('button') && window.getSelection()?.isCollapsed !== false) onSpan(span)
+      }}>{run}</mark> : run}</Fragment>)
+    index = next
+  }
+  return <>{out}{text.slice(words.at(-1)!.end)}</>
 }
 
 const TIP_KEY = 'pao:dica-conexoes'
@@ -79,7 +105,7 @@ function markTipSeen() {
   try { localStorage.setItem(TIP_KEY, '1') } catch { /* private mode: the tip just shows again */ }
 }
 
-const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, lexicon, showOriginal, current, wordIndex, onWord, onAnnotation, mentions, onEntity, hint = false }: {
+const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, spans, lexicon, showOriginal, current, wordIndex, onWord, onAnnotation, mentions, onEntity, hint = false }: {
   /** Pulses the verse number: the first-time tip that it opens the verse's tools and connections. */
   hint?: boolean
   book: Livro
@@ -87,6 +113,7 @@ const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, 
   number: number
   text: string
   color?: HighlightColor | null
+  spans?: VerseMark['spans']
   lexicon: BookLexicon | null
   showOriginal: boolean
   current: boolean
@@ -108,14 +135,15 @@ const VerseLine = memo(function VerseLine({ book, chapter, number, text, color, 
     return term && strong ? { ...term, strong, automatic: true } : null
   } : undefined
 
-  return <p aria-current={current || undefined} data-current-verse={current || undefined}
+  return <p aria-current={current || undefined} data-current-verse={current || undefined} data-verse={number}
     data-verse-color={color || undefined} className="reader-verse"
     style={color ? { '--hl': verseHighlightPalette[color].fill } as CSSProperties : undefined}>
     <sup className="reader-num" data-hint={hint || undefined}>
       <button type="button" aria-label={`Destacar versículo ${number}`} aria-haspopup="dialog"
         onClick={() => onAnnotation({ reference, label, text })}>{number}</button>
     </sup>
-    {verseText(text, wordIndex, lookup, (translated, term) => onWord({ translated, reference: label, term }), mentions, onEntity)}
+    <span data-verse-text>{verseText(text, wordIndex, lookup, (translated, term) => onWord({ translated, reference: label, term }), mentions, onEntity,
+      verseSpans(spans), ({ start, end }) => onAnnotation({ reference, label, text, range: { start, end } }))}</span>
   </p>
 })
 
@@ -413,10 +441,42 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
     if (index !== single.index) setSingle({ index, direction: step })
   }
 
+  // Words selected with the finger or the mouse. The bar keeps them while its own buttons are pressed.
+  const [selection, setSelection] = useState(NO_SELECTION)
+  const selectable = open && present && !annotation && !connection && !selectedWord && !!visibleVerses?.length
+  useEffect(() => {
+    setSelection(NO_SELECTION)
+    if (!selectable) return
+    let timer = 0
+    const read = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setSelection(body.current ? selectedVerseWords(body.current) : NO_SELECTION), 180)
+    }
+    document.addEventListener('selectionchange', read)
+    return () => { window.clearTimeout(timer); document.removeEventListener('selectionchange', read) }
+  }, [selectable, book.id, chapter])
+  const clearSelection = () => { window.getSelection()?.removeAllRanges(); setSelection(NO_SELECTION) }
+  const selectionMarked = selection.some(({ verse, range }) => spanAt(progress.verseMarks[verseKey({ bookId: book.id, chapter, verse })]?.spans, range))
+  function paintSelection(color: HighlightColor | null) {
+    const updatedAt = new Date().toISOString()
+    update((current) => ({ ...current, verseMarks: selection.reduce((marks, { verse, range }) => {
+      const reference = { bookId: book.id, chapter, verse }
+      return color ? editVerseSpan(marks, reference, range, { color }, updatedAt) : removeVerseSpan(marks, reference, range, updatedAt)
+    }, current.verseMarks) }))
+    clearSelection()
+  }
+  function annotateSelection() {
+    const [{ verse, range }] = selection
+    const text = visibleVerses?.find(([number]) => number === verse)?.[1]
+    clearSelection()
+    if (text) setAnnotation({ reference: { bookId: book.id, chapter, verse }, label: `${book.nome} ${chapter}:${verse}`, text, range })
+  }
+
   const singleIndex = Math.min(single.index, (visibleVerses?.length ?? 1) - 1)
   const verseLine = (number: number, verse: string) => (
     <VerseLine key={number} book={book} chapter={chapter} number={number} text={verse}
       color={progress.verseMarks[verseKey({ bookId: book.id, chapter, verse: number })]?.color?.value}
+      spans={progress.verseMarks[verseKey({ bookId: book.id, chapter, verse: number })]?.spans}
       lexicon={lexicon} showOriginal={prefs.original} current={spokenVerse === number} wordIndex={spokenVerse === number ? spokenWord : undefined}
       onWord={setSelectedWord} onAnnotation={setAnnotation} mentions={(atlasLinks && mentionsByVerse.get(number)) || NO_MENTIONS} onEntity={onAtlasEntity}
       hint={connectionsTip && number === visibleVerses?.[0]?.[0]} />
@@ -514,6 +574,7 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
                 bibleSoundtracks: { ...current.bibleSoundtracks, [soundtrackKey]: { trackId, updatedAt: new Date().toISOString() } },
               }))} />
           </div>
+          <ChapterSongs bookId={book.id} chapter={chapter} />
 
           {!text && !loadFailed && <p role="status" className="reader-muted">Carregando capítulo…</p>}
           {(loadFailed || (text && !verses)) && (
@@ -564,6 +625,15 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
       </div>
 
       <div className="reader-dock">
+        {selection.length > 0 && (
+          <div className="reader-selection" role="toolbar" aria-label="Marcar o trecho selecionado" onPointerDown={(event) => event.preventDefault()}>
+            {highlightColors.map((key) => <button type="button" key={key} aria-label={`Marcar em ${verseHighlightPalette[key].name.toLowerCase()} · ${verseHighlightPalette[key].purpose}`} onClick={() => paintSelection(key)}>
+              <i aria-hidden="true" style={{ background: verseHighlightPalette[key].fill }} />{verseHighlightPalette[key].purpose}
+            </button>)}
+            <button type="button" aria-label="Anotar o trecho" onClick={annotateSelection}><i aria-hidden="true" className="reader-selection-note">✎</i>Nota</button>
+            {selectionMarked && <button type="button" aria-label="Remover a marcação do trecho" onClick={() => paintSelection(null)}><i aria-hidden="true" className="reader-selection-note"><CloseIcon size={13} /></i>Tirar</button>}
+          </div>
+        )}
         <AnimatePresence>
           {connectionsTip && !!visibleVerses?.length && (
             <motion.div key="xref-tip" className="reader-tip" role="status"
@@ -623,7 +693,7 @@ export function BibleReader({ book: initialBook, open, onClose, embedded = false
             onClick={() => changeChapter(1)} className="reader-icon reader-icon-solid reader-press"><ChevronIcon size={19} /></button>}
         </nav>
       </div>
-      {open && annotation && <VerseAnnotationSheet {...annotation} onClose={() => setAnnotation(null)}
+      {open && annotation && <VerseAnnotationSheet key={annotation.range ? `${annotation.label}:${annotation.range.start}` : annotation.label} {...annotation} initialRange={annotation.range} onClose={() => setAnnotation(null)}
         mentions={uniqueMentions(mentionsByVerse.get(annotation.reference.verse) ?? NO_MENTIONS).map((record) => ({
           id: entityKey(record), name: record.name, kind: mentionKind[record.type] ?? collections[record.type], type: record.type, recordId: record.id,
           open: () => { setAnnotation(null); onAtlasEntity(entityKey(record)) },

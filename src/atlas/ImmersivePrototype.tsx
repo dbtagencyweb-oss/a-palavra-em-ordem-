@@ -65,7 +65,7 @@ export function MuseumPieceSheet({ piece, open, onClose }: { piece: MuseumPiece;
         <Viewer file={file} title={piece.nome} fallback={piece.poster ?? piece.imagem} hotspots={piece.pontos} />
       </Suspense> : <div className="immersive-state">
         {(piece.poster ?? piece.imagem) && <img src={piece.poster ?? piece.imagem} alt="" />}
-        <p role="status">{error ? 'O modelo está indisponível no servidor local.' : `Abrindo a sala ${piece.nome}…`}</p>
+        <p role="status">{error ? 'Não conseguimos abrir esta sala agora.' : `Abrindo a sala ${piece.nome}…`}</p>
         {!error && <div className="immersive-progress" role="progressbar" aria-label="Carregando modelo 3D"
           aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
           <span style={{ transform: `scaleX(${progress ?? .15})` }} />

@@ -30,6 +30,10 @@ export interface Progress {
   lastBibleReading?: BibleReadingPosition
   bibleBookmarks?: Record<string, BibleReadingPosition & { saved: boolean }>
   bibleSoundtracks?: Record<string, { trackId: string | null; updatedAt: string }>
+  /** Louvores: favorite track id → on/off, with the time it last changed (so a removal syncs too). */
+  songFavorites?: Record<string, { on: boolean; updatedAt: string }>
+  /** Louvores: personal playlists by id; a deleted one stays as a tombstone so the deletion syncs. */
+  songPlaylists?: Record<string, SongPlaylist>
   streak: number
   /** Last calendar day covered by the lamp (a lesson or a grace). */
   lastStreakDate: DateKey | null
@@ -43,6 +47,7 @@ export interface Progress {
 }
 
 export type BibleReadingPosition = { bookId: string; chapter: number; updatedAt: string }
+export type SongPlaylist = { id: string; nome: string; faixas: string[]; createdAt: string; updatedAt: string; deleted?: boolean }
 
 export function createProgress(): Progress {
   return {

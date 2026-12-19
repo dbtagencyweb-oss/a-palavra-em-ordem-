@@ -4,15 +4,21 @@ import type { NarrationHandlers, SoundBackend } from './SoundManager'
 import { AMBIENT_FADE_MS, AMBIENT_IDS, AMBIENT_VOLUME, SFX_IDS, soundUrls, type AmbientId, type SfxId } from './sounds'
 import { SFX, startSynthAmbient } from './synth'
 
+/** An effect that comes out later than this no longer matches what happened on screen. */
+const LATE_SFX_MS = 250
+/** How long a narration waits for the phone to give the audio back before the subtitles go on alone. */
+const WAKE_MS = 700
+
 type Source = { kind: 'file'; howl: Howl } | { kind: 'synth' }
 
 /**
  * Plays the real file from public/audio/sfx when it exists, otherwise the Web Audio stand-in.
- * Files are probed once after the first interaction, so dropping a file in is enough.
+ * Phones suspend the audio when the screen locks, a call comes in or the app goes to the background;
+ * it is taken back on return and on the next touch.
  */
 export class HowlerBackend implements SoundBackend {
   private sources = new Map<string, Source>()
-  private probing = false
+  private listening = false
   private ambient: { id: AmbientId; stop: () => void; level: (f: number) => void } | null = null
   private ducked = false
   private narrations = new Map<string, Promise<Howl | null>>()
@@ -23,8 +29,17 @@ export class HowlerBackend implements SoundBackend {
     // Respect the iPhone silent switch (Safari 16.4+).
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
     if (session) session.type = 'ambient'
-    this.ctx()?.resume().catch(() => {})
-    this.probeAll()
+    // Howler's own 30 s auto-suspend left the synth sounds silent afterwards.
+    Howler.autoSuspend = false
+    void this.wake()
+    this.loadFiles()
+    if (this.listening) return
+    this.listening = true
+    const wake = () => void this.wake()
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && wake())
+    window.addEventListener('pageshow', wake)
+    // iOS only hands the audio back during a touch.
+    for (const type of ['pointerdown', 'touchend', 'click']) window.addEventListener(type, wake, { capture: true, passive: true })
   }
 
   setVolume(volume: number) {
@@ -32,18 +47,21 @@ export class HowlerBackend implements SoundBackend {
   }
 
   play(id: SfxId) {
-    const src = this.sources.get(id)
-    if (src?.kind === 'file') {
-      src.howl.play()
-      return
-    }
     const ctx = this.ctx()
-    if (ctx) SFX[id](ctx, this.out(ctx))
+    if (!ctx) return
+    const sound = () => {
+      const src = this.sources.get(id)
+      if (src?.kind === 'file') src.howl.play()
+      else SFX[id](ctx, this.out(ctx))
+    }
+    if (ctx.state === 'running') return sound()
+    void this.wake(LATE_SFX_MS).then((awake) => awake && sound())
   }
 
   startAmbient(id: AmbientId) {
     if (this.ambient?.id === id) return
     this.stopAmbient()
+    void this.wake()
     const src = this.sources.get(id)
     if (src?.kind === 'file') {
       const howl = src.howl
@@ -102,14 +120,20 @@ export class HowlerBackend implements SoundBackend {
     this.stopNarration(0)
     const token = ++this.voiceToken
     const live = () => token === this.voiceToken
+    let ended = false
     const finish = () => {
-      if (!live()) return
+      if (!live() || ended) return
+      ended = true
       this.voice = null
       this.duck(false)
       h.onEnd()
     }
-    void this.loadNarration(id).then((howl) => {
+    void this.loadNarration(id).then(async (howl) => {
       if (!live()) return
+      // Played on a suspended context, the voice would never start nor end, and the scene would hang.
+      const awake = !howl || await this.wake(WAKE_MS)
+      if (!live()) return
+      if (!awake) return h.onFail()
       if (!howl) {
         if (import.meta.env.DEV && this.speak(text, h, live, finish)) return
         h.onFail()
@@ -170,6 +194,8 @@ export class HowlerBackend implements SoundBackend {
             : null,
       )
       this.narrations.set(id, p)
+      // A failed download (weak signal) is tried again next time.
+      void p.then((howl) => { if (!howl) this.narrations.delete(id) })
     }
     return p
   }
@@ -189,25 +215,34 @@ export class HowlerBackend implements SoundBackend {
     return Howler.ctx ?? null
   }
 
+  /** Takes the audio back from the phone. False when it did not come back in time. */
+  private wake(timeoutMs = WAKE_MS): Promise<boolean> {
+    const ctx = this.ctx()
+    if (!ctx) return Promise.resolve(false)
+    if (ctx.state === 'running') return Promise.resolve(true)
+    const resumed = ctx.resume().then(() => {
+      // Howler keeps its own copy of the state and would hold every file until it changed.
+      ;(Howler as unknown as { state: string }).state = 'running'
+      return true
+    }, () => false)
+    return Promise.race([resumed, new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), timeoutMs))])
+  }
+
   /** Synth goes through Howler's master gain, so one volume and one unlock rule apply to both. */
   private out(ctx: AudioContext): AudioNode {
     return (Howler as unknown as { masterGain?: GainNode }).masterGain ?? ctx.destination
   }
 
-  private probeAll() {
-    if (this.probing) return
-    this.probing = true
+  private loadFiles() {
     for (const id of [...SFX_IDS, ...AMBIENT_IDS]) {
+      if (this.sources.has(id)) continue
+      const src = soundUrls(id)
+      if (!src.length) continue
+      // The stand-in plays until the file is ready, and for good if it fails.
+      const howl: Howl = new Howl({ src, preload: true, onload: () => this.sources.set(id, { kind: 'file', howl }) })
       this.sources.set(id, { kind: 'synth' })
-      void probe(id).then((ok) => {
-        if (ok) this.sources.set(id, { kind: 'file', howl: new Howl({ src: soundUrls(id), preload: true }) })
-      })
     }
   }
-}
-
-async function probe(id: string): Promise<boolean> {
-  return (await findFile(soundUrls(id))) !== null
 }
 
 /** First URL that answers with an audio file. */

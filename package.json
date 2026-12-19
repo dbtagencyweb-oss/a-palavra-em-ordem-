@@ -26,7 +26,9 @@
     "audio:generate": "node scripts/audio/generate.mjs",
     "audio:bible": "node scripts/audio/bible.mjs",
     "audio:bible:status": "node scripts/audio/bible-status.mjs",
-    "audio:upload": "node scripts/audio/upload.mjs"
+    "audio:upload": "node scripts/audio/upload.mjs",
+    "louvores:preparar": "node scripts/louvores/preparar.mjs",
+    "louvores:enviar": "node scripts/louvores/enviar.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.1",

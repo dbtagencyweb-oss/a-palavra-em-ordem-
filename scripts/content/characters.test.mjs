@@ -86,8 +86,8 @@ describe('catálogo de personagens', () => {
 
   it('empacota retratos quadrados para o acervo ilustrado e uma segunda ilustração de Paulo', async () => {
     const ids = new Set(characters.map(({ id }) => id))
-    expect(Object.keys(portraits)).toHaveLength(200)
-    expect([...ids].filter((id) => !Object.hasOwn(portraits, id))).toHaveLength(4)
+    expect(Object.keys(portraits)).toHaveLength(204)
+    expect([...ids].filter((id) => !Object.hasOwn(portraits, id))).toHaveLength(0)
     expect(findCharacters('Paulo de Tarso', '', '').map(({ id }) => id)).toEqual(['paulo'])
     expect(portraits['paulo-perfil']).toEqual([96, 256, 500])
     for (const [id, sizes] of Object.entries(portraits)) {

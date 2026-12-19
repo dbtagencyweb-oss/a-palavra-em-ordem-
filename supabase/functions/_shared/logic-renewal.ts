@@ -1,5 +1,5 @@
 // Transparent renewal (no automatic charge): the annual access is a one-time payment for 12 months.
-// 15 and 3 days before it ends, the person gets an e-mail with the renewal link — the R$ 47 one for
+// 15 and 3 days before it ends, the person gets an e-mail with the renewal link — the R$ 97 one for
 // a Founder seat (preco_fundador), the annual offer otherwise. Pure rules, shared by the scheduled
 // Edge Function (renovacao-emails) and its tests. The app shows its own notice in the last 15 days
 // (src/access/notices.ts).

@@ -40,6 +40,8 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
   for (const [key, mark] of Object.entries(local.bibleBookmarks ?? {})) {
     if (mark.updatedAt >= (bibleBookmarks[key]?.updatedAt ?? '')) bibleBookmarks[key] = mark
   }
+  const songFavorites = latestByKey(local.songFavorites, remote.songFavorites)
+  const songPlaylists = latestByKey(local.songPlaylists, remote.songPlaylists)
   const grace =
     ga > gb ? { grace: local.grace, graceWeek: local.graceWeek }
     : gb > ga ? { grace: remote.grace, graceWeek: remote.graceWeek }
@@ -58,6 +60,8 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
     ...(lastBibleReading ? { lastBibleReading } : {}),
     ...(Object.keys(bibleBookmarks).length ? { bibleBookmarks } : {}),
     ...(Object.keys(bibleSoundtracks).length ? { bibleSoundtracks } : {}),
+    ...(Object.keys(songFavorites).length ? { songFavorites } : {}),
+    ...(Object.keys(songPlaylists).length ? { songPlaylists } : {}),
     streak: lamp.streak,
     lastStreakDate: lamp.lastStreakDate,
     ...grace,
@@ -66,6 +70,15 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
     milestones: union(remote.milestones, local.milestones),
     diary: mergeDiary(local.diary, remote.diary),
   }
+}
+
+/** Per key, the side changed most recently wins (ties keep this device's). */
+function latestByKey<T extends { updatedAt: string }>(local: Record<string, T> = {}, remote: Record<string, T> = {}) {
+  const out = { ...remote }
+  for (const [key, item] of Object.entries(local)) {
+    if (item.updatedAt >= (out[key]?.updatedAt ?? '')) out[key] = item
+  }
+  return out
 }
 
 function union(a: string[], b: string[]) {

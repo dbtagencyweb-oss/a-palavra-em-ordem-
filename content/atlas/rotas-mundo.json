@@ -1,0 +1,732 @@
+{
+ "status": "em_revisao",
+ "nota": "Coordenadas em graus. Onde o local é debatido, vale a identificação tradicional mais comum. statusTextos vale para as curiosidades: só aparecem no app publicado depois de revisadas e marcadas como publicado.",
+ "lugares": {
+  "ur": [
+   30.96,
+   46.1
+  ],
+  "hebron": [
+   31.53,
+   35.1
+  ],
+  "betel": [
+   31.93,
+   35.22
+  ],
+  "berseba": [
+   31.24,
+   34.84
+  ],
+  "siquem": [
+   32.21,
+   35.28
+  ],
+  "moabe": [
+   31.45,
+   35.78
+  ],
+  "samaria": [
+   32.28,
+   35.19
+  ],
+  "ninive": [
+   36.36,
+   43.15
+  ],
+  "susa": [
+   32.19,
+   48.26
+  ],
+  "cafarnaum": [
+   32.88,
+   35.575
+  ],
+  "cana": [
+   32.82,
+   35.42
+  ],
+  "betania": [
+   31.77,
+   35.262
+  ],
+  "emaus": [
+   31.84,
+   34.99
+  ],
+  "antioquia": [
+   36.2,
+   36.16
+  ],
+  "efeso": [
+   37.94,
+   27.34
+  ],
+  "corinto": [
+   37.91,
+   22.88
+  ],
+  "filipos": [
+   41.01,
+   24.28
+  ],
+  "atenas": [
+   37.97,
+   23.73
+  ],
+  "hara": [
+   36.87,
+   39.03
+  ],
+  "belem": [
+   31.705,
+   35.2
+  ],
+  "nazare": [
+   32.7,
+   35.3
+  ],
+  "damasco": [
+   33.51,
+   36.3
+  ],
+  "jerico": [
+   31.87,
+   35.44
+  ],
+  "sinai": [
+   28.54,
+   33.97
+  ],
+  "chipre": [
+   35.05,
+   33.2
+  ],
+  "roma": [
+   41.89,
+   12.49
+  ],
+  "canaa": [
+   32.02,
+   34.98
+  ],
+  "jerusalem": [
+   31.777,
+   35.235
+  ],
+  "egito": [
+   29.87,
+   31.21
+  ],
+  "babilonia": [
+   32.54,
+   44.42
+  ],
+  "galileia": [
+   32.8,
+   35.59
+  ]
+ },
+ "rotas": [
+  {
+   "id": "saida-do-egito",
+   "mapa": "exodo",
+   "titulo": "Saída do Egito e chegada ao Sinai",
+   "referencia": "Êxodo 12:31–42; Êxodo 19:1–8",
+   "trajeto": [
+    {
+     "nome": "Ramessés",
+     "lat": 30.8,
+     "lon": 31.83,
+     "referencia": "Êxodo 12:37",
+     "trecho": "Êxodo 12:37",
+     "fichas": [
+      "event:exodo",
+      "people:egipcios"
+     ],
+     "curiosidade": "Ramessés já aparece em Êxodo 1:11, entre as cidades que os israelitas construíram durante a opressão."
+    },
+    {
+     "nome": "Sucote",
+     "lat": 30.55,
+     "lon": 32.1,
+     "referencia": "Êxodo 13:20",
+     "trecho": "Êxodo 13:21",
+     "fichas": [
+      "people:israelitas"
+     ],
+     "curiosidade": "É nesta etapa que o texto apresenta a coluna de nuvem, de dia, e a coluna de fogo, à noite (Êxodo 13:20–22)."
+    },
+    {
+     "nome": "Travessia do mar",
+     "lat": 30.0,
+     "lon": 32.57,
+     "referencia": "Êxodo 14:21–22",
+     "trecho": "Êxodo 14:22",
+     "fichas": [
+      "event:travessia-do-mar"
+     ],
+     "curiosidade": "O nome em hebraico, yam suf, costuma ser explicado como “mar de juncos”. O lugar exato é debatido."
+    },
+    {
+     "nome": "Mara",
+     "lat": 29.45,
+     "lon": 32.85,
+     "referencia": "Êxodo 15:23–25",
+     "trecho": "Êxodo 15:23",
+     "fichas": [
+      "people:israelitas"
+     ],
+     "curiosidade": "O próprio texto explica o nome: Mara quer dizer “amarga”, como a água encontrada ali."
+    },
+    {
+     "nome": "Elim",
+     "lat": 29.12,
+     "lon": 33.07,
+     "referencia": "Êxodo 15:27",
+     "trecho": "Êxodo 15:27",
+     "fichas": [
+      "people:israelitas"
+     ],
+     "curiosidade": "O relato conta doze fontes de água e setenta palmeiras em Elim."
+    },
+    {
+     "lat": 28.8,
+     "lon": 33.45
+    },
+    {
+     "lugar": "sinai",
+     "trecho": "Êxodo 19:2",
+     "curiosidade": "A Bíblia também usa o nome Horebe. A tradição aponta o Jebel Musa, no sul da península, mas há outras propostas."
+    }
+   ]
+  },
+  {
+   "id": "sinai-a-moabe",
+   "mapa": "exodo",
+   "titulo": "Do Sinai às campinas de Moabe",
+   "referencia": "Números 10:11–13; Números 21:4–20",
+   "trajeto": [
+    {
+     "lugar": "sinai",
+     "trecho": "Números 10:12"
+    },
+    {
+     "nome": "Hazerote",
+     "lat": 28.92,
+     "lon": 34.42,
+     "referencia": "Números 11:35",
+     "trecho": "Números 11:35",
+     "fichas": [
+      "people:israelitas"
+     ],
+     "curiosidade": "O episódio em que Miriã e Arão falam contra Moisés é contado logo em seguida, em Números 12."
+    },
+    {
+     "lat": 29.75,
+     "lon": 34.55
+    },
+    {
+     "nome": "Cades-Barneia",
+     "lat": 30.65,
+     "lon": 34.42,
+     "referencia": "Números 13:26",
+     "trecho": "Números 13:26",
+     "fichas": [
+      "people:israelitas"
+     ],
+     "curiosidade": "Os doze enviados voltaram para cá com um cacho de uvas carregado por dois homens (Números 13:23–26)."
+    },
+    {
+     "lat": 30.15,
+     "lon": 34.75
+    },
+    {
+     "nome": "Eziom-Geber",
+     "lat": 29.58,
+     "lon": 35.0,
+     "referencia": "Deuteronômio 2:8",
+     "trecho": "Deuteronômio 2:8",
+     "fichas": [
+      "people:edomitas"
+     ],
+     "curiosidade": "Muito depois, Salomão construiu navios neste porto do mar Vermelho (1 Reis 9:26)."
+    },
+    {
+     "lat": 30.1,
+     "lon": 35.75
+    },
+    {
+     "lat": 30.95,
+     "lon": 36.05
+    },
+    {
+     "lugar": "moabe",
+     "trecho": "Números 22:1",
+     "fichas": [
+      "people:moabitas"
+     ]
+    },
+    {
+     "nome": "Monte Nebo",
+     "lat": 31.77,
+     "lon": 35.73,
+     "referencia": "Deuteronômio 34:1–4",
+     "trecho": "Deuteronômio 34:1", "fichas": ["place:moabe"],
+     "curiosidade": "Moisés viu a terra deste monte, mas não chegou a entrar nela (Deuteronômio 34:4)."
+    }
+   ]
+  },
+  {
+   "id": "entrada-em-canaa",
+   "mapa": "exodo",
+   "titulo": "De Moabe à entrada em Canaã",
+   "referencia": "Números 22:1; Josué 3:14–17; Josué 6:1–7",
+   "trajeto": [
+    {
+     "nome": "Monte Nebo",
+     "lat": 31.77,
+     "lon": 35.73,
+     "referencia": "Deuteronômio 34:1–4",
+     "trecho": "Deuteronômio 34:1", "fichas": ["place:moabe"],
+     "curiosidade": "Moisés viu a terra deste monte, mas não chegou a entrar nela (Deuteronômio 34:4)."
+    },
+    {
+     "nome": "Passagem do Jordão",
+     "lat": 31.84,
+     "lon": 35.55,
+     "referencia": "Josué 3:14–17",
+     "trecho": "Josué 3:17",
+     "fichas": [
+      "people:israelitas"
+     ],
+     "curiosidade": "Doze pedras tiradas do rio viraram um memorial para as gerações seguintes (Josué 4:1–9)."
+    },
+    {
+     "lugar": "jerico",
+     "trecho": "Josué 6:20",
+     "fichas": [
+      "event:queda-de-jerico",
+      "people:cananeus"
+     ],
+     "curiosidade": "Deuteronômio 34:3 chama Jericó de cidade das palmeiras."
+    }
+   ]
+  },
+  {
+   "id": "hebrom-a-jerusalem",
+   "mapa": "davi-e-salomao",
+   "titulo": "De Hebrom a Jerusalém",
+   "referencia": "2 Samuel 5:1–10",
+   "trajeto": [
+    {
+     "lugar": "hebron",
+     "trecho": "2 Samuel 5:3",
+     "curiosidade": "Davi reinou sete anos e seis meses em Hebrom antes de reinar em Jerusalém (2 Samuel 5:5)."
+    },
+    {
+     "lat": 31.64,
+     "lon": 35.14
+    },
+    {
+     "lugar": "jerusalem",
+     "trecho": "2 Samuel 5:7",
+     "curiosidade": "Depois da conquista, a fortaleza passou a ser chamada de Cidade de Davi (2 Samuel 5:9)."
+    }
+   ]
+  },
+  {
+   "id": "exilio",
+   "mapa": "babilonia-e-egito",
+   "titulo": "De Jerusalém ao exílio babilônico",
+   "referencia": "2 Reis 25:8–21",
+   "trajeto": [
+    {
+     "lugar": "jerusalem",
+     "trecho": "2 Reis 25:9",
+     "fichas": [
+      "event:exilio-babilonico"
+     ],
+     "curiosidade": "Quem comandou a destruição foi Nebuzaradã, capitão da guarda do rei da Babilônia (2 Reis 25:8)."
+    },
+    {
+     "lat": 32.4,
+     "lon": 35.45
+    },
+    {
+     "lat": 33.51,
+     "lon": 36.3
+    },
+    {
+     "nome": "Ribla",
+     "lat": 34.46,
+     "lon": 36.55,
+     "referencia": "2 Reis 25:20–21",
+     "trecho": "2 Reis 25:21",
+     "fichas": [
+      "people:babilonios"
+     ],
+     "curiosidade": "Foi para Ribla que levaram o rei Zedequias, depois de capturado (2 Reis 25:6)."
+    },
+    {
+     "lat": 35.9,
+     "lon": 37.4
+    },
+    {
+     "lat": 35.95,
+     "lon": 38.6
+    },
+    {
+     "lat": 35.15,
+     "lon": 40.4
+    },
+    {
+     "lat": 34.35,
+     "lon": 41.6
+    },
+    {
+     "lat": 33.4,
+     "lon": 43.4
+    },
+    {
+     "lugar": "babilonia",
+     "trecho": "Jeremias 29:5",
+     "fichas": [
+      "people:babilonios"
+     ],
+     "curiosidade": "Este conselho está na carta que Jeremias enviou de Jerusalém aos exilados (Jeremias 29:1)."
+    }
+   ]
+  },
+  {
+   "id": "ur-a-canaa",
+   "mapa": "mundo-antigo",
+   "titulo": "De Ur a Harã e Canaã",
+   "referencia": "Gênesis 11:27–32; Gênesis 12:4–9",
+   "trajeto": [
+    {
+     "lugar": "ur",
+     "trecho": "Gênesis 11:31",
+     "curiosidade": "A família de Terá saiu de Ur com destino a Canaã, mas parou em Harã e ficou ali."
+    },
+    {
+     "lat": 31.7,
+     "lon": 45.2
+    },
+    {
+     "lat": 32.54,
+     "lon": 44.42
+    },
+    {
+     "lat": 33.4,
+     "lon": 43.3
+    },
+    {
+     "lat": 34.4,
+     "lon": 41.4
+    },
+    {
+     "lat": 35.3,
+     "lon": 40.2
+    },
+    {
+     "lugar": "hara",
+     "trecho": "Gênesis 12:1",
+     "fichas": [
+      "event:chamado-de-abraao"
+     ],
+     "curiosidade": "Abrão tinha setenta e cinco anos quando saiu de Harã (Gênesis 12:4)."
+    },
+    {
+     "lat": 36.1,
+     "lon": 37.3
+    },
+    {
+     "lat": 34.8,
+     "lon": 36.95
+    },
+    {
+     "lat": 33.51,
+     "lon": 36.3
+    },
+    {
+     "lat": 32.85,
+     "lon": 35.75
+    },
+    {
+     "lugar": "siquem",
+     "trecho": "Gênesis 12:7",
+     "fichas": [
+      "people:cananeus"
+     ],
+     "curiosidade": "Em Siquém, Abrão construiu o primeiro altar que Gênesis registra em sua caminhada por Canaã."
+    }
+   ]
+  },
+  {
+   "id": "abrao-em-canaa",
+   "mapa": "canaa",
+   "titulo": "Siquém, Betel e Hebrom",
+   "referencia": "Gênesis 12:6–9; Gênesis 13:14–18",
+   "trajeto": [
+    {
+     "lugar": "siquem",
+     "trecho": "Gênesis 12:7",
+     "fichas": [
+      "people:cananeus"
+     ],
+     "curiosidade": "Em Siquém, Abrão construiu o primeiro altar que Gênesis registra em sua caminhada por Canaã."
+    },
+    {
+     "lat": 32.07,
+     "lon": 35.25
+    },
+    {
+     "lugar": "betel",
+     "trecho": "Gênesis 12:8",
+     "fichas": [
+      "event:chamado-de-abraao"
+     ],
+     "curiosidade": "O nome quer dizer “casa de Deus”. Gênesis 28:19 conta que Jacó chamou o lugar assim."
+    },
+    {
+     "lat": 31.74,
+     "lon": 35.17
+    },
+    {
+     "lugar": "hebron",
+     "trecho": "Gênesis 13:18",
+     "fichas": [
+      "people:heteus"
+     ],
+     "curiosidade": "Foi perto daqui que Abraão comprou dos heteus o lugar de sepultamento de Sara (Gênesis 23)."
+    }
+   ]
+  },
+  {
+   "id": "nazare-a-belem",
+   "mapa": "evangelhos",
+   "titulo": "De Nazaré a Belém",
+   "referencia": "Lucas 2:1–7",
+   "trajeto": [
+    {
+     "lugar": "nazare",
+     "trecho": "Lucas 2:4",
+     "fichas": [
+      "people:romanos"
+     ],
+     "curiosidade": "Nazaré não é citada nenhuma vez no Antigo Testamento."
+    },
+    {
+     "lat": 32.48,
+     "lon": 35.4
+    },
+    {
+     "lat": 32.15,
+     "lon": 35.45
+    },
+    {
+     "lat": 31.87,
+     "lon": 35.44
+    },
+    {
+     "lat": 31.777,
+     "lon": 35.235
+    },
+    {
+     "lugar": "belem",
+     "trecho": "Lucas 2:7",
+     "curiosidade": "O nome em hebraico costuma ser explicado como “casa do pão”. Belém era também a cidade de Davi."
+    }
+   ]
+  },
+  {
+   "id": "caminho-de-emaus",
+   "mapa": "evangelhos",
+   "titulo": "Caminho de Emaús",
+   "referencia": "Lucas 24:13–35",
+   "trajeto": [
+    {
+     "lugar": "jerusalem",
+     "trecho": "Lucas 24:13",
+     "fichas": [
+      "event:ressurreicao"
+     ],
+     "curiosidade": "Lucas dá a distância em estádios: sessenta, cerca de 11 quilômetros."
+    },
+    {
+     "lat": 31.82,
+     "lon": 35.13
+    },
+    {
+     "lugar": "emaus",
+     "trecho": "Lucas 24:31",
+     "curiosidade": "Há mais de um candidato ao local da antiga Emaús."
+    }
+   ]
+  },
+  {
+   "id": "betania-a-jerusalem",
+   "mapa": "jerusalem",
+   "titulo": "De Betânia a Jerusalém",
+   "referencia": "Marcos 11:1–11",
+   "trajeto": [
+    {
+     "lugar": "betania",
+     "trecho": "Marcos 11:1",
+     "curiosidade": "Betânia era a aldeia de Marta, Maria e Lázaro (João 11:1)."
+    },
+    {
+     "lugar": "jerusalem",
+     "trecho": "Marcos 11:9",
+     "curiosidade": "No fim daquele dia, Jesus voltou a Betânia com os doze (Marcos 11:11)."
+    }
+   ]
+  },
+  {
+   "id": "paulo-primeira",
+   "mapa": "paulo",
+   "titulo": "Primeira viagem · Antioquia e Chipre",
+   "referencia": "Atos 13:1–12",
+   "trajeto": [
+    {
+     "lugar": "antioquia",
+     "trecho": "Atos 13:2",
+     "curiosidade": "Foi em Antioquia que os discípulos foram chamados de cristãos pela primeira vez (Atos 11:26)."
+    },
+    {
+     "nome": "Selêucia",
+     "lat": 36.12,
+     "lon": 35.92,
+     "referencia": "Atos 13:4",
+     "trecho": "Atos 13:4",
+     "fichas": [
+      "place:antioquia"
+     ],
+     "curiosidade": "Selêucia era o porto que servia Antioquia."
+    },
+    {
+     "lat": 35.6,
+     "lon": 35.0
+    },
+    {
+     "nome": "Salamina",
+     "lat": 35.18,
+     "lon": 33.9,
+     "referencia": "Atos 13:5",
+     "trecho": "Atos 13:5",
+     "fichas": [
+      "place:chipre"
+     ],
+     "curiosidade": "João, também chamado Marcos, acompanhava Barnabé e Saulo como auxiliar."
+    },
+    {
+     "lat": 34.82,
+     "lon": 33.3
+    },
+    {
+     "nome": "Pafos",
+     "lat": 34.76,
+     "lon": 32.41,
+     "referencia": "Atos 13:6–12",
+     "trecho": "Atos 13:12",
+     "fichas": [
+      "people:romanos"
+     ],
+     "curiosidade": "É neste episódio que Atos começa a chamar Saulo de Paulo (Atos 13:9)."
+    }
+   ]
+  },
+  {
+   "id": "paulo-segunda",
+   "mapa": "paulo",
+   "titulo": "Segunda viagem · Filipos, Atenas e Corinto",
+   "referencia": "Atos 16:11–15; Atos 17:15–17; Atos 18:1–4",
+   "trajeto": [
+    {
+     "nome": "Trôade",
+     "lat": 39.75,
+     "lon": 26.16,
+     "referencia": "Atos 16:11",
+     "trecho": "Atos 16:9",
+     "fichas": [
+      "people:gregos"
+     ],
+     "curiosidade": "A visão do homem da Macedônia, em Trôade, muda o rumo da viagem (Atos 16:8–10)."
+    },
+    {
+     "nome": "Samotrácia",
+     "lat": 40.48,
+     "lon": 25.45,
+     "referencia": "Atos 16:11",
+     "trecho": "Atos 16:11",
+     "fichas": [
+      "people:gregos"
+     ],
+     "curiosidade": "Samotrácia é uma ilha do norte do mar Egeu, parada curta entre Trôade e Neápolis."
+    },
+    {
+     "lat": 40.85,
+     "lon": 24.55
+    },
+    {
+     "lugar": "filipos",
+     "trecho": "Atos 16:14",
+     "curiosidade": "Lídia, que ouviu Paulo em Filipos, vendia púrpura e era da cidade de Tiatira."
+    },
+    {
+     "nome": "Tessalônica",
+     "lat": 40.64,
+     "lon": 22.94,
+     "referencia": "Atos 17:1",
+     "trecho": "Atos 17:2",
+     "fichas": [
+      "people:gregos"
+     ],
+     "curiosidade": "Duas cartas do Novo Testamento foram escritas à igreja desta cidade."
+    },
+    {
+     "nome": "Bereia",
+     "lat": 40.52,
+     "lon": 22.2,
+     "referencia": "Atos 17:10",
+     "trecho": "Atos 17:11",
+     "fichas": [
+      "people:gregos"
+     ],
+     "curiosidade": "Atos elogia os bereanos porque conferiam todos os dias nas Escrituras o que ouviam."
+    },
+    {
+     "lat": 40.1,
+     "lon": 22.75
+    },
+    {
+     "lat": 39.1,
+     "lon": 23.45
+    },
+    {
+     "lat": 38.1,
+     "lon": 24.2
+    },
+    {
+     "lat": 37.65,
+     "lon": 24.0
+    },
+    {
+     "lugar": "atenas",
+     "trecho": "Atos 17:23",
+     "fichas": [
+      "people:gregos"
+     ],
+     "curiosidade": "O discurso de Paulo em Atenas aconteceu no Areópago (Atos 17:22)."
+    },
+    {
+     "lugar": "corinto",
+     "trecho": "Atos 18:3",
+     "curiosidade": "Paulo trabalhou aqui com Áquila e Priscila, que também faziam tendas."
+    }
+   ]
+  }
+ ],
+ "statusTextos": "rascunho"
+}

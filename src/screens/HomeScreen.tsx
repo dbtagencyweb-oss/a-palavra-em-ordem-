@@ -84,7 +84,13 @@ export function HomeScreen({ pilgrimage, onTrail2, soundtrackActive, journeyHead
     observer.observe(map)
     screen.addEventListener('scroll', updateShortcut, { passive: true })
     measure()
+    // Off screen, the map's lights and flames stop: they were repainting the whole page every frame.
+    const away = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+      map.toggleAttribute('data-away', !entry.isIntersecting)
+    }, { root: screen, rootMargin: '80px 0px' })
+    away?.observe(map)
     return () => {
+      away?.disconnect()
       screen.removeEventListener('scroll', updateShortcut)
       observer.disconnect()
       cancelAnimationFrame(frame)

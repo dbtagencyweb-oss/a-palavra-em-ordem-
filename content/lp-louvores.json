@@ -1,0 +1,30 @@
+{
+  "_sobre": "Seção da LP que apresenta a biblioteca de Louvores (Acesso Semeador). Amostras públicas de ~30 s em public/louvores/amostras/<slug>-30s.m4a (recorte com fade; a música completa fica no bucket privado). Capa de cada banner: o campo capa (caminho sem extensão; existem <capa>.webp e <capa>-320.webp). Enquanto um arquivo falta, a seção mostra o id no lugar.",
+  "kicker": "Exclusivo para Semeadores",
+  "titulo": "Uma trilha sonora para a sua jornada",
+  "destaque": "pela Palavra",
+  "texto": "Canções autorais inspiradas nas passagens que você estuda. Ouça uma amostra e sinta o clima da biblioteca.",
+  "recursos": ["Letra sincronizada", "Contexto bíblico de cada canção", "Favoritas e playlists", "Toca enquanto você navega"],
+  "dica": "Toque para ouvir 30 segundos",
+  "emBreve": "Amostra em breve",
+  "fimTitulo": "Gostou?",
+  "fimTexto": "As canções completas, com letra e contexto, estão no Acesso Semeador.",
+  "botao": "Conhecer o Acesso Semeador",
+  "passe": {
+    "selo": "Incluído no Acesso Semeador",
+    "titulo": "A biblioteca completa é exclusiva dos Semeadores",
+    "texto": "Todas as canções, com letra sincronizada, contexto bíblico e playlists, vêm incluídas para as {limite} vagas de lançamento. Não fazem parte do plano anual que vem depois.",
+    "vagas": "Restam {restantes} vagas",
+    "periodo": "/ano",
+    "botao": "Quero ser um Semeador",
+    "comparar": "Comparar os planos",
+    "fechadoTitulo": "Reservada aos Semeadores",
+    "fechadoTexto": "As vagas de lançamento foram preenchidas. A biblioteca de louvores segue exclusiva de quem garantiu a sua.",
+    "fechadoBotao": "Ver os planos"
+  },
+  "amostras": [
+    { "slug": "ardia-o-nosso-coracao", "capa": "/louvores/albuns/coracoes-ardentes", "titulo": "Ardia o nosso coração", "referencia": "Lucas 24:13-35", "cena": "No caminho de Emaús", "tom": "#a6755e" },
+    { "slug": "meu-pastor-meu-caminho", "capa": "/louvores/albuns/salmos-da-alma", "titulo": "Meu Pastor, meu caminho", "referencia": "Salmos 23", "cena": "Junto às águas tranquilas", "tom": "#6f7fa3" },
+    { "slug": "alem-das-ondas", "capa": "/louvores/albuns/alem-do-tempo", "titulo": "Além das ondas", "referencia": "Mateus 14:22-33", "cena": "Sobre o mar agitado", "tom": "#8a7aa6" }
+  ]
+}

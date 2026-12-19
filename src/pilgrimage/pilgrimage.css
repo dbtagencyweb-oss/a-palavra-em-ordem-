@@ -32,6 +32,11 @@
     linear-gradient(270deg, #000, transparent 20px);
   opacity: var(--map-edge-intensity);
 }
+/* Scrolled out of view (HomeScreen): nothing in the map moves, so the page is not repainted for it. */
+.home-map-frame[data-away]::before { display: none; }
+.home-map-frame[data-away] *,
+.home-map-frame[data-away] *::before,
+.home-map-frame[data-away] *::after { animation-play-state: paused !important; }
 .home-map-frame:has(.pilgrimage-viewport[data-dragging])::before { opacity: .8; }
 @media (prefers-reduced-motion: no-preference) {
   .home-map-frame::before {
@@ -643,7 +648,7 @@
 .pilgrimage-loading { background: #34331e; }
 
 @media (max-height: 610px) {
-  .pilgrimage { --map-overlay-bottom: calc(91px + env(safe-area-inset-bottom)); }
+  .pilgrimage { --map-overlay-bottom: calc(106px + env(safe-area-inset-bottom)); }
   .pilgrimage-overlays { gap: 5px; }
   .pilgrimage-hud { padding-block: 8px; }
 }
