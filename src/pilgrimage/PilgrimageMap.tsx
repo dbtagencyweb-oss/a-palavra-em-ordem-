@@ -17,6 +17,7 @@ import { BibleReader } from '../ui/BibleReader'
 import { useAtlasIntegration, type AtlasMapNavigation } from '../atlas/AtlasIntegration'
 import { entityKey } from '../content/atlasKnowledge'
 import { exploration, layers, loadExplorationLocally, type Discovery, type ExplorationData, type Layer } from './exploration'
+import { DayRail } from './DayRail'
 import { discoveryThumbnail } from './discoveryArt'
 import { imageForWidth, MapImage, prepareImage, saveMapData } from './MapImage'
 import { MapViewport, type MapControls, type MapFrame } from './MapViewport'
@@ -86,6 +87,9 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
   const worldReturn = useRef<Camera>(centerTerritory(current))
   const regionReturn = useRef<MapFrame | null>(null)
   const changing = useRef(false)
+  /** Which side the next card comes from: 1 after moving forward, -1 after going back. */
+  const turn = useRef(1)
+  const swiped = useRef(false)
   const mounted = useRef(false)
   const finishFade = useRef<(() => void) | null>(null)
   const lastCurrent = useRef(current)
@@ -238,9 +242,17 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
 
   function centerOn(day: number) {
     if (view.kind !== 'world' || changing.current) return
+    turn.current = day < selected ? -1 : 1
     setSelected(day)
     const camera = centerTerritory(day)
     void controls.current?.fly(camera, reduced ? 0 : 440)
+  }
+
+  /** Dragging the card sideways turns to the next or the previous day, locked ones included. */
+  function turnCard(offset: number, speed: number) {
+    if (Math.abs(offset) < 48 && (Math.abs(offset) < 12 || Math.abs(speed) < 420)) return
+    const day = selected + (offset < 0 ? 1 : -1)
+    if (day >= 1 && day <= territories.length) centerOn(day)
   }
 
   /** Where am I: back to the world map, centered on today's territory, with a ring from the lamp. */
@@ -351,6 +363,7 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
                     aria-haspopup={openLessonFromPin && (pinState === 'locked' || pinState === 'tomorrow') ? 'dialog' : undefined}
                     disabled={moving}
                     onClick={() => {
+                      turn.current = item.n < selected ? -1 : 1
                       setSelected(item.n)
                       setFolded(false)
                       if (openLessonFromPin) {
@@ -432,7 +445,14 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
         <button type="button" className="pilgrimage-tool pilgrimage-fold" aria-expanded={!folded} aria-label={folded ? 'Expandir detalhes do território' : 'Recolher detalhes do território'} onClick={() => setFolded((value) => !value)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d={folded ? 'M5 15l7-7 7 7' : 'm5 9 7 7 7-7'} /></svg>
         </button>
-        <div className="pilgrimage-hud continue-glow is-floating" data-folded={folded}>
+        <motion.div className="pilgrimage-hud continue-glow is-floating" data-folded={folded} data-swipe={view.kind === 'world' || undefined}
+          drag={view.kind === 'world' && !moving ? 'x' : false} dragDirectionLock dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={reduced ? 0 : 0.22} dragMomentum={false}
+          onPointerDownCapture={() => { swiped.current = false }}
+          onDragStart={() => { swiped.current = true }}
+          onDragEnd={(_event, { offset, velocity }) => turnCard(offset.x, velocity.x)}
+          // Letting go over a button ends the swipe; it is not a tap on it.
+          onClickCapture={(event) => { if (swiped.current) { swiped.current = false; event.preventDefault(); event.stopPropagation() } }}>
           <div className="pilgrimage-hud-head">
             {!folded && (
               <span className="pilgrimage-hud-thumb kit-shape-ring" style={{ backgroundColor: eraOf(region.n).deep }} aria-hidden="true">
@@ -440,6 +460,7 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
               </span>
             )}
             <div className="pilgrimage-hud-copy" aria-live="polite">
+              <motion.div key={region.n} initial={reduced ? false : { opacity: 0, x: 22 * turn.current }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.24, ease: 'easeOut' }}>
               <p>Dia {region.n} de 7 <span>·</span>{' '}
                 {countdownAt !== undefined ? <UnlockCountdown until={countdownAt} /> : statusLabel[state]}
               </p>
@@ -451,6 +472,7 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
                 </p>
               )}
               {!folded && canExplore && exploreWorld && <button type="button" className="pilgrimage-atlas-world relative z-[2]" onClick={() => exploreWorld({ day: region.n })}>O mundo nesta época</button>}
+              </motion.div>
             </div>
             <button
               type="button"
@@ -465,7 +487,8 @@ export function PilgrimageMap({ current, unlockAt, openLessonFromPin = false, fo
               {canOpen ? <PlayIcon size={17} /> : <LockIcon size={17} />}
             </button>
           </div>
-        </div>
+          {view.kind === 'world' && !folded && <DayRail selected={selected} current={current} status={status} disabled={moving} reduced={reduced} onSelect={centerOn} />}
+        </motion.div>
       </div>
 
       <Sheet open={showUnlock && showUnlockDetails} onClose={() => setShowUnlock(false)}

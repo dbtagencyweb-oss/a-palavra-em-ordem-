@@ -473,9 +473,66 @@
 }
 .pilgrimage-hud-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .pilgrimage-hud-copy { min-width: 0; flex: 1; }
-.pilgrimage-hud-copy > p:first-child { font-size: 10px; line-height: 1.35; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze-light); }
 .pilgrimage-hud-copy h3 { margin-block: 2px; font-size: 17px; line-height: 1.13; }
 .pilgrimage-hud-place { color: rgb(251 239 218 / .78); font-size: 12px; line-height: 1.25; }
+.pilgrimage-hud-copy > div > p:first-child { font-size: 10px; line-height: 1.35; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze-light); }
+.pilgrimage-hud[data-swipe] { cursor: grab; user-select: none; }
+.pilgrimage-hud[data-swipe]:active { cursor: grabbing; }
+
+/* Days 1 to 7, joined by the path already walked. */
+.pilgrimage-rail {
+  position: relative;
+  z-index: 1; /* above the play button's tap area, which covers the card on locked days */
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 6px -8px -7px;
+  padding-top: 3px;
+  border-top: 1px solid rgb(255 255 255 / .09);
+}
+.pilgrimage-rail button { position: relative; display: grid; place-items: center; min-width: 0; height: 44px; }
+.pilgrimage .pilgrimage-rail button:disabled { opacity: 1; }
+.pilgrimage-rail button + button::before {
+  content: '';
+  position: absolute;
+  right: calc(50% + 17px);
+  left: calc(-50% + 17px);
+  height: 2px;
+  border-radius: 1px;
+  background: rgb(255 255 255 / .17);
+}
+.pilgrimage-rail button[data-walked='true']::before { background: #fed181; }
+.pilgrimage-rail-stop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 50%;
+  background: rgb(255 255 255 / .07);
+  color: rgb(251 239 218 / .82);
+  font-size: 12px;
+  line-height: 1;
+}
+.pilgrimage-rail button[data-state='done'] .pilgrimage-rail-stop,
+.pilgrimage-rail button[data-state='open'] .pilgrimage-rail-stop { border-color: var(--pin-light); background: linear-gradient(160deg, var(--pin-tone), var(--pin-deep)); color: #fff6e6; }
+.pilgrimage-rail button[data-current='true'] .pilgrimage-rail-stop { box-shadow: 0 0 0 2px #1d202c, 0 0 0 3.5px #fed181; }
+.pilgrimage-rail-stop b { position: relative; font-weight: 750; }
+.pilgrimage-rail-drop { position: absolute; inset: -4px; border-radius: 50%; background: linear-gradient(160deg, #fff3e6, #efb996); }
+.pilgrimage-rail button[aria-pressed='true'] .pilgrimage-rail-stop { color: #2b211a; }
+.pilgrimage-rail-stop i {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2b2f40;
+  color: var(--bronze-light);
+}
+.pilgrimage-rail button:focus-visible { outline: 2px solid #fff4db; outline-offset: -2px; border-radius: 12px; }
 .pilgrimage-fold { position: absolute; right: 0; bottom: calc(100% + 8px); }
 
 .pilgrimage-play {
@@ -501,7 +558,7 @@
   }
   .pilgrimage-home .pilgrimage-overlays {
     left: auto;
-    width: min(290px, 42%);
+    width: min(340px, 46%);
   }
   .pilgrimage-home .pilgrimage-haze { display: none; }
   .pilgrimage-home > .pilgrimage-header > [aria-hidden='true'] { display: none; }
@@ -565,6 +622,9 @@
 @media (max-width: 360px) {
   .pilgrimage-top { inset-inline: 10px; gap: 5px; }
   .pilgrimage-map-label, .pilgrimage-explore { font-size: 12px; }
+  /* The seven days keep a 44 px target each. */
+  .pilgrimage-overlays { inset-inline: 5px; }
+  .pilgrimage-rail { margin-inline: -13px; }
 }
 .pilgrimage-explore > span { color: var(--bronze-light); }
 .pilgrimage button:disabled { cursor: default; opacity: .55; }
@@ -651,6 +711,11 @@
   .pilgrimage { --map-overlay-bottom: calc(106px + env(safe-area-inset-bottom)); }
   .pilgrimage-overlays { gap: 5px; }
   .pilgrimage-hud { padding-block: 8px; }
+  /* Short phones: a lower card, and the map centres on the part it leaves free. */
+  .home-map-frame .pilgrimage-viewport { bottom: 48px; }
+  .pilgrimage-hud:not([data-folded='true']):has(.pilgrimage-rail) { padding-block: 5px 7px; }
+  .pilgrimage-hud:has(.pilgrimage-rail) :is(.pilgrimage-hud-thumb, .pilgrimage-hud-place) { display: none; }
+  .pilgrimage-rail { margin-top: 2px; padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

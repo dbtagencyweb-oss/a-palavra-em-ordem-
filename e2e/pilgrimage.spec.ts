@@ -264,6 +264,49 @@ test('revisita os sete territórios, enquadra Canaã e abre a cena do Mar Vermel
   }
 })
 
+for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
+  test(`a régua e o arrasto do cartão passeiam pelos dias em ${size.width} px`, async ({ page }) => {
+    await page.setViewportSize(size)
+    await openMap(page, 2)
+    const card = map(page).locator('.pilgrimage-hud')
+    const rail = map(page).getByRole('group', { name: 'Dias da jornada' })
+    const stop = (n: number) => rail.getByRole('button', { name: new RegExp(`^Mostrar o dia ${n}:`) })
+    await expect(stop(3)).toHaveAttribute('aria-pressed', 'true')
+    for (const box of await rail.getByRole('button').evaluateAll((items) => items.map((el) => { const r = el.getBoundingClientRect(); return [r.width, r.height] }))) {
+      expect(Math.min(...box)).toBeGreaterThanOrEqual(43.5)
+    }
+
+    const start = await cssTransform(page)
+    await stop(6).click()
+    await expect(stop(6)).toHaveAttribute('aria-pressed', 'true')
+    await expect(card).toContainText('Dia 6 de 7')
+    await expect.poll(() => cssTransform(page)).not.toBe(start)
+    // Looking at a locked day opens nothing.
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+
+    const swipe = async (dx: number) => {
+      const box = (await card.boundingBox())!
+      const x = box.x + box.width / 2, y = box.y + 30
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x + dx / 2, y, { steps: 4 })
+      await page.mouse.move(x + dx, y, { steps: 4 })
+      await page.mouse.up()
+    }
+    await swipe(-110)
+    await expect(card).toContainText('Dia 7 de 7')
+    await swipe(-110)
+    await expect(card).toContainText('Dia 7 de 7')
+    await swipe(110)
+    await expect(card).toContainText('Dia 6 de 7')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+
+    // A plain tap on the locked card still explains the wait.
+    await map(page).getByRole('button', { name: 'Ver quando o dia 6 libera' }).click()
+    await expect(page.getByRole('dialog', { name: 'Liberação do dia 6' })).toBeVisible()
+  })
+}
+
 test('amplia por toque, teclado e botões sem exibir a travessia antes da conclusão', async ({ page, context }) => {
   await openMap(page, 3)
   await expect(pin(page, 4)).toHaveAttribute('data-state', 'open')
